@@ -23,3 +23,9 @@ python3 tools/studio/render.py --dest test-results/estudio --jobs 2 f148 pm001 p
 Sem IDs o comando renderiza as 390 demonstrações. Cada vídeo tem 144 quadros, com uma miniatura extraída no instante registrado em `shots.json`. A posição de cada par é renderizada diretamente. Variações de processador, compilador e codificador podem mudar os bytes finais. Compare os arquivos com o inventário e repita a [revisão](REVISAO.md) quando houver alteração.
 
 As poses e a mecânica dos equipamentos são aproximações para ilustração. A validação da postura, da trajetória, dos apoios e da adequação das instruções cabe ao profissional responsável.
+
+## Ambiente de referência
+
+A comparação local de duas execuções completas confirmou 780 arquivos idênticos. O ambiente x86-64 usou Python 3.12.14, G++ 14.2.0, FFmpeg 7.1.5, libx264 0.164.3108, libwebp 1.5.0 e DejaVu 2.37. O compilador usa as instruções nativas do processador.
+
+Para conferir uma nova geração no mesmo ambiente, rode o comando acima sem os IDs e compare os arquivos em `test-results/estudio/` com os nomes correspondentes em `public/media/`. As mídias das fichas históricas ficam fora do estúdio.
