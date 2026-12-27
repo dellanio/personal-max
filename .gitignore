@@ -1,0 +1,16 @@
+node_modules/
+dist/
+data/
+.env
+test-results/
+*.log
+
+*.key
+
+.env.*
+!.env.example
+*.sqlite*
+*.pem
+*.pfx
+*.p12
+*.crt

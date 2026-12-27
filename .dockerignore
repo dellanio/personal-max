@@ -1,0 +1,14 @@
+*
+!package*.json
+!public/
+!models/
+!src/
+!server/
+!tests/
+!scripts/
+!index.html
+!tsconfig.json
+!vite.config.ts
+**/.env*
+**/*.key
+**/*.sqlite*

@@ -1,0 +1,263 @@
+import type { Express, Request } from 'express'
+import { createHash } from 'node:crypto'
+import type { DatabaseSync } from 'node:sqlite'
+import { zipSync, strToU8 } from 'fflate'
+import { z } from 'zod'
+import { photoKey, type openVault } from './vault.ts'
+import type { mailService } from './mail.ts'
+import { type mediaStore, mediaNames, sources } from './media.ts'
+import { account, workspace } from './schema.ts'
+import type { Workspace, Sheet } from '../src/model.ts'
+import type { PrivacyInfo } from '../src/privacy.ts'
+import { catalog } from '../src/catalog.ts'
+
+type User = { id: string; email: string; data: string; revision: number }
+type Fail = (status: number, message: string) => never
+type Services = {
+  requireOwner: (req: Request) => User
+  authorize: (req: Request, password: string) => Promise<User>
+  fail: Fail
+  media: ReturnType<typeof mediaStore>
+  mail: ReturnType<typeof mailService>
+  vault: ReturnType<typeof openVault>
+  forget: (user: User) => void
+}
+const current = account.shape.password
+const download = z.discriminatedUnion('scope', [
+  z.strictObject({
+    scope: z.literal('account'),
+    current,
+    revision: z.int(),
+    photos: z.boolean(),
+    files: z.boolean(),
+  }),
+  z.strictObject({
+    scope: z.literal('student'),
+    student: workspace.shape.students.element.shape.id,
+    current,
+    revision: z.int(),
+    photos: z.boolean(),
+    files: z.boolean(),
+  }),
+])
+const remove = z.strictObject({
+  current,
+  email: account.shape.email,
+  confirm: z.literal(true),
+  confirmation: z.string().length(64),
+})
+export function privacy(app: Express, db: DatabaseSync, services: Services) {
+  const { media, mail } = services
+  const fail: Fail = services.fail
+  function requireAccount(req: Request) {
+    const user = services.requireOwner(req)
+    if (!user.email || user.id !== req.params.workspace) fail(403, 'Entre na conta correspondente.')
+    return user
+  }
+  function details(user: User): PrivacyInfo {
+    const { id, email, revision } = user
+    const count = (query: string) => Number(db.prepare('SELECT COUNT(*) n FROM ' + query).get(id)!.n)
+    const impact = {
+      students: (JSON.parse(user.data) as Workspace).students.length,
+      assessments: count('assessments WHERE owner=?'),
+      photos: count('assessment_photos WHERE owner=?'),
+      links: count('links WHERE owner=?'),
+      sessions: count('logs WHERE owner=?'),
+      members: count('members WHERE owner=?'),
+      joined: count('members WHERE teacher=?'),
+      uploads: count('media_owners WHERE owner=?'),
+    }
+    const confirmation = createHash('sha256')
+      .update(JSON.stringify([id, revision, impact]))
+      .digest('hex')
+    return { email, verified: mail.verified(id), mailEnabled: mail.enabled, impact, confirmation, revision }
+  }
+  const route = '/api/privacy/:workspace'
+  app.get(route, (req, res) => res.json(details(requireAccount(req))))
+  app.post(route + '/export', async (req, res) => {
+    requireAccount(req)
+    const input = download.parse(req.body)
+    const user = await services.authorize(req, input.current)
+    if (user.id !== req.params.workspace || user.revision !== input.revision)
+      fail(409, 'Os dados mudaram. Reabra a área de privacidade.')
+    const archive = exportZip(db, user, input, services)
+    res
+      .set({
+        'Content-Disposition':
+          'attachment; filename="personal-max-' + (input.scope === 'student' ? 'aluno' : 'conta') + '.zip"',
+        'Cross-Origin-Resource-Policy': 'same-origin',
+      })
+      .type('application/zip')
+      .end(archive)
+  })
+  app.delete(route, async (req, res) => {
+    const before = requireAccount(req)
+    const input = remove.parse(req.body)
+    if (input.email !== before.email) fail(400, 'Digite o e-mail da sua conta para confirmar.')
+    const user = await services.authorize(req, input.current)
+    const id = user.id
+    db.exec('BEGIN IMMEDIATE')
+    try {
+      if (id !== before.id || details(user).confirmation !== input.confirmation)
+        fail(409, 'Os dados mudaram. Reabra a área de privacidade para conferir os totais.')
+      // A teacher may also own a studio. Keep other owners' students, workouts and publications.
+      db.prepare('DELETE FROM team_activity WHERE owner=? OR teacher=?').run(id, id)
+      db.prepare('DELETE FROM members WHERE owner=? OR teacher=? OR (teacher IS NULL AND email=?)').run(
+        id,
+        id,
+        user.email,
+      )
+      for (const table of ['studios', 'assessments', 'logs', 'events', 'links', 'sessions', 'recovery']) {
+        db.prepare('DELETE FROM ' + table + ' WHERE owner=?').run(id)
+      }
+      media.release(id)
+      db.prepare('DELETE FROM owners WHERE id=?').run(id)
+      db.exec('COMMIT')
+    } catch (e) {
+      db.exec('ROLLBACK')
+      throw e
+    }
+    mail.clear(id)
+    services.forget(user)
+    // Purging happens after commit. On failure, files stay inaccessible and cleanup retries on restart.
+    media.clean()
+    res.clearCookie('pm_session').json({ deleted: true })
+  })
+}
+function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>, services: Services) {
+  const { vault, media, mail } = services
+  const fail: Fail = services.fail
+  const uid = user.id
+  const w: Workspace = JSON.parse(user.data)
+  const student =
+    input.scope === 'student'
+      ? (w.students.find((s) => s.id === input.student) ?? fail(404, 'Aluno indisponível nesta conta.'))
+      : undefined
+  const params = student ? [uid, student.id] : [uid]
+  const where = ' WHERE owner=?' + (student ? ' AND student=?' : '')
+  const files: Record<string, Uint8Array> = {}
+  let remaining = 96 * 1024 * 1024
+  const large = () => fail(413, 'A exportação ultrapassa 96 MB. Desmarque as mídias ou exporte por aluno.')
+  function add(name: string, data: Uint8Array) {
+    remaining -= data.byteLength
+    if (remaining < 0) large()
+    files[name] = data
+  }
+  const json = (name: string, value: unknown) =>
+    add(name + '.json', strToU8(JSON.stringify(value, null, 2)))
+  const selected = student ? [student] : w.students
+  const used = new Set(
+    selected.flatMap((s) => s.weeks.flatMap((w) => w.blocks.flatMap((b) => b.rows.map((r) => r.exercise)))),
+  )
+  const custom = student ? w.custom.filter((e) => used.has(e.id)) : w.custom
+  const selectedMedia = [...sources(custom), student?.photo || '']
+  if (student) json('aluno', student)
+  else {
+    json('conta', { email: user.email, emailVerifiedAt: mail.verified(uid) || null, ...w })
+    const members = db
+      .prepare('SELECT id,email,expires,teacher IS NOT NULL AS active FROM members WHERE owner=?')
+      .all(uid)
+      .map((m) => ({
+        email: m.email,
+        active: !!m.active,
+        expires: m.expires,
+        grants: db.prepare('SELECT student,role FROM permissions WHERE member=?').all(m.id),
+      }))
+    json('equipe', {
+      studio: db.prepare('SELECT name FROM studios WHERE owner=?').get(uid) || null,
+      members,
+      joined: db
+        .prepare('SELECT name FROM studios s JOIN members m ON s.owner=m.owner WHERE m.teacher=?')
+        .all(uid),
+      activity: db
+        .prepare(
+          "SELECT a.student,a.action,a.created,json_extract(o.data,'$.trainer.name') AS teacher FROM team_activity a JOIN owners o ON o.id=a.teacher WHERE a.owner=? ORDER BY a.rowid",
+        )
+        .all(uid),
+    })
+  }
+  json('exercicios', [...custom, ...catalog.filter((e) => !student || used.has(e.id))])
+  json('links-ativos', db.prepare('SELECT student,block,version,created FROM links' + where).all(...params))
+  // No session identifiers, publication tokens, invite codes, password or recovery material.
+  let events = 0,
+    logs = 0,
+    assessments = 0
+  for (const row of db
+    .prepare('SELECT version,student,block,kind,created,sheet FROM events' + where + ' ORDER BY version')
+    .iterate(...params)) {
+    const sheet: Sheet = JSON.parse(String(row.sheet))
+    if (student) selectedMedia.push(...sources(sheet.library))
+    const value = student
+      ? {
+          student: sheet.student,
+          week: sheet.week,
+          block: sheet.block,
+          library: sheet.library,
+          label: sheet.label,
+        }
+      : sheet
+    json('publicacoes/' + ++events, { ...row, sheet: value })
+  }
+  for (const row of db.prepare('SELECT data FROM logs' + where + ' ORDER BY rowid').iterate(...params)) {
+    json('sessoes/' + ++logs, JSON.parse(String(row.data)))
+  }
+  for (const row of db
+    .prepare('SELECT student,id,revision,data FROM assessments' + where + ' ORDER BY rowid')
+    .iterate(...params)) {
+    const id = String(row.id),
+      pupil = String(row.student),
+      revision = Number(row.revision)
+    const data = vault.unpack(String(row.data), { owner: uid, student: pupil, id, revision })
+    const photos = []
+    const prefix = 'avaliacoes/' + ++assessments
+    const records = db
+      .prepare(
+        'SELECT pose,version,authorized' +
+          (input.photos ? ',content' : '') +
+          ' FROM assessment_photos WHERE owner=? AND student=? AND assessment=?',
+      )
+      .iterate(uid, pupil, id)
+    for (const photo of records) {
+      const pose = String(photo.pose),
+        file = prefix + '-' + pose + '.webp'
+      if (input.photos) {
+        const raw = vault.unseal(
+          photo.content as Uint8Array,
+          photoKey(uid, pupil, id, pose, String(photo.version)),
+        )
+        add(file, raw)
+      }
+      photos.push({ pose, authorized: photo.authorized, file: input.photos ? file : null })
+    }
+    json(prefix, { id, student: pupil, revision, ...data, photos })
+  }
+  const missing: string[] = []
+  if (input.files) {
+    for (const name of student ? mediaNames(selectedMedia) : media.names(uid)) {
+      const data = media.read(uid, name, remaining)
+      if (data === null) large()
+      if (data) add('uploads/' + name, data)
+      else missing.push(name)
+    }
+  }
+  json('exportacao', {
+    format: 1,
+    created: new Date().toISOString(),
+    scope: input.scope,
+    students: selected.length,
+    events,
+    logs,
+    assessments,
+    privatePhotos: input.photos,
+    uploadedMedia: input.files,
+    missing,
+  })
+  add(
+    'LEIA-ME.txt',
+    strToU8(
+      'PersonalMax • Cópia de dados pessoais\n\nEste ZIP contém dados pessoais sem criptografia. Guarde-o em local protegido.\nOs arquivos JSON usam UTF-8. As referências a exercícios correspondem ao campo id em exercicios.json. Valores de cobranças estão em centavos de real. Consulte exportacao.json para conferir o escopo, as mídias e eventuais ausências.\nOs endereços de acesso e os segredos da conta ficam fora da exportação.\n',
+    ),
+  )
+  if (Object.keys(files).length > 60000) large()
+  return zipSync(files, { level: 0 })
+}

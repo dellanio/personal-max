@@ -1,0 +1,60 @@
+{
+  "name": "personal-max",
+  "version": "0.6.0",
+  "description": "Montagem, publicação e acompanhamento de treinos pelo navegador.",
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "start": "node server/app.ts",
+    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
+    "dev": "vite",
+    "e2e": "node tests/browser.mjs && node tests/management.mjs && node tests/productivity.mjs && node tests/advanced.mjs && node tests/studios.mjs && node tests/privacy.mjs",
+    "check": "npm run build && npm test && npm run e2e"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@e965/xlsx": "0.20.3",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@huggingface/tokenizers": "0.3.0",
+    "@huggingface/transformers": "4.3.2",
+    "express": "^5.3.0",
+    "fflate": "0.8.4",
+    "fuse.js": "^7.5.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.96.0",
+    "multer": "^2.5.0",
+    "nodemailer": "11.4.0",
+    "onnxruntime-node": "1.31.1",
+    "papaparse": "5.7.2",
+    "pdfjs-dist": "6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "smtp-server": "3.23.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "overrides": {
+    "@huggingface/transformers": {
+      "onnxruntime-node": "1.31.1"
+    }
+  }
+}

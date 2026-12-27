@@ -1,0 +1,140 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { readWorkbook } from '../src/readWorkbook.ts'
+import {
+  columns,
+  guess,
+  makeDrafts,
+  materialize,
+  restSeconds,
+  issues,
+  createExercise,
+} from '../src/importPlan.ts'
+import { catalog } from '../src/catalog.ts'
+import { calculate, comparison, type Assessment } from '../src/assessment.ts'
+import { stats, validRow } from '../src/model.ts'
+import { equipment, type Brief } from '../src/assist.ts'
+import { suggest } from '../server/assist.ts'
+import { similarities } from '../server/encoder.ts'
+
+test('Modelo oficial traz dois treinos com cargas, notas e cadência', () => {
+  const [t] = readWorkbook('arquivo.XLSX', readFileSync('public/modelo-treinos.xlsx'))
+  const drafts = makeDrafts(t, guess(t), columns(t.rows[0]), catalog)
+  const { blocks, custom } = materialize(drafts)
+  assert.deepEqual(
+    blocks.map((b) => b.title),
+    ['Peito e tríceps', 'Pernas'],
+  )
+  assert.equal(custom.length, 0)
+  assert.equal(blocks[0].rows[1].load, '7,5')
+  assert.equal(blocks[0].rows[0].tempo, '2-1-2')
+  assert.equal(blocks[1].rows[0].note, 'Peso corporal')
+  assert.ok(blocks.every((b) => b.rows.length === 3 && b.rows.every(validRow)))
+  assert.doesNotMatch(JSON.stringify(blocks), /source|line|hint/)
+})
+
+test('CSV em português com nota entre aspas, minutos, cabeçalho deslocado e Windows-1252', () => {
+  const [t] = readWorkbook(
+    't.csv',
+    Buffer.from(
+      'Antiga\nAtividade;Séries x reps;Peso;Intervalo (min);Obs\nRosca direta;3x10;5,5kg;1,5;"Elevar; segurar"',
+      'latin1',
+    ),
+  )
+  const header = guess(t)
+  assert.equal(header, 1)
+  const [row] = makeDrafts(t, header, columns(t.rows[header]), catalog)[0].rows
+  assert.deepEqual(
+    [row.exercise, row.sets, row.reps, row.load, row.rest, row.note],
+    ['91', '3', '10', '5,5', '90', 'Elevar; segurar'],
+  )
+  for (const value of ['01:30', '0:01:30', '1m30s', '1 min 30', '90s', '90 seg', '1,5 min'])
+    assert.equal(restSeconds(value), '90')
+  const [plain] = readWorkbook('t.tsv', Buffer.from('Rosca direta\t10\nRosca direta\t12'))
+  const data = makeDrafts(plain, -1, columns(['Exercício', 'Repetições']), catalog)
+  assert.equal(data[0].rows.length, 2)
+  assert.equal(data[0].rows[0].rest, '60')
+})
+test('Aproximações exigem revisão e linhas inválidas não chegam ao editor', () => {
+  const [t] = readWorkbook(
+    't.csv',
+    Buffer.from('Exercicio,Series\nRosca diret,5\nOutra atividade,-1\nOutra atividade,4'),
+  )
+  const drafts = makeDrafts(t, 0, columns(t.rows[0]), catalog)
+  const [a, b, c] = drafts[0].rows
+  assert.equal(a.exercise, '')
+  assert.equal(a.hint, '91')
+  assert.ok(issues(b).length === 2)
+  assert.throws(() => materialize(drafts))
+  a.skip = true
+  b.exercise = c.exercise = createExercise
+  b.sets = '4'
+  const { blocks, custom } = materialize(drafts)
+  assert.equal(custom.length, 1)
+  assert.equal(blocks[0].rows.length, 2)
+  assert.ok(blocks[0].rows.every((r) => r.exercise === custom[0].id))
+  assert.throws(() => readWorkbook('t.xlsx', Buffer.from('dados incorretos')))
+  assert.throws(() => readWorkbook('t.tsv', Buffer.from('teste\tlado\n'.repeat(501))))
+  assert.throws(() => readWorkbook('t.csv', Buffer.from('Exercício,Obs\nNome,"Erro')))
+  assert.throws(() => readWorkbook('t.xlsm', Buffer.from('test')))
+})
+test('Avaliação deriva indicadores só com medidas suficientes e compara pontos percentuais', () => {
+  const values = { weight: 80, height: 200, fat: 25, waist: 80, hip: 100 }
+  assert.deepEqual(calculate(values), { ...values, bmi: 20, lean: 60, fatKg: 20, ratio: 0.8 })
+  assert.deepEqual(calculate({ weight: 70 }), { weight: 70 })
+  const a = { values } as Assessment,
+    b = { values: { fat: 26, weight: 79 } } as Assessment
+  const diff = comparison(a, b)
+  assert.equal(diff.find((r) => r.key === 'fat')?.delta, '-1 p.p.')
+  assert.equal(diff.find((r) => r.key === 'weight')?.delta, '+1 kg')
+  assert.equal(diff.find((r) => r.key === 'bmi')?.delta, '—')
+})
+test('IA real no processador distingue pedidos, respeita filtros, tempo e catálogo e não inventa carga', async () => {
+  const scores = await similarities('Fortalecer o peitoral com supino')
+  assert.ok(
+    scores[catalog.findIndex((e) => e.id === '73')] > scores[catalog.findIndex((e) => e.id === '622')],
+  )
+  const q: Brief = {
+    prompt: 'Costas e bíceps com ênfase em remada',
+    level: 'Intermediário',
+    goal: 'Hipertrofia',
+    exclude: ['272'],
+    minutes: 30,
+    variation: 0,
+    available: ['Halteres', 'Máquina'],
+  }
+  const plan = await suggest(q)
+  assert.ok(plan && plan.block.rows.length >= 2)
+  assert.ok(stats(plan.block).minutes <= 30)
+  assert.ok(plan.block.rows.every((r) => validRow(r) && !r.load))
+  for (const id of plan.alternatives) {
+    const e = catalog.find((e) => e.id === id)!
+    assert.ok(
+      id !== '272' &&
+        ['Halteres', 'Máquina'].includes(e.equipment) &&
+        ['Costas', 'Bíceps'].includes(e.muscle),
+    )
+  }
+  assert.equal(
+    await suggest({ ...q, available: ['Barra'], prompt: 'Alongamento', goal: 'Alongamento' }),
+    undefined,
+  )
+  const second = await suggest({
+    ...q,
+    available: [...equipment],
+    prompt: '3 exercícios para pernas e glúteos sem agachamento',
+  })
+  assert.equal(second?.block.rows.length, 3)
+  assert.ok(
+    second?.alternatives.every((id) => !catalog.find((e) => e.id === id)?.name.startsWith('Agachamento')),
+  )
+  const home = await suggest({ ...q, available: [...equipment], prompt: 'Corpo inteiro sem equipamentos' })
+  assert.ok(home?.block.rows.length)
+  assert.ok(
+    home?.alternatives.every(
+      (id) =>
+        catalog.find((e) => e.id === id)?.equipment === 'Peso corporal' && !['194', '475'].includes(id),
+    ),
+  )
+})

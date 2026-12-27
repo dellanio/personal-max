@@ -1,0 +1,81 @@
+# PersonalMax · plano de produto
+
+O objetivo é reduzir o tempo entre escolher o aluno e ele abrir a ficha na academia. A especificação inicial anexada é a referência de produto. Suas observações de mercado são hipóteses de partida, sem nova aferição de preços ou demanda.
+
+## Ordem de entrega e critérios de aceite
+
+1. **Base e privacidade.** Implementar sessões do personal, alunos, catálogo com mídias e persistência. Cada conta enxerga seus dados e as fichas que o responsável compartilhou explicitamente. A demonstração começa preenchida com dados fictícios e fica isolada por sessão. Uma conta nova começa sem alunos.
+2. **Montagem.** Organizar alunos, ficha e biblioteca em três colunas no desktop e painéis acessíveis no celular. Localizar por nome, sinônimo, equipamento ou músculo. Adicionar, editar pelo teclado, ordenar, duplicar exercícios, treinos e semanas. Salvar e reaplicar modelos. Permitir cadastro de exercício e envio de mídia própria. A recarga preserva o rascunho.
+3. **Entrega segura.** Separar rascunho de versão publicada. Confirmar nome e treino, gerar link individual imprevisível, permitir copiar ou abrir no WhatsApp, visualizar, baixar PDF, consultar histórico, desfazer e revogar. Uma edição pendente não altera o link.
+4. **Uso na academia.** Abrir a página sem conta. Oferecer tema escuro e claro, mídia silenciosa, série, repetição, carga, descanso automático, histórico e data retroativa. Após abertura online, suportar treino sem rede e sincronização sem duplicatas. O personal acompanha os registros.
+5. **Verificação.** Testar a API com banco temporário e os fluxos completos no Chromium em larguras de desktop e celular. Verificar PDF, isolamento, edição, publicação, progresso, recarga offline, reconexão e revogação. Registrar limitações e modo de operação no README.
+
+## Decisões para este ciclo
+
+- Fluxo gratuito sem anúncios, cartão ou limite comercial de alunos. Cada treino da semana tem seu próprio link. Um link republicado conserva o endereço até revogação. Quem o recebe tem permissão para ler a ficha e registrar sessões. O personal decide com quem compartilhá-lo.
+- Aplicação web React e TypeScript, API Node e SQLite em disco local para uma instância. A página pública carrega só a ficha autorizada e o necessário para executar o treino. O servidor valida a propriedade dos dados. O aparelho mantém progresso e fila local.
+- As fichas de exemplo servem para demonstrar o editor. A prescrição fica a cargo do profissional.
+
+## Etapa 2 entregue na versão 0.2
+
+A partir da validação informada pelo usuário, a segunda etapa acrescentou marca própria, acompanhamento e controle financeiro. O [guia de gestão](GESTAO.md) descreve uso e limites. O editor continua como tela inicial. As contas antigas e as publicações já emitidas permanecem compatíveis. Nenhum preço foi definido.
+
+| Entrega | Critério verificado |
+| --- | --- |
+| Acompanhamento | Detectar ausência de registro e vencimento, adiar e reativar avisos, preparar contato individual |
+| Financeiro | Registrar valor em centavos, repetir uma cobrança, dar baixa e reabrir sem transferir dinheiro |
+| Marca própria | Aplicar identidade visual na próxima publicação e no PDF, manter o link antigo e recuperar o logo offline |
+| Privacidade | Manter dados financeiros e telefone fora do conteúdo da ficha pública |
+
+## Etapa 3 entregue na versão 0.3
+
+O [guia de montagem e avaliação](PRODUTIVIDADE.md) descreve os fluxos, os limites e os cuidados com dados sensíveis.
+
+| Entrega | Critério verificado |
+| --- | --- |
+| Planilhas | Ler Excel e CSV no navegador, reconhecer colunas, tratar nomes incertos e adicionar fichas revisadas sem apagar treinos |
+| Assistente de IA | Usar inferência local e filtros de equipamento, excluir exercícios, ajustar séries e salvar somente rascunhos |
+| Avaliação física | Comparar medidas, editar histórico, exportar relatório e separar anamnese do PDF e do link do aluno |
+| Continuidade | Conferir versões publicadas, acesso por conta, exclusão, funcionamento offline e layout móvel |
+
+## Etapa 4 entregue na versão 0.4
+
+O [guia de operação e privacidade](AVALIACOES-E-IMPORTACAO.md) descreve a migração, os limites e os cuidados com a chave.
+
+| Entrega | Critério verificado |
+| --- | --- |
+| PDF | Reconhecer tabelas e linhas compactas no navegador e conferir a ficha importada antes de adicionar |
+| Ditado | Transcrever áudio em português no servidor, permitir correções e manter a geração manual |
+| Dobras cutâneas | Conferir equações de três e sete pontos, revalidar a estimativa no servidor e detalhar o protocolo no relatório |
+| Fotos | Confirmar autorização por imagem, comparar posição e data, proteger contra acesso por outra conta e excluir com a avaliação |
+| Atualização | Migrar avaliações antigas em transação, preservar revisões e testar a reabertura com a chave correspondente |
+
+## Etapa 5 entregue na versão 0.5
+
+O [guia da equipe](EQUIPE.md) descreve os papéis de responsável e professor, as permissões por aluno e a recuperação de acesso.
+
+| Entrega | Critério verificado |
+| --- | --- |
+| Estúdios | Convidar por código associado ao e-mail, aceitar uma vez, alterar permissões, cancelar e sair |
+| Acesso mínimo | Verificar consulta, edição e publicação por aluno no servidor e manter os dados privados fora da equipe |
+| Edição compartilhada | Salvar semanas, detectar conflitos, preservar links e registrar alterações dos professores |
+| Recuperação | Redefinir senha com código de uso único, renovar o código e invalidar as sessões anteriores |
+| Continuidade | Abrir um banco de teste da versão 0.4 com a mesma chave e conferir conta, ficha, link e avaliação |
+
+## Etapa 6 entregue na versão 0.6
+
+O [guia de privacidade](PRIVACIDADE.md) descreve os controles para o titular. O [guia de operação](OPERACAO.md) cobre instalação, atualização e restauração.
+
+| Entrega | Critério verificado |
+| --- | --- |
+| Exportação | Reautenticar e abrir cópias por conta ou aluno, com imagens privadas opcionais e isolamento entre alunos |
+| Exclusão | Confirmar impacto, encerrar sessões e desativar links preservando os dados de outros estúdios |
+| Aluno | Consultar o aviso de privacidade, remover a cópia local e reabrir a ficha pela rede |
+| E-mail | Confirmar o endereço e trocar a senha com códigos de finalidade e uso únicos por SMTP local com TLS |
+| Operação | Atualizar e restaurar banco de teste da 0.5, executar a imagem Docker sem privilégios e conferir conversão de mídia e IA |
+
+## Próximas etapas
+
+Entrevistar de 8 a 12 profissionais com diferentes rotinas, conforme a recomendação do anexo. Cronometrar a montagem da mesma ficha de oito exercícios na ferramenta atual e no PersonalMax, registrar erros de destinatário, tempo até a primeira série, dificuldades de busca e perdas de progresso. Testar em academias com sinal intermitente e em aparelhos de entrada. Medir o fluxo de abertura com meta de 2 s em rede e hardware definidos. O projeto não recebeu dados detalhados de entrevistas ou de medição em campo.
+
+Validar interesse antes de definir preços. Avaliar a adoção das seções de gestão. Preparar um piloto controlado e medir o fluxo de montagem e entrega. Configurar e validar domínio, TLS, entregabilidade do remetente, monitoramento e backups externos em infraestrutura autorizada. Avaliar OCR para fichas digitalizadas conforme demanda. Garantir continuidade das fichas já entregues após qualquer mudança de plano. Não operar carteira. Antes da operação comercial, revisar LGPD, base legal, retenção, exclusão de dados, direitos das mídias, backups e segurança operacional.

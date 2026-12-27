@@ -1,0 +1,155 @@
+import type { BrandSettings, Invoice, Payment } from './management.ts'
+export type Exercise = {
+  id: string
+  name: string
+  muscle: string
+  equipment: string
+  kind: string
+  aliases?: string
+  image: string
+  video: string
+}
+export type Row = {
+  id: string
+  exercise: string
+  sets: string
+  reps: string
+  load: string
+  rest: string
+  note: string
+  tempo: string
+}
+export type Block = { id: string; title: string; rows: Row[]; note: string }
+export type Week = { id: string; blocks: Block[] }
+export type Person = { name: string; photo: string }
+export type Student = Person & {
+  id: string
+  phone?: string
+  snooze?: string
+  invoices?: Invoice[]
+  goal: string
+  level: string
+  expires: string
+  last: string
+  weeks: Week[]
+}
+export type Workspace = {
+  branding?: BrandSettings
+  inactiveDays?: number
+  payment?: Payment
+  trainer: Person
+  students: Student[]
+  templates: Block[]
+  custom: Exercise[]
+  favorites: string[]
+}
+export type Sheet = {
+  branding?: BrandSettings
+  trainer: Person
+  student: Person
+  label: string
+  week: number
+  block: Block
+  library: Exercise[]
+  version: number
+}
+export type LinkInfo = {
+  student: string
+  block: string
+  token: string
+  slug?: string
+  created: string
+  version: number
+}
+export type Event = Omit<LinkInfo, 'token'> & { title: string; label: string; kind: string }
+export type SetLog = { row: string; set: number; load: string; reps: string }
+export type Log = {
+  id: string
+  date: string
+  sets: SetLog[]
+  version: number
+  duration: number
+  manual: boolean
+}
+export type RecordLog = Log & {
+  title: string
+  student: string
+  label: string
+  names: Record<string, string>
+}
+export type Home = {
+  mailEnabled?: boolean
+  workspaceId: string
+  data: Workspace
+  revision: number
+  email: string
+  links: LinkInfo[]
+  events: Event[]
+  logs: RecordLog[]
+}
+export const id = () => crypto.randomUUID()
+export const today = (d = new Date()) =>
+  [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join(
+    '-',
+  )
+export const formatDate = (d: string) => d.split('-').reverse().join('/')
+export const label = (i: number) => 'Treino ' + (i < 26 ? String.fromCharCode(65 + i) : i + 1)
+export const newRow = (exercise: string, sets = '3', reps = '12', load = '', rest = '60'): Row => ({
+  id: id(),
+  exercise,
+  sets,
+  reps,
+  load,
+  rest,
+  note: '',
+  tempo: '',
+})
+export const block = (title = 'Novo treino', rows: Row[] = []): Block => ({
+  id: id(),
+  title,
+  rows,
+  note: '',
+})
+export const week = (blocks: Block[] = [block()]): Week => ({ id: id(), blocks })
+export const cloneBlock = (b: Block): Block => ({
+  ...b,
+  id: id(),
+  rows: b.rows.map((r) => ({ ...r, id: id() })),
+})
+export function stats(b: Block) {
+  const sets = b.rows.reduce((n, r) => n + Number(r.sets || 0), 0)
+  const seconds = b.rows.reduce((n, r) => n + (Number(r.rest) + 45) * Number(r.sets || 0), 0)
+  return { sets, minutes: Math.ceil(seconds / 300) * 5 }
+}
+export const validRow = (r: Row) =>
+  Number(r.sets) > 0 &&
+  Number(r.sets) <= 99 &&
+  r.reps.trim().length > 0 &&
+  (!r.load || /^\d{1,4}([,.]\d{1,2})?$/.test(r.load)) &&
+  r.rest !== '' &&
+  Number(r.rest) <= 3600
+export function snapshot(
+  w: Workspace,
+  studentId: string,
+  blockId: string,
+  library: Exercise[],
+  version: number,
+): Sheet | undefined {
+  const s = w.students.find((s) => s.id === studentId)
+  if (!s) return
+  const wi = s.weeks.findIndex((week) => week.blocks.some((b) => b.id === blockId))
+  if (wi < 0) return
+  const blocks = s.weeks[wi].blocks,
+    bi = blocks.findIndex((b) => b.id === blockId),
+    b = blocks[bi]
+  return {
+    trainer: { name: w.trainer.name, photo: w.trainer.photo },
+    branding: w.branding?.enabled ? w.branding : undefined,
+    student: { name: s.name, photo: '' },
+    label: label(bi),
+    week: wi + 1,
+    block: b,
+    library: library.filter((e) => b.rows.some((r) => r.exercise === e.id)),
+    version,
+  }
+}

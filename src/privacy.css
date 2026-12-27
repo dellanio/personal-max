@@ -1,0 +1,148 @@
+.privacy p,
+.privacyTotals {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.privacy strong,
+.privacy label,
+.privacyHeader small {
+  overflow-wrap: anywhere;
+}
+.privacyHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.privacyHeader small {
+  display: block;
+  margin-top: 4px;
+}
+.privacyIcon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--deep);
+  background: var(--tint);
+  border-radius: 12px;
+}
+.privacyStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: var(--soft);
+  border-radius: 12px;
+  gap: 1px;
+  padding: 16px 2px;
+}
+.privacyStats > div {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  column-gap: 8px;
+  row-gap: 3px;
+  border-right: 1px solid var(--stroke);
+}
+.privacyStats > div:last-child {
+  border: 0;
+}
+.privacyStats small {
+  grid-column: 1/3;
+  text-align: center;
+}
+.privacyStats b {
+  font-family: var(--title);
+  font-size: 21px;
+}
+.privacyStats svg,
+.privacyList svg {
+  color: var(--sub);
+}
+.privacyList {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.privacyList button {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  padding: 16px 14px;
+  gap: 14px;
+  justify-content: flex-start;
+}
+.privacyList button + button {
+  border-top: 1px solid var(--stroke);
+}
+.privacyList button:hover {
+  background: var(--soft);
+}
+.privacyList button:hover svg:first-child {
+  color: var(--deep);
+}
+.privacyList span {
+  flex: 1;
+}
+.privacyList small,
+.privacyCheck small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+}
+.privacySuccess {
+  background: #e7f6ef;
+  color: #166e4e;
+  border-radius: 10px;
+  padding: 12px;
+}
+.privacyRemove,
+.privacyBack {
+  align-self: flex-start;
+  font-size: 13px;
+}
+.privacyRemove {
+  padding: 7px 0;
+}
+.privacyCheck {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.privacyCheck input {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  margin: 1px 0;
+  accent-color: var(--deep);
+}
+.privacyTotals {
+  display: grid;
+  gap: 5px;
+  padding-left: 20px;
+  margin: 0;
+}
+.privacyTotals li::marker {
+  color: var(--deep);
+}
+@media (max-width: 495px) {
+  .privacyStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+    padding: 12px 0;
+  }
+  .privacyStats > div:nth-child(2) {
+    border: 0;
+  }
+  .privacyStats b {
+    font-size: 18px;
+  }
+  .privacyList button {
+    gap: 10px;
+    padding: 12px;
+  }
+}

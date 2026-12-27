@@ -1,0 +1,877 @@
+.manage {
+  flex: 1;
+  min-height: 0;
+  padding: 0 clamp(20px, 4vw, 60px) 45px;
+}
+.managementBounds {
+  max-width: 1130px;
+  margin: 0 auto;
+}
+.managementHead,
+.managementHead nav,
+.period,
+.recordButtons,
+.tableToolbar {
+  display: flex;
+  align-items: center;
+}
+.managementHead {
+  margin: 29px 0 30px;
+  gap: 38px;
+  border-bottom: 1px solid var(--line);
+}
+.managementHead h1 {
+  font-size: 25px;
+  padding-bottom: 18px;
+}
+.managementHead nav {
+  align-self: stretch;
+  gap: 26px;
+}
+.managementHead nav button {
+  height: 100%;
+  color: var(--sub);
+  font-size: 14px;
+  padding: 0 2px 15px;
+  white-space: nowrap;
+  font-weight: 600;
+  position: relative;
+}
+.managementHead nav button svg {
+  width: 18px;
+  height: 18px;
+}
+.managementHead nav button:hover,
+.managementHead nav button[aria-pressed='true'] {
+  color: var(--deep);
+}
+.managementHead nav button[aria-pressed='true']:after {
+  content: '';
+  height: 3px;
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.manageBody {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+.intro h2 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+.intro p {
+  color: var(--sub);
+  font-size: 14px;
+}
+.intro .btn {
+  flex-shrink: 0;
+}
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.metricBox {
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  text-align: left;
+  padding: 21px 22px;
+  border: 1px solid var(--stroke);
+  box-shadow: 0 2px 4px #21262f04;
+  background: white;
+  border-radius: 14px;
+  gap: 16px;
+  position: relative;
+}
+.metricBox:hover {
+  border-color: #f9be9e;
+}
+.metricBox[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.metricIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  background: #edf3ff;
+  color: #3969c4;
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+}
+.metricIcon svg {
+  width: 21px;
+  height: 21px;
+}
+.metricBox:nth-child(2) .metricIcon,
+.values .metricBox:last-child .metricIcon {
+  background: #ffece9;
+  color: #cb483a;
+}
+.metricBox:nth-child(3) .metricIcon,
+.values .metricBox:nth-child(2) .metricIcon {
+  background: #fff4db;
+  color: #b87105;
+}
+.values .metricBox:first-child .metricIcon {
+  background: #e4f7ef;
+  color: #0b8659;
+}
+.metricBox[aria-pressed='true'] .metricIcon {
+  background: var(--tint);
+  color: var(--deep);
+}
+.metricBox strong {
+  display: block;
+  font-family: var(--title);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 5px 0 7px;
+  overflow-wrap: anywhere;
+}
+.metricBox small {
+  display: block;
+  font-weight: 450;
+  font-size: 12.5px;
+}
+.metricBox small:first-child {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #434b57;
+}
+.values .metricBox strong {
+  font-size: clamp(18px, 2vw, 26px);
+}
+.overdueNotice {
+  justify-content: flex-start;
+  font-size: 13px;
+  padding: 14px 18px;
+  border: 1px solid #fed2c0;
+  color: #aa421a;
+  border-radius: 12px;
+  background: #fff3ed;
+}
+.overdueNotice span {
+  margin-left: auto;
+}
+.tableToolbar {
+  padding: 20px 24px;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tableToolbar .between {
+  gap: 15px;
+}
+.manage select {
+  font-size: 13px;
+  height: 37px;
+  padding: 0 9px;
+  cursor: pointer;
+}
+.tableToolbar .search {
+  width: 258px;
+  height: 38px;
+}
+.tableLabels {
+  background: #f9fafb;
+  font-size: 11px;
+  color: var(--sub);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-block: 13px;
+  border-block: 1px solid var(--stroke);
+}
+.retentionGrid,
+.financeGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr 0.8fr 162px;
+  align-items: center;
+  padding-inline: 24px;
+  gap: 12px;
+}
+.financeGrid {
+  grid-template-columns: minmax(0, 1.5fr) 0.9fr 0.85fr 0.85fr 190px;
+}
+.tableLabels > span:last-child {
+  text-align: right;
+  padding-right: 8px;
+}
+.managementRow {
+  min-height: 76px;
+  padding-block: 14px;
+}
+.managementRow + .managementRow {
+  border-top: 1px solid var(--stroke);
+}
+.managementRow:hover {
+  background: #fffaf808;
+}
+.nameButton {
+  justify-content: flex-start;
+  text-align: left;
+  min-width: 0;
+}
+.nameButton:hover strong {
+  color: var(--deep);
+}
+.nameCell {
+  min-width: 0;
+  gap: 12px;
+}
+.nameCell small {
+  font-weight: 400;
+}
+.doubleInfo {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.doubleInfo b {
+  font-weight: 550;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+.doubleInfo span {
+  color: var(--sub);
+  font-size: 12px;
+}
+.doubleInfo > small {
+  display: none;
+}
+.doubleInfo .late,
+.doubleInfo.late b {
+  color: #b93726;
+}
+.doubleInfo .soon {
+  color: #a35909;
+}
+.recordButtons {
+  justify-content: flex-end;
+  gap: 8px;
+}
+.recordButtons .btn {
+  font-size: 13px;
+  height: 35px;
+  padding-inline: 12px;
+}
+.recordButtons .btn svg {
+  width: 16px;
+  height: 16px;
+}
+.manageTable .empty {
+  padding: 52px 16px;
+}
+.manageTable .empty svg {
+  color: var(--deep);
+}
+.period {
+  font-size: 13px;
+  font-weight: 550;
+  color: #444f5f;
+  gap: 10px;
+}
+.period small {
+  font-weight: 400;
+}
+.statusFilter,
+.billStatus {
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px !important;
+  padding: 5px 9px;
+  background: #f0f3f6;
+  color: #47536a;
+}
+.billStatus.paid {
+  background: #e2f7ee;
+  color: #11704c;
+}
+.billStatus.late {
+  background: #feeeeb;
+}
+.billStatus.pending {
+  background: #fff3d9;
+  color: #86500b;
+}
+.brandColumns {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.brandForm,
+.brandPreview {
+  padding: 25px;
+}
+.brandForm .between small {
+  display: block;
+  margin-top: 4px;
+}
+.brandForm .actions {
+  margin-top: 0;
+}
+.brandForm fieldset {
+  padding: 20px 0;
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  border-block: 1px solid var(--stroke);
+  gap: 18px;
+}
+.brandForm fieldset:disabled {
+  opacity: 0.57;
+}
+.switch {
+  display: flex;
+  justify-content: flex-start;
+  width: 43px;
+  flex-shrink: 0;
+  height: 25px;
+  padding: 3px;
+  background: #bbbfc8;
+  border-radius: 18px;
+}
+.switch i {
+  background: #fff;
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  box-shadow: 0 1px 3px #0002;
+}
+.switch[aria-checked='true'] {
+  background: var(--accent);
+  justify-content: flex-end;
+}
+.hideCredit {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  align-items: center;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.hideCredit input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--deep);
+  flex-shrink: 0;
+  margin: 0;
+}
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 3px;
+}
+.swatches button {
+  border-radius: 50%;
+  width: 29px;
+  height: 29px;
+}
+.swatches button[aria-pressed='true'] {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+.swatches label {
+  position: relative;
+  display: flex;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  padding: 7px 9px;
+  font-size: 12px;
+}
+.swatches input {
+  cursor: pointer;
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.swatches label:focus-within {
+  outline: 2px solid var(--accent);
+}
+.removeLogo {
+  align-self: flex-start;
+}
+.brandPreview {
+  background: #fcfcfd;
+}
+.brandPreview > p {
+  color: var(--sub);
+  font-size: 13px;
+  max-width: 355px;
+  margin: auto;
+}
+.samplePhone {
+  --sub: #acb4c1;
+  --stroke: #353943;
+  --card: #202328;
+  color: #f9fafb;
+  background: #141619;
+  max-width: 350px;
+  margin: 20px auto;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px #17223312;
+  border: 1px solid var(--stroke);
+}
+.sampleLight {
+  --sub: #656d7b;
+  --stroke: #e1e5ec;
+  --card: white;
+  color: var(--ink);
+  background: #f7f8fb;
+}
+.sampleHeader {
+  padding: 16px;
+  border-bottom: 1px solid var(--stroke);
+}
+.sampleHeader svg,
+.sampleRow > svg {
+  margin-left: auto;
+}
+.previewLogo {
+  height: 45px;
+  width: 45px;
+  border-radius: 8px;
+  background: white;
+  object-fit: contain;
+  padding: 2px;
+}
+.sampleMain {
+  padding: 20px 16px;
+}
+.sampleMain > b {
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+.sampleMain h2 {
+  font-size: 24px;
+  margin: 6px 0 12px;
+}
+.sampleMain > .inline:not(.sampleStart) {
+  font-size: 12px;
+  color: var(--sub);
+}
+.sampleMain > .between {
+  margin: 26px 0 13px;
+}
+.sampleMain > .between b {
+  font-size: 13px;
+}
+.sampleRow {
+  background: var(--card);
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  padding: 10px;
+  gap: 9px;
+  margin: 8px 0;
+}
+.sampleRow .thumb {
+  height: 40px;
+  width: 55px;
+}
+.sampleRow strong {
+  color: #f9fafb;
+  font-size: 13px;
+  white-space: normal;
+}
+.sampleLight .sampleRow strong {
+  color: var(--ink);
+}
+.sampleStart {
+  width: 100%;
+  justify-content: center;
+  border-radius: 9px;
+  margin-top: 22px;
+  height: 49px;
+  font-weight: 650;
+}
+.sampleMain > small {
+  display: block;
+  text-align: center;
+  margin-top: 16px;
+  font-size: 11px;
+}
+.savingBar {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  cursor: progress;
+}
+@media (min-width: 750px) and (max-width: 1023px) {
+  .top .nav {
+    gap: 15px;
+  }
+  .top .nav button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .top .nav button svg[width] {
+    width: 16px;
+    height: 16px;
+  }
+  .top .account .bell {
+    display: none;
+  }
+  .top .profile {
+    gap: 3px;
+  }
+  .top .divider {
+    margin-inline: 6px;
+  }
+  .top .brand {
+    width: auto;
+    font-size: 20px;
+    margin-right: 22px;
+  }
+  .top .brand img {
+    width: 30px;
+  }
+}
+@media (max-width: 1020px) {
+  .manage {
+    padding-inline: 22px;
+  }
+  .managementBounds .intro .inline {
+    gap: 7px;
+  }
+  .managementBounds .intro .btn,
+  .managementBounds .intro .primary {
+    font-size: 13px;
+    padding-inline: 11px;
+  }
+  .managementBounds .intro p {
+    font-size: 13px;
+  }
+  .metricBox {
+    padding: 18px 14px;
+    gap: 10px;
+  }
+  .metricIcon {
+    width: 33px;
+    height: 33px;
+    border-radius: 9px;
+  }
+  .metricBox small:first-child {
+    font-size: 12px;
+  }
+  .metricBox small {
+    font-size: 11.5px;
+  }
+  .financeGrid,
+  .retentionGrid {
+    padding-inline: 17px;
+  }
+  .financeGrid {
+    grid-template-columns: minmax(0, 1.3fr) 0.87fr 0.9fr 0.8fr 175px;
+  }
+  .recordButtons {
+    gap: 4px;
+  }
+  .brandColumns {
+    gap: 15px;
+  }
+  .brandForm,
+  .brandPreview {
+    padding: 17px;
+  }
+  .brandColumns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 889px) {
+  .managementHead {
+    gap: 22px;
+  }
+  .managementHead nav {
+    gap: 15px;
+  }
+  .metricGrid {
+    gap: 10px;
+  }
+  .metricBox {
+    display: flex;
+    flex-direction: column;
+  }
+  .managementBounds .intro {
+    align-items: start;
+    flex-direction: column;
+  }
+  .brandColumns {
+    grid-template-columns: 1fr;
+  }
+  .samplePhone {
+    margin-top: 12px;
+  }
+  .financeGrid.tableLabels {
+    display: none;
+  }
+  .financeGrid.managementRow {
+    border-top: 1px solid var(--stroke);
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+  }
+  .financeGrid .nameCell {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .financeGrid .doubleInfo small {
+    display: block;
+  }
+  .financeGrid .recordButtons {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+@media (max-width: 749px) {
+  .top .nav button {
+    font-size: 10.5px;
+  }
+  .manage {
+    padding: 0 14px 20px;
+  }
+  .managementHead {
+    display: block;
+    margin: 17px 0 21px;
+  }
+  .managementHead h1 {
+    padding: 0 0 16px;
+    font-size: 22px;
+  }
+  .managementHead nav {
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .managementHead nav button {
+    padding: 0 0 12px;
+    font-size: 13px;
+  }
+  .managementHead nav button svg {
+    display: none;
+  }
+  .manageBody {
+    gap: 15px;
+  }
+  .intro h2 {
+    font-size: 19px;
+  }
+  .managementBounds .intro .inline {
+    flex-wrap: wrap;
+  }
+  .intro .btn,
+  .intro .primary {
+    min-height: 38px;
+    flex: 1;
+  }
+  .intro .inline {
+    width: 100%;
+  }
+  .metricGrid {
+    gap: 7px;
+  }
+  .metricBox {
+    padding: 12px 10px;
+    border-radius: 10px;
+  }
+  .metricIcon {
+    width: 30px;
+    height: 30px;
+  }
+  .metricIcon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .metricBox strong {
+    font-size: 22px;
+    margin: 5px 0 0;
+  }
+  .metricBox small:first-child {
+    min-height: 33px;
+    display: block;
+    font-size: 11px;
+  }
+  .metricBox small:last-child,
+  .period small {
+    display: none;
+  }
+  .values .metricBox strong {
+    font-size: 16px;
+  }
+  .values .metricBox small:first-child {
+    min-height: auto;
+  }
+  .tableToolbar {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 15px;
+    gap: 10px;
+  }
+  .tableToolbar .search {
+    width: 100%;
+  }
+  .manage .search input {
+    font-size: 16px;
+  }
+  .tableToolbar h3 {
+    font-size: 16px;
+  }
+  .retentionGrid.tableLabels {
+    display: none;
+  }
+  .retentionGrid.managementRow,
+  .financeGrid.managementRow {
+    border-top: 1px solid var(--stroke);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: 16px;
+    gap: 15px 10px;
+  }
+  .managementRow .doubleInfo small {
+    display: block;
+    font-size: 11px;
+  }
+  .doubleInfo b {
+    font-size: 13px;
+  }
+  .doubleInfo span {
+    font-size: 11px;
+  }
+  .managementRow .nameCell,
+  .managementRow .nameButton {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .managementRow .recordButtons {
+    grid-column: 1/-1;
+    grid-row: 3;
+    width: 100%;
+  }
+  .recordButtons .btn {
+    flex: 1;
+    min-height: 37px;
+    height: 37px;
+  }
+  .recordButtons .icon {
+    width: 39px;
+    height: 39px;
+  }
+  .financeGrid .doubleInfo:nth-child(4) {
+    grid-area: 1/2/2/3;
+    align-items: end;
+  }
+  .financeGrid .nameCell {
+    max-width: calc(100% - 98px);
+  }
+  .financeGrid .recordButtons:not(:has(.btn)) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .financeGrid .doubleInfo:nth-child(3) {
+    padding-right: 36px;
+  }
+  .nameCell {
+    gap: 8px;
+  }
+  .nameCell .twoLines strong {
+    font-size: 13px;
+  }
+  .overdueNotice {
+    font-size: 12px;
+    padding: 10px;
+    gap: 6px;
+  }
+  .brandForm .upload .twoLines small {
+    white-space: normal;
+  }
+  .swatches {
+    gap: 10px;
+  }
+  .brandForm,
+  .brandPreview {
+    padding: 16px;
+  }
+  .brandForm .actions button {
+    width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .managementHead nav button {
+    font-size: 11.5px;
+  }
+  .tableToolbar h3 {
+    font-size: 14px;
+  }
+  .manage select {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .metricBox {
+    padding-inline: 6px;
+  }
+  .values .metricBox strong {
+    font-size: 14px;
+  }
+  .sampleRow .thumb {
+    display: none;
+  }
+  .managementBounds .intro .inline .btn {
+    font-size: 12px;
+  }
+  .intro .inline button svg {
+    display: none;
+  }
+}
+@media (max-width: 749px) {
+  .financeGrid .doubleInfo:nth-child(3) {
+    grid-area: 2/2/3/3;
+  }
+  .financeGrid .recordButtons:not(:has(.btn)) {
+    width: 39px;
+  }
+}
+@media (min-width: 750px) and (max-width: 889px) {
+  .financeGrid .nameCell {
+    max-width: calc(100% - 206px);
+  }
+}
+@media (max-width: 475px) {
+  .managementHead nav {
+    gap: 5px;
+  }
+  .managementHead nav button {
+    font-size: clamp(11px, 3.1vw, 13px);
+  }
+}
+@media (max-width: 365px) {
+  .managementHead nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .managementHead nav button {
+    padding: 8px 3px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .managementHead nav button[aria-pressed='true'] {
+    background: var(--tint);
+  }
+  .managementHead nav button[aria-pressed='true']:after {
+    display: none;
+  }
+  .managementHead {
+    padding-bottom: 9px;
+  }
+}

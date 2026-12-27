@@ -1,0 +1,190 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+import { catalog } from '../src/catalog.ts'
+import { id, today } from '../src/model.ts'
+import { launch } from './fixture.ts'
+
+test('Todas as mídias do catálogo estão disponíveis e identificadas', () => {
+  const credits = readFileSync('public/creditos.txt', 'utf8')
+  assert.equal(new Set(catalog.map((x) => x.id)).size, catalog.length)
+  for (const entry of catalog) {
+    assert.ok(credits.includes(entry.name))
+    for (const path of [entry.image, entry.video]) if (path) assert.ok(existsSync('public' + path))
+  }
+})
+test('API com bancos temporários', async (t) => {
+  const { url, stop } = await launch(3917)
+  t.after(stop)
+  function client() {
+    let cookie = ''
+    return async (path: string, body?: unknown, status = 200, method = body ? 'POST' : 'GET') => {
+      const response = await fetch(url + '/api/' + path, {
+        method,
+        headers: {
+          'X-Personal-Max': '1',
+          cookie,
+          ...(body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
+        },
+        body: body instanceof FormData ? body : JSON.stringify(body),
+      })
+      const session = response.headers.get('set-cookie')
+      if (session) cookie = session.split(';')[0]
+      const value = await response.json()
+      assert.equal(response.status, status, [path, response.status, value?.message].join(' '))
+      return value
+    }
+  }
+  const request = client(),
+    other = client(),
+    student = client()
+  await request('demo', {})
+  await other('demo', {})
+  const { data, revision, workspaceId } = await request('workspace')
+  const s = data.students[0],
+    b = s.weeks[0].blocks[0]
+  const pair = { block: b.id, student: s.id, revision, workspaceId, previous: 0 }
+  let key = '',
+    version = 0
+  await t.test('Isola cada personal e bloqueia escrita sem cabeçalho', async () => {
+    assert.notEqual((await other('workspace')).data.students[0].id, s.id)
+    await other('publication/publish', pair, 409)
+    await other('workspace', { data, revision, workspaceId }, 409, 'PUT')
+    await other(
+      'publication/publish',
+      { ...pair, workspaceId: (await other('workspace')).workspaceId },
+      404,
+    )
+    assert.equal((await fetch(url + '/api/demo', { method: 'POST' })).status, 403)
+  })
+  const path = 'assessments/' + workspaceId + '/' + s.id
+  await t.test(
+    'Avaliações privadas, com controle de versão e isoladas de outras contas e alunos',
+    async () => {
+      const input = {
+        date: '2025-01-14',
+        values: { weight: 76.2, height: 175 },
+        routine: 'REGISTRO_CONFIDENCIAL',
+        method: '',
+        notes: '',
+        limits: '',
+      }
+      await student(path, undefined, 401)
+      await other(path, undefined, 404)
+      await other(path, input, 404)
+      await request(path, { ...input, values: {} }, 400)
+      await request(path, { ...input, date: '2099-12-31' }, 400)
+      await request(path, { ...input, values: { weight: -1 } }, 400)
+      await request(path, { ...input, values: { bmi: 23 } }, 400)
+      const a = await request(path, input)
+      assert.deepEqual(await request(path), [a])
+      const wrong = 'assessments/' + workspaceId + '/' + data.students[1].id
+      assert.deepEqual(await request(wrong), [])
+      await request(wrong + '/' + a.id, { revision: 1 }, 409, 'DELETE')
+      await other(path + '/' + a.id, { revision: 1 }, 404, 'DELETE')
+      const edit = { ...input, revision: 1, values: { weight: 66.5 } }
+      const result = await request(path + '/' + a.id, edit, 200, 'PUT')
+      assert.equal(result.revision, 2)
+      await request(path + '/' + a.id, edit, 409, 'PUT')
+      await request(path + '/' + a.id, { revision: 1 }, 409, 'DELETE')
+      assert.ok(!JSON.stringify(await request('workspace')).includes('REGISTRO_CONFIDENCIAL'))
+      await student('assist', {}, 401)
+      await request('assist', { prompt: 'dois exercícios', student: s.id }, 400)
+    },
+  )
+  await t.test('Compartilha somente uma ficha e mantém o rascunho privado', async () => {
+    const published = await request('publication/publish', pair)
+    key = published.token
+    version = published.version
+    await request('publication/publish', pair, 409)
+    pair.previous = version
+    const publishedData = await student('t/' + key)
+    assert.ok(!JSON.stringify(publishedData).includes('REGISTRO_CONFIDENCIAL'))
+    const { sheet } = publishedData
+    assert.equal(sheet.student.name, s.name)
+    assert.equal(sheet.library.length, 6)
+    assert.equal(sheet.student.weeks, undefined)
+    assert.equal(sheet.student.last, undefined)
+    assert.equal(await student('workspace'), null)
+    b.title = 'Título modificado'
+    pair.revision = (await request('workspace', { data, revision, workspaceId }, 200, 'PUT')).revision
+    await request('workspace', { data, revision, workspaceId }, 409, 'PUT')
+    assert.notEqual((await student('t/' + key)).sheet.block.title, b.title)
+  })
+  await t.test('Valida e sincroniza registros sem duplicação depois de republicar', async () => {
+    const current = await request('publication/publish', pair)
+    pair.previous = current.version
+    assert.equal(current.token, key)
+    const sets = b.rows.flatMap((r: any) =>
+      Array.from({ length: Number(r.sets) }, (_, i) => ({
+        row: r.id,
+        set: i + 1,
+        reps: r.reps,
+        load: '32,5',
+      })),
+    )
+    const log = { sets, manual: false, date: today(), version, id: id(), duration: 1200 }
+    await student('t/' + key, { ...log, sets: sets.slice(1) }, 400)
+    await student('t/' + key, log)
+    await student('t/' + key, log)
+    const history = (await request('workspace')).logs
+    assert.equal(history.length, 1)
+    assert.equal(history[0].sets[0].load, '32,5')
+    assert.equal((await other('workspace')).logs.length, 0)
+  })
+  await t.test('Desfaz, protege ficha ativa, revoga e gera outro endereço', async () => {
+    pair.previous = (await request('publication/undo', pair)).version
+    assert.equal((await student('t/' + key)).sheet.block.title, 'Peito e tríceps')
+    await request(
+      'workspace',
+      { workspaceId, data: { ...data, students: [] }, revision: pair.revision },
+      409,
+      'PUT',
+    )
+    await request('publication/revoke', pair)
+    pair.previous = 0
+    await student('t/' + key, undefined, 404)
+    const next = await request('publication/publish', pair)
+    pair.previous = next.version
+    assert.notEqual(next.token, key)
+    await student('t/' + key, undefined, 404)
+    pair.previous = (await request('publication/undo', pair)).version
+    await student('t/' + next.token, undefined, 404)
+  })
+  await t.test('Excluir aluno sem links ativos apaga registros e publicações', async () => {
+    const students = data.students.filter((person: { id: string }) => person.id !== s.id)
+    await request(
+      'workspace',
+      { data: { ...data, students }, revision: pair.revision, workspaceId },
+      200,
+      'PUT',
+    )
+    const state = await request('workspace')
+    assert.deepEqual(state.events, [])
+    assert.deepEqual(state.logs, [])
+    await request(path, undefined, 404)
+    await request('workspace', { workspaceId, data, revision: state.revision }, 200, 'PUT')
+    assert.deepEqual(await request(path), [])
+  })
+  await t.test('Conta real começa vazia e exige senha', async () => {
+    const a = client(),
+      user = { email: 'personal@example.org', password: 'longa-senha-123', name: 'Personal Exemplo' }
+    await a('register', user)
+    const home = await a('workspace')
+    assert.equal(home.data.students.length, 0)
+    await a('logout', {})
+    assert.equal(await a('workspace'), null)
+    await a('login', { ...user, password: 'invalida' }, 401)
+    await a('login', user)
+    assert.equal((await a('workspace')).data.trainer.name, user.name)
+    await other('register', user, 409)
+  })
+  await t.test('Converte vídeo enviado e disponibiliza miniatura', async () => {
+    const file = new FormData()
+    file.set('file', new Blob([readFileSync('public/media/73.mp4')], { type: 'video/mp4' }), 'exemplo.mp4')
+    const uploaded = await request('upload', file)
+    assert.match(uploaded.image, /\.webp$/)
+    assert.match(uploaded.video, /\.mp4$/)
+    assert.equal((await fetch(url + uploaded.video)).status, 200)
+  })
+})

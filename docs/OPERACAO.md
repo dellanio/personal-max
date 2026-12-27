@@ -1,0 +1,45 @@
+# PersonalMax 0.6 · Instalação e operação
+
+A aplicação usa uma instância Node.js com SQLite em disco persistente. Os modelos de IA ficam no servidor. O Docker Compose expõe o serviço apenas no endereço local da máquina. A configuração abaixo prepara a aplicação para um proxy HTTPS.
+
+## Subir uma instalação nova
+
+1. Instale Docker com BuildKit e Compose. Extraia o projeto em uma pasta privada.
+2. Crie `.env` a partir de `.env.example`, preserve arquivos já existentes e restrinja o acesso. Defina `PUBLIC_ORIGIN` com a origem HTTPS real, sem caminho ou barra final. Exemplo de valor válido para documentação — `https://treinos.example.com`.
+3. Na pasta do projeto, valide, compile e inicie o serviço.
+
+```sh
+docker compose config --quiet
+docker compose up --build -d
+docker compose ps
+curl --fail http://127.0.0.1:3000/api/health
+```
+
+4. Configure o proxy no mesmo servidor. Encaminhe o domínio na raiz para `127.0.0.1:3000`, preserve a origem da requisição, redirecione HTTP para HTTPS e não armazene respostas privadas em cache. Limite tentativas de autenticação e volumes de requisições no proxy. Para uploads, permita o corpo multipart de 30 MB mais o cabeçalho. Evite registrar caminhos completos de links de treino, cookies, senhas, códigos, corpo das solicitações e dados clínicos.
+5. Teste com contas fictícias de responsável e professor. Valide o domínio no celular, publicação, entrega de e-mail, revogação, reabertura sem rede e restauração de uma cópia. A resposta `{"ok":true}` de `/api/health` verifica a API e uma leitura do SQLite. Ela não mede entregabilidade de e-mail, espaço em disco nem disponibilidade do proxy.
+
+A imagem usa Node 24, FFmpeg estático e o usuário sem privilégios `node`. O Compose mantém o sistema de arquivos raiz em modo de leitura, com volumes separados para `/data` e `/keys`. A origem declarada deve coincidir com o domínio usado no navegador. O modo de produção exige HTTPS, emite cookies Secure e aplica HSTS. Uma instalação direta pode usar o fluxo do [README](../README.md) com as mesmas variáveis, um supervisor de processos e proxy. Para múltiplas réplicas, revise primeiro a arquitetura do banco, sessões e limites de tentativas.
+
+## Configuração
+
+| Variável | Valor esperado |
+| --- | --- |
+| `NODE_ENV` | `production` na imagem. Na execução local de desenvolvimento, pode ficar ausente |
+| `PUBLIC_ORIGIN` | Origem HTTPS obrigatória no modo de produção |
+| `DATA_DIR` | Banco SQLite e diretório `uploads`. O padrão local é `data` |
+| `ASSESSMENT_KEY_FILE` | Arquivo de 32 bytes que protege avaliações e fotos. O padrão local é `data/assessments.key` |
+| `SMTP_HOST`, `SMTP_FROM` | Servidor de entrega e endereço do remetente, sem nome de exibição |
+| `SMTP_PORT` | 587 por padrão com STARTTLS obrigatório. A porta 465 usa TLS implícito |
+| `SMTP_USER`, `SMTP_PASSWORD` | Configure ambos quando o servidor exigir autenticação |
+
+Para desativar o e-mail, deixe todas as variáveis SMTP vazias. Em produção, use credenciais restritas, gerenciador de segredos e remetente autorizado. Revise SPF, DKIM, DMARC e o tratamento de mensagens devolvidas. O ambiente de teste usa um receptor SMTP efêmero na interface local com STARTTLS. Ele não comprova a entrega de um provedor externo.
+
+## Atualização, backup e restauração
+
+- Antes de atualizar, suspenda as gravações e pare a instância. No Compose, use `docker compose stop`. Preserve os volumes, o nome do projeto e a configuração de rede. Não use a opção de excluir volumes.
+- Copie o diretório de dados completo com o processo parado. Inclua SQLite, arquivos auxiliares presentes e uploads. Copie a chave correspondente separadamente e mantenha os backups criptografados com acesso restrito. A chave é necessária para abrir avaliações e fotos. Perder a chave pode tornar esses dados irrecuperáveis.
+- Para migrar uma instalação direta, restaure os dados no volume de dados e a chave em `/keys/assessments.key` antes da primeira inicialização com o banco existente. Restrinja a leitura dos arquivos ao usuário do serviço. Mantenha o domínio para preservar os links dos alunos.
+- A inicialização cria tabelas adicionais de confirmação de e-mail e vínculo de mídias. Contas existentes começam com e-mail pendente de confirmação. A atualização preserva as credenciais, os vínculos e as versões publicadas. Em caso de retorno à versão anterior, restaure o backup correspondente em ambiente separado.
+- Faça um ensaio periódico de restauração em rede isolada com envio de e-mail desativado. Confira o banco com `PRAGMA integrity_check` e `PRAGMA foreign_key_check`, abra uma avaliação e valide a leitura de mídia, uma publicação e as permissões. Confira as exclusões e revogações posteriores à data do backup antes de reabrir o acesso.
+
+Monitore espaço disponível, memória durante exportações e inferência local, falhas de conversão e volume de sessões de demonstração. Proteja o disco e restrinja as conexões externas do processo ao necessário para operar. Planeje a retenção de logs, backups, sessões e mídias antigas sem referência. A [lista de cuidados de privacidade](PRIVACIDADE.md) complementa o roteiro.

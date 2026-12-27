@@ -1,1 +1,109 @@
-# personal-max
+# PersonalMax 0.6
+
+Aplicação web em português do Brasil para montar, entregar e acompanhar treinos. O fluxo principal é gratuito e sem anúncios. A instalação da página do aluno é opcional.
+
+[Plano de produto](docs/PLANO.md) · [Editor](docs/exemplos/desktop.png) · [Página do aluno](docs/exemplos/aluno.png) · [Descanso](docs/exemplos/timer.png) · [PDF de exemplo](docs/exemplos/treino.pdf)
+
+## Novidades da versão 0.6
+
+Abra **Minha conta → Privacidade e dados** para exportar a conta ou os dados de um aluno, confirmar o e-mail ou encerrar a conta. A cópia em ZIP contém dados pessoais sem criptografia. Confira o escopo antes de compartilhar. Na ficha, **Privacidade** explica o uso dos dados e permite remover a cópia do aparelho após sincronizar.
+
+[Guia de privacidade](docs/PRIVACIDADE.md) · [Painel](docs/exemplos/privacidade.png) · [Exportação](docs/exemplos/exportar.png) · [Ficha do aluno](docs/exemplos/privacidade-aluno.png)
+
+A confirmação e a recuperação por e-mail dependem de um servidor SMTP. O código de recuperação do cadastro permanece disponível. Para instalar com Docker, configurar HTTPS, usar volumes persistentes ou restaurar um backup, consulte o [guia de operação](docs/OPERACAO.md). A prévia é privada. Faça backup do banco, da chave e dos uploads antes de atualizar.
+
+## Versão 0.5
+
+Em **Gestão → Equipe**, crie um estúdio, convide professores e defina quem pode consultar, editar ou publicar os treinos de cada aluno. Os convites são compartilhados manualmente. Acompanhe as alterações recentes e gerencie os acessos pelo mesmo painel.
+
+**Guarde o código de recuperação mostrado no cadastro.** Se já tinha conta, gere o primeiro em **Minha conta → Segurança** com a senha atual. O [guia de equipe e acesso](docs/EQUIPE.md) explica como convidar, publicar, revogar permissões e recuperar a conta.
+
+[Equipe](docs/exemplos/equipe.png) · [Permissões por aluno](docs/exemplos/permissoes.png) · [Editor compartilhado](docs/exemplos/ficha-compartilhada.png)
+
+## Versão 0.4
+
+Importe fichas em PDF com texto selecionável. Dite um pedido para o assistente e confira a transcrição antes de gerar o rascunho. Registre dobras cutâneas, compare fotos privadas de duas datas e exporte o relatório com o protocolo aplicado. O conteúdo das avaliações e fotos passa a ser criptografado no servidor.
+
+**Ao atualizar de uma versão anterior, faça backup antes de iniciar.** Preserve a chave após a migração. Consulte o [guia de operação e privacidade](docs/AVALIACOES-E-IMPORTACAO.md) e o [relatório de sete dobras](docs/exemplos/relatorio-dobras.pdf).
+
+## Montagem de treinos e avaliações
+
+Abaixo do nome do aluno, **Importar planilha ou PDF** abre a revisão de arquivos Excel e CSV. **Montar com IA** prepara uma ficha a partir de texto e filtros. Os dois fluxos acrescentam rascunhos à semana sem publicar. **Avaliação física** registra medidas e anamnese, compara avaliações e exporta um PDF independente.
+
+[Guia dos três recursos](docs/PRODUTIVIDADE.md) · [Modelo de Excel](public/modelo-treinos.xlsx) · [Relatório de exemplo](docs/exemplos/avaliacao.pdf)
+
+## Gestão
+
+Acesse **Gestão** para acompanhar alunos sem registro recente, ver vencimentos, preparar lembretes e registrar pagamentos em reais. Use **Minha marca** para personalizar a página do aluno e o PDF. Os novos recursos ficam disponíveis sem taxa nesta versão. O [guia de gestão](docs/GESTAO.md) detalha os fluxos, os limites e a atualização de instalações existentes.
+
+## Obter o projeto
+
+Para clonar pelo GitHub, instale [Git LFS](https://git-lfs.com/) e baixe os pesos dos modelos antes de compilar ou usar Docker. Se já recebeu o pacote completo com os arquivos ONNX, vá para a seção de execução.
+
+```sh
+git lfs install
+git clone https://github.com/dellanio/personal-max.git
+cd personal-max
+git lfs pull
+git lfs fsck
+```
+
+Os três arquivos ONNX ocupam aproximadamente 195 MB. As listas de integridade estão em `models/minilm/SHA256SUMS` e `models/whisper-base/SHA256SUMS`. O ZIP gerado automaticamente pelo GitHub pode conter apenas os ponteiros do Git LFS.
+
+## Executar
+
+Use Node.js 24 atualizado, npm e FFmpeg com H.264 e WebP disponível no PATH. O FFmpeg é usado no envio de vídeos e fotos e no teste de conversão. O catálogo, o modelo de recomendação e o modelo de ditado em português já vêm no pacote. Mantenha `models/minilm/` e `models/whisper-base/` no servidor. A instalação abaixo usa os binários de CPU incluídos no ONNX Runtime e dispensa o download do CUDA. Não é necessário configurar chaves de API ou serviços externos.
+
+```sh
+ONNXRUNTIME_NODE_INSTALL=skip npm ci
+npm run build
+npm start
+```
+
+No PowerShell, defina `$env:ONNXRUNTIME_NODE_INSTALL = "skip"` antes de executar `npm ci`.
+
+Abra [localhost na porta 3000](http://localhost:3000). O processo atende em todas as interfaces. A variável PORT altera a porta e DATA_DIR define onde gravar o SQLite e os uploads. Por padrão esses dados ficam em `data/`. Preserve a pasta entre reinicializações e faça cópia segura da chave de avaliações. Para produção, separe a chave do banco com `ASSESSMENT_KEY_FILE`. Use uma instância com disco persistente. Para desenvolvimento, mantenha a API na porta 3000 e execute `npm run dev` em outro terminal. O Vite encaminha API e uploads. Teste o modo offline com o build servido por `npm start`.
+
+## Experimentar em cinco minutos
+
+1. A área do personal abre uma demonstração isolada, com 12 alunos fictícios. Para ter uma conta com senha, clique no nome do personal, depois em **Criar conta gratuita**. A conta começa sem alunos e não importa a demonstração.
+2. Selecione um aluno e edite a ficha. A busca da biblioteca aceita nomes alternativos e erros de digitação. Clique em **+** ou arraste o exercício. Clique no nome da linha para registrar cadência e instruções. A biblioteca também permite criar um exercício com mídia própria.
+3. Clique no título para renomear o treino. Use o seletor de semana para duplicar a semana inteira. Abra **Modelos** para reaproveitar uma ficha. A estimativa de duração considera 45 segundos por série mais o descanso cadastrado, arredondando para cima em intervalos de cinco minutos.
+4. **Visualizar** abre uma simulação sem registrar atividade. O ícone de documento baixa o PDF do rascunho. Em **Publicar treino**, confira o nome e confirme. Copie o link ou abra o WhatsApp com o texto preparado. O envio é manual. Cada link corresponde a uma ficha de uma semana.
+5. Abra o link no navegador do aluno. Ao tocar em **Iniciar treino**, ajuste a carga, conclua a primeira série e teste o cronômetro. A contagem usa um horário de término e sobrevive à troca de aba. O aviso por vibração depende do aparelho. O histórico recebe a sessão ao concluir todas as séries. Para lançar uma sessão passada, use **Registrar treino anterior** na página inicial da ficha. O lançamento usa as cargas prescritas.
+6. No editor, abra **Histórico** para consultar registros ou gerenciar a publicação. Republicar preserva a URL. Desfazer restaura a versão imediatamente anterior ou desativa a primeira publicação. Revogar desativa o endereço e uma nova publicação gera outro token. Nenhuma dessas operações altera o rascunho.
+
+O vencimento é um lembrete para o personal. Ele não interrompe o acesso do aluno. O sino aponta alertas ativos de acompanhamento e cobranças em atraso. Em telas pequenas, use a barra inferior para acessar alunos, modelos e biblioteca.
+
+| Atalho no editor | Ação |
+| --- | --- |
+| / | Buscar exercício |
+| Ctrl + K | Buscar aluno |
+| Tab ou Shift + Tab | Avançar ou voltar nos campos |
+| Enter em um campo da série | Abrir busca de nova linha |
+| Enter na busca da biblioteca | Adicionar o primeiro resultado |
+| Alt + D | Duplicar a linha ativa |
+| Alt + ↑ ou ↓ | Mover a linha |
+| Alt + T ou Alt + S | Duplicar treino ou semana |
+| Alt + M | Abrir modelos |
+| Ctrl + Z ou Ctrl + Y fora dos campos | Desfazer ou refazer no editor |
+| ? | Ver ajuda |
+
+## Arquitetura e limites
+
+- **Interface** — React, TypeScript, Vite, ícones Lucide e fontes locais. O aluno recebe uma página separada do editor. O PDF usa jsPDF no navegador. O cliente espera ser servido na raiz do domínio.
+- **API** — Node, Express, Zod, SQLite em WAL e sessões com cookie HttpOnly por 30 dias. As senhas usam scrypt com sal aleatório. O editor envia o estado por conta com controle de revisão. Uma aba desatualizada precisa recarregar em caso de conflito. A API verifica o vínculo entre personal, aluno e ficha antes de publicar. As versões publicadas, sessões e registros ficam em tabelas separadas.
+- **Link** — Funciona como credencial. Quem tiver a URL pode ver a ficha e seu histórico e registrar treinos. A API não expõe a lista de alunos ao portador do link. Use apenas canais privados. Revogar impede novos acessos ao servidor. Quando o navegador recebe a revogação, ele limpa o estado local da ficha. PDFs, arquivos já baixados e cópias offline não podem ser recolhidos remotamente.
+- **Offline** — Requer HTTPS ou localhost, armazenamento disponível e uma primeira visita com rede. O service worker guarda a aplicação e as mídias da ficha progressivamente. O navegador pode descartar o cache. O progresso, a carga e a fila de sessões ficam no aparelho. Mantenha a página aberta ou reabra o link ao recuperar a conexão para sincronizar. Cada sessão tem um identificador único. O personal precisa de rede para salvar. Em aparelhos compartilhados, apague os dados do site após sincronizar.
+- **Mídia** — 88 exercícios com miniaturas. Há 61 vídeos locais sem faixa de áudio e 27 demonstrações por foto. Créditos, adaptações e links das licenças em [creditos.txt](public/creditos.txt) e [retratos](docs/RETRATOS.md). Vídeos próprios aceitam MP4, WebM e MOV. O servidor aceita até 30 MB e mantém até 30 segundos sem áudio. A entrada JSON da API tem limite técnico de 8 MB e cada ficha admite até 120 exercícios.
+- **Operação** — A prévia privada do ambiente depende da autenticação do proprietário. Para enviar links a alunos externos, hospede o serviço com HTTPS em domínio acessível a eles. Não use dados reais na demonstração. A recuperação aceita o código de uso único do cadastro ou um código enviado ao e-mail previamente confirmado, quando há SMTP. Antes da operação com clientes, revisar LGPD e termos, políticas de retenção e descarte dos arquivos enviados e sessões de demonstração, licenças, backups, limites de uso, isolamento do conversor de mídia, monitoramento e TLS. Excluir um aluno exige revogar os links ativos e apaga as fichas e registros do banco. A remoção dos arquivos de mídia órfãos exige uma política separada.
+
+## Verificar
+
+Os testes usam bancos temporários e portas 3917 a 3927. Para o teste de e-mail local, instale o OpenSSL 3 no PATH. A automação usa Chromium local em `/usr/bin/chromium`. Defina CHROMIUM com o caminho do executável em outros sistemas.
+
+```sh
+npm run check
+```
+
+O comando compila, roda os testes de API e catálogo e executa o fluxo no Chromium. Os testes de navegador geram imagens e PDF em `test-results/`. O fluxo verifica publicação, busca, edição, modelos, mídia, cronômetro após recarga sem rede, reconexão, registro retroativo, revogação e larguras de 320 a 1600 px. A segunda suíte de navegador verifica o acompanhamento, o ciclo de cobrança, a privacidade da ficha, o link personalizado, o PDF e a marca offline. A terceira exercita o arquivo de modelo, a associação de nomes, os rascunhos de IA, o histórico de avaliações, o PDF e a publicação com isolamento da anamnese. A quarta verifica o PDF importado, os controles de ditado, sete dobras, fotos privadas e relatório. A quinta usa duas contas para testar permissões, edição concorrente, publicação, revogação e recuperação de acesso. A sexta verifica o download individual, a confirmação e recuperação com SMTP local, a cópia offline do aluno e a exclusão de conta pelo celular. Para incluir a transcrição na automação, defina TEST_VOICE como o caminho de um áudio de teste e TEST_MIC como o caminho absoluto de um WAV para o dispositivo de áudio simulado do Chromium. Os testes opcionais esperam a palavra “pernas” no pedido em português e no microfone gravam cinco segundos. Os exemplos em [docs/exemplos](docs/exemplos/) saíram desses testes. Não houve entrevistas, medição em redes de academia ou homologação em dispositivos físicos.

@@ -1,0 +1,51 @@
+# PersonalMax 0.6 · Privacidade e dados
+
+[Visão geral](exemplos/privacidade.png) · [Celular](exemplos/privacidade-celular.png) · [Exportação](exemplos/exportar.png) · [Visão do aluno](exemplos/privacidade-aluno.png)
+
+Em **Minha conta → Privacidade e dados**, o responsável pode consultar os totais da conta, baixar dados, confirmar o e-mail ou encerrar a conta. A demonstração usa dados fictícios e oferece acesso ao cadastro e à entrada. Evite dados reais na demonstração.
+
+## Atender ao pedido de um aluno
+
+1. Confirme a identidade do solicitante por um canal conhecido. Se houver homônimos, confira o cadastro e a posição do aluno na lista.
+2. Abra **Exportar dados** e escolha o aluno. O formulário começa sem destinatário. **Conta inteira** reúne informações de outras pessoas e deve ficar com o responsável.
+3. Marque as mídias enviadas e as fotos de evolução somente quando forem pertinentes ao pedido e houver autorização. As duas opções começam desmarcadas.
+4. Confirme a senha atual, baixe o ZIP e confira os arquivos. O ZIP contém dados pessoais sem criptografia. Proteja a cópia, restrinja o acesso, entregue-a por canal seguro e elimine cópias de trabalho após a entrega.
+5. Para corrigir dados, use **Editar aluno**, o editor ou **Avaliação física**. A ficha publicada é uma versão separada. Revise o rascunho e publique novamente se a mudança precisar aparecer no link.
+6. Para excluir o cadastro, confirme os requisitos de retenção e revogue os links ativos no histórico de cada treino. Em **Editar aluno → Excluir aluno**, confirme a exclusão. O servidor remove avaliações, fotos privadas, cobranças, histórico, permissões e a foto atual do cadastro quando ela não tem outros usos.
+
+## O que há no ZIP
+
+| Arquivo ou pasta | Conteúdo |
+| --- | --- |
+| `exportacao.json` | Data, escopo, totais, opções e lista de mídias indisponíveis |
+| `aluno.json` | Cadastro selecionado, semanas, treinos e cobranças |
+| `conta.json` e `equipe.json` | Apenas na cópia da conta. Perfil, configurações, financeiro, alunos próprios, modelos e vínculos de equipe |
+| `exercicios.json` | Referências para interpretar os identificadores dos exercícios |
+| `publicacoes/` e `links-ativos.json` | Versões publicadas e identificação das fichas ativas, sem os códigos que dão acesso aos links |
+| `sessoes/` | Sessões de treino sincronizadas com o servidor |
+| `avaliacoes/` | Histórico de medidas e anamnese. Os metadados incluem datas de autorização das fotos. As imagens WebP dependem da opção de fotos privadas |
+| `uploads/` | Arquivos enviados, quando selecionados. A cópia individual inclui a imagem de perfil atual e as mídias associadas aos exercícios daquele aluno |
+
+As pastas sem registros podem faltar. Os arquivos JSON usam UTF-8. As cobranças estão em centavos de real. Senhas, segredos de autenticação, códigos de convite, códigos de recuperação e chaves do servidor ficam fora da cópia. A área recebida de outro estúdio continua sob a responsabilidade de quem administra aquele estúdio. A exportação é limitada a 96 MB de conteúdo por solicitação. Para acervos maiores, exporte por aluno ou desmarque as mídias. O ZIP de privacidade serve para consulta e portabilidade. A restauração da instalação exige o backup operacional.
+
+## Acesso e recuperação
+
+Em **Confirmar e-mail**, solicite o código de oito dígitos e digite-o na mesma conta. A confirmação é opcional. Depois dela, **Entrar → Esqueci minha senha → Recuperar por e-mail** permite trocar a senha usando outro código enviado ao endereço confirmado. O sistema envia uma resposta genérica à solicitação de recuperação para preservar a privacidade dos cadastros.
+
+O código enviado por e-mail vale por 15 minutos. Há cinco tentativas por código e intervalo de um minuto para reenvio. A emissão de um novo código para a mesma finalidade invalida o anterior. A reinicialização do servidor invalida os códigos temporários. A troca de senha encerra as sessões anteriores e gera um novo código permanente de uso único, iniciado por `PM-`.
+
+Sem SMTP configurado, guarde o código `PM-` mostrado no cadastro ou gere um novo em **Minha conta → Segurança**. Sem a senha, esse código ou um e-mail previamente confirmado com envio disponível, a recuperação automática fica indisponível. Convites de equipe continuam manuais.
+
+## Encerrar uma conta
+
+Confira o resumo antes de confirmar. A exclusão exige o e-mail da conta, a senha atual e o aceite explícito. Se os totais ou a revisão da conta mudarem, reabra o painel. O servidor remove a conta, as sessões, os dados do estúdio, os convites, os vínculos com outros estúdios e os registros próprios. Os links ficam inativos. Treinos pertencentes a outro responsável são preservados.
+
+Os arquivos vinculados exclusivamente à conta deixam de ser servidos e são removidos após a transação. Uma falha de remoção física fica pendente para nova tentativa ao iniciar o servidor. Na atualização, mídias antigas são vinculadas pelos campos de mídia dos cadastros e das publicações. Arquivos antigos que perderam todas as referências não podem ser atribuídos automaticamente e exigem revisão operacional. Um backup antigo pode conter dados já excluídos. Mantenha uma política de retenção e reconcilie as exclusões antes de colocar uma restauração em serviço.
+
+## Na página do aluno
+
+O link permite abrir a ficha, consultar o histórico e registrar sessões. Em **Privacidade**, o aluno encontra as finalidades do armazenamento no navegador e o nome do profissional a quem solicitar acesso, correção ou exclusão. **Remover cópia deste aparelho** limpa o armazenamento local da ficha e o cache específico do link neste navegador. Feche as outras abas do treino primeiro. Sincronize as sessões pendentes antes de limpar o aparelho. Abrir o link novamente pode recriar a cópia. Downloads, histórico de navegação, outros dispositivos e registros do servidor permanecem separados.
+
+## Antes de operar com dados reais
+
+Esses controles apoiam o atendimento de solicitações de titulares. A adequação à LGPD depende também da operação. Defina e documente finalidades, bases legais para dados comuns e sensíveis, papéis das partes, canal de atendimento, prazos, descarte, consentimentos aplicáveis, contratos com fornecedores, controle de acesso e resposta a incidentes. Revise os textos com assessoria jurídica e valide os procedimentos com a equipe.

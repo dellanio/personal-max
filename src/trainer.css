@@ -1,0 +1,1443 @@
+.trainer {
+  --left: clamp(236px, 18.8vw, 308px);
+  --right: clamp(306px, 24vw, 394px);
+  --pad: clamp(21px, 2.15vw, 40px);
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--soft);
+  display: flex;
+  flex-direction: column;
+}
+.top {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid var(--stroke);
+  padding: 0 27px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+}
+.top .brand {
+  width: max(217px, calc(var(--left) - 27px + var(--pad)));
+}
+.nav {
+  height: 100%;
+  display: flex;
+  gap: 32px;
+}
+.nav button {
+  font-size: 14px;
+  color: #606977;
+  position: relative;
+  gap: 9px;
+  font-weight: 550;
+}
+.nav button:hover,
+.nav .active {
+  color: var(--deep);
+}
+.nav .active:after {
+  content: '';
+  height: 3px;
+  background: var(--accent);
+  border-radius: 4px 4px 0 0;
+  position: absolute;
+  bottom: -1px;
+  inset-inline: 0;
+}
+.nav .active svg {
+  stroke-width: 2.2;
+}
+.nav .tablet {
+  display: none;
+}
+.account {
+  margin-left: auto;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.account .icon {
+  color: #515966;
+}
+.bell {
+  position: relative;
+}
+.bell i {
+  height: 9px;
+  width: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+  border: 1.5px solid white;
+  position: absolute;
+  top: 4px;
+  right: 5px;
+}
+.divider {
+  height: 26px;
+  width: 1px;
+  background: var(--stroke);
+  margin: 0 11px 0 6px;
+}
+.profile {
+  font-size: 13.5px;
+  font-weight: 600;
+  gap: 10px;
+}
+.profile > span:not(.avatar) {
+  max-width: 166px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile svg {
+  color: var(--sub);
+  margin-left: 1px;
+}
+.appBody {
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr) var(--right);
+  min-height: 0;
+  flex: 1;
+  position: relative;
+}
+.side {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.students {
+  border-right: 1px solid var(--stroke);
+}
+.library {
+  border-left: 1px solid var(--stroke);
+}
+.sideTop {
+  padding: 24px 20px 0;
+  flex-shrink: 0;
+}
+.paneHeading {
+  height: 31px;
+  margin-bottom: 17px;
+}
+.paneHeading h2 {
+  font-size: 19px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.count {
+  display: inline-grid;
+  place-items: center;
+  background: #f0f2f5;
+  color: #697180;
+  font-family: 'Inter Variable', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 7px;
+  min-width: 25px;
+  padding: 4px 6px;
+  letter-spacing: 0;
+}
+.addPerson {
+  height: 30px;
+  width: 30px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+}
+.addPerson:hover {
+  background: var(--deep);
+}
+.addPerson svg,
+.addInline svg,
+.textBtn svg {
+  stroke-width: 2.1;
+}
+.filterLine {
+  height: 51px;
+}
+.filterLine .icon {
+  margin-right: -7px;
+}
+.minor {
+  font-size: 12.5px;
+  gap: 6px;
+  color: #596372;
+}
+.minor:hover,
+.week:hover,
+.editTitle:hover svg {
+  color: var(--deep);
+}
+.scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.scroll:hover {
+  scrollbar-color: #cdd2d9 transparent;
+}
+.studentList {
+  flex: 1;
+  padding: 0 11px 14px;
+}
+.student {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  text-align: left;
+  justify-content: start;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 3px;
+  min-height: 64px;
+  position: relative;
+}
+.student:hover,
+.exercise:hover,
+.item:hover {
+  background: var(--soft);
+}
+.student.current {
+  background: var(--tint);
+}
+.student.current:before {
+  content: '';
+  height: 34px;
+  width: 3px;
+  border-radius: 4px;
+  background: var(--accent);
+  position: absolute;
+  left: 0;
+  top: calc(50% - 17px);
+}
+.dot {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: #c4cad3;
+  border-radius: 50%;
+}
+.dot.active {
+  background: #24b87d;
+}
+.dot.expiring {
+  background: #f0a620;
+}
+.keys {
+  height: 55px;
+  border-top: 1px solid var(--stroke);
+  justify-content: flex-start;
+  color: var(--sub);
+  padding: 0 21px;
+  font-size: 12px;
+  gap: 9px;
+  flex-shrink: 0;
+}
+.keys:hover {
+  color: var(--ink);
+}
+.keys kbd {
+  margin-left: auto;
+}
+.library .paneHeading .textBtn {
+  gap: 4px;
+  font-size: 13px;
+}
+.library .search {
+  width: 100%;
+}
+.filterSelects {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 35px;
+  gap: 7px;
+  margin: 10px 0 16px;
+}
+.favorite {
+  border: 1px solid var(--line);
+  width: 35px;
+  height: 35px;
+  border-radius: 8px;
+}
+.favorite.on {
+  background: var(--tint);
+  color: var(--deep);
+}
+.kinds {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 0 0 15px;
+}
+.kinds button {
+  height: 28px;
+  color: var(--sub);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  padding: 0 5px;
+  border-radius: 7px;
+}
+.kinds button:hover {
+  color: var(--ink);
+}
+.kinds .chosen {
+  color: var(--deep);
+  background: var(--tint);
+  font-weight: 650;
+  padding: 0 10px;
+}
+.exerciseList {
+  flex: 1;
+  border-top: 1px solid var(--stroke);
+  padding: 0 17px;
+}
+.exercise {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 78px;
+  padding: 13px 2px;
+  border-bottom: 1px solid #edf0f3;
+}
+.exercise:hover {
+  background: #fafbfc;
+}
+.exerciseInfo {
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.exerciseInfo .twoLines {
+  gap: 5px;
+}
+.exerciseInfo strong {
+  font-size: 13.5px;
+  text-wrap: wrap;
+  white-space: normal;
+  line-height: 1.32;
+}
+.exerciseInfo small {
+  font-size: 11.75px;
+}
+.exerciseInfo small span {
+  margin: 0 1px;
+}
+.addInline {
+  border-radius: 8px;
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--line);
+  color: #454e5d;
+  background: white;
+}
+.exercise:hover .addInline,
+.addInline.added {
+  color: var(--deep);
+  background: var(--tint);
+  border-color: transparent;
+}
+.exercise .addInline:hover:not(:disabled) {
+  background: var(--accent);
+  color: white;
+}
+.middle {
+  min-width: 0;
+  padding: 0 var(--pad) 24px;
+  background: #f6f7f9;
+}
+.editBounds {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.studentHeader {
+  padding-top: 28px;
+  gap: 12px;
+}
+.chosenStudent {
+  gap: 14px;
+  text-align: left;
+  min-width: 0;
+}
+.chosenStudent > span:not(.avatar) {
+  min-width: 0;
+}
+.chosenStudent h1 {
+  font-size: clamp(21px, 1.72vw, 27px);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.chosenStudent h1 svg {
+  margin: 0 0 1px 10px;
+  opacity: 0;
+  color: var(--sub);
+}
+.chosenStudent:hover h1 svg,
+.chosenStudent:focus-visible h1 svg {
+  opacity: 1;
+}
+.chosenStudent small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 1.4;
+}
+.chosenStudent i {
+  font-style: normal;
+  font-size: 10px;
+  margin: 0 8px;
+  color: var(--dim);
+  vertical-align: 1px;
+}
+.publishActions {
+  flex-shrink: 0;
+}
+.publishActions .primary svg {
+  stroke-width: 2;
+}
+.tabbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  margin: 20px 0 20px;
+  border-bottom: 1px solid #dfe2e7;
+}
+.tabs {
+  display: flex;
+  gap: 23px;
+  height: 100%;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: relative;
+}
+.tabs button {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--sub);
+  padding: 0 3px;
+  white-space: nowrap;
+  position: relative;
+}
+.tabs button:hover,
+.tabs button.on {
+  color: var(--deep);
+}
+.tabs button.on {
+  font-weight: 700;
+}
+.tabs button.on:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.week {
+  font-size: 12.5px;
+  font-weight: 550;
+  color: #596270;
+  gap: 7px;
+  height: 34px;
+  padding: 0 2px;
+}
+.card {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  box-shadow:
+    0 2px 4px #1b253004,
+    0 1px 2px #19243404;
+}
+.workout {
+  --columns: minmax(0, 1fr) 10.3% 10.8% 12.4% 13.2% 30px;
+  --gutter: clamp(13px, 1.3vw, 24px);
+  --indent: 29px;
+  --gap: clamp(7px, 0.9vw, 18px);
+}
+.blockTitle {
+  padding: 22px 19px 21px 23px;
+}
+.nameBox {
+  min-width: 0;
+}
+.editTitle {
+  display: flex;
+  gap: 11px;
+  max-width: 100%;
+  text-align: left;
+}
+.editTitle h2 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.editTitle svg {
+  color: #858e9b;
+}
+.nameBox form {
+  display: flex;
+  align-items: center;
+}
+.nameBox input {
+  height: 30px;
+  font-size: 17px;
+  font-weight: 600;
+  width: 100%;
+}
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 9px;
+  font-size: 12.5px;
+  color: var(--sub);
+}
+.stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.stats svg {
+  color: #838b98;
+}
+.blockTools {
+  gap: 3px;
+  align-self: flex-start;
+}
+.blockTools .icon {
+  color: #555e6b;
+}
+.gridRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--columns);
+  gap: var(--gap);
+  padding: 0 var(--gutter);
+}
+.tableHead {
+  min-height: 39px;
+  background: #f8f9fb;
+  color: #6b7380;
+  border-block: 1px solid #ebeef1;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+}
+.tableHead span {
+  white-space: nowrap;
+  text-align: center;
+}
+.tableHead span:first-child {
+  text-align: left;
+  padding-left: var(--indent);
+}
+.row {
+  min-height: 69px;
+  position: relative;
+  padding-block: 11px;
+  border-bottom: 1px solid #edf0f3;
+  transition: background 0.12s;
+}
+.row:hover,
+.row:focus-within {
+  background: #fdfdfd;
+}
+.row.over {
+  box-shadow: inset 0 2px var(--accent);
+}
+.rowInfo {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 0;
+}
+.grip {
+  color: #bac0ca;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: grab;
+  width: var(--indent);
+  height: 34px;
+  flex-shrink: 0;
+}
+.rowName {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  min-width: 0;
+}
+.rowName strong {
+  font-size: 14px;
+  line-height: 1.32;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.rowName:hover strong {
+  color: var(--deep);
+}
+.rowName strong svg {
+  color: var(--accent);
+  margin-left: 6px;
+  vertical-align: -2px;
+}
+.rowName small {
+  font-size: 12px;
+  font-weight: 400;
+}
+.row .menuWrap {
+  justify-content: end;
+}
+.row .icon {
+  color: #7c8491;
+}
+.cell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+.cell span {
+  display: none;
+}
+.cell input {
+  border: 1px solid #dde1e7;
+  background: white;
+  text-align: center;
+  padding: 0 3px;
+  height: 35px;
+  width: 100%;
+  max-width: 105px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #303744;
+  box-shadow: 0 1px 2px #25334a04;
+}
+.cell input:hover {
+  border-color: #b8c0cc;
+}
+.cell input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #ff591615;
+}
+.cell.rest i {
+  position: absolute;
+  right: 16%;
+  font-size: 12px;
+  color: var(--sub);
+  font-style: normal;
+  pointer-events: none;
+}
+.cell.rest input {
+  padding-right: 18%;
+}
+.addRow {
+  padding: 17px 20px 19px;
+}
+.addRow button {
+  width: 100%;
+  border: 1px dashed #d3d8df;
+  border-radius: 9px;
+  color: var(--deep);
+  height: 41px;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.addRow button:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.addRow button svg {
+  stroke-width: 2.1;
+}
+.note {
+  margin-top: 17px;
+  padding: 18px 22px 14px;
+}
+.note label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.note label svg {
+  color: var(--sub);
+}
+.note textarea {
+  margin-top: 10px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.editorFooter,
+.editorFooter span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.editorFooter {
+  margin: 12px 2px;
+  gap: 4px;
+}
+.editorFooter span {
+  margin-left: auto;
+  padding-right: 6px;
+}
+.published {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--sub);
+  margin: -4px 0 16px;
+}
+.published button:first-child {
+  color: var(--deep);
+}
+.starter {
+  margin-top: 50px;
+}
+.items {
+  display: grid;
+  max-height: 50vh;
+  overflow: auto;
+}
+.item {
+  justify-content: flex-start;
+  padding: 13px 6px;
+  gap: 12px;
+  border-bottom: 1px solid var(--stroke);
+}
+.item svg:last-child {
+  margin-left: auto;
+}
+.shortcuts > div {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--stroke);
+  font-size: 13px;
+}
+.delete {
+  margin-top: 20px;
+}
+.upload {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+  padding: 16px;
+  border: 1px dashed #cad0db;
+  border-radius: 10px;
+  position: relative;
+}
+.upload > svg {
+  color: var(--sub);
+}
+.upload input {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  opacity: 0;
+  width: 100%;
+}
+.upload:hover,
+.upload:focus-within {
+  background: var(--soft);
+}
+.trainer details {
+  border-bottom: 1px solid var(--stroke);
+  padding-bottom: 14px;
+}
+.trainer summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.trainer details p {
+  font-size: 13px;
+  color: var(--sub);
+  margin: 8px 0;
+}
+@media (min-width: 1500px) {
+  .row {
+    min-height: 74px;
+  }
+  .exercise {
+    min-height: 82px;
+  }
+  .student {
+    min-height: 68px;
+  }
+  .rowName strong,
+  .exerciseInfo strong,
+  .student strong {
+    font-size: 14.5px;
+  }
+  .kinds button {
+    font-size: 12.5px;
+  }
+  .thumb {
+    width: 77px;
+    height: 53px;
+  }
+  .sideTop {
+    padding-inline: 24px;
+  }
+  .exerciseList {
+    padding-inline: 22px;
+  }
+  .studentList {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 1310px) {
+  .trainer {
+    --left: 221px;
+    --right: 295px;
+    --pad: 20px;
+  }
+  .workout {
+    --gap: 9px;
+    --gutter: 14px;
+    --indent: 22px;
+  }
+  .top {
+    padding-inline: 20px;
+  }
+  .sideTop {
+    padding-inline: 16px;
+  }
+  .exerciseList {
+    padding-inline: 13px;
+  }
+  .studentList {
+    padding-inline: 8px;
+  }
+  .student {
+    gap: 9px;
+    padding-inline: 9px;
+  }
+  .twoLines strong {
+    font-size: 13px;
+  }
+  .student .avatar {
+    width: 35px !important;
+    height: 35px !important;
+  }
+  .exerciseInfo {
+    gap: 9px;
+  }
+  .tabs {
+    gap: 17px;
+  }
+  .tableHead {
+    font-size: 10px;
+  }
+  .publishActions {
+    gap: 7px;
+  }
+  .publishActions button {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+  .kinds button {
+    font-size: 11px;
+  }
+  .blockTitle {
+    padding-inline: 18px;
+  }
+  .filterSelects {
+    gap: 5px;
+  }
+  .select {
+    padding-inline: 8px;
+  }
+  .cell.rest i {
+    right: 13%;
+  }
+  .thumb {
+    width: 62px;
+    height: 46px;
+  }
+}
+@media (max-width: 1170px) {
+  .trainer {
+    --left: 210px;
+    --right: 284px;
+    --pad: 15px;
+  }
+  .chosenStudent {
+    gap: 9px;
+  }
+  .chosenStudent .avatar {
+    width: 41px !important;
+    height: 41px !important;
+  }
+  .chosenStudent small {
+    font-size: 12px;
+  }
+  .chosenStudent h1 {
+    font-size: 19px;
+  }
+  .chosenStudent h1 svg {
+    display: none;
+  }
+  .workout {
+    --columns: minmax(0, 1fr) 10% 11% 13% 14% 22px;
+    --gap: 7px;
+    --indent: 18px;
+    --gutter: 11px;
+  }
+  .grip svg {
+    margin-left: -3px;
+  }
+  .rowName strong {
+    font-size: 13px;
+  }
+  .row .icon {
+    width: 23px;
+  }
+  .publishActions button {
+    padding: 0 10px;
+    gap: 6px;
+    font-size: 12.5px;
+  }
+  .student {
+    gap: 8px;
+  }
+  .student .twoLines strong {
+    font-size: 12.5px;
+  }
+  .filterSelects {
+    grid-template-columns: 1fr 1.25fr 35px;
+  }
+  .select {
+    font-size: 12px;
+  }
+  .sideTop {
+    padding-inline: 13px;
+  }
+  .kinds button {
+    padding: 0 4px;
+  }
+  .exerciseList {
+    padding-inline: 10px;
+  }
+  .cell.rest i {
+    right: 9%;
+  }
+}
+@media (max-width: 1079px) {
+  .appBody {
+    grid-template-columns: var(--left) minmax(0, 1fr);
+  }
+  .trainer {
+    --pad: 22px;
+    --left: 225px;
+  }
+  .nav .tablet {
+    display: flex;
+  }
+  .nav {
+    gap: 20px;
+  }
+  .account .profile > span:not(.avatar),
+  .account .help {
+    display: none;
+  }
+  .library,
+  .scrim {
+    display: none;
+  }
+  .show-library .library,
+  .show-library .scrim,
+  .show-student .scrim {
+    display: flex;
+  }
+  .library {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 2;
+    width: min(370px, 88vw);
+  }
+  .library .sideTop {
+    padding-inline: 19px;
+  }
+  .exerciseList {
+    padding-inline: 17px;
+  }
+  .kinds button {
+    font-size: 12px;
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #10182760;
+    border-radius: 0;
+  }
+  .workout {
+    --gap: 11px;
+    --gutter: 16px;
+    --indent: 23px;
+  }
+  .rowName strong {
+    font-size: 14px;
+  }
+  .studentList {
+    padding-inline: 10px;
+  }
+  .student .twoLines strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 889px) {
+  .appBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .students {
+    display: none;
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 2;
+    width: min(310px, 87vw);
+  }
+  .show-student .students {
+    display: flex;
+  }
+  .top {
+    padding-inline: 16px;
+  }
+  .top .brand {
+    width: auto;
+    font-size: 20px;
+    margin-right: 24px;
+  }
+  .top .brand img {
+    width: 32px;
+  }
+  .account {
+    gap: 4px;
+  }
+  .account .divider {
+    margin: 0 6px;
+  }
+  .nav {
+    gap: 15px;
+  }
+  .nav button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .workout {
+    --gap: 9px;
+  }
+  .middle {
+    padding-inline: 18px;
+  }
+  .account .bell {
+    display: none;
+  }
+}
+@media (max-width: 749px) {
+  .top {
+    height: 60px;
+    z-index: 4;
+  }
+  .trainer {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+  .account .bell {
+    display: flex;
+  }
+  .nav {
+    position: fixed;
+    bottom: 0;
+    inset-inline: 0;
+    height: calc(60px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: white;
+    border-top: 1px solid var(--stroke);
+    gap: 0;
+    justify-content: space-evenly;
+  }
+  .nav button {
+    font-size: 11px;
+    flex-direction: column;
+    flex: 1;
+  }
+  .nav .active:after {
+    display: none;
+  }
+  .nav button svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .top .profile {
+    gap: 4px;
+  }
+  .account .divider {
+    margin: 0 9px;
+  }
+  .studentHeader {
+    padding-top: 20px;
+  }
+  .chosenStudent h1 {
+    font-size: 21px;
+  }
+  .chosenStudent small {
+    font-size: 13px;
+  }
+  .tabs {
+    gap: 16px;
+  }
+  .tabbar {
+    margin: 13px 0 16px;
+  }
+  .tabs button {
+    font-size: 13px;
+  }
+  .week {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .tabbar {
+    gap: 5px;
+  }
+  .toast {
+    bottom: 82px;
+  }
+  .menuWrap .dropdown button {
+    min-height: 42px;
+  }
+  .side .search input {
+    font-size: 16px;
+  }
+  .addInline {
+    width: 36px;
+    height: 36px;
+  }
+  .exerciseInfo strong {
+    font-size: 14px;
+  }
+  .studentList .student {
+    min-height: 62px;
+  }
+  .library .sideTop {
+    padding-top: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .studentHeader {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 17px;
+  }
+  .chosenStudent {
+    gap: 13px;
+    justify-content: start;
+  }
+  .chosenStudent .avatar {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  .chosenStudent h1 svg {
+    display: inline;
+    opacity: 1;
+  }
+  .publishActions {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 10px;
+  }
+  .publishActions button {
+    font-size: 14px;
+  }
+  .middle {
+    padding-inline: 13px;
+  }
+  .workout {
+    --gutter: 15px;
+  }
+  .week svg:first-child {
+    display: none;
+  }
+  .tabs {
+    gap: 13px;
+  }
+  .blockTitle {
+    padding: 17px 14px 16px;
+    gap: 3px;
+  }
+  .editTitle h2 {
+    font-size: 19px;
+  }
+  .blockTools > .icon {
+    display: none;
+  }
+  .blockTools > .icon:nth-child(2) {
+    display: inline-flex;
+  }
+  .stats {
+    gap: 10px;
+    font-size: 11.5px;
+  }
+  .stats span {
+    gap: 4px;
+  }
+  .stats svg {
+    width: 13px;
+    height: 13px;
+  }
+  .tableHead {
+    display: none;
+  }
+  .rows {
+    border-top: 1px solid var(--stroke);
+  }
+  .row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    padding-block: 11px 16px;
+  }
+  .rowInfo {
+    grid-column: 1 / 5;
+    padding-right: 36px;
+  }
+  .row .menuWrap {
+    position: absolute;
+    top: 13px;
+    right: 14px;
+  }
+  .row .icon {
+    width: 33px;
+  }
+  .rowName strong {
+    font-size: 15px;
+  }
+  .rowName {
+    gap: 1px;
+  }
+  .rowName small {
+    font-size: 11.5px;
+  }
+  .cell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+  }
+  .cell input {
+    font-size: 16px;
+    height: 39px;
+    max-width: none;
+  }
+  .cell span {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--sub);
+  }
+  .cell.rest i {
+    bottom: 12px;
+    right: 14%;
+  }
+  .addRow {
+    padding: 15px;
+  }
+  .addRow button {
+    height: 45px;
+  }
+  .note {
+    padding: 17px;
+  }
+  .note textarea {
+    font-size: 16px;
+  }
+  .editorFooter {
+    font-size: 11px;
+  }
+  .editorFooter button {
+    gap: 3px;
+  }
+  .filterSelects {
+    grid-template-columns: 1fr 1.24fr 35px;
+  }
+  .select {
+    font-size: 12px;
+  }
+  .library .thumb {
+    width: 62px;
+  }
+  .kinds button {
+    font-size: 11.5px;
+  }
+  .keys,
+  kbd {
+    display: none;
+  }
+}
+@media (max-width: 389px) {
+  .stats {
+    font-size: 10.5px;
+    gap: 6px;
+  }
+  .tabs {
+    gap: 9px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .week {
+    font-size: 11.5px;
+  }
+  .blockTools > .icon:nth-child(2) {
+    display: none;
+  }
+  .middle {
+    padding-inline: 10px;
+  }
+  .account .divider {
+    margin: 0 5px;
+  }
+  .library .sideTop {
+    padding-inline: 13px;
+  }
+  .exerciseList {
+    padding-inline: 12px;
+  }
+}
+
+@media (min-width: 1171px) {
+  .student strong,
+  .exerciseInfo strong {
+    font-size: 14px;
+  }
+  .kinds button {
+    font-size: 12px;
+  }
+  .rowName strong {
+    font-size: 14.5px;
+  }
+  .twoLines small,
+  .rowName small {
+    font-size: 12.5px;
+  }
+  .thumb {
+    height: 50px;
+  }
+  .tableHead {
+    font-size: 11px;
+  }
+  .paneHeading h2 {
+    font-size: 20px;
+  }
+}
+@media (min-width: 1171px) and (max-width: 1310px) {
+  .kinds button {
+    font-size: 11px;
+  }
+  .student strong,
+  .exerciseInfo strong {
+    font-size: 13.5px;
+  }
+  .exerciseInfo small {
+    font-size: 11.75px;
+  }
+  .studentList {
+    padding-inline: 9px;
+  }
+}
+@media (min-width: 1080px) and (max-height: 840px) {
+  .row {
+    min-height: 63px;
+    padding-block: 9px;
+  }
+  .blockTitle {
+    padding-block: 17px;
+  }
+  .addRow {
+    padding-block: 13px;
+  }
+  .studentHeader {
+    padding-top: 23px;
+  }
+  .tabbar {
+    margin-block: 15px 17px;
+  }
+  .exercise {
+    min-height: 73px;
+    padding-block: 11px;
+  }
+  .student {
+    min-height: 61px;
+    padding-block: 10px;
+  }
+  .sideTop {
+    padding-top: 21px;
+  }
+  .top {
+    height: 66px;
+  }
+}
+@media (min-width: 890px) and (max-width: 938px) {
+  .nav {
+    gap: 13px;
+  }
+  .nav button {
+    gap: 5px;
+  }
+  .top .brand {
+    width: 200px;
+  }
+  .account .divider {
+    margin-inline: 4px;
+  }
+}
+.profile .twoLines {
+  gap: 1px;
+}
+.profile .twoLines strong {
+  font-size: 13.5px;
+}
+.profile .twoLines small {
+  font-size: 11.5px;
+}
+.toast {
+  pointer-events: none;
+}
+.cell.rest input:focus {
+  padding-right: 3px;
+}
+.cell.rest input:focus + i {
+  display: none;
+}
