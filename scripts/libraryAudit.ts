@@ -118,6 +118,25 @@ const validApproval = (r: Approval | undefined, s: string) =>
   )
 const url = (s: string) => /^https:\/\/[^\s/]+\//.test(s)
 
+// The in-house renderer is versioned next to the app. Treat only its exact manifest
+// and terms as local provenance, never resolve arbitrary paths from a review.
+function hasSource(e: Exercise, review: Review, shots: Record<string, number[]>) {
+  if (review.license !== 'LicenseRef-PersonalMax-Original') {
+    return !e.illustrated && url(review.origin) && url(review.licenseUrl)
+  }
+  const times = shots[e.id]
+  return (
+    e.illustrated &&
+    review.origin === 'tools/studio/shots.json#' + e.id &&
+    review.licenseUrl === 'docs/biblioteca/ORIGINAIS.md' &&
+    existsSync(review.licenseUrl) &&
+    Array.isArray(times) &&
+    times.length === (e.video ? 1 : 2) &&
+    times.every((t) => Number.isFinite(t) && t >= 0 && t < 1) &&
+    new Set(times).size === times.length
+  )
+}
+
 export async function auditLibrary(
   entries: Exercise[],
   reviews: Inventory,
@@ -125,6 +144,9 @@ export async function auditLibrary(
   { candidate = false } = {},
 ) {
   const credits = new Set(readFileSync(join(publicDir, 'creditos.txt'), 'utf8').split(/\r?\n/))
+  const shots = existsSync('tools/studio/shots.json')
+    ? JSON.parse(readFileSync('tools/studio/shots.json', 'utf8'))
+    : {}
   const issues: string[] = [],
     pending: string[] = []
   const names = new Set<string>(),
@@ -220,8 +242,7 @@ export async function auditLibrary(
         if (
           !review.author?.trim() ||
           !review.license?.trim() ||
-          !url(review.licenseUrl) ||
-          !url(review.origin) ||
+          !hasSource(e, review, shots) ||
           !review.adaptation?.trim() ||
           ![1, 2, 3].includes(review.batch)
         )

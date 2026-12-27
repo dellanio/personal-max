@@ -2432,5 +2432,126 @@
       "signature": "798011edf20d69cf57d2f0a8983fe8a9c0dcce7ccd06f4385cfeed3b188dc084"
     }
   },
-  "changes": {}
+  "changes": {
+    "f148": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f148",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Pular corda — PersonalMax, animação 3D (f148). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "c7ba3a135e935bca2e90b159df32c7bebd191e089f60b1ad99469408f5f341b4"
+    },
+    "f38": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f38",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Empurrar trenó — PersonalMax, animação 3D (f38). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "6be72cf2363474cd708e3712dd649c5a0e6e1899e3e2458d71255b7cb37ef5ae"
+    },
+    "f49": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f49",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Arremesso de bola ao chão — PersonalMax, animação 3D (f49). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "db29b8f38d723a5641ea104aaea17fd439c7ec27491d63bf9e5b5cf71332100b"
+    },
+    "f57": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f57",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Remada em suspensão — PersonalMax, animação 3D (f57). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "c46d076815b709c772a6050af9daba73654430a100345b26e9a72b0d2d39e043"
+    },
+    "f76": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f76",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Abdominal sobre a bola suíça — PersonalMax, animação 3D (f76). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "e2eb2932f1ff3fa3278f6848fc66a96aa3b4a83e902d41fa98b36db4b6f02d88"
+    },
+    "f85": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f85",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Rotação externa com elástico — PersonalMax, animação 3D (f85). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "5a9e3a9539d80b1f778dc5520befe002b2c43caec70f0ae4b868e8760bc88d49"
+    },
+    "pm001": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm001",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Subida alternada no banco — PersonalMax, animação 3D (pm001). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "894bd382fe8b4fa8b56d8878ebfd8df0a1e7dbcdf2559034b4785bde702c27b1"
+    },
+    "pm002": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm002",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Marcha estacionária com balanço de braços — PersonalMax, animação 3D (pm002). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "fe309de5930cbc59870af6d1087e47482829c9767d56f6fed50bf767db7c83c3"
+    },
+    "pm003": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm003",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Troca de quadril 90/90 sentada — PersonalMax, animação 3D (pm003). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "869d40ea7e9b89821ef9baf216f8a250fad48a7cd713216030d7690957c82247"
+    },
+    "pm004": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm004",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Alongamento de glúteo em quatro deitado — PersonalMax, animação 3D (pm004). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "237a06be0c3f460ceef11a11ab2d1036260eb6a9efa3b5be8bf6cd4283449bc8"
+    },
+    "f40": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f40",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Salto na caixa — PersonalMax, animação 3D (f40). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "22cf6c64ff5462ef168238917be61b99d77e866fdebdea0a86ed13284e425e24"
+    },
+    "f97": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f97",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Liberação de panturrilha — PersonalMax, animação 3D (f97). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "ab55ecfc4ebdd831d26c76d833ec852daf289871c18cbafbe76bf2f30f2e89be"
+    }
+  }
 }

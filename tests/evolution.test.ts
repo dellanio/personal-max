@@ -136,7 +136,8 @@ test('Todos os exercícios têm instruções e as alternativas mudam de equipame
   let count = 0
   for (const e of catalog) {
     const cue = technique(e.id)
-    assert.ok(cue?.execution && cue.mistake, e.name)
+    assert.ok(cue?.execution && cue.mistake && cue.family, e.name)
+    assert.ok(technique(e.id)?.family.split(' ').includes(e.id), e.name)
     const options = alternatives(e, catalog)
     if (options.length) count++
     for (const alt of options) {

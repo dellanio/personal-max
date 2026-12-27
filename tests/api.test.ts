@@ -2,7 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { catalog, categories } from '../src/catalog.ts'
-import { id, today } from '../src/model.ts'
+import { id, today, snapshot, newRow } from '../src/model.ts'
+import { seed } from '../server/seed.ts'
 import { launch } from './fixture.ts'
 
 test('Todas as mídias do catálogo estão disponíveis e identificadas', () => {
@@ -31,6 +32,73 @@ test('Todas as mídias do catálogo estão disponíveis e identificadas', () => 
       if (path) assert.ok(existsSync('public' + path))
   }
 })
+test('Uma nova ficha de corda tem vídeo e conserva as fotos e o ID da versão 1.1', () => {
+  const w = seed(true)
+  const s = w.students[0],
+    block = s.weeks[0].blocks[0]
+  block.rows = [newRow('f148')]
+  const current = catalog.find((e) => e.id === 'f148')!
+  const original = { ...current, image: '/media/f148.webp', secondImage: '/media/f148-2.webp', video: '' }
+  const previous = JSON.stringify(snapshot(w, s.id, block.id, [original], 1))
+  const after = snapshot(w, s.id, block.id, catalog, 2)!
+  assert.deepEqual(
+    after.library.map((e) => e.id),
+    ['f148'],
+  )
+  assert.equal(after.library[0].video, '/media/f148-v1.mp4')
+  assert.equal(after.library[0].image, '/media/f148-v1.webp')
+  assert.equal(after.library[0].secondImage, undefined)
+  const before = JSON.parse(previous)
+  assert.equal(before.block.rows[0].exercise, after.block.rows[0].exercise)
+  assert.equal(before.library[0].video, '')
+  for (const path of [before.library[0].image, before.library[0].secondImage]) {
+    assert.ok(readFileSync('public' + path).length > 0)
+  }
+})
+
+test('O piloto cobre os quinze equipamentos e as oito categorias originais em vídeo', () => {
+  const films = catalog.filter((e) => e.video)
+  for (const id of [
+    'f148',
+    'f38',
+    'f49',
+    'f57',
+    'f76',
+    'f85',
+    'f40',
+    'f97',
+    'pm001',
+    'pm002',
+    'pm003',
+    'pm004',
+  ]) {
+    assert.ok(
+      films.some((e) => e.id === id),
+      id,
+    )
+  }
+  const kit = new Set(films.map((e) => e.equipment))
+  for (const item of [
+    'Barra',
+    'Máquina',
+    'Polia',
+    'Halteres',
+    'Peso corporal',
+    'Kettlebell',
+    'Caixa',
+    'Trenó',
+    'Bola medicinal',
+    'Fita de suspensão',
+    'Bola suíça',
+    'Elástico',
+    'Rolo',
+    'Banco',
+    'Corda',
+  ])
+    assert.ok(kit.has(item), item)
+  assert.equal(new Set(films.map((e) => e.kind)).size, 8)
+})
+
 test('API com bancos temporários', async (t) => {
   const { url, stop } = await launch(3917)
   t.after(stop)

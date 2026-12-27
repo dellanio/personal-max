@@ -82,6 +82,10 @@ f143|Em suspensão, mantenha os cotovelos estendidos e afaste os ombros das orel
 w121600435-0|Deitado no rolo, alcance o teto com a mão, movendo a escápula sem dobrar o cotovelo.|Girar o tronco para aumentar o alcance.
 w74139627-209|Na posição do pombo, distribua o apoio nas mãos e mova a pelve devagar dentro da amplitude confortável.|Comprimir ou torcer o joelho dianteiro.
 w74139627-358 w74139627-415|Em afundo, estabilize o pé da frente e mova o quadril ou gire o tórax conforme a demonstração.|Perder o alinhamento do joelho da frente ao mover o tronco.
+pm001|Apoie todo o pé no centro de um banco baixo e firme. Suba, aproxime o outro pé e desça com controle. Alterne o lado de início.|Impulsionar com o pé de trás ou deixar o joelho da frente cair para dentro.
+pm002|Marche no lugar elevando um joelho de cada vez. Avance o braço oposto e mantenha o tronco ereto.|Inclinar o tronco para trás ao elevar a coxa.
+pm003|Sente com os joelhos dobrados e os pés afastados. Deixe os dois joelhos girarem para o mesmo lado. Passe pelo centro e mude de lado sem forçar.|Pressionar os joelhos contra o chão ou perder o apoio dos quadris.
+pm004|Deite de costas e apoie o tornozelo sobre a coxa oposta, acima do joelho. Segure por trás da coxa e aproxime-a do peito sem tirar a cabeça do chão.|Empurrar a articulação do joelho ou puxar o pescoço.
 `
 const cues = new Map<string, { family: string; execution: string; mistake: string }>()
 for (const row of families.trim().split('\n')) {

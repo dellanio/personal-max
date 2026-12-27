@@ -149,9 +149,9 @@ f34|Bicicleta horizontal|Corpo inteiro|Máquina|bike reclinada cardio|Cardio
 f35|Escada ergométrica|Corpo inteiro|Máquina|simulador de escada stairmaster|Cardio
 f36|Skipping alto|Corpo inteiro|Peso corporal|joelhos altos corrida estacionaria high knees|Cardio
 f37|Passada carioca|Corpo inteiro|Peso corporal|deslocamento lateral cruzado agilidade|Cardio
-f38|Empurrar trenó|Corpo inteiro|Trenó|sled push prowler sprint|Funcional
+f38|Empurrar trenó|Corpo inteiro|Trenó|sled push prowler sprint|Funcional|video
 f39|Salto do sapo|Quadríceps|Peso corporal|frog jumps saltos|Pliometria
-f40|Salto na caixa|Quadríceps|Caixa|box jump salto frontal|Pliometria
+f40|Salto na caixa|Quadríceps|Caixa|box jump salto frontal|Pliometria|video
 f41|Salto lateral na caixa|Quadríceps|Caixa|box jump lateral|Pliometria
 f42|Salto com joelhos ao peito|Quadríceps|Peso corporal|tuck jump|Pliometria
 f43|Salto do patinador|Glúteos|Peso corporal|skater lateral bound|Pliometria
@@ -160,7 +160,7 @@ f45|Agachamento com salto|Quadríceps|Peso corporal|jump squat agacho pliometric
 f46|Salto horizontal|Quadríceps|Peso corporal|salto em distancia parado broad jump|Pliometria
 f47|Afundo com salto|Quadríceps|Peso corporal|lunge alternado split jump|Pliometria
 f48|Salto estrela|Corpo inteiro|Peso corporal|star jump|Pliometria
-f49|Arremesso de bola ao chão|Corpo inteiro|Bola medicinal|slam ball medicine ball|Funcional
+f49|Arremesso de bola ao chão|Corpo inteiro|Bola medicinal|slam ball medicine ball|Funcional|video
 f50|Passe de peito com bola|Peito|Bola medicinal|medicine ball chest pass|Pliometria
 f51|Rotação em dupla com bola|Abdômen|Bola medicinal|core obliquos medicine ball|Funcional
 f52|Caminhada do fazendeiro com barras|Corpo inteiro|Barra|farmer walk farmer carry pegada|Funcional
@@ -168,7 +168,7 @@ f53|Subida com elevação do joelho|Glúteos|Caixa|step up joelhada|Funcional
 f54|Deslocamento aranha|Corpo inteiro|Peso corporal|spider crawl rastejar|Funcional
 f55|Flexão com rotação lateral|Corpo inteiro|Peso corporal|flexao com prancha lateral t push up|Funcional
 f56|Passada sem carga|Quadríceps|Peso corporal|afundo andando avanço walking lunge|Funcional
-f57|Remada em suspensão|Costas|Fita de suspensão|trx remada invertida|Funcional
+f57|Remada em suspensão|Costas|Fita de suspensão|trx remada invertida|Funcional|video
 f58|Agachamento dividido em suspensão|Quadríceps|Fita de suspensão|trx afundo|Funcional
 f59|Abdominal invertido em suspensão|Abdômen|Fita de suspensão|trx joelho core|Core
 f60|Abdominal bicicleta|Abdômen|Peso corporal|bike abdominal obliquo bicycle crunch|Core
@@ -187,7 +187,7 @@ f72|Abdominal na polia alta|Abdômen|Polia|abdominal ajoelhado cabo crunch|Core
 f73|Giro russo na polia com bola suíça|Abdômen|Polia|obliquos russian twist|Core
 f74|Abdominal na máquina|Abdômen|Máquina|crunch maquina abdominal|Core
 f75|Abdominal com pernas na bola|Abdômen|Bola suíça|fitball crunch|Core
-f76|Abdominal sobre a bola suíça|Abdômen|Bola suíça|fitball crunch|Core
+f76|Abdominal sobre a bola suíça|Abdômen|Bola suíça|fitball crunch|Core|video
 f77|Flexão de quadril na bola suíça|Abdômen|Bola suíça|fitball abdominal prancha|Core
 f78|Flexão de joelhos na bola suíça|Posteriores|Bola suíça|fitball flexora
 f79|Ponte na bola suíça|Glúteos|Bola suíça|fitball elevacao de quadril
@@ -196,7 +196,7 @@ f81|Ponte unilateral|Glúteos|Peso corporal|elevação pelvica unilateral no sol
 f82|Ponte de glúteos no solo|Glúteos|Peso corporal|elevação pelvica glute bridge
 f83|Abertura com elástico|Ombros|Elástico|band pull apart deltoide posterior
 f84|Adução de quadril com elástico|Adutores|Elástico|adutora faixa band
-f85|Rotação externa com elástico|Ombros|Elástico|manguito rotador faixa band|Mobilidade
+f85|Rotação externa com elástico|Ombros|Elástico|manguito rotador faixa band|Mobilidade|video
 f86|Rotação interna com elástico|Ombros|Elástico|manguito rotador faixa band|Mobilidade
 f87|Extensão de quadril com elástico|Glúteos|Elástico|coice band
 f88|Flexão de quadril com elástico|Quadríceps|Elástico|iliopsoas band
@@ -208,7 +208,7 @@ f93|Supino com barra e elástico|Peito|Elástico|bench press band
 f94|Bom dia com elástico|Posteriores|Elástico|good morning band
 f95|Flexão de joelho sentada com elástico|Posteriores|Elástico|flexora sentada band
 f96|Panturrilha com elástico|Panturrilhas|Elástico|gemeos sentado band
-f97|Liberação de panturrilha|Panturrilhas|Rolo|automassagem foam roller|Liberação
+f97|Liberação de panturrilha|Panturrilhas|Rolo|automassagem foam roller|Liberação|video
 f98|Liberação de posterior|Posteriores|Rolo|automassagem foam roller|Liberação
 f99|Liberação de quadríceps|Quadríceps|Rolo|automassagem foam roller|Liberação
 f100|Liberação de glúteos|Glúteos|Rolo|piriforme automassagem foam roller|Liberação
@@ -259,7 +259,7 @@ f144|Flexão inclinada|Peito|Banco|apoio elevado push up
 f145|Flexão declinada|Peito|Banco|pes elevados push up
 f146|Flexão fechada|Tríceps|Peso corporal|flexao diamante push up triceps
 f147|Tríceps no banco|Tríceps|Banco|mergulho no banco dips
-f148|Pular corda|Corpo inteiro|Corda|jump rope cardio|Cardio
+f148|Pular corda|Corpo inteiro|Corda|jump rope cardio|Cardio|video
 w121600435-0|Alcance de serrátil deitado no rolo|Ombros|Rolo|serratus punch escapula|Mobilidade
 w74139627-111|Mobilidade de quadril com joelho elevado|Glúteos|Peso corporal|quatro apoios abertura hip|Mobilidade
 w74139627-209|Mobilidade na postura do pombo|Glúteos|Peso corporal|pombo giro quadril|Mobilidade
@@ -269,12 +269,19 @@ w74139627-415|Afundo com rotação torácica|Corpo inteiro|Peso corporal|avanço
 w74139627-624|Alongamento em afundo com joelho suspenso|Quadríceps|Peso corporal|passada quadril flexores|Alongamento
 w64498912-12|Caminhada com kettlebell acima da cabeça|Corpo inteiro|Kettlebell|overhead carry kb|Funcional
 w64498917-19|Supino unilateral no solo com kettlebell|Peito|Kettlebell|floor press kb
-w64498930-20|Remada com kettlebell a partir do solo|Costas|Kettlebell|dead row kb`
+w64498930-20|Remada com kettlebell a partir do solo|Costas|Kettlebell|dead row kb
+pm001|Subida alternada no banco|Quadríceps|Banco|subir degrau alternado step up cardio|Cardio|video
+pm002|Marcha estacionária com balanço de braços|Corpo inteiro|Peso corporal|marcha no lugar caminhar parado|Cardio|video
+pm003|Troca de quadril 90/90 sentada|Glúteos|Peso corporal|rotação quadril sentado noventa noventa 90 90|Mobilidade|video
+pm004|Alongamento de glúteo em quatro deitado|Glúteos|Peso corporal|figura quatro piriforme glúteo deitado|Alongamento|video`
 export const catalog: Exercise[] = source
   .trim()
   .split('\n')
   .map((line) => {
-    const [id, name, muscle, equipment, aliases, kind = 'Força'] = line.split('|')
+    const [id, name, muscle, equipment, aliases, kind = 'Força', format] = line.split('|')
+    // Only the legacy library inferred media from the ID. Never replace assets used in snapshots.
+    const pair = format ? format === 'fotos' : id.startsWith('f')
+    const path = '/media/' + id + (format ? '-v1' : '')
     return {
       id,
       name,
@@ -282,10 +289,9 @@ export const catalog: Exercise[] = source
       equipment,
       aliases,
       kind,
-      image: '/media/' + id + '.webp',
-      ...(id.startsWith('f')
-        ? { video: '', secondImage: '/media/' + id + '-2.webp' }
-        : { video: '/media/' + id + '.mp4' }),
+      image: path + '.webp',
+      ...(format ? { illustrated: true } : {}),
+      ...(pair ? { video: '', secondImage: path + '-2.webp' } : { video: path + '.mp4' }),
     }
   })
 export const categories = [...new Set(catalog.map((e) => e.kind))]
