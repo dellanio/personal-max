@@ -1,3 +1,4 @@
+import { compileSteps } from '../src/techniques.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
@@ -59,8 +60,11 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
   const photo = await upload()
   one.photo = photo
   two.photo = await upload()
-  const { revision } = await trainer('workspace', { workspaceId, revision: 1, data: w }, 200, 'PUT')
   const b = one.weeks[0].blocks[0]
+  b.techniques = [
+    { kind: 'Drop-set', rows: [b.rows[0].id], transition: 5, rest: 60, drops: [{ load: '20', reps: '8' }] },
+  ]
+  const { revision } = await trainer('workspace', { workspaceId, revision: 1, data: w }, 200, 'PUT')
   const { token, version } = await trainer('publication/publish', {
     workspaceId,
     revision,
@@ -68,17 +72,13 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
     student: one.id,
     previous: 0,
   })
-  const sets = b.rows.flatMap((r) =>
-    Array.from({ length: +r.sets }, (_, i) => ({
-      row: r.id,
-      set: i + 1,
-      reps: r.reps,
-      load: '20',
-      actualReps: 8,
-      feedback: { rpe: 8, difficulty: 'Difícil', discomfort: true },
-    })),
-  )
-  await guest('t/' + token, { sets, manual: false, date: today(), version, id: id(), duration: 1300 })
+  const sets = compileSteps(b).map((step) => ({
+    ...step,
+    actualReps: 8,
+    feedback: { rpe: 8, difficulty: 'Difícil', discomfort: true },
+  }))
+  const link = 't/' + token + '?executor=2'
+  await guest(link, { sets, manual: false, date: today(), version, id: id(), duration: 1300 })
   const assessmentPath = 'assessments/' + workspaceId + '/' + one.id
   const input = {
     date: today(),
@@ -159,6 +159,12 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
       assert.equal(zip['piloto.json'], undefined)
       const session = JSON.parse(strFromU8(zip['sessoes/1.json']))
       assert.equal(session.sets[0].feedback.discomfort, true)
+      assert.equal(session.sets[1].stage, 2)
+      assert.equal(session.sets[1].technique, 'Drop-set')
+      assert.deepEqual(
+        JSON.parse(strFromU8(zip['publicacoes/1.json'])).sheet.block.techniques,
+        b.techniques,
+      )
       assert.equal(session.privateFeedback, undefined)
       const text = Object.values(zip)
         .map((v) => strFromU8(v as Uint8Array))
@@ -229,7 +235,7 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
     await trainer(path, { ...confirm, current: 'errado aqui' }, 401, 'DELETE')
     await trainer(assessmentPath, input)
     await trainer(path, confirm, 409, 'DELETE')
-    assert.ok(await guest('t/' + token))
+    assert.ok(await guest(link))
     assert.equal((await fetch(url + photo)).status, 200)
   })
   await t.test(
@@ -246,7 +252,7 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
       await trainer(path, confirm, 200, 'DELETE')
       assert.equal(await trainer('workspace'), null)
       assert.equal(await session('workspace'), null)
-      await guest('t/' + token, undefined, 404)
+      await guest(link, undefined, 404)
       assert.equal((await fetch(url + photo)).status, 404)
       assert.ok(!existsSync(folder + photo))
       assert.equal((await teacher('studios')).members.length, 0)

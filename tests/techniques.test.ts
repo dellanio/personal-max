@@ -1,7 +1,11 @@
+import { client, launch } from './fixture.ts'
+import { exerciseHistory, shift, signals } from '../src/evolution.ts'
+import { progression } from '../src/progression.ts'
+
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { block, newRow, cloneBlock, stats, week, type Block } from '../src/model.ts'
-import { compileSteps, techniqueIssue, type Technique, type Kind } from '../src/techniques.ts'
+import { id, today, block, newRow, cloneBlock, stats, week, type Block } from '../src/model.ts'
+import { kinds, compileSteps, techniqueIssue, type Technique, type Kind } from '../src/techniques.ts'
 import { cycleRows, createWeeks, planCycle } from '../src/periodization.ts'
 
 function prescription(kind: Kind = 'Bi-set', n = 2) {
@@ -86,7 +90,10 @@ test('Reprova sobreposição, intervalos inválidos, séries incompatíveis e gr
   }
   bad((b, t) => b.techniques!.push(t))
   bad((_, t) => t.rows.reverse())
-  bad((b) => (b.rows[1].sets = '3'))
+  bad((b) => {
+    b.rows[0].sets = '3'
+    b.rows[1].sets = '4'
+  })
   bad((b) => b.rows.splice(1, 0, newRow('73')))
   bad((_, t) => (t.rows = ['A', 'A']))
   bad((_, t) => (t.rows = ['A', 'outro']))
@@ -153,12 +160,6 @@ test('Modelo e ciclo remapeiam os IDs sem reajustar cargas agrupadas', () => {
   )
   assert.equal(compileSteps(next)[1].load, '32,5')
 })
-
-import { client, launch } from './fixture.ts'
-import { id, today } from '../src/model.ts'
-import { exerciseHistory, shift, signals } from '../src/evolution.ts'
-import { progression } from '../src/progression.ts'
-import { kinds } from '../src/techniques.ts'
 
 test('Volume considera cada etapa uma vez e mantém os alertas sem sugerir progressão linear', () => {
   for (const kind of kinds) {

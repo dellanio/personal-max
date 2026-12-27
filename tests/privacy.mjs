@@ -75,12 +75,16 @@ try {
   await click('Privacidade', student)
   await student.getByText(/Quem tiver este link/).waitFor()
   await student.screenshot({ path: 'test-results/privacidade-aluno.png' })
+  const cached = () =>
+    student.evaluate((token) => localStorage.getItem('personalmax:v2:' + token), publicToken)
+  assert.ok(await cached())
   await click('Remover cópia deste aparelho', student)
   await student.getByText(/A cópia da ficha foi removida/).waitFor()
   assert.equal(
     await student.evaluate((token) => localStorage.getItem('personalmax:' + token), publicToken),
     null,
   )
+  assert.equal(await cached(), null)
   await click('Abrir ficha novamente', student)
   await student.getByText('Iniciar treino', { exact: true }).waitFor()
   await student.close()

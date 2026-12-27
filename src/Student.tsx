@@ -1,6 +1,6 @@
-import { summaryFor } from './techniques'
+import { summaryFor, executor, compileSteps, describeStep, techniqueFor } from './techniques'
 import { TechniqueGuide } from './TechniqueGuide'
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, useMemo } from 'react'
 import {
   Moon,
   TrendingUp,
@@ -58,9 +58,10 @@ const blank: Local = { logs: [], queue: [] }
 const mmss = (s: number) =>
   String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
 const numberValue = (s: string) => Number(s.replace(',', '.')) || 0
-function read(key: string): Local {
+const loadKey = (s: SetLog) => (s.technique === 'Drop-set' ? s.row + ':' + s.stage : s.row)
+function read(key: string, legacy: string): Local {
   try {
-    return JSON.parse(localStorage.getItem(key) || 'null') || blank
+    return JSON.parse(localStorage.getItem(key) || localStorage.getItem(legacy) || 'null') || blank
   } catch {
     return blank
   }
@@ -80,16 +81,18 @@ function asLog(log: Log, sheet: Sheet): RecordLog {
     ),
   }
 }
-function warm(sheet: Sheet, token: string) {
+function warm(sheet: Sheet, token: string, ongoing?: Sheet) {
   if (!('serviceWorker' in navigator) || !navigator.onLine) return
   navigator.serviceWorker.ready.then(({ active }) =>
     active?.postMessage({
       token,
-      assets: [
-        sheet.trainer.photo,
-        sheet.branding?.logo,
-        ...sheet.library.flatMap((e) => [e.image, e.secondImage, e.video]),
-      ].filter(Boolean),
+      assets: [sheet, ...(ongoing && sheet.version !== ongoing.version ? [ongoing] : [])]
+        .flatMap((s) => [
+          s.trainer.photo,
+          s.branding?.logo,
+          ...s.library.flatMap((e) => [e.image, e.secondImage, e.video]),
+        ])
+        .filter(Boolean),
     }),
   )
 }
@@ -102,8 +105,12 @@ export default function Student({
   preview?: Sheet
   onFirstSet?: () => void
 }) {
-  const storage = 'personalmax:' + token
-  const [local, setLocal] = useState<Local>(() => (preview ? { ...blank, sheet: preview } : read(storage)))
+  const legacy = 'personalmax:' + token
+  const storage = 'personalmax:v' + executor + ':' + token
+  const path = 't/' + token + '?executor=' + executor
+  const [local, setLocal] = useState<Local>(() =>
+    preview ? { ...blank, sheet: preview } : read(storage, legacy),
+  )
   const current = useRef(local),
     syncing = useRef(false),
     resync = useRef(false)
@@ -134,6 +141,7 @@ export default function Student({
     if (!preview) {
       try {
         localStorage.setItem(storage, JSON.stringify(next))
+        localStorage.removeItem(legacy)
       } catch {
         warn('Sem espaço no aparelho. Mantenha esta tela aberta até sincronizar.')
       }
@@ -152,10 +160,10 @@ export default function Student({
     syncing.current = true
     try {
       for (const entry of current.current.queue) {
-        await api('t/' + token, entry)
+        await api(path, entry)
         write({ ...current.current, queue: current.current.queue.filter((l) => l.id !== entry.id) })
       }
-      const response = await api<{ sheet: Sheet; logs: RecordLog[] }>('t/' + token)
+      const response = await api<{ sheet: Sheet; logs: RecordLog[] }>(path)
       const pending = current.current.queue
       const logs = [
         ...pending.filter((l) => !l.interrupted).map(publicHistory),
@@ -164,7 +172,7 @@ export default function Student({
       write({ ...current.current, logs, sheet: response.sheet })
       setOffline(false)
       setError('')
-      warm(response.sheet, token)
+      warm(response.sheet, token, current.current.progress?.sheet)
     } catch (e) {
       if (e instanceof HttpError && e.status === 404) {
         write(blank)
@@ -263,6 +271,7 @@ export default function Student({
     cleared.current = true
     try {
       localStorage.removeItem(storage)
+      localStorage.removeItem(legacy)
       if ('caches' in window) await caches.delete('pm-sheet-' + token)
       current.current = blank
       setLocal(blank)
@@ -273,7 +282,9 @@ export default function Student({
       report('Não foi possível limpar toda a cópia. Verifique os dados do site neste navegador.')
     }
   }
-  if (!sheet)
+  const all = useMemo(() => (sheet ? compileSteps(sheet.block) : []), [sheet?.block])
+  const statistics = useMemo(() => (sheet ? stats(sheet.block) : undefined), [sheet?.block])
+  if (!sheet || !statistics)
     return (
       <div className="splash">
         <Brand />
@@ -297,23 +308,20 @@ export default function Student({
     )
   const active = sheet,
     rows = sheet.block.rows,
-    statistics = stats(sheet.block)
-  const all = rows.flatMap((r) =>
-    Array.from({ length: Number(r.sets) }, (_, i) => ({
-      row: r.id,
-      set: i + 1,
-      load: r.load,
-      reps: r.reps,
-    })),
-  )
+    advanced = !!sheet.block.techniques?.length
   const completed = progress?.sets || [],
     next = all[completed.length],
     r = rows.find((r) => r.id === next?.row) || rows[0],
     index = rows.indexOf(r)
   const exercise = (row: Row) => active.library.find((e) => e.id === row.exercise)!
-  const load = progress?.loads[r?.id] ?? r?.load ?? ''
-  const countable = !!repTarget(r?.reps || '')
-  const actual = progress?.actual ?? (/^\d{1,3}$/.test(r?.reps.trim()) ? r.reps.trim() : '')
+  const plannedLoad = (s: SetLog) => progress?.loads[loadKey(s)] ?? s.load
+  const load = next ? plannedLoad(next) : ''
+  const countable = !!repTarget(next?.reps || '')
+  const actual = progress?.actual ?? (/^\d{1,3}$/.test(next?.reps.trim()) ? next.reps.trim() : '')
+  const following = all[completed.length + 1]
+  const group = next?.technique ? techniqueFor(sheet.block, next.row) : undefined
+  const transition = group && next.stage! < group.rows.length + (group.drops?.length ?? 0)
+  const completeLabel = next?.technique === 'Drop-set' ? 'Concluir etapa' : 'Concluir série'
   const feedback = progress?.feedback || {}
   function reportSet(data: Feedback) {
     patch({ feedback: { ...feedback, ...data } })
@@ -322,7 +330,7 @@ export default function Student({
   const ordered = local.logs.slice().sort((a, b) => b.date.localeCompare(a.date))
   function changeLoad(value: string) {
     if (!/^\d{0,4}([,.]\d{0,2})?$/.test(value)) return
-    patch({ loads: { ...progress?.loads, [r.id]: value } })
+    patch({ loads: { ...progress?.loads, [loadKey(next)]: value } })
   }
   function start() {
     write({
@@ -381,12 +389,14 @@ export default function Student({
       sets,
       feedback: undefined,
       actual: undefined,
-      until: Number(r.rest) ? t + Number(r.rest) * 1000 : 0,
+      until: next.rest ? t + next.rest * 1000 : 0,
       paused: 0,
     })
-    if (all[sets.length].row !== r.id) scroll.current?.scrollTo({ top: 0, behavior: 'smooth' })
+    if (next.technique || all[sets.length].row !== r.id)
+      scroll.current?.scrollTo({ top: 0, behavior: 'smooth' })
   }
   function rewind() {
+    scroll.current?.scrollTo({ top: 0 })
     const last = completed.at(-1)!
     patch({
       sets: completed.slice(0, -1),
@@ -394,7 +404,7 @@ export default function Student({
       paused: 0,
       actual: last.actualReps?.toString() ?? '',
       feedback: last.feedback,
-      loads: { ...progress?.loads, [last.row]: last.load },
+      loads: { ...progress?.loads, [loadKey(last)]: last.load },
     })
   }
   function download() {
@@ -440,7 +450,7 @@ export default function Student({
                 <div className="author">
                   <strong>{sheet.label}</strong>
                   <small>
-                    {completed.length} de {all.length} séries
+                    {completed.length} de {all.length} {advanced ? 'etapas' : 'séries'}
                   </small>
                 </div>
               </>
@@ -496,12 +506,12 @@ export default function Student({
               </p>
               <div className="metrics">
                 <div>
-                  <strong>{rows.length}</strong>
+                  <strong>{new Set(done.sets.map((s) => s.row)).size}</strong>
                   <small>Exercícios</small>
                 </div>
                 <div>
                   <strong>{done.sets.length}</strong>
-                  <small>Séries</small>
+                  <small>{done.sets.some((s) => s.technique) ? 'Etapas' : 'Séries'}</small>
                 </div>
                 {!done.manual && (
                   <div>
@@ -536,7 +546,7 @@ export default function Student({
                 </span>
                 <span>
                   <Check size={17} />
-                  {statistics.sets} séries
+                  {statistics.sets} {advanced ? 'etapas' : 'séries'}
                 </span>
                 <span>
                   <Clock3 size={16} />~{statistics.minutes} min
@@ -624,13 +634,22 @@ export default function Student({
                 <div style={{ width: (completed.length / all.length) * 100 + '%' }} />
               </div>
               <span className="eyebrow">
-                Exercício {index + 1} de {rows.length}
+                {group ? describeStep(next) : 'Exercício ' + (index + 1) + ' de ' + rows.length}
               </span>
               <h1>{exercise(r).name}</h1>
+              {group && following && (
+                <p className="techNext">
+                  A seguir ·{' '}
+                  {following.row === next.row
+                    ? describeStep(following).split(' · ').slice(1).join(' · ')
+                    : exercise(rows.find((x) => x.id === following.row)!).name}
+                  {plannedLoad(following) && ' · ' + plannedLoad(following) + ' kg'}
+                </p>
+              )}
               <Media key={r.id} e={exercise(r)} />
               <div className="metrics">
                 <div>
-                  <small>Série</small>
+                  <small>{group && !group.drops ? 'Volta' : 'Série'}</small>
                   <strong>
                     {next.set}
                     <i> / {r.sets}</i>
@@ -638,12 +657,12 @@ export default function Student({
                 </div>
                 <div>
                   <small>Repetições</small>
-                  <strong>{r.reps}</strong>
+                  <strong>{next.reps}</strong>
                 </div>
                 <div>
-                  <small>Descanso</small>
+                  <small>{transition ? 'Transição' : 'Descanso'}</small>
                   <strong>
-                    {r.rest}
+                    {next.rest}
                     <i> s</i>
                   </strong>
                 </div>
@@ -734,7 +753,7 @@ export default function Student({
                   <div className="effortWarning" role="status">
                     Interrompa o movimento se houver dor. Fale com o personal antes de continuar.
                     <button className="aux" onClick={complete}>
-                      Concluir série
+                      {completeLabel}
                     </button>
                   </div>
                 )}
@@ -752,19 +771,24 @@ export default function Student({
               )}
               <TechniqueGuide key={r.id} e={exercise(r)} />
               <div className="setList">
-                {Array.from({ length: +r.sets }, (_, i) => {
-                  const recorded = completed.find((x) => x.row === r.id && x.set === i + 1)
+                {all.map((step, i) => {
+                  if (step.row !== r.id) return null
+                  const recorded = completed[i]
                   return (
-                    <div key={i} className={i + 1 === next.set ? 'currentSet' : ''}>
-                      <span>Série {i + 1}</span>
+                    <div key={i} className={i === completed.length ? 'currentSet' : ''}>
                       <span>
-                        {recorded?.actualReps ?? r.reps}
+                        {step.technique === 'Drop-set'
+                          ? 'S' + step.set + ' · Etapa ' + step.stage
+                          : 'Série ' + step.set}
+                      </span>
+                      <span>
+                        {recorded?.actualReps ?? step.reps}
                         {countable ? ' reps' : ''}
                       </span>
-                      <span>{recorded?.load || (!recorded && load) || '–'} kg</span>
+                      <span>{(recorded?.load ?? plannedLoad(step)) || '–'} kg</span>
                       {recorded ? (
                         <Check size={18} />
-                      ) : i + 1 === next.set ? (
+                      ) : i === completed.length ? (
                         <ChevronRight size={18} />
                       ) : (
                         <span />
@@ -776,7 +800,9 @@ export default function Student({
               {completed.length > 0 && (
                 <button className="aux" onClick={rewind}>
                   <RotateCcw size={17} />
-                  Desfazer última série
+                  {completed.at(-1)?.technique === 'Drop-set'
+                    ? 'Desfazer última etapa'
+                    : 'Desfazer última série'}
                 </button>
               )}
             </div>
@@ -806,7 +832,7 @@ export default function Student({
               ) : progress ? (
                 <>
                   <Check />
-                  Concluir série
+                  {completeLabel}
                 </>
               ) : (
                 <>
@@ -869,7 +895,8 @@ export default function Student({
         <Modal title="Registrar treino anterior" close={close}>
           <div className="stack">
             <p>
-              Registrar todas as séries de {sheet.block.title} com as cargas da ficha na data escolhida.
+              Registrar todas as {advanced ? 'etapas' : 'séries'} de {sheet.block.title} com as cargas da
+              ficha na data escolhida.
             </p>
             <label className="formLabel">
               Data do treino
@@ -941,21 +968,29 @@ export default function Student({
                   {formatDate(l.date)} · {l.title}
                 </summary>
                 <p>
-                  {l.sets.length} séries {l.manual ? '· Registro retroativo' : '· ' + mmss(l.duration)}
+                  {l.sets.length} {l.sets.some((x) => x.technique) ? 'etapas' : 'séries'}{' '}
+                  {l.manual ? '· Registro retroativo' : '· ' + mmss(l.duration)}
                 </p>
-                {Array.from(new Set(l.sets.map((s) => s.row))).map((key) => (
-                  <p key={key}>
-                    {l.names[key]} ·{' '}
-                    {l.sets
-                      .filter((x) => x.row === key)
-                      .map(
-                        (x) =>
-                          (x.actualReps !== undefined ? x.actualReps + ' × ' : '') +
-                          (x.load ? x.load + ' kg' : 'Sem carga'),
-                      )
-                      .join(' / ')}
-                  </p>
-                ))}
+                {l.sets.some((x) => x.technique)
+                  ? l.sets.map((x, i) => (
+                      <p key={i}>
+                        <b>{l.names[x.row]}</b> · {describeStep(x)} · {x.actualReps ?? x.reps} ×{' '}
+                        {x.load || '0'} kg
+                      </p>
+                    ))
+                  : Array.from(new Set(l.sets.map((s) => s.row))).map((key) => (
+                      <p key={key}>
+                        {l.names[key]} ·{' '}
+                        {l.sets
+                          .filter((x) => x.row === key)
+                          .map(
+                            (x) =>
+                              (x.actualReps !== undefined ? x.actualReps + ' × ' : '') +
+                              (x.load ? x.load + ' kg' : 'Sem carga'),
+                          )
+                          .join(' / ')}
+                      </p>
+                    ))}
               </details>
             ))}
           </div>
