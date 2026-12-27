@@ -13,6 +13,7 @@ import {
   type Signal,
 } from '../src/pilotModel.ts'
 import type { Workspace } from '../src/model.ts'
+import { fieldResults, resultSchema } from './field.ts'
 import { account } from './schema.ts'
 
 type User = { id: string; email: string; sid: string; data: string }
@@ -22,6 +23,13 @@ const cycle = 30 * day
 const date = (time: number) => new Date(time - 3 * 3600000).toISOString().slice(0, 10)
 const version = z.int().positive()
 const operation = z.discriminatedUnion('action', [
+  z.strictObject({
+    action: z.literal('shareTest'),
+    consent: z.literal(true),
+    result: resultSchema,
+    version,
+  }),
+  z.strictObject({ action: z.literal('removeTest'), version }),
   z.strictObject({ action: z.literal('plan'), plan: z.enum(plans), version }),
   z.strictObject({ action: z.literal('metrics'), enabled: z.boolean(), version }),
   z.strictObject({ action: z.literal('feedback'), answer: z.enum(answers), version }),
@@ -51,6 +59,9 @@ export function pilot(
  CREATE INDEX IF NOT EXISTS pilot_usage_idx ON pilot_usage(day,signal);
  INSERT OR IGNORE INTO pilot(owner,hidden) SELECT id,CASE WHEN json_array_length(data,'$.students')>0 THEN 1 ELSE 0 END FROM owners WHERE email IS NOT NULL;
  `)
+  const field = fieldResults(db)
+  const firstDay = (start: string) => Date.parse(start + 'T03:00:00Z')
+  const retainedSince = () => firstDay(date(Date.now() - 89 * day))
   const admins = new Set(
     (process.env.PILOT_ADMIN_IDS || '')
       .split(',')
@@ -103,6 +114,7 @@ export function pilot(
     const now = Date.now()
     if (date(now) !== cleaned) {
       old.run(date(now - 89 * day))
+      field.expire(retainedSince())
       cleaned = date(now)
     }
   }
@@ -167,6 +179,7 @@ export function pilot(
     )
     const subscription = info ? accountView(info, now) : null
     const result: Report = {
+      fieldResult: info ? field.current(uid, retainedSince()) : null,
       admin: admins.has(uid) && !!user.email,
       renewals: hasAdmin(),
       subscription,
@@ -207,6 +220,12 @@ export function pilot(
         now = Date.now()
       if (input.version !== s.version) fail(409, conflict)
       switch (input.action) {
+        case 'shareTest':
+          field.update(uid, input.result, now)
+          break
+        case 'removeTest':
+          field.update(uid, null, now)
+          break
         case 'plan': {
           if (input.plan === s.plan) fail(409, conflict)
           if (input.plan !== 'free' && s.ends && s.ends <= now)
@@ -276,6 +295,7 @@ export function pilot(
     expire()
     const start = date(Date.now() - (+period(req) - 1) * day)
     const value: Dashboard = {
+      field: field.summary(firstDay(start)),
       total: 0,
       distribution: { free: 0, pro: 0, studio: 0 },
       participating: 0,
@@ -338,6 +358,7 @@ export function pilot(
       const s = state(uid)
       return {
         subscription: accountView(s, Date.now()),
+        fieldResult: field.current(uid, retainedSince()),
         guideHidden: !!s.hidden,
         history: db
           .prepare('SELECT created,message FROM pilot_changes WHERE owner=? ORDER BY rowid')

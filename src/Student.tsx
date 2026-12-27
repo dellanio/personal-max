@@ -81,7 +81,15 @@ function warm(sheet: Sheet, token: string) {
     }),
   )
 }
-export default function Student({ token, preview }: { token?: string; preview?: Sheet }) {
+export default function Student({
+  token,
+  preview,
+  onFirstSet,
+}: {
+  token?: string
+  preview?: Sheet
+  onFirstSet?: () => void
+}) {
   const storage = 'personalmax:' + token
   const [local, setLocal] = useState<Local>(() => (preview ? { ...blank, sheet: preview } : read(storage)))
   const current = useRef(local),
@@ -326,6 +334,10 @@ export default function Student({ token, preview }: { token?: string; preview?: 
   }
   function complete() {
     if (saving.current || !progress || !next) return
+    if (preview && onFirstSet && !completed.length) {
+      onFirstSet()
+      return
+    }
     saving.current = true
     setTimeout(() => (saving.current = false), 350)
     const sets = [...completed, { ...next, load: load ? String(numberValue(load)).replace('.', ',') : '' }]

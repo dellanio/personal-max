@@ -13,6 +13,7 @@ import {
   Send,
   Activity,
 } from 'lucide-react'
+import { FieldTest, FieldCard, FieldStats } from './FieldTest'
 import Papa from 'papaparse'
 import { api, errorMessage, HttpError, Modal } from './common'
 import { Field, Form } from './Forms'
@@ -38,6 +39,7 @@ type Ask = (c: Confirmation) => void
 const names = { overview: 'Visão geral', plans: 'Planos', admin: 'Administração' }
 const tabs = { overview: ChartNoAxesCombined, plans: Layers, admin: ShieldCheck }
 export function Pilot({ home, flush, open, back }: Props) {
+  const [testing, test] = useState(false)
   const [tab, select] = useState<Tab>('overview'),
     [days, period] = useState('30')
   const [report, set] = useState<Report>(),
@@ -163,7 +165,40 @@ export function Pilot({ home, flush, open, back }: Props) {
           ) : !report ? (
             <p role="status">Carregando…</p>
           ) : tab === 'overview' ? (
-            <Overview report={report} seePlans={() => select('plans')} />
+            <>
+              <Overview report={report} seePlans={() => select('plans')} />
+              <FieldCard
+                shared={report.fieldResult}
+                start={() => test(true)}
+                remove={() =>
+                  confirm(
+                    { action: 'removeTest' },
+                    'Apagar resultado compartilhado?',
+                    'O resultado sairá do painel do piloto e será removido desta conta.',
+                    'Apagar resultado',
+                  )
+                }
+              />
+              {testing && (
+                <FieldTest
+                  previous={!!report.fieldResult}
+                  close={() => test(false)}
+                  share={
+                    report.subscription
+                      ? async (result) => {
+                          const next = await api<Report>(base + query, {
+                            action: 'shareTest',
+                            consent: true,
+                            result,
+                            version: report.subscription!.version,
+                          })
+                          set(next)
+                        }
+                      : undefined
+                  }
+                />
+              )}
+            </>
           ) : tab === 'plans' ? (
             <Plans
               report={report}
@@ -647,6 +682,7 @@ function Admin({
           )}
         </section>
       </div>
+      <FieldStats data={d.field} />
       <section className="card pilotCard">
         <h3>Pedidos de renovação</h3>
         {d.requests.length ? (

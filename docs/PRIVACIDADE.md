@@ -1,8 +1,10 @@
-# PersonalMax 0.7 · Privacidade e dados
+# PersonalMax 0.8 · Privacidade e dados
 
 [Visão geral](exemplos/privacidade.png) · [Celular](exemplos/privacidade-celular.png) · [Exportação](exemplos/exportar.png) · [Visão do aluno](exemplos/privacidade-aluno.png)
 
 Em **Minha conta → Privacidade e dados**, o responsável pode consultar os totais da conta, baixar dados, confirmar o e-mail ou encerrar a conta. A demonstração usa dados fictícios e oferece acesso ao cadastro e à entrada. Evite dados reais na demonstração.
+
+O teste de montagem usa uma ficha fictícia. Para apagar o último resultado compartilhado, abra **Minha conta → Planos e uso → Visão geral → Apagar resultado**. Esse controle é independente da pesquisa de uso na aba Planos. A exclusão da conta remove ambos do banco ativo.
 
 ## Atender ao pedido de um aluno
 
@@ -20,7 +22,7 @@ Em **Minha conta → Privacidade e dados**, o responsável pode consultar os tot
 | `exportacao.json` | Data, escopo, totais, opções e lista de mídias indisponíveis |
 | `aluno.json` | Cadastro selecionado, semanas, treinos e cobranças |
 | `conta.json` e `equipe.json` | Apenas na cópia da conta. Perfil, configurações, financeiro, alunos próprios, modelos e vínculos de equipe |
-| `piloto.json` | Apenas na cópia da conta. Plano, histórico, preferência do guia, participação, resposta e marcações da [pesquisa opcional](PILOTO.md) |
+| `piloto.json` | Apenas na cópia da conta. Plano, histórico, preferência do guia, participação, resposta, marcações da [pesquisa opcional](PILOTO.md) e último resultado voluntário do [teste de montagem](VALIDACAO.md) |
 | `exercicios.json` | Referências para interpretar os identificadores dos exercícios |
 | `publicacoes/` e `links-ativos.json` | Versões publicadas e identificação das fichas ativas, sem os códigos que dão acesso aos links |
 | `sessoes/` | Sessões de treino sincronizadas com o servidor |

@@ -32,13 +32,13 @@ type Props = {
   library: Exercise[]
   update: (b: Block, key?: string) => void
   rowDetail: (r: Row) => void
-  dup: () => void
   add: () => void
   view: (e: Exercise) => void
 } & (
-  | { shared: true }
+  | { shared: true; dup?: () => void }
   | {
       shared?: false
+      dup: () => void
       open: (name: string) => void
       pdf: () => void
       linked: boolean
@@ -182,9 +182,11 @@ export default function Editor(props: Props) {
             </div>
           </div>
           <div className="inline blockTools">
-            <button className="icon" onClick={dup} title="Duplicar treino" aria-label="Duplicar treino">
-              <Copy />
-            </button>
+            {dup && (
+              <button className="icon" onClick={dup} title="Duplicar treino" aria-label="Duplicar treino">
+                <Copy />
+              </button>
+            )}
             {!shared && (
               <>
                 {' '}

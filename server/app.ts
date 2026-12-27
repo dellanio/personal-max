@@ -692,6 +692,20 @@ app.use(
   },
   express.static(dir + '/uploads'),
 )
+// Only fingerprinted public build assets have precompressed variants. Keep private responses separate.
+app.get(/^\/assets\/([a-zA-Z0-9_.-]+\.(?:js|css|mjs))$/, (req, res, next) => {
+  res.vary('Accept-Encoding')
+  if (req.headers.range || req.acceptsEncodings('gzip', 'identity') !== 'gzip') return next()
+  const file = req.params[0]
+  res.type(file.endsWith('.css') ? 'css' : 'js').set('Content-Encoding', 'gzip')
+  res.sendFile(resolve('dist/assets', file + '.gz'), { immutable: true, maxAge: '1y' }, (error) => {
+    if (error && !res.headersSent) {
+      res.removeHeader('Content-Encoding')
+      res.removeHeader('Content-Type')
+      next()
+    } else if (error) next(error)
+  })
+})
 app.use(express.static('dist'))
 // A slug labels a link. Its random token remains mandatory, including for old publications.
 app.get(['/t/:key/manifest.webmanifest', '/t/:slug/:key/manifest.webmanifest'], (req, res) => {
@@ -730,7 +744,7 @@ app.get(['/t/:key', '/t/:slug/:key'], (req, res) => {
   ) {
     return res.redirect('/t/' + key)
   }
-  const html = readFileSync('dist/index.html', 'utf8')
+  const html = readFileSync('dist/student.html', 'utf8')
   res
     .set('Cache-Control', 'no-store')
     .type('html')

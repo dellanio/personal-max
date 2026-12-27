@@ -1,3 +1,4 @@
+import type { FieldResult, FieldSummary, SharedResult } from './fieldModel.ts'
 export const plans = ['free', 'pro', 'studio'] as const
 export type Plan = (typeof plans)[number]
 export const planName = { free: 'Essencial', pro: 'Profissional', studio: 'Estúdio' }
@@ -23,12 +24,15 @@ export type Subscription = {
   feedback: Answer | null
 }
 export type PilotAction =
+  | { action: 'shareTest'; consent: true; result: FieldResult }
+  | { action: 'removeTest' }
   | { action: 'plan'; plan: Plan }
   | { action: 'metrics'; enabled: boolean }
   | { action: 'feedback'; answer: Answer }
   | { action: 'request'; plan: 'pro' | 'studio' }
   | { action: 'withdraw' }
 export type Report = {
+  fieldResult: SharedResult | null
   admin: boolean
   renewals: boolean
   subscription: Subscription | null
@@ -45,6 +49,7 @@ export type Report = {
   teachers?: { name: string; edits: number; publications: number }[]
 }
 export type Dashboard = {
+  field: FieldSummary
   total: number
   distribution: Record<Plan, number>
   participating: number

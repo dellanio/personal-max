@@ -86,8 +86,20 @@ O [guia do piloto](PILOTO.md) descreve o ciclo gratuito, as métricas e o roteir
 | Pesquisa | Iniciar sem coleta, aceitar, contabilizar por conta e excluir as contribuições ao sair |
 | Administração | Restringir por conta e sessão, aprovar ou recusar pedidos e impedir decisão duplicada |
 
+## Etapa 8 entregue na versão 0.8
+
+O [teste de montagem](VALIDACAO.md) permite realizar o piloto com a mesma ficha fictícia em todas as sessões.
+
+| Entrega | Critério verificado |
+| --- | --- |
+| Simulação | Montar oito exercícios em ordem, corrigir o destinatário e simular a primeira série sem alterar o cadastro |
+| Comparação | Informar o tempo habitual, calcular a diferença individual e baixar o resultado em CSV |
+| Privacidade | Exigir aceite específico, substituir o último resultado, apagar a pedido e expirar em até 90 dias |
+| Administração | Mostrar tempos medianos com pelo menos três contribuições e limitar a comparação a respostas pareadas |
+| Abertura | Testar o link do aluno em cinco contextos vazios no Chromium e verificar mediana de até dois segundos no cenário documentado |
+
 ## Próximas etapas
 
-Entrevistar de 8 a 12 profissionais com diferentes rotinas, conforme a recomendação do anexo. Cronometrar a montagem da mesma ficha de oito exercícios na ferramenta atual e no PersonalMax, registrar erros de destinatário, tempo até a primeira série, dificuldades de busca e perdas de progresso. Testar em academias com sinal intermitente e em aparelhos de entrada. Medir o fluxo de abertura com meta de 2 s em rede e hardware definidos. O projeto não recebeu dados detalhados de entrevistas ou de medição em campo.
+Entrevistar de 8 a 12 profissionais com diferentes rotinas, conforme a recomendação do anexo. Cronometrar a montagem da mesma ficha de oito exercícios na ferramenta atual e no PersonalMax, registrar erros de destinatário, tempo até a primeira série, dificuldades de busca e perdas de progresso. Testar em academias com sinal intermitente e em aparelhos de entrada. Repetir a medição de abertura em aparelhos físicos e comparar com o ensaio automatizado de 2 s. O projeto não recebeu dados detalhados de entrevistas ou de medição em campo.
 
 Validar interesse antes de definir preços. Avaliar a adoção das seções de gestão. Conduzir um piloto controlado e medir o fluxo de montagem e entrega. Configurar e validar domínio, TLS, entregabilidade do remetente, monitoramento e backups externos em infraestrutura autorizada. Avaliar OCR para fichas digitalizadas conforme demanda. Garantir continuidade das fichas já entregues após qualquer mudança de plano. Não operar carteira. Antes da operação comercial, revisar LGPD, base legal, retenção, exclusão de dados, direitos das mídias, backups e segurança operacional.

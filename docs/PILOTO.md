@@ -1,4 +1,4 @@
-# PersonalMax 0.7 · Piloto comercial
+# PersonalMax 0.8 · Piloto comercial
 
 Esta versão permite experimentar os relatórios por 30 dias, sem cartão, cobrança ou renovação automática. O objetivo é descobrir quais relatórios ajudam na rotina antes de definir preços. As contas existentes começam no Essencial. A ativação pelo próprio personal fica disponível para toda conta cadastrada nesta instalação.
 
@@ -33,8 +33,12 @@ A renovação manual requer ao menos uma conta administradora configurada e cada
 
 - **Visão geral** usa as fichas da própria conta, independentemente da participação na pesquisa. O período inclui hoje e segue Brasília. Treinos usam a data da sessão, inclusive lançamentos retroativos. Alunos ativos são alunos com ao menos uma sessão no período. Cada publicação conta uma vez, incluindo republicações. Restaurações e revogações ficam fora da contagem. Links ativos e alunos cadastrados são totais atuais.
 - **Pesquisa do piloto** começa desligada. Após aceitar, o servidor mantém uma marcação por conta, dia e ação por até 90 dias. Registra cadastro de aluno, salvamento de treino, sugestão de IA, publicação e recebimento de sessão. Ações compartilhadas entram na conta responsável pela ficha. A sincronização conta no dia do recebimento. Não há coleta retroativa. As marcações contêm o identificador da conta e não incluem nomes de alunos, instruções, avaliações ou fotos.
-- **Administração** mostra todas as contas cadastradas por plano e pedidos pendentes, sem e-mails ou fichas. O filtro de período afeta somente o uso. Cada ação conta contas participantes distintas. As categorias podem se sobrepor. A pesquisa mostra a resposta mais recente de cada participante. Com poucos participantes, trate os totais como confidenciais.
+- **Administração** mostra todas as contas cadastradas por plano e pedidos pendentes, sem e-mails ou fichas. O filtro de período afeta o uso e os testes de montagem. Cada ação conta contas participantes distintas. As categorias podem se sobrepor. A pesquisa mostra a resposta mais recente de cada participante. Com poucos participantes, trate os totais como confidenciais.
 - **Sair da pesquisa** apaga as marcações e a resposta no banco ativo. O histórico do plano e as fichas permanecem. A [exportação da conta](PRIVACIDADE.md) inclui `piloto.json`. A exclusão da conta remove também seus registros do piloto. Cópias de segurança seguem a política operacional da instalação.
+
+## Teste de montagem
+
+Em **Visão geral**, abra **Fazer teste** para montar uma ficha fictícia, conferir o destinatário e simular a primeira série. O [guia de validação](VALIDACAO.md) contém a ficha, a forma de comparação e o roteiro para entrevistas. O resultado exige um aceite próprio e pode ser apagado nessa mesma tela. Na administração, o período selecionado também filtra os testes compartilhados. As medianas exigem pelo menos três contas.
 
 ## Validação em campo proposta
 

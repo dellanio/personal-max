@@ -1,4 +1,5 @@
 import { cpSync, readdirSync, writeFileSync, readFileSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 // PDF text extraction uses its own fallback fonts, outside the student's offline cache.
 cpSync('node_modules/pdfjs-dist/standard_fonts', 'dist/pdf-fonts', { recursive: true })
@@ -6,7 +7,8 @@ cpSync('node_modules/pdfjs-dist/standard_fonts', 'dist/pdf-fonts', { recursive: 
 const assets = readdirSync('dist/assets')
   .filter(
     (f) =>
-      !/^(Trainer|planilha\.worker|readPdf|pdf\.worker\.min)-/.test(f) &&
+      !f.endsWith('.gz') &&
+      !/^(Trainer|FieldTest|planilha\.worker|readPdf|pdf\.worker\.min)-/.test(f) &&
       (!f.endsWith('.woff2') || f.includes('-latin-')),
   )
   .map((f) => '/assets/' + f)
@@ -19,3 +21,28 @@ const version = createHash('sha256')
   .slice(0, 12)
 writeFileSync('dist/offline.json', JSON.stringify(assets))
 writeFileSync('dist/sw.js', worker.replaceAll('__BUILD__', version))
+
+// Preload only the static graph of the student screen. Keep the trainer, PDF generation and imports lazy.
+const manifest = JSON.parse(readFileSync('dist/.vite/manifest.json', 'utf8'))
+const entry = manifest['index.html']
+const linked = new Set([entry.file, ...(entry.css || [])])
+const head = []
+function include(key) {
+  const chunk = manifest[key]
+  if (linked.has(chunk.file)) return
+  linked.add(chunk.file)
+  head.push('<link rel="modulepreload" crossorigin href="/' + chunk.file + '">')
+  for (const css of chunk.css || []) {
+    if (!linked.has(css)) head.push('<link rel="stylesheet" crossorigin href="/' + css + '">')
+    linked.add(css)
+  }
+  for (const dep of chunk.imports || []) include(dep)
+}
+include('src/Student.tsx')
+const html = readFileSync('dist/index.html', 'utf8')
+writeFileSync('dist/student.html', html.replace('</head>', head.join('\n') + '</head>'))
+for (const file of readdirSync('dist/assets')) {
+  if (!/\.(js|css|mjs)$/.test(file)) continue
+  const path = 'dist/assets/' + file
+  writeFileSync(path + '.gz', gzipSync(readFileSync(path), { level: 9 }))
+}

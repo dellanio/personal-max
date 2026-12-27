@@ -112,6 +112,18 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
   await trainer(shared, { weeks: sharedPlan.weeks, stamp: sharedPlan.stamp }, 200, 'PUT')
   const request = { scope: 'student', student: one.id, current, revision, photos: false, files: false }
   const download = path + '/export'
+  await trainer('pilot/' + workspaceId, {
+    action: 'shareTest',
+    consent: true,
+    version: 1,
+    result: {
+      assemblyMs: 209000,
+      firstSetMs: 9000,
+      baselineSeconds: null,
+      wrongRecipient: false,
+      obstacle: null,
+    },
+  })
   const state = await trainer(path)
   assert.equal(state.mailEnabled, false)
   assert.equal(state.impact.photos, 1)
@@ -194,7 +206,9 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
       ])
         assert.ok(!text.includes(secret))
       assert.ok(zip[two.photo.slice(1)])
-      assert.equal(JSON.parse(strFromU8(zip['piloto.json'])).subscription.active, 'free')
+      const pilot = JSON.parse(strFromU8(zip['piloto.json']))
+      assert.equal(pilot.subscription.active, 'free')
+      assert.equal(pilot.fieldResult.assemblyMs, 209000)
     },
   )
   const confirm = { current, email: login.email, confirm: true, confirmation: state.confirmation }
@@ -233,6 +247,7 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
       )
       for (const table of [
         'sessions',
+        'field_results',
         'assessments',
         'assessment_photos',
         'logs',

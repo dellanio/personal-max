@@ -144,7 +144,7 @@ type LibraryProps = {
   favorites: string[]
   show: (e: Exercise) => void
   add: (e: Exercise) => void
-  create: () => void
+  create?: () => void
   custom: Exercise[]
 }
 export function Library({ library, favorites, show, add, create, custom }: LibraryProps) {
@@ -186,9 +186,11 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
       <div className="sideTop">
         <div className="between paneHeading">
           <h2>Biblioteca</h2>
-          <button className="textBtn" onClick={create} title="Cadastrar exercício">
-            <Plus size={16} /> Novo
-          </button>
+          {create && (
+            <button className="textBtn" onClick={create} title="Cadastrar exercício">
+              <Plus size={16} /> Novo
+            </button>
+          )}
         </div>
         <div
           onKeyDown={(e) => {
@@ -215,18 +217,20 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
             onChange={setEquipment}
             options={options('equipment')}
           />
-          <button
-            className={'icon favorite ' + (fav ? 'on' : '')}
-            aria-pressed={fav}
-            aria-label="Favoritos"
-            title="Favoritos"
-            onClick={() => setFav(!fav)}
-          >
-            <Star size={16} fill={fav ? 'currentColor' : 'none'} />
-          </button>
+          {create && (
+            <button
+              className={'icon favorite ' + (fav ? 'on' : '')}
+              aria-pressed={fav}
+              aria-label="Favoritos"
+              title="Favoritos"
+              onClick={() => setFav(!fav)}
+            >
+              <Star size={16} fill={fav ? 'currentColor' : 'none'} />
+            </button>
+          )}
         </div>
         <div className="kinds">
-          {['Todos', 'Mobilidade', 'Alongamento', 'Meus'].map((k) => (
+          {['Todos', 'Mobilidade', 'Alongamento', ...(create ? ['Meus'] : [])].map((k) => (
             <button key={k} className={kind === k ? 'chosen' : ''} onClick={() => setKind(k)}>
               {k}
             </button>

@@ -1,4 +1,4 @@
-# PersonalMax 0.7 · Instalação e operação
+# PersonalMax 0.8 · Instalação e operação
 
 A aplicação usa uma instância Node.js com SQLite em disco persistente. Os modelos de IA ficam no servidor. O Docker Compose expõe o serviço apenas no endereço local da máquina. A configuração abaixo prepara a aplicação para um proxy HTTPS.
 
@@ -19,6 +19,8 @@ curl --fail http://127.0.0.1:3000/api/health
 5. Teste com contas fictícias de responsável e professor. Valide o domínio no celular, publicação, entrega de e-mail, revogação, reabertura sem rede e restauração de uma cópia. A resposta `{"ok":true}` de `/api/health` verifica a API e uma leitura do SQLite. Ela não mede entregabilidade de e-mail, espaço em disco nem disponibilidade do proxy.
 
 A imagem usa Node 24, FFmpeg estático e o usuário sem privilégios `node`. O Compose mantém o sistema de arquivos raiz em modo de leitura, com volumes separados para `/data` e `/keys`. A origem declarada deve coincidir com o domínio usado no navegador. O modo de produção exige HTTPS, emite cookies Secure e aplica HSTS. Uma instalação direta pode usar o fluxo do [README](../README.md) com as mesmas variáveis, um supervisor de processos e proxy. Para múltiplas réplicas, revise primeiro a arquitetura do banco, sessões e limites de tentativas.
+
+Ao atualizar para 0.8, rode `npm run build` antes de iniciar a API ou refaça a imagem Docker. O build gera `dist/student.html` com os arquivos essenciais da tela do aluno e versões compactadas de JS e CSS. Se o proxy tiver cache de arquivos estáticos, respeite o cabeçalho `Vary: Accept-Encoding`. Mantenha as rotas de ficha e API fora do cache compartilhado. A nova tabela de resultados começa vazia.
 
 ## Configuração
 
