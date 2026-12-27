@@ -4,6 +4,7 @@ import { existsSync, lstatSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import sharp from 'sharp'
+import { validDate, validReviewer } from '../tools/review/decisions.ts'
 import { technique } from '../src/technique.ts'
 import type { Exercise } from '../src/model.ts'
 
@@ -20,8 +21,13 @@ type Source = {
   credit: string
   segment?: string
 }
-type Review = Source & { signature: string; rights?: Approval; coach?: Approval }
-type Inventory = {
+type Review = Source & {
+  signature: string
+  rights?: Approval
+  coach?: Approval
+  returned?: { rights?: Approval; coach?: Approval }
+}
+export type Inventory = {
   base: Record<string, { name: string; files: Record<string, string>; signature: string; credit: string }>
   changes: Record<string, Review>
 }
@@ -116,13 +122,13 @@ const key = (name: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
-const validApproval = (r: Approval | undefined, s: string) =>
-  Boolean(
-    r?.by?.trim() &&
-    r.signature === s &&
-    /^\d{4}-\d\d-\d\d$/.test(r.date) &&
-    Number.isFinite(Date.parse(r.date)),
+export const validApproval = (r: Approval | undefined, s: string) =>
+  !!r && validReviewer(r.by) && r.signature === s && validDate(r.date)
+export function isApproved(review: Review, signature = review.signature) {
+  return (['coach', 'rights'] as const).every(
+    (role) => validApproval(review[role], signature) && review.returned?.[role]?.signature !== signature,
   )
+}
 const url = (s: string) => /^https:\/\/[^\s/]+\//.test(s)
 
 // The in-house renderer is versioned next to the app. Treat only its exact manifest
@@ -262,7 +268,7 @@ export async function auditLibrary(
           issue('crédito ausente')
         const signed = signature(e, cue, review, publicDir)
         if (review.signature !== signed) issue('assinatura de conteúdo divergente')
-        if (!validApproval(review.rights, signed) || !validApproval(review.coach, signed)) {
+        if (!isApproved(review, signed)) {
           pending.push(id)
           ready = false
           if (!candidate) issue('revisão humana de execução e direitos pendente')

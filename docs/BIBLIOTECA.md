@@ -61,3 +61,5 @@ Abra a ficha com internet primeiro e aguarde o carregamento. Em HTTPS ou localho
 ## Origem das demonstrações
 
 Os arquivos são servidos pelo próprio PersonalMax. [Créditos de mídia](../public/creditos.txt) identifica a origem de cada exercício. Os vídeos do wger e do Wikimedia Commons foram recortados, redimensionados e convertidos para MP4 sem áudio, com miniatura WebP. As adaptações mantêm a licença de cada original. As fotos do Free Exercise DB estão sob Unlicense. Ao redistribuir o catálogo, mantenha os créditos e observe as condições de cada licença.
+
+[Guia de revisão dos lotes, piloto e pareceres](biblioteca/REVISAO.md)

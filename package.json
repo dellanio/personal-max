@@ -7,10 +7,13 @@
     "start": "node server/app.ts",
     "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
     "dev": "vite",
-    "e2e": "node tests/browser.mjs && node tests/management.mjs && node tests/productivity.mjs && node tests/advanced.mjs && node tests/studios.mjs && node tests/privacy.mjs && node tests/pilot.mjs && node tests/field.mjs && node tests/library.mjs && node tests/evolution.mjs && node tests/periodization.mjs && node tests/techniques.mjs",
+    "e2e": "node tests/browser.mjs && node tests/management.mjs && node tests/productivity.mjs && node tests/advanced.mjs && node tests/studios.mjs && node tests/privacy.mjs && node tests/pilot.mjs && node tests/field.mjs && node tests/library.mjs && node tests/evolution.mjs && node tests/periodization.mjs && node tests/techniques.mjs && node tests/review.mjs",
     "check": "npm run build && npm test && npm run e2e",
     "memory": "node scripts/memory.mjs",
-    "opening": "node tests/opening.mjs"
+    "opening": "node tests/opening.mjs",
+    "library:review": "node scripts/review-library.mjs export",
+    "library:import": "node scripts/review-library.mjs import",
+    "library:audit": "node scripts/audit-library.mjs"
   },
   "license": "UNLICENSED",
   "type": "module",

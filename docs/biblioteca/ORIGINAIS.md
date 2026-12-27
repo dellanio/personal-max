@@ -9,3 +9,17 @@ O identificador interno `LicenseRef-PersonalMax-Original` distingue a produção
 Em [revisoes.json](revisoes.json), `base` preserva os créditos e as somas de verificação da versão 1.1. Em `changes`, cada ID identifica um movimento do [estúdio](../../tools/studio/shots.json). Um instante de referência indica a miniatura de um MP4 silencioso. Dois instantes indicam duas vistas estáticas do movimento em WebP. As vistas 3D têm a mesma função das fotos da biblioteca anterior e são identificadas como ilustrações.
 
 Os exercícios do acervo anterior mantêm seus próprios créditos. Os arquivos originais continuam disponíveis para as fichas já publicadas.
+
+## Reproduzir a mídia
+
+Use Python 3, G++ com C++17 e FFmpeg com libx264, WebP e drawtext. A tipografia vem do pacote DejaVu Sans. Se necessário, configure `PM_FONT` com o caminho absoluto do arquivo `DejaVuSans-Bold.ttf`. Os [termos do tipo de letra](../../tools/studio/DejaVu.txt) acompanham o código.
+
+Na raiz, indique um destino separado dos arquivos publicados e os IDs que deseja gerar.
+
+```sh
+python3 tools/studio/render.py --dest test-results/estudio --jobs 2 f148 pm001 pm015 pm321
+```
+
+Sem IDs o comando renderiza as 390 demonstrações. Cada vídeo tem 144 quadros, com uma miniatura extraída no instante registrado em `shots.json`. A posição de cada par é renderizada diretamente. Variações de processador, compilador e codificador podem mudar os bytes finais. Compare os arquivos com o inventário e repita a [revisão](REVISAO.md) quando houver alteração.
+
+As poses e a mecânica dos equipamentos são aproximações para ilustração. A validação da postura, da trajetória, dos apoios e da adequação das instruções cabe ao profissional responsável.
