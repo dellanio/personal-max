@@ -55,9 +55,9 @@ Conferir especialmente cinco riscos que atravessam as entregas.
 
 **Arquivos** · Criar `src/CyclePlanner.tsx`, `src/cycle.css` e `tests/periodization.mjs`. Integrar em `src/Trainer.tsx` e `package.json`. Atualizar `README.md`.
 
-- [ ] No Chromium, abrir **Opções de semana → Planejar ciclo**, conferir aluno e origem, cancelar e confirmar que nenhuma semana foi adicionada. Executar `npm run build && node tests/periodization.mjs` antes de integrar a ação.
-- [ ] Implementar prévia por treino e controle de linhas, com nome, semanas, incremento e recuperação. Mostrar valores em kg. Bloquear confirmação inválida e lote acima de 8 MiB antes de mudar o editor. Usar uma única alteração de workspace, abrir a primeira semana gerada e mostrar a procedência do ciclo.
-- [ ] Testar em larguras de 320 a 1440 px, conferir cargas, seleção, erro, desfazer e refazer, recarga e duplicação avulsa. Conferir o link anterior em paralelo. Incluir o roteiro no comando `npm run e2e`.
+- [x] No Chromium, abrir **Opções de semana → Planejar ciclo**, conferir aluno e origem, cancelar e confirmar que nenhuma semana foi adicionada. Executar `npm run build && node tests/periodization.mjs` antes de integrar a ação.
+- [x] Implementar prévia por treino e controle de linhas, com nome, semanas, incremento e recuperação. Mostrar valores em kg. Bloquear confirmação inválida e lote acima de 8 MiB antes de mudar o editor. Usar uma única alteração de workspace, abrir a primeira semana gerada e mostrar a procedência do ciclo.
+- [x] Testar em larguras de 320 a 1440 px, conferir cargas, seleção, erro, desfazer e refazer, recarga e duplicação avulsa. Conferir o link anterior em paralelo. Incluir o roteiro no comando `npm run e2e`.
 - [ ] Rodar `npm run check`, depois `npm run opening` isolado. Revisar capturas, corrigir regressões, verificar `git diff --check` e registrar o commit com documentação.
 
 ## F02 · Ordem das séries e técnicas

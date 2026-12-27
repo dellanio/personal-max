@@ -1,3 +1,5 @@
+import { CyclePlanner, CycleStampLabel } from './CyclePlanner'
+import { fitsWorkspace } from './periodization'
 import { TechniqueGuide, Alternatives } from './TechniqueGuide'
 import { useState, useMemo, useEffect, useRef, lazy, Suspense } from 'react'
 import {
@@ -647,9 +649,14 @@ export default function Trainer({ initial }: { initial: Home }) {
                           },
                         })),
                         {
+                          label: 'Planejar ciclo',
+                          icon: <CalendarDays />,
+                          line: true,
+                          action: () => open('cycle'),
+                        },
+                        {
                           label: 'Duplicar semana',
                           icon: <Copy />,
-                          line: true,
                           action: () => addWeek(true),
                         },
                         { label: 'Nova semana', icon: <Plus />, action: () => addWeek(false) },
@@ -669,6 +676,7 @@ export default function Trainer({ initial }: { initial: Home }) {
                       <ChevronDown size={14} />
                     </Menu>
                   </div>
+                  {w.cycle && <CycleStampLabel cycle={w.cycle} />}
                   {link && (
                     <div className="published">
                       <button onClick={() => shared(link.token, link.slug)}>
@@ -728,6 +736,37 @@ export default function Trainer({ initial }: { initial: Home }) {
         <div className="toast" role="status">
           {notice}
         </div>
+      )}
+      {modal === 'cycle' && student && (
+        <CyclePlanner
+          refresh={refresh}
+          student={student}
+          base={w}
+          library={library}
+          logs={[...(home.interruptions || []).filter((log) => log.student === student.id), ...records]}
+          close={close}
+          apply={(generated) => {
+            const updated = { ...student, weeks: [...weeks, ...generated] }
+            const next = {
+              ...data,
+              students: students.map((item) => (item.id === student.id ? updated : item)),
+            }
+            if (
+              !fitsWorkspace({
+                data: next,
+                workspaceId: home.workspaceId,
+                revision: Number.MAX_SAFE_INTEGER,
+              })
+            )
+              return 'O ciclo excede o limite de 8 MB da conta. Tente menos semanas.'
+            change(next)
+            setW(weeks.length)
+            setB(0)
+            close()
+            toast(generated.length + ' semanas adicionadas como rascunho.')
+            main.current?.scrollTo(0, 0)
+          }}
+        />
       )}
       {modal === 'assessments' && sheet && (
         <Assessments

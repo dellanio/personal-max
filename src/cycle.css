@@ -1,0 +1,284 @@
+.cycleStamp {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  margin: 0 0 11px;
+  padding: 10px 14px;
+  color: var(--sub);
+  border-radius: 10px;
+  border: 1px solid var(--stroke);
+  background: var(--white);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.cycleStamp svg {
+  color: var(--deep);
+}
+.cycleStamp strong {
+  color: var(--ink);
+}
+.cycleStamp span {
+  margin-left: auto;
+}
+.modal.cycleDialog {
+  width: 760px;
+  --edge: 24px;
+}
+.cycleDialog > div {
+  padding: var(--edge) var(--edge) 0;
+}
+.cycleDialog .modalHeader {
+  margin-bottom: 14px;
+}
+.cycleOrigin,
+.cycleFilter,
+.cycleInfo,
+.cycleActions,
+.cycleActions small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cycleOrigin {
+  overflow-wrap: anywhere;
+}
+.cycleOrigin small,
+.cycleRow small {
+  display: block;
+  margin-top: 3px;
+}
+.cycleFields {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.13fr 1.1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.cycleFields label {
+  font-size: 12px;
+}
+.cycleFields input,
+.cycleFields select,
+.cycleFilter select {
+  min-height: 44px;
+  padding: 8px 10px;
+}
+.cyclePreview {
+  border-top: 1px solid var(--stroke);
+  padding-top: 18px;
+}
+.cyclePreview p,
+.cycleInfo {
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.5;
+}
+.cyclePreview p {
+  margin-top: 5px;
+}
+.cycleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 13px 0 18px;
+}
+.cycleGrid button {
+  flex-flow: column;
+  align-items: flex-start;
+  background: var(--soft);
+  border: 1px solid var(--stroke);
+  color: var(--sub);
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  gap: 4px;
+  position: relative;
+}
+.cycleGrid strong {
+  color: var(--ink);
+  font: 800 19px var(--title);
+}
+.cycleGrid small {
+  font-size: 11px;
+  line-height: 1.25;
+}
+.cycleGrid button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--tint);
+  color: #ad3b10;
+}
+.cycleGrid button[aria-pressed='true'] strong,
+.cycleGrid button[aria-pressed='true'] small {
+  color: inherit;
+}
+.cycleGrid button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.cycleFilter {
+  justify-content: space-between;
+  margin: 12px 0 10px;
+}
+.cycleFilter select {
+  font-weight: 600;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  max-width: 65%;
+}
+.cycleFilter button {
+  font-size: 12px;
+  color: #b03d12;
+  min-height: 40px;
+  flex-shrink: 0;
+}
+.cycleTable {
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  overflow: clip;
+}
+.cycleRow,
+.cycleRowHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(94px, 18%) minmax(94px, 18%);
+  align-items: center;
+  font-size: 13px;
+  gap: 8px;
+  padding: 8px 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cycleRowHead {
+  font-size: 12px;
+  background: var(--soft);
+  color: var(--sub);
+  font-weight: 550;
+}
+.cycleRow {
+  border-top: 1px solid var(--stroke);
+  min-height: 48px;
+  cursor: pointer;
+}
+.cycleRow:hover {
+  background: var(--soft);
+}
+.cycleRow > span:first-child,
+.cycleRowHead > span:first-child {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  font-weight: 550;
+}
+.cycleRow input {
+  accent-color: var(--deep);
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+.cycleRow:has(input:disabled) {
+  cursor: default;
+  color: var(--sub);
+}
+.cycleNext.changed {
+  color: #107257;
+}
+.cycleInfo {
+  align-items: flex-start;
+  margin: 14px 0;
+}
+.cycleFooter {
+  position: sticky;
+  bottom: 0;
+  background: var(--white);
+  padding: 14px var(--edge) 18px;
+  margin-inline: calc(-1 * var(--edge));
+  border-top: 1px solid var(--stroke);
+}
+.cycleActions small {
+  margin-right: auto;
+  gap: 6px;
+}
+.cycleActions small svg {
+  color: #107257;
+}
+.cycleActions button {
+  min-height: 48px;
+  flex-shrink: 0;
+}
+.cycleFooter p {
+  margin-bottom: 10px;
+}
+@media (max-width: 680px) {
+  .modal.cycleDialog {
+    --edge: 16px;
+  }
+  .cycleFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
+  .cycleFields input,
+  .cycleFields select,
+  .cycleFilter select {
+    padding-inline: 5px;
+    min-height: 48px;
+    font-size: 14px;
+  }
+  .cycleGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cycleActions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cycleActions small {
+    width: 100%;
+  }
+  .cycleActions button {
+    flex-grow: 1;
+    padding: 8px;
+  }
+  .cycleFilter {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .cycleFilter select {
+    max-width: 100%;
+  }
+  .cycleFilter button {
+    min-height: 44px;
+    margin-left: auto;
+  }
+  .cycleRow,
+  .cycleRowHead {
+    padding: 9px 8px;
+    gap: 5px;
+    grid-template-columns: minmax(0, 1fr) 21% 23%;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .cycleRowHead {
+    font-size: 11px;
+  }
+  .cycleRow > span:first-child {
+    gap: 6px;
+  }
+  .cycleGrid button {
+    padding: 8px 10px;
+  }
+  .cycleFooter {
+    padding-block: 10px;
+  }
+}
+@media (max-height: 620px) {
+  .cycleFooter {
+    position: static;
+  }
+}

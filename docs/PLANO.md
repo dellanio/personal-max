@@ -122,6 +122,10 @@ A [evolução](EVOLUCAO.md) reúne histórico por exercício, metas e alertas pa
 | Privacidade | Isolar relatos no servidor, conferir a exportação e recuperar a identidade dos exercícios da versão 0.9 |
 | Biblioteca | Conferir 270 orientações, 124 vídeos, 146 pares de fotos e alternativas por equipamento |
 
+## Desenvolvimento após a versão 1.0
+
+A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. O primeiro fluxo é a [periodização de semanas](PERIODIZACAO.md). As versões futuras são propostas de trabalho.
+
 ## Próximas etapas
 
 Entrevistar de 8 a 12 profissionais com diferentes rotinas, conforme a recomendação do anexo. Cronometrar a montagem da mesma ficha de oito exercícios na ferramenta atual e no PersonalMax, registrar erros de destinatário, tempo até a primeira série, dificuldades de busca e perdas de progresso. Testar em academias com sinal intermitente e em aparelhos de entrada. Repetir a medição de abertura em aparelhos físicos e comparar com o ensaio automatizado de 2 s. O projeto não recebeu dados detalhados de entrevistas ou de medição em campo.
