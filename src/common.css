@@ -277,6 +277,27 @@ b {
   width: 100%;
   object-fit: contain;
 }
+.photoSteps {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.photoSteps button {
+  padding: 0 20px;
+  min-height: 40px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.photoSteps button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
 .thumb {
   position: relative;
   display: inline-grid;

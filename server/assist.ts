@@ -1,5 +1,5 @@
 import { catalog } from '../src/catalog.ts'
-import { newRow, block, stats } from '../src/model.ts'
+import { newRow, exerciseRow, block, stats } from '../src/model.ts'
 import type { Brief, Suggestion } from '../src/assist.ts'
 import { similarities } from './encoder.ts'
 
@@ -26,15 +26,15 @@ function plain(t: string) {
     .toLowerCase()
     .trim()
 }
-const hard = /terra|livre|búlgaro|paralelas|barra fixa|militar/i
+const hard =
+  /terra|livre|búlgaro|paralelas|barra fixa|militar|nórdico|pendlay|meadows|burpee|sprawl|swing|thruster|moinho|canivete|na barra|com salto|suspensão|oito com kettlebell/i
 const compound =
   /supino|remada|agachamento|puxada|press|flexão|terra|passada|afundo|desenvolvimento|barra fixa|elevação pélvica/i
 function prescription(e: (typeof catalog)[number], q: Brief) {
   const novice = q.level === 'Iniciante',
     heavy = q.goal === 'Força' && compound.test(e.name) && !novice
-  if (e.kind === 'Alongamento') return newRow(e.id, '2', '25 s', '', '15')
-  if (e.kind === 'Mobilidade') return newRow(e.id, '2', '8', '', '20')
-  if (e.id === 'f26') return newRow(e.id, '1', '45 s', '', '30')
+  if (novice && e.kind === 'Cardio') return newRow(e.id, '1', '30 s', '', '30')
+  if (['Alongamento', 'Mobilidade', 'Cardio'].includes(e.kind)) return exerciseRow(e)
   const sets = novice ? '2' : q.level === 'Avançado' && compound.test(e.name) ? '4' : '3'
   const reps = /Prancha/.test(e.name)
     ? novice
@@ -53,6 +53,17 @@ function prescription(e: (typeof catalog)[number], q: Brief) {
     heavy ? '120' : q.goal === 'Condicionamento' ? '45' : compound.test(e.name) ? '75' : '60',
   )
 }
+// Secondary equipment visible in the demo must also be available.
+const supports: Record<string, Brief['available']> = {
+  '475': ['Barra'],
+  '194': ['Barra'],
+  f73: ['Bola suíça'],
+  f91: ['Barra'],
+  f93: ['Barra', 'Banco'],
+  f126: ['Banco'],
+  f137: ['Banco'],
+  f138: ['Banco'],
+}
 export async function suggest(q: Brief): Promise<Suggestion | undefined> {
   // Handle common explicit restrictions separately from semantic similarity.
   // A negative phrase should never boost the movement it excludes.
@@ -68,24 +79,27 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     omitted.some((t) => /^(?:equipamento|material|aparelho|peso|carga)/.test(t)) ||
     /\b(?:so|somente|apenas) (?:com )?(?:o )?peso (?:do corpo|corporal)/.test(prompt)
   const only = prompt.match(
-    /\b(?:so|somente|apenas) (?:com )?(halter(?:es)?|barras?|polias?|maquinas?)\b/,
+    /\b(?:so|somente|apenas) (?:com )?(halter(?:es)?|barras?|polias?|maquinas?|elasticos?|kettlebells?|bancos?|bolas? (?:medicinais|medicinal|suicas?)|caixas?|cordas?|fitas? de suspensao|trenos?)\b/,
   )?.[1]
   const root = (t: string) =>
     t
       .replace(/^(?:a |o |as |os )/, '')
       .trim()
+      .replace(/^bolas medicinais$/, 'bola medicinal')
+      .replace(/^(bola|fita)s /, '$1 ')
       .replace(/s$/, '')
       .replace(/haltere$/, 'halter')
   function allowed(ex: (typeof catalog)[number]) {
     if (bodyOnly && ex.equipment !== 'Peso corporal') return false
-    // Pull-ups and dips use body weight but still require a fixed support.
-    if (['475', '194'].includes(ex.id) && (bodyOnly || !q.available.includes('Barra'))) return false
+    const required = supports[ex.id] || []
+    if (required.length && (bodyOnly || only || required.some((t) => !q.available.includes(t))))
+      return false
     if (only && root(only) !== root(plain(ex.equipment))) return false
     return !omitted.some((term) => {
       const key = root(term)
       if (!key || /^(equipamento|material|aparelho|peso|carga)$/.test(key)) return false
       return (
-        plain(ex.name + ' ' + ex.equipment + ' ' + ex.muscle).includes(key) ||
+        plain([ex.name, ex.equipment, ex.muscle, ex.kind, ...required].join(' ')).includes(key) ||
         (/^(perna|inferiore)$/.test(key) && lower.includes(ex.muscle)) ||
         (key === 'superiore' && upper.includes(ex.muscle)) ||
         (key === 'braco' && ['Bíceps', 'Tríceps'].includes(ex.muscle)) ||
@@ -97,17 +111,22 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     ...new Set(groups.filter(([pattern]) => pattern.test(prompt)).flatMap(([, muscles]) => muscles)),
   ]
   const full = /corpo (inteiro|todo)|full ?body|geral/.test(prompt)
-  const kind = ['Alongamento', 'Mobilidade'].includes(q.goal) ? q.goal : 'Força'
+  const strength = q.goal === 'Força' || q.goal === 'Hipertrofia'
+  const kinds = strength
+    ? ['Força', 'Core']
+    : q.goal === 'Condicionamento'
+      ? ['Força', 'Core', 'Cardio', 'Funcional']
+      : [q.goal]
   const scores = await similarities(prompt + '. ' + q.goal)
   const candidates = catalog
     .map((ex, i) => ({ ex, score: scores[i] }))
     .filter(
       ({ ex }) =>
-        ex.kind === kind &&
+        kinds.includes(ex.kind) &&
         allowed(ex) &&
         q.available.some((t) => ex.equipment === t) &&
         !q.exclude.includes(ex.id) &&
-        (ex.id !== 'f26' || q.goal === 'Condicionamento') &&
+        !['f51', 'f116'].includes(ex.id) && // Exercises that require a partner are added manually.
         (full || !focus.length || focus.includes(ex.muscle)) &&
         !(q.level === 'Iniciante' && hard.test(ex.name)),
     )
@@ -127,7 +146,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     q.minutes,
     Number(prompt.match(/\b(\d{1,2})\s*min(?:utos?)?\b/)?.[1]) || q.minutes,
   )
-  const max = kind === 'Força' ? (q.level === 'Iniciante' ? 6 : 9) : 10
+  const max = strength ? (q.level === 'Iniciante' ? 6 : 9) : 10
   // Re-rank after each pick so that repeated movement patterns and muscles
   // do not crowd out other targets. Variation only affects eligible items.
   while (candidates.length && chosen.length < Math.min(max, count || max)) {
@@ -163,7 +182,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     q.goal,
     q.level,
     'Meta de até ' + minutes + ' min',
-    ...new Set(chosen.map((e) => e.equipment)),
+    ...new Set(chosen.flatMap((e) => [e.equipment, ...(supports[e.id] || [])])),
   ].join(' · ')
   return {
     block: draft,

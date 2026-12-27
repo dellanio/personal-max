@@ -42,7 +42,7 @@ import {
   block,
   cloneBlock,
   label,
-  newRow,
+  exerciseRow,
   snapshot,
   stats,
   validRow,
@@ -239,7 +239,7 @@ export default function Trainer({ initial }: { initial: Home }) {
       toast('Divida a ficha em mais treinos.')
       return
     }
-    changeBlock({ ...b, rows: [...b.rows, newRow(e.id)] })
+    changeBlock({ ...b, rows: [...b.rows, exerciseRow(e)] })
     toast(e.name + ' adicionado')
     setPanel('')
     close()

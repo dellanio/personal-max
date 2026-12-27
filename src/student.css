@@ -197,17 +197,17 @@
   border-radius: 14px;
   margin-bottom: 10px;
 }
-.playerRow button {
+.playerRow > button {
   width: 100%;
   text-align: left;
   padding: 12px;
   gap: 13px;
   justify-content: start;
 }
-.playerRow button[aria-expanded='true'] > svg {
+.playerRow > button[aria-expanded='true'] > svg {
   transform: rotate(180deg);
 }
-.playerRow button > svg {
+.playerRow > button > svg {
   margin-left: auto;
   color: var(--sub);
 }

@@ -51,9 +51,15 @@ export function Avatar({ person, size = 38 }: { person: Person; size?: number })
   )
 }
 export function Thumb({ e }: { e: Exercise }) {
+  const [failed, setFailed] = useState('')
+  const src = e.secondImage && failed !== e.secondImage && failed !== e.image ? e.secondImage : e.image
   return (
     <span className="thumb">
-      {e.image ? <img src={e.image} loading="lazy" alt="" /> : <Dumbbell />}
+      {src && failed !== src ? (
+        <img src={src} loading="lazy" alt="" onError={() => setFailed(src)} />
+      ) : (
+        <Dumbbell />
+      )}
       {e.video && (
         <i>
           <Play size={9} fill="currentColor" />
@@ -63,7 +69,15 @@ export function Thumb({ e }: { e: Exercise }) {
   )
 }
 export function Media({ e }: { e: Exercise }) {
+  return <Demo key={e.id} e={e} />
+}
+function Demo({ e }: { e: Exercise }) {
   const [broken, setBroken] = useState(false)
+  const [second, setSecond] = useState(false)
+  const [missing, setMissing] = useState('')
+  const pair = e.secondImage && !missing
+  const photo = second ? e.secondImage : e.image
+  if (missing && missing === photo) return <small>Imagem indisponível.</small>
   return e.video && !broken ? (
     <video
       className="media"
@@ -79,7 +93,32 @@ export function Media({ e }: { e: Exercise }) {
     />
   ) : e.image ? (
     <>
-      <img className="media" src={e.image} alt={e.name} />
+      <img
+        className="media"
+        src={photo}
+        alt={pair ? e.name + (second ? ' • Foto 2 de 2' : ' • Foto 1 de 2') : e.name}
+        onError={() => {
+          setMissing(photo || '')
+          if (pair) setSecond(!second)
+        }}
+      />
+      {pair && (
+        <div className="photoSteps" role="group" aria-label="Fotos do exercício">
+          <button type="button" aria-pressed={!second} onClick={() => setSecond(false)}>
+            Foto 1
+          </button>
+          <button type="button" aria-pressed={second} onClick={() => setSecond(true)}>
+            Foto 2
+          </button>
+        </div>
+      )}
+      {missing && (
+        <small>
+          {second
+            ? 'Primeira foto indisponível. Exibindo a segunda.'
+            : 'Segunda foto indisponível. Exibindo a primeira.'}
+        </small>
+      )}
       {broken && <small>Vídeo indisponível. Exibindo a foto.</small>}
     </>
   ) : null

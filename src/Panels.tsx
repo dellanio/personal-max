@@ -1,5 +1,15 @@
-import { useMemo, useState } from 'react'
-import { Plus, Star, ArrowUpDown, Check, SearchX, Keyboard, ChevronDown, UserPlus } from 'lucide-react'
+import { useMemo, useState, useRef, useEffect } from 'react'
+import {
+  Plus,
+  Star,
+  Video,
+  ArrowUpDown,
+  Check,
+  SearchX,
+  Keyboard,
+  ChevronDown,
+  UserPlus,
+} from 'lucide-react'
 import Fuse from 'fuse.js'
 import { Avatar, SearchBox, Menu, Thumb, Select, clean } from './common'
 import { today, type Student, type Exercise, type RecordLog } from './model'
@@ -151,18 +161,30 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
   const [query, setQuery] = useState(''),
     [muscle, setMuscle] = useState(''),
     [equipment, setEquipment] = useState(''),
-    [kind, setKind] = useState('Todos'),
+    [kind, setKind] = useState(''),
+    [mine, setMine] = useState(false),
+    [videos, setVideos] = useState(false),
     [fav, setFav] = useState(false)
   const [added, setAdded] = useState('')
+  const list = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (list.current) list.current.scrollTop = 0
+  }, [query, muscle, equipment, kind, mine, videos, fav])
   const fuse = useMemo(
     () =>
       new Fuse(
         library.map((e) => ({
           ...e,
-          words: clean(e.name + ' ' + e.aliases + ' ' + e.equipment + ' ' + e.muscle + ' ' + e.kind),
+          words: clean([e.name, e.aliases, e.equipment, e.muscle, e.kind].join(' ')),
           title: clean(e.name),
         })),
-        { keys: [{ name: 'title', weight: 2 }, 'words'], threshold: 0.36, ignoreLocation: true },
+        // A shorter variation must not outrank the base exercise for the same alias.
+        {
+          keys: [{ name: 'title', weight: 2 }, 'words'],
+          threshold: 0.36,
+          ignoreLocation: true,
+          ignoreFieldNorm: true,
+        },
       ),
     [library],
   )
@@ -171,9 +193,11 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
       (!fav || favorites.includes(e.id)) &&
       (!muscle || muscle === e.muscle) &&
       (!equipment || equipment === e.equipment) &&
-      (kind === 'Todos' || kind === e.kind || (kind === 'Meus' && custom.some((x) => x.id === e.id))),
+      (!kind || kind === e.kind) &&
+      (!videos || e.video) &&
+      (!mine || custom.some((x) => x.id === e.id)),
   )
-  function options(key: 'muscle' | 'equipment') {
+  function options(key: 'muscle' | 'equipment' | 'kind') {
     return Array.from(new Set(library.map((e) => e[key]))).sort((a, b) => a.localeCompare(b, 'pt-BR'))
   }
   function addItem(e: Exercise) {
@@ -185,7 +209,12 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
     <aside className="library side">
       <div className="sideTop">
         <div className="between paneHeading">
-          <h2>Biblioteca</h2>
+          <h2>
+            Biblioteca{' '}
+            <span className="count" aria-live="polite">
+              {filtered.length}
+            </span>
+          </h2>
           {create && (
             <button className="textBtn" onClick={create} title="Cadastrar exercício">
               <Plus size={16} /> Novo
@@ -230,14 +259,19 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
           )}
         </div>
         <div className="kinds">
-          {['Todos', 'Mobilidade', 'Alongamento', ...(create ? ['Meus'] : [])].map((k) => (
-            <button key={k} className={kind === k ? 'chosen' : ''} onClick={() => setKind(k)}>
-              {k}
+          <Select title="Categoria" value={kind} onChange={setKind} options={options('kind')} />
+          <button aria-pressed={videos} onClick={() => setVideos(!videos)}>
+            <Video size={15} /> Com vídeo
+          </button>
+          {create && (
+            <button aria-pressed={mine} onClick={() => setMine(!mine)}>
+              Meus
             </button>
-          ))}
+          )}
         </div>
       </div>
       <div
+        ref={list}
         className="exerciseList scroll"
         onDragStart={(e) => {
           e.dataTransfer.effectAllowed = 'copy'
@@ -282,7 +316,9 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
                 setQuery('')
                 setMuscle('')
                 setEquipment('')
-                setKind('Todos')
+                setKind('')
+                setVideos(false)
+                setMine(false)
                 setFav(false)
               }}
             >

@@ -258,7 +258,7 @@
   display: grid;
   grid-template-columns: 1fr 1.25fr 35px;
   gap: 7px;
-  margin: 10px 0 16px;
+  margin: 9px 0;
 }
 .favorite {
   border: 1px solid var(--line);
@@ -273,27 +273,33 @@
 .kinds {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 2px;
-  padding: 0 0 15px;
+  gap: 6px;
+  padding: 0 0 14px;
+}
+.kinds .select {
+  flex: 1;
+  min-width: 0;
 }
 .kinds button {
-  height: 28px;
+  height: 35px;
+  white-space: nowrap;
+  gap: 4px;
+  border: 1px solid var(--line);
   color: var(--sub);
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  padding: 0 5px;
-  border-radius: 7px;
+  padding: 0 8px;
+  border-radius: 8px;
 }
 .kinds button:hover {
   color: var(--ink);
 }
-.kinds .chosen {
+.kinds button[aria-pressed='true'] {
+  border-color: #ffd0b8;
   color: var(--deep);
   background: var(--tint);
   font-weight: 650;
-  padding: 0 10px;
 }
 .exerciseList {
   flex: 1;

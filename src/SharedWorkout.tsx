@@ -4,7 +4,7 @@ import { type SharedPlan, roleNames } from './studios'
 import {
   block,
   week,
-  newRow,
+  exerciseRow,
   label,
   cloneBlock,
   type Block,
@@ -165,7 +165,7 @@ export function SharedWorkout({
     }
   }
   const filtered = library.filter((e) =>
-    clean(e.name + ' ' + e.muscle + ' ' + (e.aliases || '')).includes(clean(q)),
+    clean([e.name, e.muscle, e.equipment, e.kind, e.aliases].join(' ')).includes(clean(q)),
   )
   return (
     <Modal title={studio} close={leave} cls="sharedPlan">
@@ -393,14 +393,16 @@ export function SharedWorkout({
                 className="studioRow studentAccess"
                 key={ex.id}
                 onClick={() => {
-                  update({ ...b, rows: [...b.rows, newRow(ex.id)] })
+                  update({ ...b, rows: [...b.rows, exerciseRow(ex)] })
                   hide()
                 }}
               >
                 <Thumb e={ex} />
                 <span className="stackName">
                   <strong>{ex.name}</strong>
-                  <small>{ex.muscle}</small>
+                  <small>
+                    {ex.muscle} · {ex.equipment}
+                  </small>
                 </span>
                 <Plus />
               </button>

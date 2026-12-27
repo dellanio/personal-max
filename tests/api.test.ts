@@ -1,16 +1,34 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { catalog } from '../src/catalog.ts'
+import { catalog, categories } from '../src/catalog.ts'
 import { id, today } from '../src/model.ts'
 import { launch } from './fixture.ts'
 
 test('Todas as mídias do catálogo estão disponíveis e identificadas', () => {
   const credits = readFileSync('public/creditos.txt', 'utf8')
   assert.equal(new Set(catalog.map((x) => x.id)).size, catalog.length)
+  assert.equal(new Set(catalog.map((x) => x.name)).size, catalog.length)
+  assert.ok(catalog.length >= 260 && catalog.filter((e) => e.video).length >= 114)
+  assert.deepEqual([...categories].sort(), [
+    'Alongamento',
+    'Cardio',
+    'Core',
+    'Força',
+    'Funcional',
+    'Liberação',
+    'Mobilidade',
+    'Pliometria',
+  ])
   for (const entry of catalog) {
-    assert.ok(credits.includes(entry.name))
-    for (const path of [entry.image, entry.video]) if (path) assert.ok(existsSync('public' + path))
+    assert.ok(credits.includes(entry.name + ' — '), entry.name)
+    assert.ok(entry.image && (entry.video || entry.secondImage), entry.name)
+    if (entry.secondImage) {
+      assert.notEqual(entry.image, entry.secondImage)
+      assert.ok(!readFileSync('public' + entry.image).equals(readFileSync('public' + entry.secondImage)))
+    }
+    for (const path of [entry.image, entry.secondImage, entry.video])
+      if (path) assert.ok(existsSync('public' + path))
   }
 })
 test('API com bancos temporários', async (t) => {

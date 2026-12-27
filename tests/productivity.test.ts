@@ -138,3 +138,43 @@ test('IA real no processador distingue pedidos, respeita filtros, tempo e catál
     ),
   )
 })
+
+test('O assistente usa os novos tipos e respeita os materiais disponíveis', async () => {
+  const brief: Brief = {
+    goal: 'Cardio',
+    level: 'Iniciante',
+    prompt: 'Corpo inteiro sem equipamentos',
+    available: [...equipment],
+    minutes: 30,
+    exclude: [],
+    variation: 0,
+  }
+  const entry = (id: string) => catalog.find((e) => e.id === id)!
+  const cardio = await suggest(brief)
+  assert.ok(cardio?.block.rows.length)
+  assert.ok(cardio.block.rows.every((r) => r.reps.endsWith(' s')))
+  assert.ok(
+    cardio.alternatives.every(
+      (id) =>
+        entry(id).kind === 'Cardio' &&
+        entry(id).equipment === 'Peso corporal' &&
+        !entry(id).name.includes('Burpee'),
+    ),
+  )
+  const core = await suggest({ ...brief, goal: 'Core', prompt: 'Abdômen', available: ['Polia'] })
+  assert.ok(core?.alternatives.length)
+  assert.ok(core.alternatives.every((id) => entry(id).kind === 'Core' && !entry(id).name.includes('bola')))
+  for (const [goal, prompt, item] of [
+    ['Funcional', 'Treino apenas com kettlebells', 'Kettlebell'],
+    ['Força', 'Somente com elásticos', 'Elástico'],
+  ] as const) {
+    const suggestion = await suggest({ ...brief, goal, prompt, level: 'Intermediário' })
+    assert.ok(suggestion?.block.rows.length)
+    assert.ok(
+      suggestion.alternatives.every(
+        (id) =>
+          entry(id).equipment === item && entry(id).kind === goal && !entry(id).name.includes('barra'),
+      ),
+    )
+  }
+})

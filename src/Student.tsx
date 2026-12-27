@@ -76,7 +76,7 @@ function warm(sheet: Sheet, token: string) {
       assets: [
         sheet.trainer.photo,
         sheet.branding?.logo,
-        ...sheet.library.flatMap((e) => [e.image, e.video]),
+        ...sheet.library.flatMap((e) => [e.image, e.secondImage, e.video]),
       ].filter(Boolean),
     }),
   )

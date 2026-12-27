@@ -24,7 +24,7 @@ import {
   Undo2,
   Redo2,
 } from 'lucide-react'
-import { newRow, stats, id, type Block, type Row, type Exercise } from './model'
+import { exerciseRow, stats, id, type Block, type Row, type Exercise } from './model'
 import { Menu } from './common'
 
 type Props = {
@@ -72,10 +72,11 @@ export default function Editor(props: Props) {
     e.preventDefault()
     e.stopPropagation()
     dropOver(-1)
-    const exercise = e.dataTransfer.getData('exercise')
-    if (!full && exercise && library.some((i) => i.id === exercise)) {
+    const exerciseId = e.dataTransfer.getData('exercise')
+    const exercise = library.find((i) => i.id === exerciseId)
+    if (!full && exercise) {
       const rows = b.rows.slice()
-      rows.splice(index, 0, newRow(exercise))
+      rows.splice(index, 0, exerciseRow(exercise))
       update({ ...b, rows })
       return
     }
@@ -277,7 +278,9 @@ export default function Editor(props: Props) {
                       {ex.name}
                       {(r.note || r.tempo) && <MessageSquareText size={13} />}
                     </strong>
-                    <small>{ex.muscle}</small>
+                    <small>
+                      {ex.muscle} · {ex.equipment}
+                    </small>
                   </button>
                 </div>
                 {fields.map(([k, s]) => (

@@ -98,6 +98,17 @@ O [teste de montagem](VALIDACAO.md) permite realizar o piloto com a mesma ficha 
 | Administração | Mostrar tempos medianos com pelo menos três contribuições e limitar a comparação a respostas pareadas |
 | Abertura | Testar o link do aluno em cinco contextos vazios no Chromium e verificar mediana de até dois segundos no cenário documentado |
 
+## Etapa 9 entregue na versão 0.9
+
+A [biblioteca](BIBLIOTECA.md) reúne 260 exercícios em oito categorias e mantém os identificadores dos 88 exercícios anteriores.
+
+| Entrega | Critério verificado |
+| --- | --- |
+| Mídia | Conferir arquivos e créditos dos 114 vídeos e 146 pares de fotos |
+| Busca | Filtrar por categoria, músculo, equipamento e presença de vídeo, incluindo os exercícios próprios |
+| Prescrição | Sugerir cardio por duração e respeitar restrições de equipamento nos novos objetivos |
+| Ficha | Reproduzir o vídeo e alternar fotos no celular após recarregar sem rede, com cache restrito à ficha |
+
 ## Próximas etapas
 
 Entrevistar de 8 a 12 profissionais com diferentes rotinas, conforme a recomendação do anexo. Cronometrar a montagem da mesma ficha de oito exercícios na ferramenta atual e no PersonalMax, registrar erros de destinatário, tempo até a primeira série, dificuldades de busca e perdas de progresso. Testar em academias com sinal intermitente e em aparelhos de entrada. Repetir a medição de abertura em aparelhos físicos e comparar com o ensaio automatizado de 2 s. O projeto não recebeu dados detalhados de entrevistas ou de medição em campo.

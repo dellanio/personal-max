@@ -1,0 +1,37 @@
+# Biblioteca de exercícios
+
+## Montar a ficha
+
+1. Selecione o aluno e abra **Biblioteca**. No computador, use a tecla `/` para ir direto à busca.
+2. Para localizar o swing, selecione **Funcional** em **Categoria**, **Kettlebell** em **Equipamento** e ative **Com vídeo**. O número ao lado de Biblioteca acompanha a seleção. A estrela limita a busca aos favoritos. **Meus** mostra exercícios cadastrados por você.
+3. Clique na miniatura ou no nome para conferir a execução. Use **Adicionar ao treino**, o botão **+**, arraste a linha ou pressione Enter na busca para incluir o primeiro resultado. Para voltar à lista completa, desative os botões ativos e escolha a primeira opção de cada filtro. Quando a busca não encontra resultados, use **Limpar filtros**.
+4. Ajuste séries, repetições ou duração, carga e descanso. O editor preenche um tempo inicial em segundos para cardio, alongamento e liberação. Revise a execução, os equipamentos de apoio e os parâmetros para cada aluno.
+5. Use **Novo** para cadastrar uma variação com foto ou vídeo próprio. As oito categorias também estão disponíveis no cadastro.
+
+[Exemplo com filtros combinados](exemplos/biblioteca.png) · [Fotos no celular](exemplos/fotos-aluno.png)
+
+## Catálogo da versão 0.9
+
+| Categoria | Vídeo | Duas fotos | Exemplos |
+| --- | ---: | ---: | --- |
+| Força | 99 | 47 | Remada Pendlay, elevação lateral com elástico |
+| Core | 6 | 23 | Elevação de joelhos na barra, abdominal bicicleta |
+| Cardio | 2 | 11 | Polichinelo, remo ergométrico |
+| Funcional | 6 | 13 | Swing com kettlebell, remada em suspensão |
+| Mobilidade | 0 | 17 | Círculos de quadril, rotação externa com elástico |
+| Alongamento | 0 | 18 | Postura da criança, alongamento de sóleo |
+| Pliometria | 1 | 11 | Salto na caixa, salto do patinador |
+| Liberação | 0 | 6 | Liberação de glúteos e panturrilha com rolo |
+| **Total** | **114** | **146** | **260 exercícios** |
+
+O filtro de equipamento indica o material principal. Alguns movimentos exigem um banco, barra, apoio ou parceiro adicional. A busca aceita nomes alternativos como “dead bug”, “box jump” e “jumping jacks”. A importação da planilha usa os nomes do mesmo catálogo. A [montagem assistida](PRODUTIVIDADE.md) oferece objetivos para cardio, funcional e core. Pliometria e liberação ficam disponíveis para seleção manual.
+
+## Na ficha do aluno
+
+Toque em um exercício para abrir a demonstração antes do treino ou veja a mídia durante a série. Os vídeos duram até oito segundos, repetem em silêncio e permitem pausa. Quando há duas imagens, use **Foto 1** e **Foto 2** para comparar posições ou ângulos.
+
+Abra a ficha com internet primeiro e aguarde o carregamento. Em HTTPS ou localhost, com espaço no aparelho, o navegador guarda as mídias daquela ficha para a próxima abertura sem rede. Cada publicação conserva a lista de exercícios e as referências de mídia da versão publicada. Para incluir as novas fotos em um link antigo, confira o rascunho e publique a atualização no mesmo link.
+
+## Origem das demonstrações
+
+Os arquivos são servidos pelo próprio PersonalMax. [Créditos de mídia](../public/creditos.txt) identifica a origem de cada exercício. Os vídeos do wger e do Wikimedia Commons foram recortados, redimensionados e convertidos para MP4 sem áudio, com miniatura WebP. As adaptações mantêm a licença de cada original. As fotos do Free Exercise DB estão sob Unlicense. Ao redistribuir o catálogo, mantenha os créditos e observe as condições de cada licença.

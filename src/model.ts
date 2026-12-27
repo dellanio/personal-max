@@ -7,6 +7,7 @@ export type Exercise = {
   kind: string
   aliases?: string
   image: string
+  secondImage?: string
   video: string
 }
 export type Row = {
@@ -105,6 +106,14 @@ export const newRow = (exercise: string, sets = '3', reps = '12', load = '', res
   note: '',
   tempo: '',
 })
+// Only initialize rows being added from the library. Existing and imported prescriptions keep their values.
+export function exerciseRow(e: Exercise): Row {
+  if (e.kind === 'Cardio') return newRow(e.id, '1', '45 s', '', '30')
+  if (e.kind === 'Liberação') return newRow(e.id, '1', '30 s', '', '15')
+  if (e.kind === 'Alongamento') return newRow(e.id, '2', '25 s', '', '15')
+  if (e.kind === 'Mobilidade') return newRow(e.id, '2', '8', '', '20')
+  return newRow(e.id)
+}
 export const block = (title = 'Novo treino', rows: Row[] = []): Block => ({
   id: id(),
   title,

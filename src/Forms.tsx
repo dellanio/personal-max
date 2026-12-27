@@ -3,7 +3,7 @@ import { Video, ImagePlus } from 'lucide-react'
 import { id, week, type Student, type Person, type Exercise } from './model'
 import { Avatar, upload, errorMessage } from './common'
 import { whatsappNumber } from './management'
-import { catalog } from './catalog'
+import { catalog, categories } from './catalog'
 export function Form({
   destructive = false,
   keepOpen = false,
@@ -230,9 +230,9 @@ export function ExerciseForm({ save, close }: { save: (e: Exercise) => void; clo
       <label className="formLabel">
         Categoria
         <select name="kind">
-          <option>Força</option>
-          <option>Mobilidade</option>
-          <option>Alongamento</option>
+          {categories.map((kind) => (
+            <option key={kind}>{kind}</option>
+          ))}
         </select>
       </label>
       <Upload video />

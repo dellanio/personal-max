@@ -62,9 +62,9 @@ const source = `
 275|Rosca martelo na polia|Bíceps|Polia|corda
 1922|Crucifixo sentado|Peito|Polia|crossover sentado
 f0|Cadeira extensora|Quadríceps|Máquina|extensão joelho
-f1|Prancha isométrica|Abdômen|Peso corporal|core abdominal plank
+f1|Prancha isométrica|Abdômen|Peso corporal|core abdominal plank|Core
 f2|Flexão de braços|Peito|Peso corporal|apoio push up
-f3|Abdominal tradicional|Abdômen|Peso corporal|crunch
+f3|Abdominal tradicional|Abdômen|Peso corporal|crunch|Core
 f4|Agachamento sem carga|Quadríceps|Peso corporal|squat
 f5|Círculos com os braços|Ombros|Peso corporal|braços|Mobilidade
 f6|Rotação de ombros|Ombros|Peso corporal|ombro|Mobilidade
@@ -83,11 +83,183 @@ f18|Alongamento dorsal|Costas|Peso corporal|costas|Alongamento
 f19|Alongamento global|Corpo inteiro|Peso corporal|quadril|Alongamento
 f20|Inclinação lateral|Abdômen|Peso corporal|tronco|Alongamento
 f21|Coice de glúteos|Glúteos|Peso corporal|quatro apoios
-f23|Prancha lateral|Abdômen|Peso corporal|oblíquos
-f24|Escalador|Abdômen|Peso corporal|mountain climber
-f25|Giro russo|Abdômen|Peso corporal|russian twist
-f26|Bicicleta ergométrica|Corpo inteiro|Máquina|cardio
-f29|Flexão aberta|Peito|Peso corporal|pushup`
+f23|Prancha lateral|Abdômen|Peso corporal|oblíquos|Core
+f24|Escalador|Abdômen|Peso corporal|mountain climber|Cardio
+f25|Giro russo|Abdômen|Peso corporal|russian twist|Core
+f26|Bicicleta ergométrica|Corpo inteiro|Máquina|cardio|Cardio
+f29|Flexão aberta|Peito|Peso corporal|pushup
+92|Rosca simultânea com halteres|Bíceps|Halteres|rosca direta curl
+349|Elevação lateral unilateral na polia|Ombros|Polia|lateral cabo
+367|Flexora em pé unilateral|Posteriores|Máquina|leg curl em pe
+374|Leg press com pés afastados|Quadríceps|Máquina|base aberta
+375|Leg press no hack|Quadríceps|Máquina|hackenschmidt
+448|Remada Pendlay|Costas|Barra|remada pendlay
+477|Barra fixa assistida|Costas|Máquina|graviton pull up assistido
+566|Desenvolvimento sentado com barra|Ombros|Barra|shoulder press
+575|Encolhimento no Smith|Trapézio|Máquina|shrug barra guiada
+584|Rosca Scott unilateral na máquina|Bíceps|Máquina|preacher curl
+659|Tríceps francês em pé com corda|Tríceps|Polia|overhead corda
+693|Remada alta com barra W|Ombros|Barra|upright row barra ez
+802|Passada caminhando com barra|Glúteos|Barra|walking lunge avanço
+803|Tríceps francês unilateral na polia|Tríceps|Polia|extensao acima cabeca
+909|Nórdico reverso|Quadríceps|Peso corporal|reverse nordic
+1138|Puxada no banco inclinado|Costas|Polia|puxada alta apoiada
+1270|Crucifixo na polia baixa em pé|Peito|Polia|crossover baixo peitoral
+1304|Remada Meadows|Costas|Barra|landmine unilateral
+1480|Extensão de tríceps atrás da cabeça deitado|Tríceps|Barra|triceps testa barra w skullcrusher
+1509|Tríceps coice na polia|Tríceps|Polia|kickback
+1660|Supino inclinado na polia|Peito|Polia|cable press
+1690|Crucifixo inclinado na polia|Peito|Polia|fly inclinado
+1725|Remada sentada na máquina|Costas|Máquina|remada guiada
+1731|Elevação frontal na polia|Ombros|Polia|cabo
+1744|Elevação lateral na máquina|Ombros|Máquina|lateral guiada
+1773|Supino inclinado na máquina|Peito|Máquina|articulado
+1969|Tríceps unilateral na polia|Tríceps|Polia|pushdown
+2623|Puxada na máquina articulada|Costas|Máquina|pulldown dorsal
+2669|Remada curvada com halteres|Costas|Halteres|bilateral
+w204009003|Polichinelo|Corpo inteiro|Peso corporal|jumping jacks aeróbico|Cardio
+w63884842|Burpee sem salto|Corpo inteiro|Peso corporal|burpee clássico agachamento prancha|Funcional
+w63884839|Burpee com salto|Corpo inteiro|Peso corporal|burpees salto flexão cross training|Cardio
+w63884838|Sprawl|Corpo inteiro|Peso corporal|burpee sem flexão luta|Funcional
+w162440159|Elevação de pernas na barra|Abdômen|Barra|hanging leg raises infra|Core
+w162440157|Elevação de joelhos na barra|Abdômen|Barra|hanging knee raises infra|Core
+w111464050|Afundo com kettlebells|Quadríceps|Kettlebell|passada avanço lunge kb
+w64498937|Flexão com apoio em kettlebell|Peito|Kettlebell|flexão unilateral push up kb|Funcional
+w63807725|Agachamento goblet com kettlebell|Quadríceps|Kettlebell|goblet squat taça kb
+w63765020|Swing com kettlebell|Glúteos|Kettlebell|balanço kb swing russo|Funcional
+w64498911|Caminhada unilateral com kettlebell|Corpo inteiro|Kettlebell|suitcase carry farmer walk kb|Funcional
+w63807731|Afundo com rotação e kettlebell|Corpo inteiro|Kettlebell|passada lunge twist kb|Funcional
+w64498922|Agachamento com kettlebells nos ombros|Quadríceps|Kettlebell|front squat rack kb
+w63807743|Moinho com kettlebell|Abdômen|Kettlebell|windmill obliquos kb|Core
+w60642869-25|Flexão na parede|Peito|Peso corporal|apoio de frente wall push up
+w60642869-52|Flexão com joelhos no chão|Peito|Peso corporal|flexao ajoelhada knee push up
+w60642712-10|Elevação de panturrilhas no solo|Panturrilhas|Peso corporal|calf raise gemeos em pe sem carga
+w60642712-42|Elevação de panturrilhas no degrau|Panturrilhas|Caixa|calf raise step escada gemeos
+w60642958-24|Meio agachamento|Quadríceps|Peso corporal|half squat curto
+w60642958-69|Agachamento com apoio na parede|Quadríceps|Peso corporal|wall squat costas
+w60642751-13|Extensão alternada de braço e perna no solo|Costas|Peso corporal|lombar diagonal em decubito ventral|Core
+w60642751-37|Extensão lombar com braços e pernas elevados|Costas|Peso corporal|lombar bilateral em decubito ventral|Core
+w60642672-12|Abdominal na máquina com apoio nos antebraços|Abdômen|Máquina|flexão de tronco crunch|Core
+w82334440-38|Salto com troca de base e toque no solo|Quadríceps|Peso corporal|salto alternado squat jump|Pliometria
+f30|Elíptico|Corpo inteiro|Máquina|transport cardio aeróbico|Cardio
+f31|Remo ergométrico|Corpo inteiro|Máquina|remo indoor ergometro rowing rower|Cardio
+f32|Caminhada na esteira|Corpo inteiro|Máquina|walking esteira caminhada|Cardio
+f33|Corrida na esteira|Corpo inteiro|Máquina|running correr esteira|Cardio
+f34|Bicicleta horizontal|Corpo inteiro|Máquina|bike reclinada cardio|Cardio
+f35|Escada ergométrica|Corpo inteiro|Máquina|simulador de escada stairmaster|Cardio
+f36|Skipping alto|Corpo inteiro|Peso corporal|joelhos altos corrida estacionaria high knees|Cardio
+f37|Passada carioca|Corpo inteiro|Peso corporal|deslocamento lateral cruzado agilidade|Cardio
+f38|Empurrar trenó|Corpo inteiro|Trenó|sled push prowler sprint|Funcional
+f39|Salto do sapo|Quadríceps|Peso corporal|frog jumps saltos|Pliometria
+f40|Salto na caixa|Quadríceps|Caixa|box jump salto frontal|Pliometria
+f41|Salto lateral na caixa|Quadríceps|Caixa|box jump lateral|Pliometria
+f42|Salto com joelhos ao peito|Quadríceps|Peso corporal|tuck jump|Pliometria
+f43|Salto do patinador|Glúteos|Peso corporal|skater lateral bound|Pliometria
+f44|Flexão explosiva|Peito|Peso corporal|flexao pliometrica plyo push up|Pliometria
+f45|Agachamento com salto|Quadríceps|Peso corporal|jump squat agacho pliometrico|Pliometria
+f46|Salto horizontal|Quadríceps|Peso corporal|salto em distancia parado broad jump|Pliometria
+f47|Afundo com salto|Quadríceps|Peso corporal|lunge alternado split jump|Pliometria
+f48|Salto estrela|Corpo inteiro|Peso corporal|star jump|Pliometria
+f49|Arremesso de bola ao chão|Corpo inteiro|Bola medicinal|slam ball medicine ball|Funcional
+f50|Passe de peito com bola|Peito|Bola medicinal|medicine ball chest pass|Pliometria
+f51|Rotação em dupla com bola|Abdômen|Bola medicinal|core obliquos medicine ball|Funcional
+f52|Caminhada do fazendeiro com barras|Corpo inteiro|Barra|farmer walk farmer carry pegada|Funcional
+f53|Subida com elevação do joelho|Glúteos|Caixa|step up joelhada|Funcional
+f54|Deslocamento aranha|Corpo inteiro|Peso corporal|spider crawl rastejar|Funcional
+f55|Flexão com rotação lateral|Corpo inteiro|Peso corporal|flexao com prancha lateral t push up|Funcional
+f56|Passada sem carga|Quadríceps|Peso corporal|afundo andando avanço walking lunge|Funcional
+f57|Remada em suspensão|Costas|Fita de suspensão|trx remada invertida|Funcional
+f58|Agachamento dividido em suspensão|Quadríceps|Fita de suspensão|trx afundo|Funcional
+f59|Abdominal invertido em suspensão|Abdômen|Fita de suspensão|trx joelho core|Core
+f60|Abdominal bicicleta|Abdômen|Peso corporal|bike abdominal obliquo bicycle crunch|Core
+f61|Toque alternado nos calcanhares|Abdômen|Peso corporal|abdominal obliquo heel tap|Core
+f62|Inseto morto|Abdômen|Peso corporal|dead bug deadbug estabilidade lombar|Core
+f63|Abdominal cruzado|Abdômen|Peso corporal|obliquo crunch cruzado|Core
+f64|Tesoura vertical|Abdômen|Peso corporal|batimento de pernas flutter kicks|Core
+f65|Abdominal canivete|Abdômen|Peso corporal|v up jackknife abdominal remador|Core
+f66|Abdominal reverso|Abdômen|Peso corporal|infra reverse crunch elevacao quadril|Core
+f67|Canivete lateral|Abdômen|Peso corporal|obliquo side jackknife|Core
+f68|Abdominal com recolhimento de pernas|Abdômen|Peso corporal|infra leg pull in|Core
+f69|Abdominal com pernas flexionadas|Abdômen|Peso corporal|tuck crunch|Core
+f70|Pallof press|Abdômen|Polia|antirrotacao anti rotacao estabilidade|Core
+f71|Lenhador na polia|Abdômen|Polia|rotacao wood chop obliquos|Core
+f72|Abdominal na polia alta|Abdômen|Polia|abdominal ajoelhado cabo crunch|Core
+f73|Giro russo na polia com bola suíça|Abdômen|Polia|obliquos russian twist|Core
+f74|Abdominal na máquina|Abdômen|Máquina|crunch maquina abdominal|Core
+f75|Abdominal com pernas na bola|Abdômen|Bola suíça|fitball crunch|Core
+f76|Abdominal sobre a bola suíça|Abdômen|Bola suíça|fitball crunch|Core
+f77|Flexão de quadril na bola suíça|Abdômen|Bola suíça|fitball abdominal prancha|Core
+f78|Flexão de joelhos na bola suíça|Posteriores|Bola suíça|fitball flexora
+f79|Ponte na bola suíça|Glúteos|Bola suíça|fitball elevacao de quadril
+f80|Flexão com pés na bola suíça|Peito|Bola suíça|fitball push up
+f81|Ponte unilateral|Glúteos|Peso corporal|elevação pelvica unilateral no solo
+f82|Ponte de glúteos no solo|Glúteos|Peso corporal|elevação pelvica glute bridge
+f83|Abertura com elástico|Ombros|Elástico|band pull apart deltoide posterior
+f84|Adução de quadril com elástico|Adutores|Elástico|adutora faixa band
+f85|Rotação externa com elástico|Ombros|Elástico|manguito rotador faixa band|Mobilidade
+f86|Rotação interna com elástico|Ombros|Elástico|manguito rotador faixa band|Mobilidade
+f87|Extensão de quadril com elástico|Glúteos|Elástico|coice band
+f88|Flexão de quadril com elástico|Quadríceps|Elástico|iliopsoas band
+f89|Caminhada com miniband|Glúteos|Elástico|monster walk miniband mini band abdução|Funcional
+f90|Desenvolvimento com elástico|Ombros|Elástico|shoulder press band
+f91|Agachamento com barra e elástico|Quadríceps|Elástico|squat band
+f92|Elevação lateral com elástico|Ombros|Elástico|lateral raise band
+f93|Supino com barra e elástico|Peito|Elástico|bench press band
+f94|Bom dia com elástico|Posteriores|Elástico|good morning band
+f95|Flexão de joelho sentada com elástico|Posteriores|Elástico|flexora sentada band
+f96|Panturrilha com elástico|Panturrilhas|Elástico|gemeos sentado band
+f97|Liberação de panturrilha|Panturrilhas|Rolo|automassagem foam roller|Liberação
+f98|Liberação de posterior|Posteriores|Rolo|automassagem foam roller|Liberação
+f99|Liberação de quadríceps|Quadríceps|Rolo|automassagem foam roller|Liberação
+f100|Liberação de glúteos|Glúteos|Rolo|piriforme automassagem foam roller|Liberação
+f101|Liberação dorsal|Costas|Rolo|automassagem foam roller|Liberação
+f102|Liberação da região escapular|Costas|Rolo|romboides foam roller|Liberação
+f103|Mobilidade dinâmica de costas|Costas|Peso corporal|coluna toracica|Mobilidade
+f104|Abertura dinâmica de peito|Peito|Peso corporal|peitoral bracos|Mobilidade
+f105|Círculos com os cotovelos|Ombros|Peso corporal|mobilidade de bracos|Mobilidade
+f106|Balanço frontal de perna|Posteriores|Peso corporal|flexao dinamica quadril|Mobilidade
+f107|Círculos com os punhos|Antebraços|Peso corporal|mobilidade punho rotacao|Mobilidade
+f108|Rotação do tronco em pé com bola|Abdômen|Bola suíça|mobilidade toracica|Mobilidade
+f109|Círculos de quadril em quatro apoios|Glúteos|Peso corporal|mobilidade quadril|Mobilidade
+f110|Alongamento do flexor de quadril|Quadríceps|Peso corporal|ajoelhado iliopsoas|Alongamento
+f111|Postura da criança|Costas|Peso corporal|balasana lombar|Alongamento
+f112|Alongamento de peitoral|Peito|Peso corporal|ombros peitoral|Alongamento
+f113|Joelhos ao peito|Costas|Peso corporal|lombar alongar|Alongamento
+f114|Alongamento de antebraços|Antebraços|Peso corporal|punho antebraco|Alongamento
+f115|Alongamento de bíceps|Bíceps|Peso corporal|biceps braco|Alongamento
+f116|Alongamento assistido de glúteo|Glúteos|Peso corporal|piriforme gluteos|Alongamento
+f117|Alongamento de adutores|Adutores|Peso corporal|virilha adutor|Alongamento
+f118|Alongamento de sóleo|Panturrilhas|Peso corporal|aquiles panturrilha|Alongamento
+f119|Remada unilateral com kettlebell|Costas|Kettlebell|row kb
+f120|Terra unilateral com kettlebell|Posteriores|Kettlebell|stiff kb
+f121|Oito com kettlebell|Corpo inteiro|Kettlebell|figure 8 kb|Funcional
+f122|Thruster com kettlebell|Corpo inteiro|Kettlebell|agachamento desenvolvimento kb|Funcional
+f123|Desenvolvimento sentado com kettlebell|Ombros|Kettlebell|press kb
+f124|Agachamento com halteres|Quadríceps|Halteres|agacho squat dumbbell
+f125|Afundo reverso com halteres|Glúteos|Halteres|passada reversa recuo
+f126|Subida no banco com halteres|Quadríceps|Halteres|step up caixa
+f127|Agachamento sumô com halter|Glúteos|Halteres|plie squat adutores
+f128|Cadeira extensora unilateral|Quadríceps|Máquina|extensão unilateral joelho
+f129|Panturrilha no leg press|Panturrilhas|Máquina|gemeos leg
+f130|Coice na polia|Glúteos|Polia|gluteo cabo kickback
+f131|Rosca concentrada|Bíceps|Halteres|curl concentrado
+f132|Desenvolvimento Arnold|Ombros|Halteres|arnold press
+f133|Rosca Zottman|Bíceps|Halteres|curl antebraco
+f134|Rosca inversa com barra|Antebraços|Barra|rosca invertida biceps
+f135|Flexão de punho na polia|Antebraços|Polia|rosca punho antebraco
+f136|Extensão de punho com halteres|Antebraços|Halteres|rosca punho reversa antebraco
+f137|Remada com halteres no banco inclinado|Costas|Halteres|remada apoiada
+f138|Crucifixo inclinado com halteres|Peito|Halteres|fly inclinado
+f139|Supino no chão com halteres|Peito|Halteres|floor press solo
+f140|Supino fechado|Tríceps|Barra|pegada fechada bench press
+f141|Remada invertida|Costas|Barra|australiana peso corporal
+f142|Barra fixa supinada|Costas|Barra|chin up biceps peso corporal
+f143|Retração escapular na barra|Costas|Barra|barra fixa escapular|Mobilidade
+f144|Flexão inclinada|Peito|Banco|apoio elevado push up
+f145|Flexão declinada|Peito|Banco|pes elevados push up
+f146|Flexão fechada|Tríceps|Peso corporal|flexao diamante push up triceps
+f147|Tríceps no banco|Tríceps|Banco|mergulho no banco dips
+f148|Pular corda|Corpo inteiro|Corda|jump rope cardio|Cardio`
 export const catalog: Exercise[] = source
   .trim()
   .split('\n')
@@ -101,6 +273,9 @@ export const catalog: Exercise[] = source
       aliases,
       kind,
       image: '/media/' + id + '.webp',
-      video: id.startsWith('f') ? '' : '/media/' + id + '.mp4',
+      ...(id.startsWith('f')
+        ? { video: '', secondImage: '/media/' + id + '-2.webp' }
+        : { video: '/media/' + id + '.mp4' }),
     }
   })
+export const categories = [...new Set(catalog.map((e) => e.kind))]

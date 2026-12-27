@@ -1,7 +1,31 @@
 import type { Block } from './model.ts'
-export const goals = ['Hipertrofia', 'Força', 'Condicionamento', 'Mobilidade', 'Alongamento'] as const
+export const goals = [
+  'Hipertrofia',
+  'Força',
+  'Condicionamento',
+  'Cardio',
+  'Funcional',
+  'Core',
+  'Mobilidade',
+  'Alongamento',
+] as const
 export const levels = ['Iniciante', 'Intermediário', 'Avançado'] as const
-export const equipment = ['Barra', 'Halteres', 'Máquina', 'Polia', 'Peso corporal'] as const
+export const equipment = [
+  'Barra',
+  'Halteres',
+  'Máquina',
+  'Polia',
+  'Peso corporal',
+  'Banco',
+  'Bola medicinal',
+  'Bola suíça',
+  'Caixa',
+  'Corda',
+  'Elástico',
+  'Fita de suspensão',
+  'Kettlebell',
+  'Trenó',
+] as const
 export type Brief = {
   prompt: string
   goal: (typeof goals)[number]

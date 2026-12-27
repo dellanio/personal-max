@@ -19,7 +19,7 @@ import { Modal, Media, errorMessage } from './common'
 import { catalog } from './catalog'
 import Editor from './Editor'
 import { Library } from './Panels'
-import { block, newRow, type Sheet, type Block, type Exercise, type Row } from './model'
+import { block, exerciseRow, type Sheet, type Block, type Exercise, type Row } from './model'
 import {
   duration,
   difference,
@@ -336,7 +336,7 @@ function Assembly({ publish, started }: { publish: (b: Block, wrong: boolean) =>
   }
   function add(e: Exercise) {
     if (draft.rows.length >= 120) return
-    edit({ ...draft, rows: [...draft.rows, newRow(e.id)] })
+    edit({ ...draft, rows: [...draft.rows, exerciseRow(e)] })
     show(false)
     close()
     requestAnimationFrame(() => {
