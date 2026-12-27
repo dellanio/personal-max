@@ -2,7 +2,7 @@
 
 Aplicação web em português do Brasil para montar, entregar e acompanhar treinos. O fluxo principal é gratuito e sem anúncios. A instalação da página do aluno é opcional.
 
-[Plano de produto](docs/PLANO.md) · [Editor](docs/exemplos/desktop.png) · [Página do aluno](docs/exemplos/aluno.png) · [Descanso](docs/exemplos/timer.png) · [PDF de exemplo](docs/exemplos/treino.pdf)
+[Plano de produto](docs/PLANO.md) · [Memória do projeto](.memory/README.md) · [Editor](docs/exemplos/desktop.png) · [Página do aluno](docs/exemplos/aluno.png) · [Descanso](docs/exemplos/timer.png) · [PDF de exemplo](docs/exemplos/treino.pdf)
 
 ## Novidades da versão 1.1
 

@@ -1,1 +1,4 @@
 models/**/*.onnx filter=lfs diff=lfs merge=lfs -text
+
+# Preserve os bytes que o WikiSync compara entre clones.
+.memory/**/*.md -text

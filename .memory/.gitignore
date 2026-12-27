@@ -1,0 +1,11 @@
+# Somente o guia e as páginas compartilhadas entram no Git.
+*
+!*/
+!/.gitignore
+!/README.md
+!/contexto/**/*.md
+!/concepts/**/*.md
+!/decisions/**/*.md
+!/gotchas/**/*.md
+!/procedures/**/*.md
+/.ai-memory-wikisync/
