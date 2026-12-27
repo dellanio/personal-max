@@ -23,6 +23,8 @@ O personal define uma meta opcional de 1 a 7 dias para o aluno, considerando tod
 | Volume | Soma de carga em kg × repetições realizadas em cada série com os dois valores disponíveis. Por exemplo, 8 × 40 kg e 10 × 35 kg somam 670 kg·rep. Uma sessão com dados incompletos pode ter volume parcial. |
 | Recordes e comparação | Os recordes consideram todo o histórico disponível. A variação compara os dois últimos pontos. Um traço indica ausência de dado. A semana atual ainda está em curso. |
 
+Nas [técnicas de intensidade](TECNICAS.md), cada etapa com carga e repetições realizadas contribui uma vez para o volume da sessão concluída. A evolução preserva os alertas de desconforto e dificuldade. Sessões com técnicas naquele exercício ficam fora da estimativa de progressão e interrompem a sequência usada para indicar estabilidade.
+
 As sessões da versão 0.9 conservam as cargas. Na atualização, o servidor identifica cada exercício pela versão publicada da ficha, mesmo se o personal editou a ficha depois. Repetições prescritas em registros antigos e lançamentos retroativos não viram repetições realizadas.
 
 ## Como o painel seleciona o que revisar

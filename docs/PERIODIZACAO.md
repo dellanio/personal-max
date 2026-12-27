@@ -29,6 +29,7 @@ O cálculo arredonda para baixo com duas casas decimais. A partir de 32,50 kg, o
 ## Limites e revisão
 
 - As novas semanas entram depois da última semana existente. O nome, a posição e o percentual no editor identificam o planejamento original. Edições posteriores não recalculam outras semanas. Duplicar uma semana pelo atalho comum cria uma semana avulsa.
+- As [técnicas de intensidade](TECNICAS.md) são copiadas com as mesmas cargas, etapas, voltas e pausas. Quando todas as linhas estão vinculadas, deixe o incremento e a recuperação em zero para criar o ciclo.
 - Só recebem ajuste exercícios de força do catálogo com equipamento, carga positiva e meta de repetições numérica ou em faixa. O planejador mantém as demais linhas e as que apresentem [sinais recentes de desconforto ou dificuldade](EVOLUCAO.md#como-o-painel-seleciona-o-que-revisar). O bloqueio de ajuste conserva a carga original. Revise a adequação de cada movimento antes de publicar.
 - Os avisos dependem dos relatos recebidos até a consulta. Registros ainda offline não estão disponíveis. A seleção manual permanece sob responsabilidade do personal.
 - Um erro de limite ou de preenchimento não cria um lote parcial. A gravação usa a mesma revisão do editor. Em caso de conflito com outra aba, confira o estado salvo antes de repetir a operação.

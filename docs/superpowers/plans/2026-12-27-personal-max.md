@@ -58,14 +58,14 @@ Conferir especialmente cinco riscos que atravessam as entregas.
 - [x] No Chromium, abrir **Opções de semana → Planejar ciclo**, conferir aluno e origem, cancelar e confirmar que nenhuma semana foi adicionada. Executar `npm run build && node tests/periodization.mjs` antes de integrar a ação.
 - [x] Implementar prévia por treino e controle de linhas, com nome, semanas, incremento e recuperação. Mostrar valores em kg. Bloquear confirmação inválida e lote acima de 8 MiB antes de mudar o editor. Usar uma única alteração de workspace, abrir a primeira semana gerada e mostrar a procedência do ciclo.
 - [x] Testar em larguras de 320 a 1440 px, conferir cargas, seleção, erro, desfazer e refazer, recarga e duplicação avulsa. Conferir o link anterior em paralelo. Testar retorno à seleção de origem em `src/useWorkspace.ts`, novo relato recebido no editor aberto, sessão expirada, erro de rede e conflito de edição. Incluir o roteiro no comando `npm run e2e`.
-- [ ] Rodar `npm run check`, depois `npm run opening` isolado. Revisar capturas, corrigir regressões, verificar `git diff --check` e registrar o commit com documentação.
+- [x] Rodar `npm run check`, depois `npm run opening` isolado. Revisar capturas, corrigir regressões, verificar `git diff --check` e registrar o commit com documentação.
 
 ## F02 · Ordem das séries e técnicas
 
-- [ ] Em `tests/techniques.test.ts`, usar asserções de ordem para cada técnica. Exigir `['A1','B1','A2','B2']`, transições de 5 s, volta de 60 s e pausas `[5,60,5,0]`. Reprovar sobreposições, cargas crescentes em drop-set e mais de 11.880 passos.
-- [ ] Criar `src/techniques.ts` com `compileSteps(block: Block): Step[]` e `Step` contendo linha, série, volta, etapa, carga, repetições e descanso. Exigir séries iguais antes de formar um grupo e testar rejeição de 3 + 4. Em `src/model.ts` e `server/schema.ts`, validar grupos e remapear identificadores na cópia. Em `src/periodization.ts`, preservar integralmente os grupos avançados sem reajustá-los.
-- [ ] Integrar agrupamento em `src/Editor.tsx`, rótulos em `src/pdf.ts` e execução em `src/Student.tsx`. Usar o compilador em `server/app.ts`, `server/logs.ts`, `src/evolution.ts` e `src/progression.ts`. Exigir versão do executor para fichas avançadas, inclusive ao sincronizar.
-- [ ] Testar no navegador interrupção, retroativo, desfazer, publicação e cache antigo. Rodar `node --test tests/techniques.test.ts tests/evolution.test.ts` e conferir o PDF e o volume de cada técnica.
+- [x] Em `tests/techniques.test.ts`, usar asserções de ordem para cada técnica. Exigir `['A1','B1','A2','B2']`, transições de 5 s, volta de 60 s e pausas `[5,60,5,0]`. Reprovar sobreposições, cargas crescentes em drop-set e mais de 11.880 passos.
+- [x] Criar `src/techniques.ts` com `compileSteps(block: Block): Step[]` e `Step` contendo linha, série, volta, etapa, carga, repetições e descanso. Exigir séries iguais antes de formar um grupo e testar rejeição de 3 + 4. Em `src/model.ts` e `server/schema.ts`, validar grupos e remapear identificadores na cópia. Em `src/periodization.ts`, preservar integralmente os grupos avançados sem reajustá-los.
+- [x] Integrar agrupamento em `src/Editor.tsx`, rótulos em `src/pdf.ts` e execução em `src/Student.tsx`. Usar o compilador em `server/app.ts`, `server/logs.ts`, `src/evolution.ts` e `src/progression.ts`. Exigir versão do executor para fichas avançadas, inclusive ao sincronizar.
+- [x] Testar no navegador interrupção, retroativo, desfazer, publicação e cache antigo. Rodar `node --test tests/techniques.test.ts tests/evolution.test.ts` e conferir o PDF e o volume de cada técnica.
 
 ## F03 · Substituição autorizada
 

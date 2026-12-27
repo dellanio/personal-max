@@ -122,9 +122,18 @@ A [evolução](EVOLUCAO.md) reúne histórico por exercício, metas e alertas pa
 | Privacidade | Isolar relatos no servidor, conferir a exportação e recuperar a identidade dos exercícios da versão 0.9 |
 | Biblioteca | Conferir 270 orientações, 124 vídeos, 146 pares de fotos e alternativas por equipamento |
 
-## Desenvolvimento após a versão 1.0
+## Etapa 11 entregue na versão 1.1
 
-A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. O primeiro fluxo é a [periodização de semanas](PERIODIZACAO.md). As versões futuras são propostas de trabalho.
+| Entrega | Critério verificado |
+| --- | --- |
+| [Periodização](PERIODIZACAO.md) | Gerar de duas a oito semanas com ajustes por exercício, recuperação opcional e revisão antes de publicar |
+| [Técnicas de intensidade](TECNICAS.md) | Executar bi-set, tri-set, circuito, supersérie e drop-set, com pausas, cópia de modelos e detalhamento no PDF |
+| Continuidade | Retomar uma sessão linear, usar a nova publicação, desfazer offline e sincronizar sem duplicar etapas |
+| Evolução | Somar cada etapa com dados realizados e suspender sugestões de carga em séries sem histórico comparável |
+
+## Desenvolvimento após a versão 1.1
+
+A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. Os itens F01 e F02 foram entregues na versão 1.1. As versões futuras são propostas de trabalho.
 
 ## Próximas etapas
 

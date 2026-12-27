@@ -1,10 +1,14 @@
-# PersonalMax 1.0
+# PersonalMax 1.1
 
 Aplicação web em português do Brasil para montar, entregar e acompanhar treinos. O fluxo principal é gratuito e sem anúncios. A instalação da página do aluno é opcional.
 
 [Plano de produto](docs/PLANO.md) · [Editor](docs/exemplos/desktop.png) · [Página do aluno](docs/exemplos/aluno.png) · [Descanso](docs/exemplos/timer.png) · [PDF de exemplo](docs/exemplos/treino.pdf)
 
-## Em desenvolvimento · 1.1
+## Novidades da versão 1.1
+
+O editor agora oferece **bi-set, tri-set, supersérie, circuito e drop-set**. Na ficha, abra **Técnicas de intensidade** para escolher exercícios, voltas, pausas e reduções de carga. Confira a ordem em **Visualizar** ou no PDF. O aluno pode registrar cada etapa, desfazer e continuar sem internet.
+
+[Guia das técnicas](docs/TECNICAS.md) · [Exemplo no editor](docs/exemplos/treino-tecnicas.png) · [Execução no celular](docs/exemplos/execucao-tecnica.png)
 
 Em **Treinos → Opções de semana → Planejar ciclo**, use uma semana completa como base para criar de duas a oito novas semanas em rascunho. Confira os percentuais, a recuperação opcional e as cargas por exercício. O personal continua controlando a publicação de cada ficha.
 
@@ -135,7 +139,7 @@ O vencimento é um lembrete para o personal. Ele não interrompe o acesso do alu
 
 ## Verificar
 
-Os testes usam bancos temporários e portas 3917 a 3937. Para o teste de e-mail local, instale o OpenSSL 3 no PATH. A automação usa Chromium local em `/usr/bin/chromium`. Defina CHROMIUM com o caminho do executável em outros sistemas.
+Os testes usam bancos temporários e portas 3917 a 3939. Para o teste de e-mail local, instale o OpenSSL 3 no PATH. A automação usa Chromium local em `/usr/bin/chromium`. Defina CHROMIUM com o caminho do executável em outros sistemas.
 
 ```sh
 npm run check
