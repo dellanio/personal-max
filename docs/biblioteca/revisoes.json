@@ -1,0 +1,2436 @@
+{
+  "version": "87ca791",
+  "base": {
+    "12": {
+      "name": "Cadeira adutora",
+      "files": {
+        "/media/12.webp": "62e38d0b41641ee347d036f5760f50fa4d36f4b5af7eedcf0fc7f0ec656a9256",
+        "/media/12.mp4": "c7bbc469bdf592a13d33e04fdf613db842afca4e61cc0fe605ed7c96c93738f2"
+      },
+      "credit": "Cadeira adutora — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/12/a79a9c84-d84f-4152-a8f1-8c524343f0c3.mp4",
+      "signature": "667336c33349b5c59d83cd8ac055414b52d1317eaf9a96061e329ac127095ced"
+    },
+    "46": {
+      "name": "Afundo com barra",
+      "files": {
+        "/media/46.webp": "58484b679233cdc1cb91028736d6fbd0d6b6a0a2ef7136d7b13d8e6632c6d6da",
+        "/media/46.mp4": "9edb906aaaa5f743eaad6449cec185f88d69a405d6ed47cb7fbe52a6e5658f54"
+      },
+      "credit": "Afundo com barra — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/46/2c48bf6f-e1ba-406c-9a5e-48707abcf4c5.mp4",
+      "signature": "6cb06240843949b287299c89c8b923157241d20ac51f5d27cd5217d24ac76add"
+    },
+    "73": {
+      "name": "Supino reto com barra",
+      "files": {
+        "/media/73.webp": "6e165c3ea263292bcd53a7e23c2add51f218efcfaf0a4ddf85f7cfb78a5f05c4",
+        "/media/73.mp4": "8eb62ff31b7e2c56cb16186f844cd7cdc174822dbbf7e9f5655da9c3e1b9b0d4"
+      },
+      "credit": "Supino reto com barra — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/73/636fc5a2-b156-4de7-9c1a-6f9ff8a74ccb.MP4",
+      "signature": "faa6ee3715783731518902784fd5ec2f695db69473e9e142636033912a45c682"
+    },
+    "75": {
+      "name": "Supino reto com halteres",
+      "files": {
+        "/media/75.webp": "e471b8850ca622cbd5ae31e9cb7587ffbd3c1a594955e0c698e5037228078b69",
+        "/media/75.mp4": "75a36551910dd26373516ca0179e9686db73950f4aa85190ecf8ecc5ca97fa92"
+      },
+      "credit": "Supino reto com halteres — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/75/9b11376f-ba10-4e74-b43d-fd22a077e960.mp4",
+      "signature": "9c8b190468a22ffb465c5b983f8af0b4fbfa8d0db0c632fe32dceccda2d4af6a"
+    },
+    "81": {
+      "name": "Remada unilateral",
+      "files": {
+        "/media/81.webp": "447052c39e81a174a9b0f83b7678435e16a4014dc29ca501ff758c626538d233",
+        "/media/81.mp4": "77c2e8d85dd9527d04f840913ba82d8f3d6f801a8b60b098c83b18bdb74a9dab"
+      },
+      "credit": "Remada unilateral — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/81/e77555c7-8165-44c9-904d-2007471d8232.mp4",
+      "signature": "45dab5e145b966703da60b175a00962dd947fd1a6783a45a7be585b7e85d0281"
+    },
+    "82": {
+      "name": "Elevação lateral curvada",
+      "files": {
+        "/media/82.webp": "d878560367a33862faa28c47df84277c3950dbaa10cc23b995dfc5704b973e5d",
+        "/media/82.mp4": "bd91f53387c7c547abec8c6f163d5ad467a4a6edff275ac8bc9b5c625a65b12b"
+      },
+      "credit": "Elevação lateral curvada — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/82/9f73d70f-3a98-4217-8721-1497b033e224.mp4",
+      "signature": "f940072ba7d5b6f14dd2d581238f4b57a00ec213bf8694a838fb9713b31afa75"
+    },
+    "83": {
+      "name": "Remada curvada",
+      "files": {
+        "/media/83.webp": "179f497cfb3048590a3b494fa0bf79ddada74b85a966c3b4fa9a37a72eb685db",
+        "/media/83.mp4": "671ce0b0e5d23370ae45e29dbcfb81a3b6823de9b6353b71a2dc4cd1fb8ad301"
+      },
+      "credit": "Remada curvada — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/83/087194df-3359-4137-a902-9f8d20a79d1f.mp4",
+      "signature": "c061ead6e52805fe7000e20cc2f5cb505bd25bdc9c3bf9696078cc4c07c5c77f"
+    },
+    "91": {
+      "name": "Rosca direta",
+      "files": {
+        "/media/91.webp": "a596120b0997819791e738f8867ae901c113f66332ed745a3d5cee11fc39d465",
+        "/media/91.mp4": "6efc6bc25744c1355989fb9901c68193cb78445bc7188cafa82dbd3287527702"
+      },
+      "credit": "Rosca direta — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/91/116bd377-03f1-4cbb-b766-0e7b71fedc77.mp4",
+      "signature": "76aa956e9d0d71f817036a743a2deb54c8c90ce062a90145bf5c01f8049773dc"
+    },
+    "92": {
+      "name": "Rosca simultânea com halteres",
+      "files": {
+        "/media/92.webp": "58e748c81c5b68c782f18aaea5b7c83ad0b8bfdfa5f180cae52363e1a09fd92d",
+        "/media/92.mp4": "462ace384feab06470932cbfa12a4cb90268eaedd1003a5dc622ffdd00d742e8"
+      },
+      "credit": "Rosca simultânea com halteres — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/92/4b2bd6aa-6104-48c1-a7db-4a333dc2aff0.mp4",
+      "signature": "6a13f1f1241bb0a1faa9ad8cf2f031507d673fd9797ea7b9616b49135e7d8a0c"
+    },
+    "95": {
+      "name": "Rosca na polia",
+      "files": {
+        "/media/95.webp": "d5ed5395daa0fc8716578da7bb277763aa1a4b2a020ee55c368847d9a7292fa6",
+        "/media/95.mp4": "d046f510859397abbacd38ba569f23e0d2b25e8d4043473bc8bfd3630afcb1fc"
+      },
+      "credit": "Rosca na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/95/8294680f-3e56-4947-af14-9d66645dd8e2.MP4",
+      "signature": "e6504b06c0fa7b3154d83acf8b9f81c321ee242f9cb49dd81dc7e2e579308d50"
+    },
+    "161": {
+      "name": "Pullover com halter",
+      "files": {
+        "/media/161.webp": "9c5b5801c69c66702c141f77953089550abefbf9b19806ce5487aaea5313bc9a",
+        "/media/161.mp4": "a185a43deb55bf521cbdb3383f1d11f4f7c37b73d3d8165b8e97a9cae7533487"
+      },
+      "credit": "Pullover com halter — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/161/3d9b72f6-22da-49f1-93eb-3d09ba7070e4.mp4",
+      "signature": "5b7955782f5af7887c36b09133bd655a38bbf355399a0ae07ec3e747397e339e"
+    },
+    "184": {
+      "name": "Levantamento terra",
+      "files": {
+        "/media/184.webp": "cf47e3b9fbcbe003777a6e061b3304ea5c3455271d52fcfcd81ec2ff4517b05c",
+        "/media/184.mp4": "9d762444ec2650e8f2bb2b0cf158341c9379e7a04728739b224816acd161e2f7"
+      },
+      "credit": "Levantamento terra — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/184/264851ae-0fa3-4ff8-9f55-4208c7fe1f2d.mp4",
+      "signature": "40dbdacd9245bade5f8680efa035c106838504d979a1e0ca9ecaceb9d197eba6"
+    },
+    "194": {
+      "name": "Mergulho nas paralelas",
+      "files": {
+        "/media/194.webp": "e81d71b9e63c5ee1b47218313ed843e50a0de5daf6185ac15d36654920be6e83",
+        "/media/194.mp4": "216ea9583737d25023a2c2dddee37ca3290fd16f55d16358364a8c83995f1085"
+      },
+      "credit": "Mergulho nas paralelas — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/194/7bd969ea-a602-420b-ab92-607388f2f91b.mp4",
+      "signature": "40e2b0cad956eb5fd23f85c3aa8c9e5d842fae5f9af4632c9513ffd4d347a527"
+    },
+    "205": {
+      "name": "Afundo com halteres",
+      "files": {
+        "/media/205.webp": "257bed478556404cf6f589e29baeed1bea4b5433649bb597479297effe92f888",
+        "/media/205.mp4": "f10a313c2424ba1f9094330e220e099ab95f05dff5b4edd45fd9a1033cf5dfc4"
+      },
+      "credit": "Afundo com halteres — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/205/93b5f6bd-bddc-4a47-9a7c-f1be45c52b1c.mp4",
+      "signature": "53df13b41159046ca020feb811079d397ba2278befa8df827165a01dd6936c65"
+    },
+    "206": {
+      "name": "Passada com halteres",
+      "files": {
+        "/media/206.webp": "15db889ab819f933a0624766ebec20ba229d97f136b91b819e1de7565a6cb38b",
+        "/media/206.mp4": "a6b5ff5b0912e754e421bc4b0c5fc719a2eb6ba02324242bc44d2906be7736ab"
+      },
+      "credit": "Passada com halteres — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/206/bbf28534-6771-4bb3-934a-e8a7cb7961b8.mp4",
+      "signature": "da32d0516b7edb3faa07b1bfedbd85e25db30f67993daa89b4933f7388746756"
+    },
+    "211": {
+      "name": "Tríceps francês",
+      "files": {
+        "/media/211.webp": "9aad3004bd1979d133a1d607b7a905f599bc1d67c943bf831d198ea40235a77d",
+        "/media/211.mp4": "3f9a4b2ecc6949e69205e52f265a1ef9e16afc063e3d255e881ed40a3a1f93dd"
+      },
+      "credit": "Tríceps francês — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/211/12fa59a1-5578-4b5c-bb23-f71bc98afa09.MP4",
+      "signature": "dc8c3338fa0d3d553dca1c1eec6c156f98cc21e7e8b3059a5949cc2edf16cfff"
+    },
+    "222": {
+      "name": "Face pull",
+      "files": {
+        "/media/222.webp": "89da5b3a79bb08bc4f284fba5a144ae42b1daf47942efcd38428cf9a437555ba",
+        "/media/222.mp4": "6b93ccc47c8c896eb610a12db6e4b0ee72220dc3815c265c8b1c745646b2c1fe"
+      },
+      "credit": "Face pull — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/222/8cce1853-e034-4953-8c41-0ba52b4442e7.mp4",
+      "signature": "6322c44f8db4a2d032bc99751af69f94f14918c064a81b4f5d08a8b6fbabd6e7"
+    },
+    "238": {
+      "name": "Crucifixo reto",
+      "files": {
+        "/media/238.webp": "27f8f5fd02da6b63f396982fbaebd899513121fc993fa604561c59f3a72d4482",
+        "/media/238.mp4": "c8e89967170096cf08c6a70c59b5c9c55c3c990c7aa3d7b0f712e0ca896d88b6"
+      },
+      "credit": "Crucifixo reto — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/238/8b5935a2-0cfb-4579-9e8f-40b6218d1d25.MP4",
+      "signature": "437491790d19d6927f1e6559fc91e42894d8e8ba7e136505b14665785f539ca6"
+    },
+    "245": {
+      "name": "Tríceps testa com halteres",
+      "files": {
+        "/media/245.webp": "a06464d6ccab6c8d208188cdc42c8ffe4437e6dcabe617508d8737bca5b05eb9",
+        "/media/245.mp4": "e00d7538dd23d361b1bf98ecd429b690942c88f8d11c216b94b4a4ccc04325df"
+      },
+      "credit": "Tríceps testa com halteres — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/245/dc3e5939-7f95-44a1-8329-a62941d04a84.MP4",
+      "signature": "53dec98807220956854d529739823abbd06ace45c9d0efb700c8070ec22c8417"
+    },
+    "246": {
+      "name": "Tríceps testa",
+      "files": {
+        "/media/246.webp": "4e2f0bba8d2b724330836718dee2d3b2d7728e516946b74cad90d2b7e24fe583",
+        "/media/246.mp4": "07f8054eabf318db45906d185f188b0a63bb921cc141cdce3021f0537f39a6b9"
+      },
+      "credit": "Tríceps testa — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/246/0f5dd0d2-6c1e-4482-bdd5-6d4532e2e64d.mp4",
+      "signature": "beb42d2d232d422d3368657bcbbf31d01fdb8d5c8e946beb4ece557702b97b42"
+    },
+    "256": {
+      "name": "Elevação frontal",
+      "files": {
+        "/media/256.webp": "5897c214b2e92469e5c116afebc127b87d4c33444fd6b84972fbcc6e73afa8fe",
+        "/media/256.mp4": "277a12cc709539b0bf1ebea1cd7cc4c0ad70b604b2f903adae2695cd93bcc78d"
+      },
+      "credit": "Elevação frontal — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/256/c45375e3-e0a6-4d1b-ac0d-0364c97e399f.mp4",
+      "signature": "5a23c250df2f747b4a1641abebd24c37215b3f791879c61d6201cac473fe2c81"
+    },
+    "257": {
+      "name": "Agachamento frontal",
+      "files": {
+        "/media/257.webp": "6a8a9fa19a2fb19b2bccc7366fdc09e1d99fbfb79c80bb3696ad957bcd87e3c7",
+        "/media/257.mp4": "350fa70ab7220b64677065e53ac81e4bcad653e67a07d7613ea7731e025faf14"
+      },
+      "credit": "Agachamento frontal — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/257/2a94a916-5508-41d7-8a6f-d98baf3f085e.mp4",
+      "signature": "331e9d0ac66f81adcbae6947e5d7225ca781e9c7cd1c7afbd7d1b8190f096d7b"
+    },
+    "272": {
+      "name": "Rosca martelo",
+      "files": {
+        "/media/272.webp": "33be878ab9002a02a319e8e516a4acc78c5c5732725433c267daafd04f7720af",
+        "/media/272.mp4": "93539070221033b2454888c8b2941bc0d6ac0265ce457d901efbcc00e034aa9c"
+      },
+      "credit": "Rosca martelo — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/272/90caa959-13da-4620-94cb-d99212158bb8.mp4",
+      "signature": "a2e66b59f31e007b8d2880da7eec8493421a5c42451edb3f54815df0549caa4f"
+    },
+    "275": {
+      "name": "Rosca martelo na polia",
+      "files": {
+        "/media/275.webp": "9e6310bb4c15a5d872284749ccb35a0e1f890bd90de8e377f7969fbcd21545fe",
+        "/media/275.mp4": "d07bd82598459c3ad6693717f3cf86bf6a1873d9216c3b6539276836f2840d7e"
+      },
+      "credit": "Rosca martelo na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/275/aa8b1e86-f7ab-45c1-8bc7-19275b47cacb.mp4",
+      "signature": "f8113b2b8165fe55cb9045c2e3c4e0be4557af2e9d646a87ae71e5be4d8d91fd"
+    },
+    "294": {
+      "name": "Elevação pélvica",
+      "files": {
+        "/media/294.webp": "c54b8d0866046dd26bf04d63bd6f51dc316e4ab39f45a075b0eb594cd334396b",
+        "/media/294.mp4": "ece5efb29583dab558d537e230101af222f86f392275890433d39306f236b8ff"
+      },
+      "credit": "Elevação pélvica — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/294/c6cf78b8-25b8-4afe-854b-6d29af10fcc9.mp4",
+      "signature": "e25bb7356d7fd117d56b633fde536fef595a382dd7a6014c0d693ceedf0fde13"
+    },
+    "348": {
+      "name": "Elevação lateral",
+      "files": {
+        "/media/348.webp": "bbd403e7d3c3365378c5c8aeb8f7073ff801a9b916baae0ee51f8b0c5e944e23",
+        "/media/348.mp4": "e3df01ff97e50bfbd390220651458fc6867f299b24352b156bf0338d07e78e08"
+      },
+      "credit": "Elevação lateral — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/348/db747ec0-6f38-4735-a0e4-5e5048a7536c.mp4",
+      "signature": "bb9a387e0849dc331a30ea62922ba81990efd36ed3b9b4d0c9a1d3b7e5da958d"
+    },
+    "349": {
+      "name": "Elevação lateral unilateral na polia",
+      "files": {
+        "/media/349.webp": "9c1f70b3e5cf9aed9004b5adfe4690e134184ad1c2bcc979af5120da11c5b76a",
+        "/media/349.mp4": "c2be87f312538568a64eb770ce80bc3c895c11bb056200b609311149a8932d62"
+      },
+      "credit": "Elevação lateral unilateral na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/349/c4f0a4e3-fac5-427e-952e-32f68f759730.mp4",
+      "signature": "c3db51e53d5be80f09f87bad78da49b32c41e9dd27c545cad7be2cac6789c13e"
+    },
+    "355": {
+      "name": "Puxada frontal",
+      "files": {
+        "/media/355.webp": "7353ec208cb445ce2188f459d8332123bf55e6bd76d5b4540e90365b4a1dc5a4",
+        "/media/355.mp4": "96b07ae5be400c82d57630495868518bdfc77d4865429d95f81f87ffedd5450f"
+      },
+      "credit": "Puxada frontal — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/355/f4e760e3-bc34-4aa1-a1b4-650a07338377.mp4",
+      "signature": "5d7792c76953ccf918213a8cb1bcd1aa7c6324d1e041088adc86f4d0fb8c5cd7"
+    },
+    "365": {
+      "name": "Mesa flexora",
+      "files": {
+        "/media/365.webp": "c5e67969afee8b7b5347182c987fba57bef1175b8df2785c348548ea70d2b93b",
+        "/media/365.mp4": "21965a1f61db8e3f5df162fc598265599156641d8139d4f60001af4e82967d01"
+      },
+      "credit": "Mesa flexora — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/365/61c8c988-2a61-4254-b992-52f68b822eff.mp4",
+      "signature": "2f4eea60c33747ecc2a6c4f020f917ae5e25a31c97c890d136fc1c500fb289b1"
+    },
+    "366": {
+      "name": "Cadeira flexora",
+      "files": {
+        "/media/366.webp": "301f1b217e2af1d1385bf4818d0c5d04837a2dc3d039b7b8da2471ab7e783a41",
+        "/media/366.mp4": "958803e7c85c836dac9a80383e87fd1fe92d62b07cda26486fc4769a1c08eed8"
+      },
+      "credit": "Cadeira flexora — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/366/b230ec0b-1c08-4578-9d27-7e7fd5ff6392.mp4",
+      "signature": "1ce5cbc4905ecd0bedc22fed11cfc983aad7d8a6eb9bd3d0e555d963529d827a"
+    },
+    "367": {
+      "name": "Flexora em pé unilateral",
+      "files": {
+        "/media/367.webp": "4ea39e788c3e511205d1e0f19a8da592cfb4c7b7ec175aefe4c257064b0f4959",
+        "/media/367.mp4": "483451b6419890cbc82f441b7d18455d457b81cb2b16a4a6f610b35bee3f2cd5"
+      },
+      "credit": "Flexora em pé unilateral — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/367/514f8af8-876e-43c5-9b44-54c984d94f88.mp4",
+      "signature": "cd13b0819f2ac47de57e2e3acaf63687df92a30f34b513b15d9429bf67aa1b07"
+    },
+    "371": {
+      "name": "Leg press 45°",
+      "files": {
+        "/media/371.webp": "8b18edbf586c38e4a7c6be5edb79b6891ec7ed5050e793e393adc0b8cd2c6bd2",
+        "/media/371.mp4": "2df7e5afb5edb1e506b4ad1bbca7d5113e6cd4af007f2a6fbea19ccc266c0e52"
+      },
+      "credit": "Leg press 45° — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/371/ead7ed04-41e9-46f2-86c4-72694229ba72.mp4",
+      "signature": "88281cf860284e2bb54dac7f5430eb55fc58b43d61d650f929d134fc311a8193"
+    },
+    "374": {
+      "name": "Leg press com pés afastados",
+      "files": {
+        "/media/374.webp": "d16216507496fbd757fdc495df2c9bbba61fac00eebf9fe5fda5dbfb8ae18809",
+        "/media/374.mp4": "7c251ee56f5f548e334733a415e25606337e7899ee654daae716cd4b5be4110f"
+      },
+      "credit": "Leg press com pés afastados — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/374/4f1ab810-83fd-44c7-9587-71b569781102.mp4",
+      "signature": "7647e17a96d123275d53f4f82a36f00c414b2042963317f64dc5fcd90e0e9cbe"
+    },
+    "375": {
+      "name": "Leg press no hack",
+      "files": {
+        "/media/375.webp": "c55bb9a4351f694a5ca75abfb34803e782b34bbad4f85eafc964c0ee961e246a",
+        "/media/375.mp4": "20fdf1873e040e57cee375387305d8705b19b3b919be46972dfc62bb23768de0"
+      },
+      "credit": "Leg press no hack — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/375/042c0c50-5186-439f-acd7-653880231508.mp4",
+      "signature": "16078460c87e1fe02f86bdc7aefa9bb28536431d7ef89ea2363fa7f22a497bd0"
+    },
+    "380": {
+      "name": "Remada articulada",
+      "files": {
+        "/media/380.webp": "732c4abee14b7b73508fa5015f276f4c13be067c8e005f2569a3db84dee6a76c",
+        "/media/380.mp4": "61ea666bc34a0321d2db5d10338b45e182eee32e2f488a677b0c3854e6b8a00e"
+      },
+      "credit": "Remada articulada — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/380/ecf00a6d-4f92-4ee6-88eb-dbc4ba613120.mp4",
+      "signature": "d16d9d31874aa3088d6dcd9d31614ae19ac0f0908bd3a9c723de74db42644ddd"
+    },
+    "448": {
+      "name": "Remada Pendlay",
+      "files": {
+        "/media/448.webp": "322fbbf9632f1e01baa8cea97c859306f2a706572897dcf8332bfe40375061ba",
+        "/media/448.mp4": "fccd9ca84db26c7186f7961b0fb97a5a7818001c756ea1251524a75e95aa61ce"
+      },
+      "credit": "Remada Pendlay — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/448/00aeec11-15ff-4ce0-a880-b0f411632987.mp4",
+      "signature": "bc09cf963129f1e71d1e57c64f47f27324cab65c2cfa1140126c6ecb7f8ab2a6"
+    },
+    "465": {
+      "name": "Rosca Scott",
+      "files": {
+        "/media/465.webp": "6b42431c32a4176f38fc2ecf8918b6818df02e9fdbc9458ccb9357fc8457fa05",
+        "/media/465.mp4": "5165b09215ceab6b7e7863edbe6851158c0eb4e6b101c4954654ed36d295d660"
+      },
+      "credit": "Rosca Scott — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/465/be212721-5167-4a2f-9a16-70d8a8c5aec7.mp4",
+      "signature": "3164f14c1daad51b5871e7df1c6c1615c853a86b2ddad4cdedf8a056b32c9c06"
+    },
+    "475": {
+      "name": "Barra fixa",
+      "files": {
+        "/media/475.webp": "b50eafba39cf0d5a34a5e625746620ec0d1a29c055cf6c6ac191532c2ff6f19e",
+        "/media/475.mp4": "e16b8ff380024b10c59efa6ffb07f1037ce1b451e3275b76ed2a3a3c16a39b41"
+      },
+      "credit": "Barra fixa — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/475/11ab2a25-ca6b-481f-9161-1043c17e2534.mp4",
+      "signature": "93765648abfa9b9bbffeb633ac010bb7021621ec299f5594c590857b2250e156"
+    },
+    "477": {
+      "name": "Barra fixa assistida",
+      "files": {
+        "/media/477.webp": "4cfd1f15eb6e0eea1e8a878b96c42c3e06e52921f3baa3ba55b02dabf242ca5c",
+        "/media/477.mp4": "884b69ab6066929a23012667ed8adcceda368291d933f62d9e3e04a6dd8b4cdb"
+      },
+      "credit": "Barra fixa assistida — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/477/ad0da0a4-fe77-4c21-ba44-abb85a603f5f.mp4",
+      "signature": "0352633e49d3a497c2a155e68a1ca1f996b5d808948072296c924410fa407793"
+    },
+    "507": {
+      "name": "Stiff com barra",
+      "files": {
+        "/media/507.webp": "b761798d993b37a412a62822a3bb0a0f7d29422fcbed0b259c19ae7b5df75f74",
+        "/media/507.mp4": "e7eef05b90ea4f486c35b2f3aa3f20ab4bdc124a8649c813d3f1538f14d1ef51"
+      },
+      "credit": "Stiff com barra — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/507/b683ff23-5eb7-4631-bd82-12ca7cd61165.mp4",
+      "signature": "96c428ae5e460d2bfa6cec35f1ee254c9d5cb58aa105fa73b06c984af3b1de89"
+    },
+    "537": {
+      "name": "Supino inclinado com halteres",
+      "files": {
+        "/media/537.webp": "d020c36c4d62f0aa7276b43b1d605721962a058d4e17f6b2a389de62e049bb8c",
+        "/media/537.mp4": "42ac1b13e4dfacda9736a4d30ffb608b508d10af19c8622faae900260790c08d"
+      },
+      "credit": "Supino inclinado com halteres — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/537/e8987644-a057-43e4-a404-b9794dfe23ad.mp4",
+      "signature": "4f3aa3b6a67292514947812c5d3509ae70cfa82e187b126dfe1ef05048d676d0"
+    },
+    "538": {
+      "name": "Supino inclinado com barra",
+      "files": {
+        "/media/538.webp": "8f9cb76ae9011f25e3e89a7fea8b197c0b6121a1c1fa65584522d35f163eab73",
+        "/media/538.mp4": "5a5b677604ee3aba4c5798ef072af5aa0505d9f061442fee740c3c926e42f71c"
+      },
+      "credit": "Supino inclinado com barra — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/538/1add5513-4c51-49d1-affe-e8ccfc6a4526.mp4",
+      "signature": "37a27fc654452fb2932c727ec14f6134b541b54cbfaffe0fbf85878e416106ed"
+    },
+    "543": {
+      "name": "Desenvolvimento na máquina",
+      "files": {
+        "/media/543.webp": "1b9a0b85d1ed03d30535f019e0d1a9d95680616555aa864801f03a57c4bf8d82",
+        "/media/543.mp4": "8ba9fa155686d74acb00d77811aa98a97b773b669e07c869bd6a6dbec11868e6"
+      },
+      "credit": "Desenvolvimento na máquina — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/543/73d2d156-0e3d-4a2b-8849-a3365863e83a.mp4",
+      "signature": "8fae2344b4015941832667aa8b5b660ae637c2e4f381fcb2eb61886a61b494fd"
+    },
+    "566": {
+      "name": "Desenvolvimento sentado com barra",
+      "files": {
+        "/media/566.webp": "f9126943bd46c48c799ab4c1e7132279b38e3e3106303557c3bef8dd8a4cc059",
+        "/media/566.mp4": "c90ef5d17fc96c27b27209dec715eaf75b63178054ec0985f5957e8dffc55186"
+      },
+      "credit": "Desenvolvimento sentado com barra — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/566/7e0d9484-1226-486c-9c57-990fac0e258a.mp4",
+      "signature": "70dcf5fa8c1ad0489ed02584164343b222cdc2cf542abb86c5c3c2894ea006d0"
+    },
+    "567": {
+      "name": "Desenvolvimento com halteres",
+      "files": {
+        "/media/567.webp": "31c2fb6a6e0d7942ee851402fe6fa201848a3173816c967149a151409350859b",
+        "/media/567.mp4": "9a7409809196c9903bc3f74f5605cde0df1ae8f5d81a15294ed02c402f837330"
+      },
+      "credit": "Desenvolvimento com halteres — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/567/f8d771f9-492f-4743-a45d-747a3ef735ae.mp4",
+      "signature": "b81ffaab277e1f57d39f4f32683be3264c6a11d4871af5fcc65808f80e3b3489"
+    },
+    "570": {
+      "name": "Encolhimento",
+      "files": {
+        "/media/570.webp": "1e5beed0a3f026ca06ccd080e77e602e22e136a46a6ce229e5ed41664d099553",
+        "/media/570.mp4": "4b27bd030ef9a32c3ddd12394654f7e0f861a96f0616a3c5b3435828cd492fc1"
+      },
+      "credit": "Encolhimento — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/570/d79897e2-4593-4e50-8e8f-eb43a692c123.mp4",
+      "signature": "7e7150aa408bc8364f8c1077da9689b51f96f12a6043c7e9104e578227b328e4"
+    },
+    "572": {
+      "name": "Encolhimento com halteres",
+      "files": {
+        "/media/572.webp": "4a10ef697634b026e4f9cf1f092fc4433b51ad65e243f0d1252284555e9f0862",
+        "/media/572.mp4": "0d9b300c47a2cc31bfa7a2251801addbba85db818899bb8adae77e526eea9345"
+      },
+      "credit": "Encolhimento com halteres — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/572/06aa0297-4619-45d5-bc25-90cce4979d1a.mp4",
+      "signature": "d17dc56f90717d3e3b440740cab43cfb7790232dfd34db7ab7a19dc740d18caa"
+    },
+    "575": {
+      "name": "Encolhimento no Smith",
+      "files": {
+        "/media/575.webp": "ca36879e5d8ad69dac0f3a42e5ca7cc3c11845c4c685251849897989ebf71ab9",
+        "/media/575.mp4": "b1b9f76a67931c319f1c2d2cc7dc0274f1f1e92cda58b923a36bb09af1ec438a"
+      },
+      "credit": "Encolhimento no Smith — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/575/412b58c0-b11a-4f05-9a3b-f57076ad3082.mp4",
+      "signature": "0d5fab7f3d0fbce35545b547e611c54d5c567555acc02fc5e12baafa502fa93e"
+    },
+    "584": {
+      "name": "Rosca Scott unilateral na máquina",
+      "files": {
+        "/media/584.webp": "c4e890680afb5f08c1e8598fcd890db211c7314f3d3d0922783caf2b243b77c0",
+        "/media/584.mp4": "464fda027bb61f888633d67382fa549a56aaf173470f769c2e45d087f383e43e"
+      },
+      "credit": "Rosca Scott unilateral na máquina — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/584/b9e771b9-0a63-4157-9aa2-6c3ccbeccfc3.mp4",
+      "signature": "108d4deaa47a0feb609c0898227a6f381e14a1302fa39abeff30a60d4eb8b6cb"
+    },
+    "590": {
+      "name": "Panturrilha sentada",
+      "files": {
+        "/media/590.webp": "f8a5f0d3294ee113424d0fee0334c441de37ca428ea4173af8997f7a0850c14e",
+        "/media/590.mp4": "f210163a9d95f2c19ddb14fdb8c22a171b86eb279c9b0e5204c509bdefa2930c"
+      },
+      "credit": "Panturrilha sentada — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/590/aced4d22-1d08-49a0-90e8-09b2c07b7f00.mp4",
+      "signature": "643bc9804f8050a0f03168584066360a249ad1f1ed110e50ccae579331e49fe7"
+    },
+    "615": {
+      "name": "Agachamento livre",
+      "files": {
+        "/media/615.webp": "ca0a584023a1219be35fac6a554c6fef289f1308aba09fde061839d6641f8d87",
+        "/media/615.mp4": "e66eabd0f3a2dcb1fdc8d827ad65c4cfe2ea82818c402a98a396b42fa93c0e3b"
+      },
+      "credit": "Agachamento livre — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/615/4a49b327-60a9-4e14-838f-42146a0f8c47.mp4",
+      "signature": "340b0cdaa2975575d237f7ca466ce276cc015d9f05f4fddf3744f363d11085e0"
+    },
+    "622": {
+      "name": "Panturrilha em pé",
+      "files": {
+        "/media/622.webp": "9f076cdc05c1474468e0b0e6aa1c34fc2485c4b270ae96ef0dde8c2278b9bb7c",
+        "/media/622.mp4": "e124c745cfc35aca4ce7cdc452f888bb372bb951f075476fe261bbee49979b76"
+      },
+      "credit": "Panturrilha em pé — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/622/53776e4d-a2f3-4042-b3c1-b0f2be2d99af.mp4",
+      "signature": "ca6bc378e065b512236219465874c268014da53a90900e3077b47ea1479b8f01"
+    },
+    "630": {
+      "name": "Terra sumô",
+      "files": {
+        "/media/630.webp": "2a5dc1025939110f1563d5f00d3f0445e952e67fe2120913f8826ada8469f700",
+        "/media/630.mp4": "5735f6af5f26a33486adcb24230230ea3fa14286c47b156aca6c340e77731faa"
+      },
+      "credit": "Terra sumô — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/630/f5e3c55a-d660-446d-90ae-692b07cfaec0.mp4",
+      "signature": "330e2ce266db80d97011a6f4416d806ec97c5c7fd3b8d4e6319967a24ffcf61d"
+    },
+    "655": {
+      "name": "Tríceps coice",
+      "files": {
+        "/media/655.webp": "fdf74936f910af941694b28237e8dff7d725980f54da9dc1837a17cc551bb9fe",
+        "/media/655.mp4": "e2efae713311febd1aa3bbb61669a2adbb45064aebbe5a976d020d8f0127a5a0"
+      },
+      "credit": "Tríceps coice — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/655/ccc244f4-5963-40f0-9135-b215c3b173cb.mp4",
+      "signature": "6c4f1561a5924acf04fe0ae196d6f10bb353d1b6669bc0cb8dbdad2d62c9eed0"
+    },
+    "659": {
+      "name": "Tríceps francês em pé com corda",
+      "files": {
+        "/media/659.webp": "d0d83b5d1c205cc40029afebd6604b4a87bf5e74b21b12f548e8fb4cb42b4d46",
+        "/media/659.mp4": "7910428a8ee55c05fc849e3bfdadcbbeb55e58d348295b88ad41d46f25076f47"
+      },
+      "credit": "Tríceps francês em pé com corda — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/659/79051f8d-83b4-47e5-8397-234f6a7fde22.mp4",
+      "signature": "32b004587de7521e3377d83bc1e95519c2a51e97c1bea2038ce8156ff1bd3353"
+    },
+    "660": {
+      "name": "Tríceps na polia",
+      "files": {
+        "/media/660.webp": "6de73fe575b2166c59d52696cad85c49849e2061ceb5e7a9b8c21d5fe35798fb",
+        "/media/660.mp4": "58ead14218fd802227a4e68accaf132911710719d1955b82d8392733d3533948"
+      },
+      "credit": "Tríceps na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/660/be6eded8-0bbb-4590-8240-07fc3f1fee36.MP4",
+      "signature": "c3662b268cb82368f9e44a7936e570c60a630605d6d65deeed799527f97d9a5d"
+    },
+    "687": {
+      "name": "Desenvolvimento militar",
+      "files": {
+        "/media/687.webp": "5eddcf8b340937445aa4093b968fb76b0eaf9a091e29706e5ebcb96058b181ba",
+        "/media/687.mp4": "865bc610d6399842b63aaad3f3e785c1ba9e044d5854c1b00a482977808b044f"
+      },
+      "credit": "Desenvolvimento militar — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/687/736a5e12-013b-4fdc-a053-c855757f706d.mp4",
+      "signature": "1a3d2bc6d26b5a73ec7249945fa64f7a4f7811a66d783eb4a7e74b276ff07592"
+    },
+    "693": {
+      "name": "Remada alta com barra W",
+      "files": {
+        "/media/693.webp": "15ce536484f489c759ee8ff7365fabcbdfc2f79ada70475c53d2c901377daf61",
+        "/media/693.mp4": "31151f5331a94e65930f6c1140c64f27bcbab3b85f91a56373931cae618d8391"
+      },
+      "credit": "Remada alta com barra W — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/693/135c4611-8779-416e-9162-9f436b9dd094.mp4",
+      "signature": "6d8823a59a2ce89f4aa42f5a600b91260e4cf55a880fdf0535c4514cf62874ce"
+    },
+    "802": {
+      "name": "Passada caminhando com barra",
+      "files": {
+        "/media/802.webp": "2dd14c90f9ffe5239cd2597437d3889d3eb93981f19220b9ab4f65fd218be386",
+        "/media/802.mp4": "845df5df8e8347d518eddbc1e2d785af4e8d09e7198959f7a1c8dd037616b18e"
+      },
+      "credit": "Passada caminhando com barra — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/802/9ebb6c1d-24d0-4ae5-a0ee-06ab7f9662e8.mp4",
+      "signature": "5e5b5146a41a8cd0c396fb688daec533794dc632556aeaad65d9aa1f481ab093"
+    },
+    "803": {
+      "name": "Tríceps francês unilateral na polia",
+      "files": {
+        "/media/803.webp": "f26f716e2295fa145fc62aec770c7c45edd2749c3e32a5c6a52d45f1457f2f52",
+        "/media/803.mp4": "b2b5ab3c016688ea49dfe7471304ba763afb199165345256c4cc8a03005c40d6"
+      },
+      "credit": "Tríceps francês unilateral na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/803/1fddad2d-5db2-410c-bab4-e7de13de676b.mp4",
+      "signature": "ee1288f4b763d7a1a55539b5e8a81708ecbe156720a9078e0853fe0d05f33301"
+    },
+    "909": {
+      "name": "Nórdico reverso",
+      "files": {
+        "/media/909.webp": "3f1edd727e1cea4cfcfe996b88f79c46172ccfa8c2aa2897234604ffb0143f88",
+        "/media/909.mp4": "69e39841922713ebf28c8c8f3d9dd02ab8d74173a2d60661e079163028b3e00d"
+      },
+      "credit": "Nórdico reverso — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/909/2ba309a0-451a-4cd5-bc4e-72c075ab70b2.mp4",
+      "signature": "c0ee1bae3ea0cc85b447f8928e30f5d647a02bcf31d49046e2e0de0811dd55a7"
+    },
+    "1117": {
+      "name": "Remada baixa",
+      "files": {
+        "/media/1117.webp": "de80c44e986cc08771bb872730d19a42bac37e5523c90184acc8318be6eaf78b",
+        "/media/1117.mp4": "f865cc7c05f504698def4cc177ebd813dd78d4f7cac2b7e4863e37831d4e4af4"
+      },
+      "credit": "Remada baixa — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1117/164a6d0d-dacf-44f3-81f1-8e74a35b0300.mp4",
+      "signature": "4f6b5007451cbf69439ac55f17086b382949272e23c8172771bacae9d21eab72"
+    },
+    "1138": {
+      "name": "Puxada no banco inclinado",
+      "files": {
+        "/media/1138.webp": "4380c51e3b4be2d770153b36fc821df761fbd1a0f32243dbd07cc85b436807b8",
+        "/media/1138.mp4": "3bd5f394b5a88f91e3c9b59f0564d4eee360bd70b77ff2d6406c9c940a676c4c"
+      },
+      "credit": "Puxada no banco inclinado — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1138/2000c007-1e08-4999-9515-da5b84f277b9.mp4",
+      "signature": "10ea485756589330dff28f09c5e02bca5625b318f877d5641eff61400be1a4c0"
+    },
+    "1192": {
+      "name": "Rosca alternada",
+      "files": {
+        "/media/1192.webp": "f48bd9a40d4f613756fd513faa6f42bae4105ad53aa5e8f9ae8e31853f9b454f",
+        "/media/1192.mp4": "ba7363f596624dfb66b3141ec87d4c2f0004bff765c54ce77bb76cb717640e28"
+      },
+      "credit": "Rosca alternada — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1192/83e33344-7543-4e0f-81b4-43990d38e7f3.mp4",
+      "signature": "227ae422b2f654e00a8600efcb6453fff01030e6f0d902208f558282d016dbb4"
+    },
+    "1270": {
+      "name": "Crucifixo na polia baixa em pé",
+      "files": {
+        "/media/1270.webp": "1873bce154684800d1f4ae2868489ad469c0d0c1cc8257365633830022302625",
+        "/media/1270.mp4": "4090f233443e9b55816d57d71febb218c294ff19426d9ec35e4177df47fe3308"
+      },
+      "credit": "Crucifixo na polia baixa em pé — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1270/ba908bfe-ce54-4d14-be88-f5f5827761f0.MP4",
+      "signature": "cf999359fb0137be9cbabea003084b85ed5d993d7400f0371d9df9fcecf97ca6"
+    },
+    "1304": {
+      "name": "Remada Meadows",
+      "files": {
+        "/media/1304.webp": "24619fb38cf738b16814e9b098fc0e7788473ec3cd6932f8dfd568688dbaa9a1",
+        "/media/1304.mp4": "2ed85c1e4cbf56914ffac72c705748a683d7ac78e258c9b7e0d3a20da7b3303c"
+      },
+      "credit": "Remada Meadows — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1304/ce88956b-bc16-499d-a71d-7cf4d7147906.mp4",
+      "signature": "cebad9fd447619ae1a28eaad24336238becf438fda6c07f6f3adf7ffc9240060"
+    },
+    "1414": {
+      "name": "Agachamento hack",
+      "files": {
+        "/media/1414.webp": "767c076120a8254219949c4be6e9c6af43675ef445cfe2c29cec367a35f486bc",
+        "/media/1414.mp4": "a2ebb144fe28b22622c0394c80222042dad461f21e33c7bccce84b96a82d9051"
+      },
+      "credit": "Agachamento hack — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1414/c2928ee4-f89a-458c-aa44-eadc36049a17.mp4",
+      "signature": "5dd77a946b88d640a134349591eba6348abf0091f1522163b6677195b75af3cf"
+    },
+    "1480": {
+      "name": "Extensão de tríceps atrás da cabeça deitado",
+      "files": {
+        "/media/1480.webp": "a8497ce458d2241d04a80475e04b3e7b714364663573a24d224b5f5c7e38abf9",
+        "/media/1480.mp4": "a76de0f7bfdfdc7585c7de670fdaf1cc26ddfa930f5fd2b8e705a364e549e24a"
+      },
+      "credit": "Extensão de tríceps atrás da cabeça deitado — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1480/c02011b0-2a2e-4fc1-a5d7-fb5c861b65ad.mp4",
+      "signature": "1a55ecf6c707e0e686353d842504f87331250b4abb1d2fe36244b1b1d308c30a"
+    },
+    "1509": {
+      "name": "Tríceps coice na polia",
+      "files": {
+        "/media/1509.webp": "47dea17f0a4b832856133dabce84ca0a20743231b7026742b3c6bccd1906ff96",
+        "/media/1509.mp4": "0da0f9c3571a9eb58f2fdfd657f5efd49a35b0bc0d6a174105c7394a2c34cf44"
+      },
+      "credit": "Tríceps coice na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1509/2a423950-1004-4f5c-a36c-a94d66e40749.MP4",
+      "signature": "fa7de93402db271cada7d4ddddaa37eab9a2106a78239e53dc35aa71d9bcbf70"
+    },
+    "1513": {
+      "name": "Tríceps francês na polia",
+      "files": {
+        "/media/1513.webp": "65183980605705ac24adbf602401e2792adad3b9bcaae12fd0f4e3e2b40bc2ac",
+        "/media/1513.mp4": "70fe2397164b2afe31a82f52c10dde24361d6fb79e60a0976fd7ba227983aae1"
+      },
+      "credit": "Tríceps francês na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1513/fd300c18-73e5-4441-a863-833e5bde49a2.MP4",
+      "signature": "a16f5ef59c872a88d8caf82f45479c37c884909256b5cbc4bff702d8e9409e2a"
+    },
+    "1593": {
+      "name": "Afundo no Smith",
+      "files": {
+        "/media/1593.webp": "0379186a9b658b32b4363859a5d435592b7dc0570a7481db9c4adef3e260d353",
+        "/media/1593.mp4": "39eeef0be35852a813f5b2ae7b486d34644e390f28b7eb0c88cc81ad41c44ffe"
+      },
+      "credit": "Afundo no Smith — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1593/7a191c6a-5fa5-49d0-b62c-8e7d609a6e21.mp4",
+      "signature": "392400f696e000f29e32a1606fac9f0c0b4cf09d08072ba515678a5eb3822bfe"
+    },
+    "1660": {
+      "name": "Supino inclinado na polia",
+      "files": {
+        "/media/1660.webp": "6b5a966195bb232f295e502e962901e8db1db21b6564d10a07f9041695c53cc0",
+        "/media/1660.mp4": "58042d55e8726e0755437e7649ff55d6bf0439e69fe4f2ff5f27930e7608ca19"
+      },
+      "credit": "Supino inclinado na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1660/af97b9ee-c20c-48d1-9618-c660cf9627c3.MP4",
+      "signature": "caea1cdba494bdfc5c59ce7e814b21a4446c195b0c9382d4ecc75a948e3195a5"
+    },
+    "1690": {
+      "name": "Crucifixo inclinado na polia",
+      "files": {
+        "/media/1690.webp": "65d3fe3bcf37d0190982c8d1e900ad1e4da175ea302e7e04e8d61f6bb03c02af",
+        "/media/1690.mp4": "e8b6f561868dcc967115b1ad67aa3c379b1be2d020d2483c86d532889679f9a9"
+      },
+      "credit": "Crucifixo inclinado na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1690/b1e020da-fd83-4953-b3b0-248cdfae675b.MP4",
+      "signature": "f1c71f771ab118e178633406807e772c2241a687dc0d1264f39916eee99240b3"
+    },
+    "1691": {
+      "name": "Crossover na polia alta",
+      "files": {
+        "/media/1691.webp": "06a85a6e715c206db880878e938b2a8cdc1eced08aabe296eabc1d7a4d3e36ce",
+        "/media/1691.mp4": "06721114c80a879bcffa8a35ded3b8ce838734a1700c4b383b6f31bc5e8ffee4"
+      },
+      "credit": "Crossover na polia alta — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1691/d6f679ac-5ab1-489b-97e5-2425d4606698.MP4",
+      "signature": "3a271a358f8bff00776674649adf19cce50af86de0c723f6701f11d1e581dee3"
+    },
+    "1694": {
+      "name": "Supino na máquina",
+      "files": {
+        "/media/1694.webp": "e92d1896d592622bf7b854dcdece4495e0050d8cd97816398d32accc9af3b3b7",
+        "/media/1694.mp4": "3dad18492619c1097d76fd8be78d443ce63dedd98c62d68e2985a3f278c58f40"
+      },
+      "credit": "Supino na máquina — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1694/f6e35627-9e39-4feb-92be-21e7837afe0c.MP4",
+      "signature": "674b1e67696c4de924372ffd0661aada7d3efeccc272a9eb7a945d176d780ccb"
+    },
+    "1706": {
+      "name": "Agachamento búlgaro",
+      "files": {
+        "/media/1706.webp": "816336ab313b61354169464b12dce39943e943c0f6374d2db76b88233e048204",
+        "/media/1706.mp4": "eef2038b5a1517677b876f0f8d67a3842faa069ae3f39fd05171f3bf20b4ac69"
+      },
+      "credit": "Agachamento búlgaro — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1706/b49070e3-e460-4ad5-be17-fbcaa13ba6e9.mp4",
+      "signature": "70991cf0a5974deabff993a312d9a367b698a3f90fb749013e9e83af7a59f559"
+    },
+    "1725": {
+      "name": "Remada sentada na máquina",
+      "files": {
+        "/media/1725.webp": "9ab189e29837ec067680ed77a02d8d0db594c3470f88f528ad4e1a3c2c3a7ef7",
+        "/media/1725.mp4": "494037eb1d0ee91e1745069199baf3861672abc4d659d0e4aac77d13d00a5997"
+      },
+      "credit": "Remada sentada na máquina — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1725/c0b21805-f0f8-4d42-8e09-595b6232c3e7.mp4",
+      "signature": "cb7bed6c0773ba2355505bf74ad6dec949be86d6032424458e618b699abf5f1b"
+    },
+    "1726": {
+      "name": "Pulldown com braços retos",
+      "files": {
+        "/media/1726.webp": "a8b203d25c4500343db9cd72f5d1495e9ac8d098784b4029f0f37dfbcb70ff9d",
+        "/media/1726.mp4": "2750705df9a17e9bd9e4df713fdc8f242868c08db78c7e6731c7b27ff420476f"
+      },
+      "credit": "Pulldown com braços retos — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1726/5225e2d2-7491-46d6-8fe4-935dadee9342.mp4",
+      "signature": "a9129ff627bdf6c3bbd82d79d0050b11f67d00ebc5ff8c62926f9157cad2c554"
+    },
+    "1731": {
+      "name": "Elevação frontal na polia",
+      "files": {
+        "/media/1731.webp": "b156122901c7417ae47d52956ad1a9efd489e6a2df8080570c417c1e71a015c4",
+        "/media/1731.mp4": "8e493b92d9dcf62eb88877cc4ef3e4440563e588aa12e142b19692702d0d5bf4"
+      },
+      "credit": "Elevação frontal na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1731/9b6c6282-b62a-43aa-98a4-98f236e3a7ee.mp4",
+      "signature": "29efeb17fd17c702d3cde9c6744f07df478b4eda2fae78a2f3705afd1a74e204"
+    },
+    "1744": {
+      "name": "Elevação lateral na máquina",
+      "files": {
+        "/media/1744.webp": "e1419bdfb96a9e3f6ebb8509bf98834383fa1e4490325356c98a87e3948a1e8d",
+        "/media/1744.mp4": "0f3ad2d9427a1b7b7420a78d7731cd9ff1d534e89d01a0917def45439e5cf28a"
+      },
+      "credit": "Elevação lateral na máquina — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1744/252137db-e041-426c-8445-dc1278283e1d.mp4",
+      "signature": "0a744a6056923556c4b457ca6498dfcb00f7360fb6bd01dd766657946ed01bfe"
+    },
+    "1747": {
+      "name": "Agachamento no Smith",
+      "files": {
+        "/media/1747.webp": "a44b22e81c1297c77875caedb6236c7e0b9b4abcfe0ff93c8d598f02313f1376",
+        "/media/1747.mp4": "7a040d64ec6b458216eb42e18d10676447f3792c06424b70cc19e3c83ec48b27"
+      },
+      "credit": "Agachamento no Smith — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1747/562c66ec-4428-4fad-9b6f-802270d6f81a.mp4",
+      "signature": "01a7252157a2c5acda3ea0afb45e850d219e66d3f79def0d5537a3be4286b707"
+    },
+    "1748": {
+      "name": "Cadeira abdutora",
+      "files": {
+        "/media/1748.webp": "ee0c0f97065684febf0dc24bfdd6ac7dccc6cb330a19c86a8221b9a8dee510e5",
+        "/media/1748.mp4": "d2e30f7bd1704e4f51faee2b61ab57fd170f3f1940487b9c18dc195a3023c7ff"
+      },
+      "credit": "Cadeira abdutora — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1748/a98aa4e6-59be-44f0-83a6-f389e7395d8a.mp4",
+      "signature": "1b977ac199d5d7af7c303e4eb1e33da1aee79d9eae7a9b66a5efe34ad644e241"
+    },
+    "1773": {
+      "name": "Supino inclinado na máquina",
+      "files": {
+        "/media/1773.webp": "117be202e600f5a209d5459bbaf7c3868606546131ef3c75dd0d587bdc5b1584",
+        "/media/1773.mp4": "e10d333a70b175a0b3c197c7d1f88f37d768703d19b10e016cbb1c34fe570e67"
+      },
+      "credit": "Supino inclinado na máquina — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1773/616c91f9-2970-4632-958f-a41a4a699bdd.MP4",
+      "signature": "cc170b25e7289d135b942201be3011a088632a7e7db753cedda42cd78f5fd806"
+    },
+    "1775": {
+      "name": "Crucifixo invertido",
+      "files": {
+        "/media/1775.webp": "e45fd4f09736c6192d7efe6e860a8764d2e3b154be6cb3108effb3702cf5aea1",
+        "/media/1775.mp4": "65f09ba7eecb9c368ed21578a9bea457e48dad4d37a71e2789a89f03d115aa21"
+      },
+      "credit": "Crucifixo invertido — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1775/4e40061f-6f69-4ba0-9938-af7081180401.mp4",
+      "signature": "af7f9032ec9d194dbe247089f29d2e0cd53c36d83a68f11f6ca6cc45066611de"
+    },
+    "1900": {
+      "name": "Tríceps corda",
+      "files": {
+        "/media/1900.webp": "67e588a36cd4fb3f6dbaacf2f011cb975bb7c46f833eb8e7034ed357e01813fd",
+        "/media/1900.mp4": "561793af9993dba099d3105662ea66c1ce32c62b0285dcab8e33ba00ffa0156c"
+      },
+      "credit": "Tríceps corda — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1900/007caf9d-6be0-4e9e-8b72-577a666d23e5.MP4",
+      "signature": "4ec4f3bb26d077da5729b85fadc6c2c627fe780e2220c5d22f1939b172cfce30"
+    },
+    "1922": {
+      "name": "Crucifixo sentado",
+      "files": {
+        "/media/1922.webp": "2f437c6f3c9e2f8e905fbabed11f37a8872c9c883bf7c60fc688895e29d36a32",
+        "/media/1922.mp4": "ffe3c9cf77e36c42c453e4f095dac09c3654c47fd408f8fb05c511cb53453995"
+      },
+      "credit": "Crucifixo sentado — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1922/ca41bcdc-e07b-40d3-a8c5-49cc59713710.MP4",
+      "signature": "852af59b5710f476f1029fb11eb83a8d820b65a13833379c9261f32592d6c873"
+    },
+    "1928": {
+      "name": "Remada com triângulo",
+      "files": {
+        "/media/1928.webp": "29f455bb9eab7e819e49f44516174b11c89db2ee2895affd5c1929df3140a9fa",
+        "/media/1928.mp4": "44e15f8287e2e572d207c61a25586c5145fc0397a8f0bd0dd346aea39e7c88f6"
+      },
+      "credit": "Remada com triângulo — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1928/d8be6b5f-b1c1-4ba2-9f78-2b9ac23556bb.mp4",
+      "signature": "033382f43c757c5ed138db92020edf02ffca12e2fd875475c690ceccc8966e18"
+    },
+    "1969": {
+      "name": "Tríceps unilateral na polia",
+      "files": {
+        "/media/1969.webp": "eadac3fcb8d12be6304525500548d5d71482b7aa46a8624ee35934ee39ae0ce8",
+        "/media/1969.mp4": "df9e0c57d2166acfe3be09d02b1f42132fb96494c61df9b33ae30cd9d671b104"
+      },
+      "credit": "Tríceps unilateral na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1969/27402ef5-fc94-4302-a913-f6dc17dec9a5.MP4",
+      "signature": "4c35f1aed995bc60fe09216c515ef3f2f7f3be83d18f7d455847795fcbbc8a0c"
+    },
+    "2623": {
+      "name": "Puxada na máquina articulada",
+      "files": {
+        "/media/2623.webp": "4d5bfd51faa4ffca50aa765e01c6baa3ffc542d17ea9328f509289bb22da33c4",
+        "/media/2623.mp4": "8f84f5f45fbd25e4000f5a0f6a67ffe73f4148ac3e80ac04863940462d346b8d"
+      },
+      "credit": "Puxada na máquina articulada — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/2623/df4f0227-97da-458a-9dbb-113e41e881be.mp4",
+      "signature": "46fae5b94980ab0cfd25aeb2a37521beee951535a535e46f0265e7a2b91d8f81"
+    },
+    "2669": {
+      "name": "Remada curvada com halteres",
+      "files": {
+        "/media/2669.webp": "ef5bc782633c2235604bb298e04d65cdce87ec75940ac4377c13efb7d2ed46f0",
+        "/media/2669.mp4": "4c25c20ef7740e8214dbfc864a09db5f7ff333d3229b096c7be6022de8645ad8"
+      },
+      "credit": "Remada curvada com halteres — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/2669/812acc12-bc73-4fed-b00f-732c43dcf369.mp4",
+      "signature": "56ecf9678c2920401174c724c5f022bc98e5db08365a28d0fb469454e20ad916"
+    },
+    "f0": {
+      "name": "Cadeira extensora",
+      "files": {
+        "/media/f0.webp": "f3a16e05511e1430cd2fe29127e0ecfc3e815492727fa8580571b014b22eddd6",
+        "/media/f0-2.webp": "1a76d540c2c84a726c08c2775cf4368df2da0acb6b1e820e5208d89889f5f905"
+      },
+      "credit": "Cadeira extensora — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg",
+      "signature": "68fcbb45d89a2bcb4f4de531c070ea8f1367668ed09308cc756f7d99ffca8316"
+    },
+    "f1": {
+      "name": "Prancha isométrica",
+      "files": {
+        "/media/f1.webp": "6da57f89fb3a6fa3085848fc60ba789e97289f9fa49114174cbefe4d3fab94a4",
+        "/media/f1-2.webp": "dfc942381379e8953a239a3d95eba605d972a4e857816170aecd2cd03b886d55"
+      },
+      "credit": "Prancha isométrica — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+      "signature": "70624d5f52f2f956bb30c1d07ffd765d2d043732decfd2324e3d608f0f4442f8"
+    },
+    "f2": {
+      "name": "Flexão de braços",
+      "files": {
+        "/media/f2.webp": "021096645885a80ff4edb2de13473f70fd66ee33bdb400d6bde4e0dda4ca3fa6",
+        "/media/f2-2.webp": "dfd93729c4767875917483e39901907bc6d97c8beb7a60eec8fdedfa5e4e8bfc"
+      },
+      "credit": "Flexão de braços — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg",
+      "signature": "6b2501a6a9a6f2f533cfd547160b5ca1416c63c41607ffd32c8eabe4e11fdec4"
+    },
+    "f3": {
+      "name": "Abdominal tradicional",
+      "files": {
+        "/media/f3.webp": "54ab415696d479b871da4b3ca9ceba3f4d3c3a0a26a584ddd47af3a8bce8ef29",
+        "/media/f3-2.webp": "b7e76253aec7a07432c9df74c044980fd93c8b6cd62a13d261c83a4a06bcab09"
+      },
+      "credit": "Abdominal tradicional — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/0.jpg",
+      "signature": "2c2e586ffd94780c2c2e9fa3beff24a1da10873e6184fe0a3b6fd333bc2a946e"
+    },
+    "f4": {
+      "name": "Agachamento sem carga",
+      "files": {
+        "/media/f4.webp": "a4e9f172dfbf4395f7fd8daa50504bab3129a418692efdfbd9c3bca0d7c17655",
+        "/media/f4-2.webp": "e6e365ca4189926ec091e069a396196e13f41cde56bc925e3d6ca5939ec3e886"
+      },
+      "credit": "Agachamento sem carga — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg",
+      "signature": "7985f2965dcfb0db78c7a81b77d0a724db0943c60efbe674849a4bd7993a08b0"
+    },
+    "f5": {
+      "name": "Círculos com os braços",
+      "files": {
+        "/media/f5.webp": "7f8e09c3b64ad4f6ccfbd8bcfedfec379e8cb3c142e9a2b3096e08c8c764c25d",
+        "/media/f5-2.webp": "26356eae9328d7745801a0decbf5fb8f105165fd5bb0746e2b7d5f7ad19a9f1d"
+      },
+      "credit": "Círculos com os braços — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arm_Circles/0.jpg",
+      "signature": "a097445738622c1c68c8e38fe01815b841dca1aa4b3e9e631bf41739731e1be6"
+    },
+    "f6": {
+      "name": "Rotação de ombros",
+      "files": {
+        "/media/f6.webp": "fc3753ac8b3525cd40016bc932b8d8c343a950664fe1f2bf83d054ed3a18509e",
+        "/media/f6-2.webp": "02cd953b55e4e5cb822705c3552f608f7d9f84996516111eafc33384891d953f"
+      },
+      "credit": "Rotação de ombros — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Circles/0.jpg",
+      "signature": "335a3b70d76a02369138ab6b4190ea5ddb8637ae56089a92d36190d6f93760a9"
+    },
+    "f7": {
+      "name": "Mobilidade de tornozelo",
+      "files": {
+        "/media/f7.webp": "1d09b6c317cd11c072cdb8231ada318eb1fa466088df7fc19c7a269c504cdd1f",
+        "/media/f7-2.webp": "0df31950aa809d4a2d56a2733ec1a16f37eef528ead50d2b0eebb9743663caa9"
+      },
+      "credit": "Mobilidade de tornozelo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_Circles/0.jpg",
+      "signature": "54e178f3c48ba0bb04a204058f6c865cd84e1b54deec7b9a0995498db2c3ac7d"
+    },
+    "f8": {
+      "name": "Mobilidade de quadril",
+      "files": {
+        "/media/f8.webp": "43f0e65b36965d4ba57883bd5d73689b9d27ba99f4f6d41a8edd40435a7ffe70",
+        "/media/f8-2.webp": "62d7eec48e12da62c7e97cb5edb677dd389e83fb36962d79db3dfceb392f3011"
+      },
+      "credit": "Mobilidade de quadril — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Hip_Circles/0.jpg",
+      "signature": "5e0f6cf4d143ee58ca4ba005b2252c1943beaa777d8ef84ade75d89ac2e0c215"
+    },
+    "f9": {
+      "name": "Gato e camelo",
+      "files": {
+        "/media/f9.webp": "71209a932ddd4f037ac2720ab2c86f95dd1003e6d5265f5f861f4a8668f99e79",
+        "/media/f9-2.webp": "94a99f03329c5b8ec2f509a5ea3bca333738095c3e6aa69b777a2e06b73820f9"
+      },
+      "credit": "Gato e camelo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cat_Stretch/0.jpg",
+      "signature": "70afe4ca55e207dcbfa0c181c3a44c17949500ab10b3644dacad5dc901b81307"
+    },
+    "f10": {
+      "name": "Caminhada com as mãos",
+      "files": {
+        "/media/f10.webp": "72a88c8d2c504659eb7af1e3e6dcf8dd05c44b1f593070e71db462cbfb390e42",
+        "/media/f10-2.webp": "031ad526973b2bb382fc104d2e9c1b228dd3257b1effeb1d59243e7d1dc610be"
+      },
+      "credit": "Caminhada com as mãos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inchworm/0.jpg",
+      "signature": "6bef253f0ba371983386142821bf06bd15430c790b6dea03a9e1a20c40cc2c2c"
+    },
+    "f11": {
+      "name": "Círculos com os joelhos",
+      "files": {
+        "/media/f11.webp": "d8e2602f1ac0ed65220573e4a0c8cbdc80ec0debbb9042493ac56d71837ea14c",
+        "/media/f11-2.webp": "7db84e7429b856c0bde0cb99509e19960dfd27a6afd3830c440e10c49df090cc"
+      },
+      "credit": "Círculos com os joelhos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Circles/0.jpg",
+      "signature": "88b9a0557e9045cff090d5f61062ff0c129772fce334a8eae4e2d1c8c5f5c5f3"
+    },
+    "f12": {
+      "name": "Alongamento de posterior",
+      "files": {
+        "/media/f12.webp": "643167b073b99df5bbf75802c391324545fae2eda430067122e2b13cb1d82c4b",
+        "/media/f12-2.webp": "c8dc5c04fe2b4af586bbc9165b63742453b8279e8ceea596293b862e7eb80f23"
+      },
+      "credit": "Alongamento de posterior — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hamstring_Stretch/0.jpg",
+      "signature": "6eca99bfb13452371c0a470d0b1e1349ece53cc37441ba48f7124646c8a602e1"
+    },
+    "f13": {
+      "name": "Alongamento de tríceps",
+      "files": {
+        "/media/f13.webp": "6ef5792dfc3ef43f61ec729c6ecf3f9bfd3bf06a9da719b4c1320ad592e98365",
+        "/media/f13-2.webp": "4100e4b11ad58617c2765a56690a3a400ba58968f9dfb23259ae8cd040cad3df"
+      },
+      "credit": "Alongamento de tríceps — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Stretch/0.jpg",
+      "signature": "bcececa22c395ce7e28a3b9bf1b513375eb3ed967da7754abbab5458d7e306aa"
+    },
+    "f14": {
+      "name": "Alongamento de ombro",
+      "files": {
+        "/media/f14.webp": "6ef5792dfc3ef43f61ec729c6ecf3f9bfd3bf06a9da719b4c1320ad592e98365",
+        "/media/f14-2.webp": "8b8225f99916c27191d21499af2dbb9cc11c1654776978f7e8df0f7fad57b574"
+      },
+      "credit": "Alongamento de ombro — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Stretch/0.jpg",
+      "signature": "c909ecb081b87fbaf7e57929e84ecde83838f94fbfea8b50fbc2ac6e18d4db25"
+    },
+    "f15": {
+      "name": "Torção da coluna",
+      "files": {
+        "/media/f15.webp": "34917e540106d7dcf1529dc955674c5ad26216734f9109b6a68ce38e8a8c0cd3",
+        "/media/f15-2.webp": "b68a10bb246a84eae0264828fde85958f674b5131b5b6a8160bad7800bbee29d"
+      },
+      "credit": "Torção da coluna — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spinal_Stretch/0.jpg",
+      "signature": "98da5be2af217c32b678c0e5f1db4778c5881d396686e9e53c07d1e88c7e5c9a"
+    },
+    "f16": {
+      "name": "Alongamento de quadríceps",
+      "files": {
+        "/media/f16.webp": "643167b073b99df5bbf75802c391324545fae2eda430067122e2b13cb1d82c4b",
+        "/media/f16-2.webp": "cc3a7d632a2bb86fc28a86a1e37ee234fc05a2add12ba7903341906c22883a70"
+      },
+      "credit": "Alongamento de quadríceps — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Quad_Stretch/0.jpg",
+      "signature": "c14effa08030bb546adb5e72f43ee9d869799557e50a254b61f9ab5b739b6fe5"
+    },
+    "f17": {
+      "name": "Alongamento de panturrilha",
+      "files": {
+        "/media/f17.webp": "72ce9f213a2ebdc9d4c9fbc4a191ad1783a6b852d5c541554b5519ecca5dea6b",
+        "/media/f17-2.webp": "898cbf072f14dcbfd12339f5e57887370204307638e65e99050bbe79919ca6cf"
+      },
+      "credit": "Alongamento de panturrilha — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Stretch_Hands_Against_Wall/0.jpg",
+      "signature": "56da36dd9cbd937b9e82b41d06dd6f3454431b2cb580a8ecf9678659deea4555"
+    },
+    "f18": {
+      "name": "Alongamento dorsal",
+      "files": {
+        "/media/f18.webp": "61685d72f0dd1150eb8bdf55dcfb37ffa3e3a2a72c79b6dc190030089e88db7d",
+        "/media/f18-2.webp": "0f28f64ea8306b8914d947169dad9f92677f84ef1207c7f8644745702df2909e"
+      },
+      "credit": "Alongamento dorsal — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upper_Back_Stretch/0.jpg",
+      "signature": "ce8ab7cfc214ea2f594327da4f6488cfafc96ec0e8d605f95d83ea8a301c5afe"
+    },
+    "f19": {
+      "name": "Alongamento global",
+      "files": {
+        "/media/f19.webp": "2312dcf1aa290316f464ab0011e16597d23cce88950ab6f42d5ae77a51cadc3f",
+        "/media/f19-2.webp": "3e17f185d6ab53c61d38834ba8baa34f6e8678c2cf755e320ab2e3ebde050e02"
+      },
+      "credit": "Alongamento global — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Worlds_Greatest_Stretch/0.jpg",
+      "signature": "8909da9139f7d75e60a81a4a02777afcba282014bc5647f84171ecf05093fb8f"
+    },
+    "f20": {
+      "name": "Inclinação lateral",
+      "files": {
+        "/media/f20.webp": "8b225909c83cace0fd5c8ee381f8c0d35b6923140004127c89132d51a9c54a07",
+        "/media/f20-2.webp": "c15dd2cb7ac774339406ee24f62a92598661b8d61c9d2ff2310999759d0926c1"
+      },
+      "credit": "Inclinação lateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Lateral_Stretch/0.jpg",
+      "signature": "78120e8c5810de506ff9dfd8b709d9d878509ce7525dc36879c6cee3c97e3331"
+    },
+    "f21": {
+      "name": "Coice de glúteos",
+      "files": {
+        "/media/f21.webp": "9454223ce14515160c19af42c2e34d580cee5cf284f9514835adcc644954a7a8",
+        "/media/f21-2.webp": "1990ea68d7f4184b80481fa73ba2e1f9f9ea2c397cc4a119791fc70037d6675d"
+      },
+      "credit": "Coice de glúteos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Glute_Kickback/0.jpg",
+      "signature": "e261b0f016bb6570330d2a67cb78e45874c2d3cfedf92369667cfe1fe40bf7e9"
+    },
+    "f23": {
+      "name": "Prancha lateral",
+      "files": {
+        "/media/f23.webp": "656583a67115e4466ecf8fe563f5dcd35dee4912fabcb671eb342226339688c9",
+        "/media/f23-2.webp": "1eeec87ac707e5d067ec3b74fc492d24421b8d93cd8599ed2d6a4a97f56d3dc8"
+      },
+      "credit": "Prancha lateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/0.jpg",
+      "signature": "e30e75a8d3a160410d21574157aea17c987c32b21dbe90a101399f13aeafc4d1"
+    },
+    "f24": {
+      "name": "Escalador",
+      "files": {
+        "/media/f24.webp": "ddcf743e6664055472d14ddd21ef7dd4e45d346809123f56764967fb15c922ff",
+        "/media/f24-2.webp": "f8b36866b03ffa94f4520b125d6234179fd1f2cfd2397c4418599fc376482116"
+      },
+      "credit": "Escalador — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg",
+      "signature": "03acba0a32104a32b08e98e5f9ac79402c736837a995cd06b09a6db220809c9e"
+    },
+    "f25": {
+      "name": "Giro russo",
+      "files": {
+        "/media/f25.webp": "4c8739d0742510cf7169ff44a57037ce1d0023bc474b3ff5ad22809b6a3a9bac",
+        "/media/f25-2.webp": "aaf26538c2ba030c768273cef63a7161a08e5cf2ec6fb8d8cbff0cacec10ac90"
+      },
+      "credit": "Giro russo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/0.jpg",
+      "signature": "ad03ab03b8277fe7f59e6b57fcd0fa38a5a7e313e09db1df80a8878344ad4262"
+    },
+    "f26": {
+      "name": "Bicicleta ergométrica",
+      "files": {
+        "/media/f26.webp": "8cdd326b16f5eb6956ce53b93176461dba1c68ab6155918160298fbaf8825426",
+        "/media/f26-2.webp": "175ac09880e3417415ff2cbe2de58f3e3a8bcccbb5d7d14bb5569837adf20486"
+      },
+      "credit": "Bicicleta ergométrica — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/0.jpg",
+      "signature": "3e895033cb7202912147deb4949eba036bdadfff571db8dcdc7bd31aa9ee702d"
+    },
+    "f29": {
+      "name": "Flexão aberta",
+      "files": {
+        "/media/f29.webp": "9fadf04f5458ac13ec6a987f22a3a17f5def8fd450af2de91f6bcc3601329c7f",
+        "/media/f29-2.webp": "0e58defaf87a8b133422e8a45f1eca3e0e3240ea79a849d19dcc1dfae476a3eb"
+      },
+      "credit": "Flexão aberta — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Up_Wide/0.jpg",
+      "signature": "e1192a219e4208802c3cd3d22ffcd391422d82da6628b79e28b93883a3f21889"
+    },
+    "w204009003": {
+      "name": "Polichinelo",
+      "files": {
+        "/media/w204009003.webp": "4669033b52177595cd91c23f12662c75b28d32195925f4d4b4b1883e06bdf8de",
+        "/media/w204009003.mp4": "6dc0a7d69879722c64d5a0c1d9fc28716b166cc939b9377e379adaf88ba39c51"
+      },
+      "credit": "Polichinelo — Chad Holder / ExperienceLifeMag (CC BY 3.0) The 6-Minute Sweat Workout. Jumping Jacks-NeN8c-94EOo.webm — https://commons.wikimedia.org/wiki/File:The_6-Minute_Sweat_Workout._Jumping_Jacks-NeN8c-94EOo.webm",
+      "signature": "9a814d14218314b74d9011289f119822de946ca40be5950c79d4ca3880152e6a"
+    },
+    "w63884842": {
+      "name": "Burpee sem salto",
+      "files": {
+        "/media/w63884842.webp": "59bdf0b20ca510b644cd460087235337a0d16728cd0d34ee26cc953a4af90a9c",
+        "/media/w63884842.mp4": "05d5cb7820d3a8ecf1fa3cfa90c8c966be775b9a7522ddcc059da2c08c7f6cbd"
+      },
+      "credit": "Burpee sem salto — Taco fleur (CC BY-SA 4.0) Burpee.webm — https://commons.wikimedia.org/wiki/File:Burpee.webm",
+      "signature": "2514905402a5a4a92f85023f0d0ecbf9fe38881faebb61fb0a75f78a78c2dd72"
+    },
+    "w63884839": {
+      "name": "Burpee com salto",
+      "files": {
+        "/media/w63884839.webp": "abe8b8bec1afaae362d90545f591c259d332cd01e5e4152cdcdef25886399020",
+        "/media/w63884839.mp4": "75093baeace635ce2d8503bd6156ba285caaa3e750047e41c26b7873cbf058f3"
+      },
+      "credit": "Burpee com salto — Taco fleur (CC BY-SA 4.0) CrossFit Burpee.webm — https://commons.wikimedia.org/wiki/File:CrossFit_Burpee.webm",
+      "signature": "769ad94b93c9c850af419878fea75f4e7c9c95b6ca20eef282e34912bf870745"
+    },
+    "w63884838": {
+      "name": "Sprawl",
+      "files": {
+        "/media/w63884838.webp": "ede3a5c003cfe90e8b54ccf1a03fab55541d1e73238b90d708e6305b43037a24",
+        "/media/w63884838.mp4": "155e706c9b7a5d1d1430bdbf51be60a0a7b54d1baca9d39a4a9e17bada5860c8"
+      },
+      "credit": "Sprawl — Taco fleur (CC BY-SA 4.0) Sprawl Exercise.webm — https://commons.wikimedia.org/wiki/File:Sprawl_Exercise.webm",
+      "signature": "93649664669cc61ac5b1850547da73eafeed01f2e18f2c22df26d35399486589"
+    },
+    "w162440159": {
+      "name": "Elevação de pernas na barra",
+      "files": {
+        "/media/w162440159.webp": "62b39cb4a56a898d81cb713db25e7a1dcef0ca845e7e2c30d6dae9c4a9d228e6",
+        "/media/w162440159.mp4": "03842f9925c0656bd96d79e31bbb092691587128189817a6c76103ffda8132e1"
+      },
+      "credit": "Elevação de pernas na barra — FitnessScape (CC BY 3.0) Leg raises - exercise demonstration video.webm — https://commons.wikimedia.org/wiki/File:Leg_raises_-_exercise_demonstration_video.webm",
+      "signature": "30d099a152b75121c0052846c9371d5814424ca4f1c64f82997339d10325caf3"
+    },
+    "w162440157": {
+      "name": "Elevação de joelhos na barra",
+      "files": {
+        "/media/w162440157.webp": "d326adfb14d5575492362bf48bc1a7f499db73699054457939c4522fdb693e93",
+        "/media/w162440157.mp4": "24222e855d69f47bb722027e8aa736adc40a3240c52801f55513aa1afea80cce"
+      },
+      "credit": "Elevação de joelhos na barra — FitnessScape (CC BY 3.0) Hanging crunches - exercise demonstration video.webm — https://commons.wikimedia.org/wiki/File:Hanging_crunches_-_exercise_demonstration_video.webm",
+      "signature": "185989208bb6ff4985dda4d1dd3c9cba2c84a2cc52772cf991d21e9206d5eb84"
+    },
+    "w111464050": {
+      "name": "Afundo com kettlebells",
+      "files": {
+        "/media/w111464050.webp": "da2c302ca6ca09da0b7486807d4151f4e31654a1dc890402887e35bef896967b",
+        "/media/w111464050.mp4": "b0dd8ed2bf42e977222a9776b19e5858684e753bd5e429839fbaabf32f0ec7ec"
+      },
+      "credit": "Afundo com kettlebells — Skhulile Mthiyane (CC BY-SA 4.0) Forward lunge training.webm — https://commons.wikimedia.org/wiki/File:Forward_lunge_training.webm",
+      "signature": "0a2ea33c79b1a2baeac31f2c89b78fc81ef55e819fba03f2aa5f267af56b90b9"
+    },
+    "w64498937": {
+      "name": "Flexão com apoio em kettlebell",
+      "files": {
+        "/media/w64498937.webp": "8ddc8b10eec849df9924688035b084f361434501346e90dc0015edc8f8b52b43",
+        "/media/w64498937.mp4": "0f939c08fa0b526f3014ca9c2282f89dab0fafb701fc8361fc30f80248734e55"
+      },
+      "credit": "Flexão com apoio em kettlebell — Taco fleur (CC BY-SA 4.0) Interval Push-ups.webm — https://commons.wikimedia.org/wiki/File:Interval_Push-ups.webm",
+      "signature": "7c6319d0d4fe97f7aff5303c82b38d1d64a45eb898f084167bfe77ab7d81db4a"
+    },
+    "w63807725": {
+      "name": "Agachamento goblet com kettlebell",
+      "files": {
+        "/media/w63807725.webp": "85e185a8cd242ca81161849075137c67af420bb4a9e6a6074fd3a259726414df",
+        "/media/w63807725.mp4": "0da8bc5350642b088dc7f3c19743cd6b8475374bd7cb309ffcc21c23ed79ef1e"
+      },
+      "credit": "Agachamento goblet com kettlebell — Taco fleur (CC BY-SA 4.0) Kettlebell Goblet Squat.webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Goblet_Squat.webm",
+      "signature": "6bb216ca048b5b07ddb49d342960e5ba90e985d4a7af1f95439c2bbe18a5fab7"
+    },
+    "w63765020": {
+      "name": "Swing com kettlebell",
+      "files": {
+        "/media/w63765020.webp": "416ae6f5490845968ed3f72a2cc5ec8ae258d7103078917137b5979affba1da7",
+        "/media/w63765020.mp4": "a510dc2110ab8a4a5d2771b9ea255b9effe894f1d02925b88f9c69d3cf7464ca"
+      },
+      "credit": "Swing com kettlebell — Taco fleur (CC BY-SA 4.0) Kettlebell Swings AKA Conventional Swings.webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Swings_AKA_Conventional_Swings.webm",
+      "signature": "e8f9a6d0c54a3b7ab2e8bd6bfbfb74f0b91100c36604f17224e1eaace98ad438"
+    },
+    "w64498911": {
+      "name": "Caminhada unilateral com kettlebell",
+      "files": {
+        "/media/w64498911.webp": "c2d6765d9b5981f6c92bdfd02f1f6568697d022e95c5ea21a506950080fe3ed2",
+        "/media/w64498911.mp4": "1c4b5fc26cf1c5882f9ac280010199401a00e9bfb4a77b6b966d04e0d23a77dc"
+      },
+      "credit": "Caminhada unilateral com kettlebell — Taco fleur (CC BY-SA 4.0) Kettlebell Farmer Walks.webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Farmer_Walks.webm",
+      "signature": "a4e650776e8fec85947de5efd608655cae3a92538177c4b04394f25aab6d364f"
+    },
+    "w63807731": {
+      "name": "Afundo com rotação e kettlebell",
+      "files": {
+        "/media/w63807731.webp": "cfba6cb0804160b3e17c014d45e39ea8e0a75d9538c2fa5f2e79e06904acdb61",
+        "/media/w63807731.mp4": "93ae63b1bbadfe89175592dd2f97babee498702be0282ff67bde70ba79f5cb1d"
+      },
+      "credit": "Afundo com rotação e kettlebell — Taco fleur (CC BY-SA 4.0) Kettlebell Lunge and Twist.webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Lunge_and_Twist.webm",
+      "signature": "df79a14c21843b5faa2d00223fe94598d17466754b61f76d3c876a5cc66a9fcb"
+    },
+    "w64498922": {
+      "name": "Agachamento com kettlebells nos ombros",
+      "files": {
+        "/media/w64498922.webp": "1c23b49791f28fab50f050173cfe79f51667947c4cb1076e2501e85025b64e6d",
+        "/media/w64498922.mp4": "3b5ecabd7886e70e48dca0ec82f7fa737100527b66db233029f982e97768f9ba"
+      },
+      "credit": "Agachamento com kettlebells nos ombros — Taco fleur (CC BY-SA 4.0) Kettlebell Racked Squats (side view).webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Racked_Squats_(side_view).webm",
+      "signature": "79173737592274e87a35b0cbb310e4393cc7841f898ce1e9593c3c752e699811"
+    },
+    "w63807743": {
+      "name": "Moinho com kettlebell",
+      "files": {
+        "/media/w63807743.webp": "ec39f7c472f70605eaf0f292db38117ea6cb41af4e34b4618376ff78f2b3101a",
+        "/media/w63807743.mp4": "4d94506bd38c3fbc18d61eba25eeed91e03845db22bd1e3fa10aa61bf9e1abce"
+      },
+      "credit": "Moinho com kettlebell — Taco Fleur (CC BY-SA 4.0) Kettlebell Windmill.webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Windmill.webm",
+      "signature": "fd0d7dc5d9052e0fe25f192dbbf7052c03cec56ffe0ed08642546c615b6e7a68"
+    },
+    "w60642869-25": {
+      "name": "Flexão na parede",
+      "files": {
+        "/media/w60642869-25.webp": "93f4653924add1f8cc51b40b3f20e380e265835adc30d6857dde6fcc1e0d8acd",
+        "/media/w60642869-25.mp4": "1aa513d1e5a0000352495a71ca3f8a8fa673aad6b4330142ca56922dd9d80d98"
+      },
+      "credit": "Flexão na parede — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Push-ups.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Push-ups.webm (trecho a partir de 25,5 s)",
+      "signature": "b61607ade19ef858504181251ee3c7f8b538ffd518c2752f9d007503174c1c01"
+    },
+    "w60642869-52": {
+      "name": "Flexão com joelhos no chão",
+      "files": {
+        "/media/w60642869-52.webp": "23ac3dacad5726045afccfec2be0824ca5c33bb850ddbb83cb9d7c2d100dadfb",
+        "/media/w60642869-52.mp4": "33e6f75a74aa54a422f1515c2c6cdacbf234ec52bafd325c396e5a8e74637665"
+      },
+      "credit": "Flexão com joelhos no chão — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Push-ups.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Push-ups.webm (trecho a partir de 52 s)",
+      "signature": "2c691ae562fbfcc36e531dec61bc678ece1a7fba6d9ac508f96f6771d84a7075"
+    },
+    "w60642712-10": {
+      "name": "Elevação de panturrilhas no solo",
+      "files": {
+        "/media/w60642712-10.webp": "0f7bcb5dda13afe632decd19cb4222765474c2bb573d0eb910315fd5dd9a625e",
+        "/media/w60642712-10.mp4": "720ec3fde94c6123f5380b099d5e8e7526b8949298013821189cc8232425eadc"
+      },
+      "credit": "Elevação de panturrilhas no solo — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Toe Lift.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Toe_Lift.webm (trecho a partir de 10 s)",
+      "signature": "d07959984b08f18f6e7a9ede0b5e517d48f7956c665e63f947398127afbbdbf0"
+    },
+    "w60642712-42": {
+      "name": "Elevação de panturrilhas no degrau",
+      "files": {
+        "/media/w60642712-42.webp": "323376021a8ac5447dcb327a61a748c8bea306b0320240cc84924f4a12a76d4e",
+        "/media/w60642712-42.mp4": "6435e0563afd905b9339a7d13ea39b88c697ff642615ea605adacf4e080583a0"
+      },
+      "credit": "Elevação de panturrilhas no degrau — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Toe Lift.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Toe_Lift.webm (trecho a partir de 42 s)",
+      "signature": "75841789c4136675293153ae96a9d6d0da54f9313a47f2f4a26c1d2c74da7ad0"
+    },
+    "w60642958-24": {
+      "name": "Meio agachamento",
+      "files": {
+        "/media/w60642958-24.webp": "880f7c6bb35aff753c82f0182af6b8d2ac0f48a424d99837606627914540cf5e",
+        "/media/w60642958-24.mp4": "5e826ce021970b305d6194fefe2911b5fca87a7ffec40865ab44c12bcfc957d5"
+      },
+      "credit": "Meio agachamento — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Half squat.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Half_squat.webm (trecho a partir de 24 s)",
+      "signature": "9f1a7b1097a823964d62eec6984a878e001db977ec84690ae22acf707312e330"
+    },
+    "w60642958-69": {
+      "name": "Agachamento com apoio na parede",
+      "files": {
+        "/media/w60642958-69.webp": "ec16dae58a545a761fd5993513db27a5c40198a29a84f42e04a28c0594f4f3ea",
+        "/media/w60642958-69.mp4": "d9436a9dcef636e3d1a8ecb060d7f97a3a8ebce464a5d7fc5ef30df09ab56f5f"
+      },
+      "credit": "Agachamento com apoio na parede — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Half squat.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Half_squat.webm (trecho a partir de 69 s)",
+      "signature": "092e10ab34f1e94dc08c90e6381c60179e253422620c4a6da74946c44afef355"
+    },
+    "w60642751-13": {
+      "name": "Extensão alternada de braço e perna no solo",
+      "files": {
+        "/media/w60642751-13.webp": "2c003a82678d566fbf336223ce02f92d2a382d2466d71f9b739e4a7acc367da3",
+        "/media/w60642751-13.mp4": "e921f9879c70456c454bec0ee3a0d24896011de510f2053987261de9e85480ae"
+      },
+      "credit": "Extensão alternada de braço e perna no solo — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Superman.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Superman.webm (trecho a partir de 13 s)",
+      "signature": "f2bcd3d32653ec5e47a44b206014eb7efd9f432d1deb000b532fb8e450df4e5d"
+    },
+    "w60642751-37": {
+      "name": "Extensão lombar com braços e pernas elevados",
+      "files": {
+        "/media/w60642751-37.webp": "e7a837d7776cd71e5d97fea33f649edad3e83a408fd96337310fb895aa773f1e",
+        "/media/w60642751-37.mp4": "2706b9d3cb00ebfa93a6f52b550611a1823ec310244940c7b503016a550effc8"
+      },
+      "credit": "Extensão lombar com braços e pernas elevados — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Superman.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Superman.webm (trecho a partir de 37 s)",
+      "signature": "24e0746ba711c83211c785012a15a5fd22dc425809681397456eea0f21a5d9a1"
+    },
+    "w60642672-12": {
+      "name": "Abdominal na máquina com apoio nos antebraços",
+      "files": {
+        "/media/w60642672-12.webp": "c8b4a80f4c8c934393204e866503d0e7cbbc05f1e713e3d4ed42cf506c69d8de",
+        "/media/w60642672-12.mp4": "05b474037780c94bf3ce9495859f38167ffa99a151cb540772816cc86c1eea6b"
+      },
+      "credit": "Abdominal na máquina com apoio nos antebraços — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at the Gym - Abdominal Machine.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_the_Gym_-_Abdominal_Machine.webm (trecho a partir de 12 s)",
+      "signature": "205351e10dc74402abb2f62d658bfc6dfc3f1d11e5148667c01477b6b7d1a9e7"
+    },
+    "w82334440-38": {
+      "name": "Salto com troca de base e toque no solo",
+      "files": {
+        "/media/w82334440-38.webp": "0890c5cd39f9c0ef6cd4b1b30b4693fcc42dac62b555b17bc50a60735355ab79",
+        "/media/w82334440-38.mp4": "a0f431deecd1b3138a81b372522e90f6f9753e00e4135a8b86b62b22611f5e94"
+      },
+      "credit": "Salto com troca de base e toque no solo — Army Combat Fitness Test (domínio público) Conditioning Drill 3- Alternate Staggered Squat Jump.webm — https://commons.wikimedia.org/wiki/File:Conditioning_Drill_3-_Alternate_Staggered_Squat_Jump.webm (trecho a partir de 38 s)",
+      "signature": "b5bf1d92b3299c32929dd470835915ae51c91aa099160c506cd4aaa2437270eb"
+    },
+    "f30": {
+      "name": "Elíptico",
+      "files": {
+        "/media/f30.webp": "de524b171293785b45072378297ffcf4cf1966168c5de3d41a933be6bb07763f",
+        "/media/f30-2.webp": "997800229205cb41e4e48a91d740a9255632a6be00cccc3cc760068109af9b01"
+      },
+      "credit": "Elíptico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elliptical_Trainer/0.jpg",
+      "signature": "27f7414eef2ea833c1e281e6f91f9a96cb7ff260a6bce3ead91b8fd360ce78a4"
+    },
+    "f31": {
+      "name": "Remo ergométrico",
+      "files": {
+        "/media/f31.webp": "f4751a9988d3ecfa901cff3a82b6b772cd02dd20c85f4cc99003821c8d7f3717",
+        "/media/f31-2.webp": "bf8e78f490cf9bad6cc1927fde324de5955db64bd9d3da28d8ed08e096c10be8"
+      },
+      "credit": "Remo ergométrico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rowing_Stationary/0.jpg",
+      "signature": "5d119360cdd96e8bbbd26835566e2c9787f311e6d0db83ecd437272b20eb0d89"
+    },
+    "f32": {
+      "name": "Caminhada na esteira",
+      "files": {
+        "/media/f32.webp": "abe279249b65d42f808649f56b992249aec650780acfc881128bf6e2ec55d7bd",
+        "/media/f32-2.webp": "e0ec80839ec551781f16e55ca7316bd61003c234102f2514f81686fad8274cb2"
+      },
+      "credit": "Caminhada na esteira — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Walking_Treadmill/0.jpg",
+      "signature": "0360282a6b59abe7ec1eb5547e1b9d909bd8375e1c0e604255009d2a37508c9b"
+    },
+    "f33": {
+      "name": "Corrida na esteira",
+      "files": {
+        "/media/f33.webp": "a7c1374878985ac1b47e1b577df0dd9d08895fc24bef078efb32b6b885b37a8d",
+        "/media/f33-2.webp": "545416e00b591f8ea2c752fc57d1cb786e1617719e45036c1f605fd9d2e5c293"
+      },
+      "credit": "Corrida na esteira — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Running_Treadmill/0.jpg",
+      "signature": "818f91def5584bb285350fa8f95374f798e7d54e35ca9bbd8089d9944eaf12d3"
+    },
+    "f34": {
+      "name": "Bicicleta horizontal",
+      "files": {
+        "/media/f34.webp": "efae2ffeefd8cfb5d89668da2320f382175b6b02d365ef5e789ab9e51cb9b963",
+        "/media/f34-2.webp": "359c10de39f0b66042782b3f4204966d5d55617e6805897f0dd64b7858e00425"
+      },
+      "credit": "Bicicleta horizontal — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Recumbent_Bike/0.jpg",
+      "signature": "7f630fc7f22a37cf7d457e641fdf9aec57729cb0e8d341bee88c08c3b1dc03aa"
+    },
+    "f35": {
+      "name": "Escada ergométrica",
+      "files": {
+        "/media/f35.webp": "40e97e323a4d4b15a7caa7c5e1527012222e8acde20c910936097670838bbf27",
+        "/media/f35-2.webp": "e15c8998e4e851d2bf4de31301560217d27bccb97b0441d4a32389c5d95449ed"
+      },
+      "credit": "Escada ergométrica — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Step_Mill/0.jpg",
+      "signature": "7e400a19306cd2a00b6a2063eb185bb65458757824f8cb49e8145dcca51d0b84"
+    },
+    "f36": {
+      "name": "Skipping alto",
+      "files": {
+        "/media/f36.webp": "6b7343f1dc6a4ba1a35c1a0206353c9e0149fc083a2b3fdedda2949da877b552",
+        "/media/f36-2.webp": "f756f50cc6237b54135804e919be6f65057416639d092b51e1eddd3627fe2375"
+      },
+      "credit": "Skipping alto — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Fast_Skipping/0.jpg",
+      "signature": "daed0b7013c76545663c5200ff77231cfbacecdbbe59bc60394a2e7111228e84"
+    },
+    "f37": {
+      "name": "Passada carioca",
+      "files": {
+        "/media/f37.webp": "7c6638e3ed1b6cb8b82f933f529e032045288bad918c6f194780df900d2bdb81",
+        "/media/f37-2.webp": "ecef2972c9ade17e8d4c98d229f7823c99763581e8472c50f3613f1b1e811a4a"
+      },
+      "credit": "Passada carioca — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Carioca_Quick_Step/0.jpg",
+      "signature": "392b2320cfe916150389f267196cdf2de68fdaf33f00d2626f237674f8ac7f84"
+    },
+    "f38": {
+      "name": "Empurrar trenó",
+      "files": {
+        "/media/f38.webp": "8a469a69d30c47e5f1833e0e834a9db9f87d7dfc8d684f40f4870174c9c402c1",
+        "/media/f38-2.webp": "7ed734cef0967072c2af1a373c60245234c536de02c4197001352bc779efc759"
+      },
+      "credit": "Empurrar trenó — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Prowler_Sprint/0.jpg",
+      "signature": "fecd60821a2ade1fe9204973bc213f6ae0e4adb2a91196e6852830b4d23ce5b5"
+    },
+    "f39": {
+      "name": "Salto do sapo",
+      "files": {
+        "/media/f39.webp": "54e5bc78c7244b5b17d19b50a486a766203e952acf33e6d96e354409644d5e3a",
+        "/media/f39-2.webp": "4784123b1288ff3a0ec0feb3a99b19c41c597069cf0376c2518e57d5e694da06"
+      },
+      "credit": "Salto do sapo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Frog_Hops/0.jpg",
+      "signature": "0d6ea387cf26d5b1f86e453cb3ba73f1509b1599dbce4aab90b4c6ec2dbc92e4"
+    },
+    "f40": {
+      "name": "Salto na caixa",
+      "files": {
+        "/media/f40.webp": "0b9a64d95ea149486b0daeefaa451c5011c94376167e4466b6785d6bad16def6",
+        "/media/f40-2.webp": "39cbf28bb0dffe92f2929c5a141aed622c074b6fb2dd51326aa0580e9c88dc57"
+      },
+      "credit": "Salto na caixa — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Box_Jump/0.jpg",
+      "signature": "ee3b311701e257efe8244d6d31a8d535fdfa491b68d85d99421dac34792754be"
+    },
+    "f41": {
+      "name": "Salto lateral na caixa",
+      "files": {
+        "/media/f41.webp": "606ff1b6bdfdad804b38825d4999e11570127531e89049109e27af1e311e2965",
+        "/media/f41-2.webp": "58dc5016464b38eaa7089cbbda17bb2d8e68a9b4be3ef59bb245fbe339ac5a1b"
+      },
+      "credit": "Salto lateral na caixa — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Box_Jump/0.jpg",
+      "signature": "42952f090bf68cb820919564ed4a96c59394b0b70ab26eacb309737e5b4dd190"
+    },
+    "f42": {
+      "name": "Salto com joelhos ao peito",
+      "files": {
+        "/media/f42.webp": "fd99842f3c5f60f78d6c369e8251bc06eaeb8222360144493287bb0ea4a177ec",
+        "/media/f42-2.webp": "d2d7f59bd8baa60523a2de57c6fca4bc41dc854c11ec54f0457d5fabaadbccb3"
+      },
+      "credit": "Salto com joelhos ao peito — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Tuck_Jump/0.jpg",
+      "signature": "ca3067453bb671130afabda4ec4c9dea162cc6ecb9b701b5d354e3a7ab1dc528"
+    },
+    "f43": {
+      "name": "Salto do patinador",
+      "files": {
+        "/media/f43.webp": "ee99d5c5a0ad13baa5a838c0a11bf8ae99ff80276b3586cacebb4e36bb9651d2",
+        "/media/f43-2.webp": "9a6c5497da71e466f583411dc80e3462052cf6707ea1f13fb8ff2ab8aebc7e6e"
+      },
+      "credit": "Salto do patinador — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Bound/0.jpg",
+      "signature": "65265c8bcba6c0304c178100440de5141e8010609393622ddf9fad7d12198bcd"
+    },
+    "f44": {
+      "name": "Flexão explosiva",
+      "files": {
+        "/media/f44.webp": "47ad7bae0d15b8729d933f50388f634369f18386b459fb0c30fd3583b53613c5",
+        "/media/f44-2.webp": "e9f4788aa94b4156a8465a9635914f773134b47e8f9f497869a4ee49296aa725"
+      },
+      "credit": "Flexão explosiva — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Push-up/0.jpg",
+      "signature": "dff8df4a64be521de956db8f9a496d3ce0b4f827361236003b6f8b901ceb9ef2"
+    },
+    "f45": {
+      "name": "Agachamento com salto",
+      "files": {
+        "/media/f45.webp": "282782358b3f43584804c94a71f930db0af93b3cec5f1a0290b9964cbb5d114f",
+        "/media/f45-2.webp": "bdabd170f61b16ca4999507f42866945e793f6d879fe7889683b561fdabfa7b0"
+      },
+      "credit": "Agachamento com salto — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Freehand_Jump_Squat/0.jpg",
+      "signature": "32c79a4b155a003d3c1006c2259920b15b7e194a50f5e12e11dd84093c555e69"
+    },
+    "f46": {
+      "name": "Salto horizontal",
+      "files": {
+        "/media/f46.webp": "5dbbe70fb253ad82a95a309f4a9eb6ef87de9bdc383c1adf4343975b13c2b1cd",
+        "/media/f46-2.webp": "3642bd77dc67c6992a576b770bcbc807baa763dd2760d4581d4ad9a975cb09c2"
+      },
+      "credit": "Salto horizontal — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Long_Jump/0.jpg",
+      "signature": "541a367511aef1953ca55f30d17ae216212ccfc4b7fb825d098a48064c199528"
+    },
+    "f47": {
+      "name": "Afundo com salto",
+      "files": {
+        "/media/f47.webp": "c480d0137fc002884c997e0bf3c2ee769484233505c222eb122682a9c221eccd",
+        "/media/f47-2.webp": "86f88ca066263bce237afb938b51e6afc9d0048310b1b95dcb6fa67815581805"
+      },
+      "credit": "Afundo com salto — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Jump/0.jpg",
+      "signature": "f8ed0105fcd5292f27af52f11567cdf350e0bd8b47542b6f0150774d0b5725a9"
+    },
+    "f48": {
+      "name": "Salto estrela",
+      "files": {
+        "/media/f48.webp": "cefb52de697274612e3681228eadada01b145c7f07aca01e16b248f0ccc3e080",
+        "/media/f48-2.webp": "8b3f8088ec46c37d92eb81e57eee207932bf66ab6d6a244c415a3d0a867e2d70"
+      },
+      "credit": "Salto estrela — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Star_Jump/0.jpg",
+      "signature": "ed055d4ca821107822b69aee8f350e43dec0e88ca81c5d03dd2db19626cd2240"
+    },
+    "f49": {
+      "name": "Arremesso de bola ao chão",
+      "files": {
+        "/media/f49.webp": "d1d9640fff6d5ac7b0e0e172e7251d1ed483fa63c9711efa1549217a44169a30",
+        "/media/f49-2.webp": "b411f0e4cbb6b2e3e9f2ef5104e4ba4bb7693b056aa0c5be9587d553a74b84fa"
+      },
+      "credit": "Arremesso de bola ao chão — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Slam/0.jpg",
+      "signature": "374a1405c137e55f7adc30c66b7ea4308ad226be42441c72165510a2fd56f661"
+    },
+    "f50": {
+      "name": "Passe de peito com bola",
+      "files": {
+        "/media/f50.webp": "08d0607945537be151ce9b2cc9f81ee5f7fec8226bf449a43cded0891c945d95",
+        "/media/f50-2.webp": "97ff1e1765327b4e0331752d21bf0ddcf3d1e63b5ef01f25be789e443b2d877a"
+      },
+      "credit": "Passe de peito com bola — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Medicine_Ball_Chest_Pass/0.jpg",
+      "signature": "d232a603bd12da2ca85ccfc89600dd83249b6aa6fc2d81261b29b6c894791281"
+    },
+    "f51": {
+      "name": "Rotação em dupla com bola",
+      "files": {
+        "/media/f51.webp": "899bdee7a424cbe1bfe046a2a25d4338b180ffe45cd9b82d2628befb0ac72b2d",
+        "/media/f51-2.webp": "5f73e9c94c96de6e12b9bc5bdcc9a006d99d79cca0c28944698ea409dada7165"
+      },
+      "credit": "Rotação em dupla com bola — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Medicine_Ball_Full_Twist/0.jpg",
+      "signature": "6277d84af354e31478ba9548988d3c2994ed3ca2b1e3ec09a0edb7552c0481c1"
+    },
+    "f52": {
+      "name": "Caminhada do fazendeiro com barras",
+      "files": {
+        "/media/f52.webp": "ff94114c8c51e83853c76334711465b9c0c35302f2950c01ab00134efdd6d668",
+        "/media/f52-2.webp": "6467a6f714fdd9d7c9c42703a7f81a39559c2c954b55167d874fceb7a42647cf"
+      },
+      "credit": "Caminhada do fazendeiro com barras — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/0.jpg",
+      "signature": "bd0101f5a7ee87b9897ca9f866b55c338648bfb6f645b95472d4f16b8661a9b1"
+    },
+    "f53": {
+      "name": "Subida com elevação do joelho",
+      "files": {
+        "/media/f53.webp": "00a4abe45e4bf192f1655e0dc2063a8f7a2878fb7063e59f708b300a7f6aec7b",
+        "/media/f53-2.webp": "80bee794b3c5d72e1cfe8f0658c2fe109ad82109ba3f65d3abe05cb6db3b4848"
+      },
+      "credit": "Subida com elevação do joelho — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Step-up_with_Knee_Raise/0.jpg",
+      "signature": "d1aaaae43e28fb449fda500777b1a443224dfb0073fcf4b2b19b261aea54e935"
+    },
+    "f54": {
+      "name": "Deslocamento aranha",
+      "files": {
+        "/media/f54.webp": "e8efb75a13f55d7bfe925c516407927fbea65bb8f354aa4e27024258d25e724c",
+        "/media/f54-2.webp": "8e1476d03ee7c725b5595ee340502fbd4d9d0020e527ede7d641c52be62083bc"
+      },
+      "credit": "Deslocamento aranha — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spider_Crawl/0.jpg",
+      "signature": "db12a48d7a1e6bf18207696711fe370c5527c33038f6a38bd9f3bed206fa49be"
+    },
+    "f55": {
+      "name": "Flexão com rotação lateral",
+      "files": {
+        "/media/f55.webp": "9e651dea01da2e691b1b12cfb1e3700d42147fa4c760b848c47a9a83bfd41d80",
+        "/media/f55-2.webp": "5b90173ecf9a97829f065057e37e2206b74cd4555929843095b3f87b78cbd55d"
+      },
+      "credit": "Flexão com rotação lateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg",
+      "signature": "d3aa30628b2e36204b41378101b546cf13e3ffe72b7fe3cbf6535734d5636b37"
+    },
+    "f56": {
+      "name": "Passada sem carga",
+      "files": {
+        "/media/f56.webp": "41bfcd93361e1cb064897f2b65379f1ac56e136fdba12afe300172ce084f4d41",
+        "/media/f56-2.webp": "66de9b8e146a710187a0e78979400b5353040bd3c497e0d10d636db3cb51ed50"
+      },
+      "credit": "Passada sem carga — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Walking_Lunge/0.jpg",
+      "signature": "ca4494a811393b7b07bef584e7e92a61a1a07483b4b77fb0290d3f7ebf06aa8e"
+    },
+    "f57": {
+      "name": "Remada em suspensão",
+      "files": {
+        "/media/f57.webp": "393538fd01ebc23f1c45f2e9f785a6a9bde47767b75a7e286cc80dd13eb9cfa3",
+        "/media/f57-2.webp": "2febaa62fed9eddb52cec91aa1cecee91c20d4f03394490b9ca53231009dbce5"
+      },
+      "credit": "Remada em suspensão — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Row/0.jpg",
+      "signature": "0bd24247eec58f3552fb4cc0485c34f185d88aa9a21d6a1e6bb943b91b87164e"
+    },
+    "f58": {
+      "name": "Agachamento dividido em suspensão",
+      "files": {
+        "/media/f58.webp": "083ba4aab51b0d5c6e7e36a6752ef7ab30bfd499bc71b5a50e82e89793812ee5",
+        "/media/f58-2.webp": "254439372c1483f5394488700bc93aff02a275e6399e5ddcfc8c86c300a0a5f1"
+      },
+      "credit": "Agachamento dividido em suspensão — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Split_Squat/0.jpg",
+      "signature": "b48355ea78ffb6acdf4463573cfa821bba3844b61988eb7722f73dcfce794bd1"
+    },
+    "f59": {
+      "name": "Abdominal invertido em suspensão",
+      "files": {
+        "/media/f59.webp": "ad4a8767c5b3f84dccd1ee4ad942563b646ce7345b695bb478b1d7270f56fde8",
+        "/media/f59-2.webp": "321e4fe1658f84871be0f771760e715650f1a280f458e9e08c608c9a7bffa0d0"
+      },
+      "credit": "Abdominal invertido em suspensão — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Reverse_Crunch/0.jpg",
+      "signature": "f9e22399e1f55956fdd1fc1ba13ef98edfe77f844a54729e9ebdedbcc10acda0"
+    },
+    "f60": {
+      "name": "Abdominal bicicleta",
+      "files": {
+        "/media/f60.webp": "1cf093253e5f3e325c7426ae60d76b7cf6ce734850a68d14b766ae8661fac374",
+        "/media/f60-2.webp": "9fa9a8208b1e9e29c366e20b733f959d344c4e6b2a44c6d0b07c412c9f822bfc"
+      },
+      "credit": "Abdominal bicicleta — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/0.jpg",
+      "signature": "f3a2b6e57b619a10963db30c5a1adacf884ef32a7790b7083dcc2568f31b12d2"
+    },
+    "f61": {
+      "name": "Toque alternado nos calcanhares",
+      "files": {
+        "/media/f61.webp": "e248bb651aecc6f9e3ea1b313a851597302f7fcaec88ee65938e7360c06e688e",
+        "/media/f61-2.webp": "ff41f8503e1967585fc562b3a35e69b66da991b2537902b83e05430e493874dc"
+      },
+      "credit": "Toque alternado nos calcanhares — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Heel_Touchers/0.jpg",
+      "signature": "cbbc4952f8db55d63f616cefe8900231b9e11dd90e3002a2919044bfbcb53efb"
+    },
+    "f62": {
+      "name": "Inseto morto",
+      "files": {
+        "/media/f62.webp": "cdd3bb267a7cf861cceba6c6a0b51ee86229a6f04a27d89ba92dbf0c4bc94812",
+        "/media/f62-2.webp": "cef4ed0e9a8de47ed1394a14a0e2b2fc531e12ed6d788261eeca9b0d93ca7cc9"
+      },
+      "credit": "Inseto morto — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
+      "signature": "096adca3d502182b087755cac97af953b6c4546d0ac0c72a2c7fbce9b19b360b"
+    },
+    "f63": {
+      "name": "Abdominal cruzado",
+      "files": {
+        "/media/f63.webp": "c3cc8284c512afb632911f3c9e7bfd9fb8f9b0ae1b45ebcd7ed0646db21855f0",
+        "/media/f63-2.webp": "38de99fd21db4424cfb0b6d09cad1c594c874ffc63c1e1cf6d5e963b69e7c414"
+      },
+      "credit": "Abdominal cruzado — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross-Body_Crunch/0.jpg",
+      "signature": "0f4387ee3badf3c2c81a226cdef78fa747f60d5c25be26fe076c4f45f24557de"
+    },
+    "f64": {
+      "name": "Tesoura vertical",
+      "files": {
+        "/media/f64.webp": "27d0c557433aedd2112683cbe319add2e90809f0d5e04ab3e7f5cc63e617105d",
+        "/media/f64-2.webp": "5e5599933a858cb87e01fee13f8138b882a6f1e2121b2654ec744da3feca95e9"
+      },
+      "credit": "Tesoura vertical — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flutter_Kicks/0.jpg",
+      "signature": "e54e8df2c60711778763a0e82c7fa3ad561db4b719df3196d6649d2e69c0549e"
+    },
+    "f65": {
+      "name": "Abdominal canivete",
+      "files": {
+        "/media/f65.webp": "b493de99203fdc4f34e582286383304910a51fe5bac62c99405c69ad7471e16c",
+        "/media/f65-2.webp": "cc4ab2a9ce0e43340cda900dbec71a8296c5a008d7524a21dd39944b5e27a4f1"
+      },
+      "credit": "Abdominal canivete — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Jackknife_Sit-Up/0.jpg",
+      "signature": "3dfd7240918abcf0d0df24d9659abf8e82030da2ae2063e3c5b44f3bb7b38736"
+    },
+    "f66": {
+      "name": "Abdominal reverso",
+      "files": {
+        "/media/f66.webp": "3ddeb7dc522fbafbbeb8437ab59c2ba090b473569f587fbcece78d999f8fa98a",
+        "/media/f66-2.webp": "1a25bedb746d6f923a54980601547606fb3d59446f6527123008a91addd788d8"
+      },
+      "credit": "Abdominal reverso — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/0.jpg",
+      "signature": "ee0f190e9769a54a92c9a1a85d8ac6df11741802fbcabadc87ad77dd9e0da7f3"
+    },
+    "f67": {
+      "name": "Canivete lateral",
+      "files": {
+        "/media/f67.webp": "125a960b4d710f98406ea23872091838fa13a148a14dcc4d34dfba87882cb000",
+        "/media/f67-2.webp": "af56dbafb9f5c8acde02fad4b7487d07619bac42e82cde2517b1a2b0c03aeaac"
+      },
+      "credit": "Canivete lateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Jackknife/0.jpg",
+      "signature": "b3aec044a84d3d638697d8168e152c1399218a6660d38d41fa48d71167aaa97e"
+    },
+    "f68": {
+      "name": "Abdominal com recolhimento de pernas",
+      "files": {
+        "/media/f68.webp": "b62d063bd1beb451c487906ed584c933c3fc7cdf799406497c072c42259af45d",
+        "/media/f68-2.webp": "98d730b5c86198096ecd5c9e9173412e2cb81083a29d43d015d32009582367f8"
+      },
+      "credit": "Abdominal com recolhimento de pernas — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Pull-In/0.jpg",
+      "signature": "b23aef9070f8e083d78519e76c28d31319f535be88c887bdc45f4c98cff7fa6e"
+    },
+    "f69": {
+      "name": "Abdominal com pernas flexionadas",
+      "files": {
+        "/media/f69.webp": "e42f2eff7aac650ab6025792d52b41791812959cbfdd645855a0144e78c4615e",
+        "/media/f69-2.webp": "e810a8521dd9757d179294f69032d6b581200c539cc387c1e9fd6ff780f7ff65"
+      },
+      "credit": "Abdominal com pernas flexionadas — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Tuck_Crunch/0.jpg",
+      "signature": "2741e0604426fb59049743742d3e5407d3b8f7d1ead66e54b571a91c0e3503bc"
+    },
+    "f70": {
+      "name": "Pallof press",
+      "files": {
+        "/media/f70.webp": "db46cb7e1285e8ddc8431d5ed1ba1ba2a3971f607a69b9b14e66573f7334803b",
+        "/media/f70-2.webp": "d0779881f4855f40388b8de2dbea69f1c9598770933f9318ea55d313f2e76bef"
+      },
+      "credit": "Pallof press — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/0.jpg",
+      "signature": "d47bf12d52f236f10edc46d834639f5e030d8197d55b15a8f13779c8c7a6672f"
+    },
+    "f71": {
+      "name": "Lenhador na polia",
+      "files": {
+        "/media/f71.webp": "dd1e6a262b071d34ed3a529cbd3f1f8c337db1a001a998e58cfbbdeca89d2173",
+        "/media/f71-2.webp": "6ac466ed4cef45194d64ffce05c62aa18e628f84b6a9e1c38a42f91d8343cf69"
+      },
+      "credit": "Lenhador na polia — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Wood_Chop/0.jpg",
+      "signature": "0c706b52b566fa49e127e66520a64d45acce947221aa64db954162c35a97adae"
+    },
+    "f72": {
+      "name": "Abdominal na polia alta",
+      "files": {
+        "/media/f72.webp": "45b5d38965d6057f9f0b7213621c6a0c247e3928330474ef9390b8e98a8a0480",
+        "/media/f72-2.webp": "aa07c4db29e741dd5a9e24367da1b92eca647ba58c004829c4ffc02554738ce4"
+      },
+      "credit": "Abdominal na polia alta — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/0.jpg",
+      "signature": "9fc56a93336b5b493e4de515f2b9f756ee85ce9884ef25ff0b6ef8598080f90c"
+    },
+    "f73": {
+      "name": "Giro russo na polia com bola suíça",
+      "files": {
+        "/media/f73.webp": "96ce38913af134ec1a718c51b406d60bf8a66d085e8b67b4f463b7837828588d",
+        "/media/f73-2.webp": "233c3a7e9d508c860f56b5c1aa0cec3b8c1eac55de78e910cb229d7227a449cd"
+      },
+      "credit": "Giro russo na polia com bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Russian_Twists/0.jpg",
+      "signature": "ecba393067b16629b7a1e73d7bcc598e2e3d75e84628a816d9c719e62b0d29c1"
+    },
+    "f74": {
+      "name": "Abdominal na máquina",
+      "files": {
+        "/media/f74.webp": "432958abb88d1062e99279e76b15c470137500f25c9adc06bc6a747605c0a739",
+        "/media/f74-2.webp": "9c8b326aa7ef257ff9bf348d05f6abc3a11c1587f5c5868834622797c83b2d15"
+      },
+      "credit": "Abdominal na máquina — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg",
+      "signature": "99870f260a811587849149215815aca7ed06aa827939f36095a32a1bd7f02cd0"
+    },
+    "f75": {
+      "name": "Abdominal com pernas na bola",
+      "files": {
+        "/media/f75.webp": "661e9d14b8a609a1e634e2c75fb9c4d49638846828fa0f20a9e6e8ca95232ca4",
+        "/media/f75-2.webp": "7e19bfd62e54d7a4dd93eb3dc24afe25f87d291e8016b5d62b463de0a51f1a06"
+      },
+      "credit": "Abdominal com pernas na bola — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunch_-_Legs_On_Exercise_Ball/0.jpg",
+      "signature": "bb21b2b40d6358a33520bb82a9dac69da92ac942a787ae81e21ef496debba392"
+    },
+    "f76": {
+      "name": "Abdominal sobre a bola suíça",
+      "files": {
+        "/media/f76.webp": "a6dbb0799e8076cbb96b8892397bf49639174d539904d09c422423c3183077b5",
+        "/media/f76-2.webp": "358a8ca89a9861ba4c1bb494d2e4923f403dc4b9052594d4d419bf270e31ca87"
+      },
+      "credit": "Abdominal sobre a bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Crunch/0.jpg",
+      "signature": "b881b4c33cb7a92f21eb411e2b54f8999305c30e5cb45920ff89d8468c21d516"
+    },
+    "f77": {
+      "name": "Flexão de quadril na bola suíça",
+      "files": {
+        "/media/f77.webp": "b130e2ea923a9530a86e60b6edb3e261e555c70d57c0dcaa679d6a5f43d29e9e",
+        "/media/f77-2.webp": "fd552f15e991f1ecab2eaa9e50f4e75eecafd4fa394365bc1f06fd1d73312e65"
+      },
+      "credit": "Flexão de quadril na bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Pull-In/0.jpg",
+      "signature": "4a51f4df1ab237a8e783db9223e63ff294c91a8e1f67dbad4000487c762460da"
+    },
+    "f78": {
+      "name": "Flexão de joelhos na bola suíça",
+      "files": {
+        "/media/f78.webp": "3b41162ea4495a9f4d23250ff3967f83887db906d53284a4603b3d22eb7c3857",
+        "/media/f78-2.webp": "7f0d11fcde53275e17a3f2f02b5c774114f7fda451b2f04dee6c36d09406f4d9"
+      },
+      "credit": "Flexão de joelhos na bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ball_Leg_Curl/0.jpg",
+      "signature": "5b77ea794ad25ca7fe4f8abf8adda48fdb592d1fcf9e2fd39b53e302bad1b45b"
+    },
+    "f79": {
+      "name": "Ponte na bola suíça",
+      "files": {
+        "/media/f79.webp": "474c1cdcecb5b504ff1d444fd334d6a81b9a4cdfb8fd98ba7da2795dfb2af76f",
+        "/media/f79-2.webp": "d2da21ecdb371e2a163e5a002640538074227b26221db92066a757e801ed0934"
+      },
+      "credit": "Ponte na bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Physioball_Hip_Bridge/0.jpg",
+      "signature": "4fb2c8e8af550417601113cc5d6cba6be0b16c20819b29e2910ee7ab521aece3"
+    },
+    "f80": {
+      "name": "Flexão com pés na bola suíça",
+      "files": {
+        "/media/f80.webp": "439dca790838746b0ffa77fb0eac2c2a02012653c5d9dd0adb4e017bae1d7927",
+        "/media/f80-2.webp": "67f95ac170988ec74cfa31b4b776a205bc26a9948db749dd025c1bae6c6be6ee"
+      },
+      "credit": "Flexão com pés na bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_With_Feet_On_An_Exercise_Ball/0.jpg",
+      "signature": "25a3eff19802357bb4fdebadfa072fe34b736e278e99080511edc4cc3ac344d1"
+    },
+    "f81": {
+      "name": "Ponte unilateral",
+      "files": {
+        "/media/f81.webp": "05583f8241d125cfb722c62fea35a5173e528d18b9abb40d8fea1f1e6b89572c",
+        "/media/f81-2.webp": "80fadc865b6575aa7caed613fc7f97b9f3319fbac47bd90eb0a0a1a871cae87b"
+      },
+      "credit": "Ponte unilateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single_Leg_Glute_Bridge/0.jpg",
+      "signature": "242f74f55e065e42eee707e3f91583fab277540dbfcb8bf106aeb276f03fba8d"
+    },
+    "f82": {
+      "name": "Ponte de glúteos no solo",
+      "files": {
+        "/media/f82.webp": "9ce293f64a461a9b25ec658ecdc4412a13abc2b9d906f0527e9ffeeb91f28277",
+        "/media/f82-2.webp": "120eb0edd24e918ed38be9e4a27629404eda9dfd6d483792233133772ec4c244"
+      },
+      "credit": "Ponte de glúteos no solo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt_Lift_Bridge/0.jpg",
+      "signature": "2a837687d02fb14e808541f3fb12cc0129aea0a37d73809bb229675c09f4faa0"
+    },
+    "f83": {
+      "name": "Abertura com elástico",
+      "files": {
+        "/media/f83.webp": "2cfc8d67097524195e467bbe195ca34e95a6303f0d83f0e6c7fcc7913e05cd77",
+        "/media/f83-2.webp": "9fc31d948e69d1fdf2cbf1ec2c0e765ee691b71e75af953a4b152ec578520f38"
+      },
+      "credit": "Abertura com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Pull_Apart/0.jpg",
+      "signature": "f4da4b081b799e2ad9c8280d581b3b7b9eb8381db39b59d07ec3c98b51598cab"
+    },
+    "f84": {
+      "name": "Adução de quadril com elástico",
+      "files": {
+        "/media/f84.webp": "f338eec0d38e6401baf1a396a2149d8f7c3d2a5f38d3b661c72e4378b9fec732",
+        "/media/f84-2.webp": "835945e4839e983e571e84631770306224ea2ce63fcfe178f32b97cf96f2ed3f"
+      },
+      "credit": "Adução de quadril com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Hip_Adductions/0.jpg",
+      "signature": "92f178abfb453ce2907a21244e2ff90529c263677af8b30d3823e04ed9e6a889"
+    },
+    "f85": {
+      "name": "Rotação externa com elástico",
+      "files": {
+        "/media/f85.webp": "156319343fff6de633f3dacec2a986a297e6e9da4555ac66bb2276861fb2e055",
+        "/media/f85-2.webp": "d028d17a3fb77a7c1d7d55458d79ff6ae8b73bedd455993645441d0e9413afe3"
+      },
+      "credit": "Rotação externa com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation_with_Band/0.jpg",
+      "signature": "f7d431428d5390107fc75efbdf369ce838e12f2a130d48a4ea61de32ff790351"
+    },
+    "f86": {
+      "name": "Rotação interna com elástico",
+      "files": {
+        "/media/f86.webp": "992f7675c5b78e648e343a176cb9a1742e914f6a71a7b0eab07a3d99b53966f0",
+        "/media/f86-2.webp": "593d8472917ae474d9b4dfa26093b2076e63730a260f6a499f8d0870122e9b37"
+      },
+      "credit": "Rotação interna com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Internal_Rotation_with_Band/0.jpg",
+      "signature": "b39b348817166b9b4b7577721139c0c1733d37bdba3bd48bccf4349e0cd293ad"
+    },
+    "f87": {
+      "name": "Extensão de quadril com elástico",
+      "files": {
+        "/media/f87.webp": "f204aec72e33125e892783c640fe0846504d5b7663eea2f9548f2e460559eb9d",
+        "/media/f87-2.webp": "5dcafb33392a5ef8652321263a8f9182ddf09785d2f62e2ec4453f7a20a01eef"
+      },
+      "credit": "Extensão de quadril com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hip_Extension_with_Bands/0.jpg",
+      "signature": "de08c52bd3e81e1ee27b6259057fc8535d6c87112579571238c8d87d55b6fe75"
+    },
+    "f88": {
+      "name": "Flexão de quadril com elástico",
+      "files": {
+        "/media/f88.webp": "898924e8c5008e3332006d06250b1173a2569e2719ee14730179e53daf2d226f",
+        "/media/f88-2.webp": "589b0fa7678ab6f328477e7f4243f71db2a9d34970930215fe6fe65eeda85782"
+      },
+      "credit": "Flexão de quadril com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hip_Flexion_with_Band/0.jpg",
+      "signature": "2c46ae139cdbdb2ed1968bb2c943b260924ff509b6028030ca656fa645cb70a4"
+    },
+    "f89": {
+      "name": "Caminhada com miniband",
+      "files": {
+        "/media/f89.webp": "566a89f47d9098091e1fe77a1f0a6428b8c0c238c6ace35097278a8b98784fe5",
+        "/media/f89-2.webp": "911cb04d7d146fc80be4fa78d6f247d1e5021ff241d28c7282682f02b1be9a4b"
+      },
+      "credit": "Caminhada com miniband — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Monster_Walk/0.jpg",
+      "signature": "e85105d96874919fc83c0b6a95a784e345be305d73b5f3c46d3cb8ba74270950"
+    },
+    "f90": {
+      "name": "Desenvolvimento com elástico",
+      "files": {
+        "/media/f90.webp": "062e47937a21bfff44cc52985fd9e3e3f785a041fd7fa6ef732de479eecfc4fa",
+        "/media/f90-2.webp": "51fada42838cbd5c35161bdc49e6051a3b4b09345a3964e8e9f43af98ff3b3bf"
+      },
+      "credit": "Desenvolvimento com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Press_-_With_Bands/0.jpg",
+      "signature": "fb25650a648dbaded2a2b8d92489a7f27e6fc2635b5f44d670ac1791383bcf3d"
+    },
+    "f91": {
+      "name": "Agachamento com barra e elástico",
+      "files": {
+        "/media/f91.webp": "df1fa97db7400b333c0566d2a1532cb88ef99b228402ff58e694e4eb25cb42f8",
+        "/media/f91-2.webp": "6abb548e0e37a71fa99527ea74d9df53646305619e8d75336395510f93b107fb"
+      },
+      "credit": "Agachamento com barra e elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Squats_-_With_Bands/0.jpg",
+      "signature": "558badeeb06d16d0192af7dc426fcc80cddaf352ceba5680a42c0357c3944002"
+    },
+    "f92": {
+      "name": "Elevação lateral com elástico",
+      "files": {
+        "/media/f92.webp": "3ee8ce59ba507f7786cccf929bbc956bb48be5fd4ba43d697ea549fb56734aa0",
+        "/media/f92-2.webp": "a97e55de21ef6536460a784997a14eba5c088cad76af4dbc1761aaeb0d0ddfb8"
+      },
+      "credit": "Elevação lateral com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Raise_-_With_Bands/0.jpg",
+      "signature": "1b1dbd3c6af3ed4e5c568139906bd15e35059ba2d92b81275ec13893e96cb878"
+    },
+    "f93": {
+      "name": "Supino com barra e elástico",
+      "files": {
+        "/media/f93.webp": "1ab3b0119dedd5551daad06a059304828d3a31c50e48da427fb10acad64cedf1",
+        "/media/f93-2.webp": "c727cb75166345b9f8b24fa2af3f197ab209ddd891b8c27995cad222eaa7b68a"
+      },
+      "credit": "Supino com barra e elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Press_-_With_Bands/0.jpg",
+      "signature": "fe28602b54ce17b1fc860f14a378973bf9f8a0c35bd0fd4f0311553ede170b11"
+    },
+    "f94": {
+      "name": "Bom dia com elástico",
+      "files": {
+        "/media/f94.webp": "e52160beeadace6721982e51eca8937abbbd4520aeff50e12f03482c2a1d5d36",
+        "/media/f94-2.webp": "902f081ac4602e8c3850d7a0f068b20dfb004fccb5281dbe0de8fc916196c2b5"
+      },
+      "credit": "Bom dia com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Good_Morning/0.jpg",
+      "signature": "f53107264cfdd51b5442be7c3d3cad03299515d49e47e818b5ba16325fef140d"
+    },
+    "f95": {
+      "name": "Flexão de joelho sentada com elástico",
+      "files": {
+        "/media/f95.webp": "2b78ac2ab228deb9fc1f1a878c754cd3f5d7319618ac589f8ca006d165653f1e",
+        "/media/f95-2.webp": "b24c42a11a7562ab14e7e68a885fee307934df4c15866c0429ad61c7f74e7a36"
+      },
+      "credit": "Flexão de joelho sentada com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Band_Hamstring_Curl/0.jpg",
+      "signature": "379888c0596e06d8bea1c2cbe70961afb1f791c88459c2a78e64e1aa83111461"
+    },
+    "f96": {
+      "name": "Panturrilha com elástico",
+      "files": {
+        "/media/f96.webp": "f0936df644a3fc6430cb69588f257e80405025ea570375ab6f6fe033ea4b98d2",
+        "/media/f96-2.webp": "e198647b72647c885d6b2336c0aeae648bad6ce641c88ad7f64020ca9dea3b9a"
+      },
+      "credit": "Panturrilha com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Raises_-_With_Bands/0.jpg",
+      "signature": "eb7fb71f14a1b189335265b30973e366906a0600a12c7262d41debc6732f8563"
+    },
+    "f97": {
+      "name": "Liberação de panturrilha",
+      "files": {
+        "/media/f97.webp": "57ed7ab36bcd5bdfd0eae662e2669886580af934e648b0ccfd02b72fec3e7350",
+        "/media/f97-2.webp": "7ad6574dea96bbbd265b3eb8cd5453f21189568a8a83eeed0752241ffcb5f96d"
+      },
+      "credit": "Liberação de panturrilha — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calves-SMR/0.jpg",
+      "signature": "35e3461f144ef2abf486a4fb6cbe1b75f989369796e30bbd2013c8e896c872ab"
+    },
+    "f98": {
+      "name": "Liberação de posterior",
+      "files": {
+        "/media/f98.webp": "13d496133b5c4dd21e01f73db54eeeafe695664131449afd8ca85c415d3a4cdf",
+        "/media/f98-2.webp": "f06ba7dbec7161431f6cd1e26d4593c7274e578b166edb44a23347083de3f475"
+      },
+      "credit": "Liberação de posterior — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hamstring-SMR/0.jpg",
+      "signature": "af3d52b3e1bcd9a46b2e7111c8af4bace3191dc3bd11a92a5857505c3fdcdf2b"
+    },
+    "f99": {
+      "name": "Liberação de quadríceps",
+      "files": {
+        "/media/f99.webp": "f69f672718f05bc1779520e8e5522bda430f3d4b4c0603c2b35d7f4fb46bc1a3",
+        "/media/f99-2.webp": "f7e0cc20874a83a571b9602f10e7581a841c943b720a6569529346cc194b3d47"
+      },
+      "credit": "Liberação de quadríceps — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Quadriceps-SMR/0.jpg",
+      "signature": "8baf1635e8d6e7355fa0fc8a9f4f9f49fd85324a574def38b88aa298291e0f06"
+    },
+    "f100": {
+      "name": "Liberação de glúteos",
+      "files": {
+        "/media/f100.webp": "b9e3e62a7beb3dab6b3f504de27c3c0b001bec45587be3f2cdb818c151583280",
+        "/media/f100-2.webp": "f31da92905a8e02b5e0c7282b242e25eafae4103e22f6da142dacf5643de11df"
+      },
+      "credit": "Liberação de glúteos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Piriformis-SMR/0.jpg",
+      "signature": "c04316e332dea7d55a5b66e09cc2b06805d9a38e1203c71097b9e8a25a7997b2"
+    },
+    "f101": {
+      "name": "Liberação dorsal",
+      "files": {
+        "/media/f101.webp": "f2794660c3499f9ae6902f23dfa77fe9fbf21d96226c59a354cc766d9ba1de96",
+        "/media/f101-2.webp": "bdd29698402d15be6eae62de1b8cd09b322b20d059c4d146f67585e6dd4da29b"
+      },
+      "credit": "Liberação dorsal — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Latissimus_Dorsi-SMR/0.jpg",
+      "signature": "1549d1a2bab5f5c4673093fced064053cbd82cbb6e862fd0284fc52290a12982"
+    },
+    "f102": {
+      "name": "Liberação da região escapular",
+      "files": {
+        "/media/f102.webp": "88b04b09fa5965c181af3f7f8342553b6a55ac127e667a52d6a2d2e0f9e968ae",
+        "/media/f102-2.webp": "26c988fbf670d76d46937738a7c9977c0678dc3528ca492d207934a3cad7171a"
+      },
+      "credit": "Liberação da região escapular — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rhomboids-SMR/0.jpg",
+      "signature": "cbf0e06ec6589112e6ae38cc56315d900013f1054d52fd7f101bd310224b2554"
+    },
+    "f103": {
+      "name": "Mobilidade dinâmica de costas",
+      "files": {
+        "/media/f103.webp": "25138edc57603536d0e56f050737ecc700d6dbca13570a3689850ed7b82b32f3",
+        "/media/f103-2.webp": "957bff2fb249d7d245e17acba902d102bfcae83284104ea8ec93bef672a69fbd"
+      },
+      "credit": "Mobilidade dinâmica de costas — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dynamic_Back_Stretch/0.jpg",
+      "signature": "bb3d1751d94980254bc5b95886286fad0710b436e281f6a7e00e11b79f2eefc3"
+    },
+    "f104": {
+      "name": "Abertura dinâmica de peito",
+      "files": {
+        "/media/f104.webp": "e21be7c86d506c8ea361c880498b6f9228f609c441f8359fa2c32f614ac8827e",
+        "/media/f104-2.webp": "6be18d100926aee27389fcaa2f0f577083aece3e5715b2f7068b4d1e60defab2"
+      },
+      "credit": "Abertura dinâmica de peito — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dynamic_Chest_Stretch/0.jpg",
+      "signature": "d9b058a2b757689f4fb39d29bdd6d9bace34a31b6a5071404d41ca482b61509c"
+    },
+    "f105": {
+      "name": "Círculos com os cotovelos",
+      "files": {
+        "/media/f105.webp": "66143a39d2e0ca3347b564007092e0c8332d878f157c3e65d4ff022c9a98f121",
+        "/media/f105-2.webp": "6b8c447262494f7a272dee70f6741a438d65b155cdbec79a2ea560ae49f05a7e"
+      },
+      "credit": "Círculos com os cotovelos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbow_Circles/0.jpg",
+      "signature": "d44ccaffaa21004f0d0afae191e7eb149f95bc2e571daaa68463d8d0cfc923b4"
+    },
+    "f106": {
+      "name": "Balanço frontal de perna",
+      "files": {
+        "/media/f106.webp": "2080d54bf4818287782bd3fef569e84ded0073cf063a8669125eb52346beea2a",
+        "/media/f106-2.webp": "aee84372d34121ce22180b44109250902ee63aceb14433647c788a679696b04a"
+      },
+      "credit": "Balanço frontal de perna — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Leg_Raises/0.jpg",
+      "signature": "a7521b5f21aa0ce73bc963c449482c065a15f2a192fec62726e3a45928cb6f01"
+    },
+    "f107": {
+      "name": "Círculos com os punhos",
+      "files": {
+        "/media/f107.webp": "c3c989377248dd624ea82aa599e1f41d15dd863e8f41337266d36078b4aed7d0",
+        "/media/f107-2.webp": "9763a45fc5c419ea14db4df91261b98af674ac430f4fb25b593ea3754c35df5c"
+      },
+      "credit": "Círculos com os punhos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wrist_Circles/0.jpg",
+      "signature": "db68c8b1934ef471bfafd6f14325f279034aa986659d1751568f1449332887cf"
+    },
+    "f108": {
+      "name": "Rotação do tronco em pé com bola",
+      "files": {
+        "/media/f108.webp": "9da1eaf151eab44aa0298a498649e8ed8b639fdef5ac3d3297054ed283a04ab9",
+        "/media/f108-2.webp": "5b8972c673f729d3d1e236d2cbccad49d2a850e539ec599ce03104d9aa04d6fe"
+      },
+      "credit": "Rotação do tronco em pé com bola — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Torso_Rotation/0.jpg",
+      "signature": "2c0331a4dabf2c9580b237fe5f7f3e94dd7d348a2a6d38ac77c57e6a8fc5cb6a"
+    },
+    "f109": {
+      "name": "Círculos de quadril em quatro apoios",
+      "files": {
+        "/media/f109.webp": "eaed966c4c8f2ad7d42ee5184d4f5d07bc20f6cc0de4a6099d772a4e8155ca06",
+        "/media/f109-2.webp": "babf99343afed03161b036f87f348c0b56979a641b489aa0b8dfa6474441fc44"
+      },
+      "credit": "Círculos de quadril em quatro apoios — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hip_Circles_prone/0.jpg",
+      "signature": "e6226f215e60edc7eaa3bd722009dfbea8a8418533af4edc38476be0485a2ac9"
+    },
+    "f110": {
+      "name": "Alongamento do flexor de quadril",
+      "files": {
+        "/media/f110.webp": "d6cbcca65efa838899bbde66a9f8e036b6e294151e65cec1585580a0543790ed",
+        "/media/f110-2.webp": "6371b877dbcc1c63a7a328b0ab07511683ccd46c467cdeee5c204c33f5f22cf4"
+      },
+      "credit": "Alongamento do flexor de quadril — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Hip_Flexor/0.jpg",
+      "signature": "3036599d85a6eaf14dae506a5863d950e2e4fcd3fa99df4b84c19e83e14e85fb"
+    },
+    "f111": {
+      "name": "Postura da criança",
+      "files": {
+        "/media/f111.webp": "b2dcc6b403467d58f7a63989847521c44f3f95364ed0139e35b03ae06e3dce1f",
+        "/media/f111-2.webp": "a51c27668d70ae7e95ebe265ae456899c999914d093312456e7e8b90a567cd5e"
+      },
+      "credit": "Postura da criança — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Childs_Pose/0.jpg",
+      "signature": "a404f2b8646c0c0d3f5dc19b88fd76e204b23735a0d655d6f8a2bc3616500ebe"
+    },
+    "f112": {
+      "name": "Alongamento de peitoral",
+      "files": {
+        "/media/f112.webp": "fc36892fa22b5bcc83141afe78d36697fcdd02422da1a38a929cf8271c6dff1e",
+        "/media/f112-2.webp": "17ed8475ba890c130c8a3fc3274ff4dccf03e3948601d02639e1f9110f690911"
+      },
+      "credit": "Alongamento de peitoral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Behind_Head_Chest_Stretch/0.jpg",
+      "signature": "64a803c738eeb898c8377b845e16851222ed3ba55b3e132d1223c5644793cde2"
+    },
+    "f113": {
+      "name": "Joelhos ao peito",
+      "files": {
+        "/media/f113.webp": "af92b38933d7618912b723f3448d6f692025af7ec7cfd608c19b84e905845d0d",
+        "/media/f113-2.webp": "b1ab1da66b5d2f4b6d54dc033562d6d630d3ccc7b28e1f36a4b80a3839c3251d"
+      },
+      "credit": "Joelhos ao peito — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hug_Knees_To_Chest/0.jpg",
+      "signature": "38d5165b4e73cde43f4767b175098bb7559f02584695615578c6525b4dcb984c"
+    },
+    "f114": {
+      "name": "Alongamento de antebraços",
+      "files": {
+        "/media/f114.webp": "e5d2777edca7e731fdc5485db22c52cdf0fb2e20ebf2afc7a0b7aef8a218ab4a",
+        "/media/f114-2.webp": "3c21a829eb214d506a80760fd1ace97556eb2c1c62d867ec68b84c4003dd183f"
+      },
+      "credit": "Alongamento de antebraços — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Forearm_Stretch/0.jpg",
+      "signature": "fd24d4d9f5540eca2b8c78cb162e9f1bc1f237fe7235439b588fe23071a15247"
+    },
+    "f115": {
+      "name": "Alongamento de bíceps",
+      "files": {
+        "/media/f115.webp": "fbbcd8a07c9afa29e0741fca20411ac4aead8a8ffc33f86d1d03e9389bc38905",
+        "/media/f115-2.webp": "d45cecee092a0ef40c0bc91e2213b7e73518a4287d48c56de97ffab4ebe17180"
+      },
+      "credit": "Alongamento de bíceps — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Stretch/0.jpg",
+      "signature": "6f87540f7fbe27995cf187ac1c2b2f9d89559fde2b104ea04f83dade0b2f8ce3"
+    },
+    "f116": {
+      "name": "Alongamento assistido de glúteo",
+      "files": {
+        "/media/f116.webp": "41124da7d68d3a10132756acac30fb450b5bbdcbaa739a912b713cd6997a6c1c",
+        "/media/f116-2.webp": "f24422e5f0571ec9c305932d18b2fc9a2c674fc71dd1d4e9749339d42c6739b1"
+      },
+      "credit": "Alongamento assistido de glúteo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Glute/0.jpg",
+      "signature": "826f9b178c8a3f95e02d4e6e5a5e43af4797b1a6424859c5c56c87ca178b7d53"
+    },
+    "f117": {
+      "name": "Alongamento de adutores",
+      "files": {
+        "/media/f117.webp": "171e72186b4000e29f64bfc8315e336940b8e666cc7febcb4fc2412d876d1223",
+        "/media/f117-2.webp": "109d591ffb12ed46b48aa62bf44cea2d379693e442cc20b5692265b3ec3ef7bf"
+      },
+      "credit": "Alongamento de adutores — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Intermediate_Groin_Stretch/0.jpg",
+      "signature": "523b05ea53baa0421aadc49615e08cb26da51de9467426f307007dfae27c3c31"
+    },
+    "f118": {
+      "name": "Alongamento de sóleo",
+      "files": {
+        "/media/f118.webp": "350618d13b00a9f9fdedaae84eab6955ca371ea83a778e548beff187636dc023",
+        "/media/f118-2.webp": "b5e0efd604ae0a672012cf327c4d4de6eda0abe39f8090233b1ac7bd1ef0533f"
+      },
+      "credit": "Alongamento de sóleo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Soleus_And_Achilles_Stretch/0.jpg",
+      "signature": "db886d64c15a492e420966567304b790ff32938a64186e08d9a24268bd791c3e"
+    },
+    "f119": {
+      "name": "Remada unilateral com kettlebell",
+      "files": {
+        "/media/f119.webp": "9fea3f607f9d0311656db77f457d574bc7bdf5330c9b30c8424c2dee049dc450",
+        "/media/f119-2.webp": "2b1a045f3c191762c89aaa232791ff726ef46bf0a1f19f5754f4d92d48664a39"
+      },
+      "credit": "Remada unilateral com kettlebell — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Row/0.jpg",
+      "signature": "875617f2d08bfd40c08dd4d59d199d0fde519a8d6537a8e2c06556d34c0281d5"
+    },
+    "f120": {
+      "name": "Terra unilateral com kettlebell",
+      "files": {
+        "/media/f120.webp": "57a2d8c2decffcca4a3e2c4c759e9260fe3923c52a96189b2d1be9e2c7029174",
+        "/media/f120-2.webp": "121ec75fc0911dc94716a59f2b98ce68e04a38817cf8032df438738df8f1e1ed"
+      },
+      "credit": "Terra unilateral com kettlebell — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_One-Legged_Deadlift/0.jpg",
+      "signature": "bf7df8950899c2bd69b0c84cef75e3900cc04f1c4c637ae9018e819785a8765c"
+    },
+    "f121": {
+      "name": "Oito com kettlebell",
+      "files": {
+        "/media/f121.webp": "fe1400cb629489cbc90330b2cbcf8ccc1581a845b1de6a7e12e15a24ed4cb962",
+        "/media/f121-2.webp": "6b9c3a0b50e7f0c2b6b1d337da9f1401bb374975ab29df77bd570d5f79d1347b"
+      },
+      "credit": "Oito com kettlebell — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Figure_8/0.jpg",
+      "signature": "d9720029f0b2819b791ab2f664fe5d4ae2b625d76ff29117a2c2e8cbfaa01bf9"
+    },
+    "f122": {
+      "name": "Thruster com kettlebell",
+      "files": {
+        "/media/f122.webp": "0a391b0285631776656affd90235d97e5dd5cee8b647cd75799c9879507bad9c",
+        "/media/f122-2.webp": "50350fb7d900c8e15a49c5dfd4c19abcc2d29b1f4f3f73d4243193f5b7140c8e"
+      },
+      "credit": "Thruster com kettlebell — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Thruster/0.jpg",
+      "signature": "89773d3e34e25cef0503101a9e02fbe43f452c0a225157f123da093daa006896"
+    },
+    "f123": {
+      "name": "Desenvolvimento sentado com kettlebell",
+      "files": {
+        "/media/f123.webp": "4c1aaa0a30ef60460222b486465dafe7dc72d9b88bacc61a08b6bd0f9ef75966",
+        "/media/f123-2.webp": "82f83d6355880c06020a2d49b4b92213162bd4cfdb757d7618f51c563a350fda"
+      },
+      "credit": "Desenvolvimento sentado com kettlebell — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Seated_Press/0.jpg",
+      "signature": "d15dd420260e3ec0a187308e3dce72518912398b105b779e7bda133349d730cd"
+    },
+    "f124": {
+      "name": "Agachamento com halteres",
+      "files": {
+        "/media/f124.webp": "c9d6e43660e9a0b27acf71b45bdc847402741bc79a9ae57879f61cc5acaa887f",
+        "/media/f124-2.webp": "2bc0f2e743c64d53adb8b5a076f46092833cf26bacbb82916895cef9c4539352"
+      },
+      "credit": "Agachamento com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Squat/0.jpg",
+      "signature": "5e2742589f76ce0effa038f1518654f83858081b48989eac564bef1f47b3612a"
+    },
+    "f125": {
+      "name": "Afundo reverso com halteres",
+      "files": {
+        "/media/f125.webp": "761e197427f8c90801a5ce1e332d11c1dee886bde4a257d0cad0ac5d6777ced2",
+        "/media/f125-2.webp": "bf134a0071cf18cfc5b1a8435ca929df969bda3f3985d6f329c671ece8b66b0c"
+      },
+      "credit": "Afundo reverso com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Rear_Lunge/0.jpg",
+      "signature": "c2595e90b0cc12479248e5166d5752c94fdb5a48992b6356e14d47907c00bfda"
+    },
+    "f126": {
+      "name": "Subida no banco com halteres",
+      "files": {
+        "/media/f126.webp": "aa8dacfe99cd62d01886223c79f05861575a02ad0c6cd3d03f31f294c51f2a0f",
+        "/media/f126-2.webp": "c7bddbaea03260d3adb07e54c8d1c7102b0468d6473e54ed890bdef91ad338c4"
+      },
+      "credit": "Subida no banco com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg",
+      "signature": "5402836114d6c74d49dae8d009fd8c4da1ac034e4cbf9160e2f68226d70b3805"
+    },
+    "f127": {
+      "name": "Agachamento sumô com halter",
+      "files": {
+        "/media/f127.webp": "5f27f44b0ec3900c60ddb5914179da234f6f95a58d727c2746fe406ab66ef5e7",
+        "/media/f127-2.webp": "a60bd9dba27a0b3dd031f0246b03c6fcc89b9c5bcf8d996eddde021c669ae25e"
+      },
+      "credit": "Agachamento sumô com halter — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/0.jpg",
+      "signature": "0245bc9315a45a24467e59ebd6c623362c40ecdb912f55fa928fded326bf6717"
+    },
+    "f128": {
+      "name": "Cadeira extensora unilateral",
+      "files": {
+        "/media/f128.webp": "c334b052a9cf4d640d6a194ebe635ee1850b15bf26a48540a7dc960f177067b9",
+        "/media/f128-2.webp": "2ec3e53c588405f205b7d91c9118cbc79dde38872c9fad339c54b36f74a5f99d"
+      },
+      "credit": "Cadeira extensora unilateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/0.jpg",
+      "signature": "b6a0300c85bb68747a92087ac39a6209cce8eb2aa85a55ff194a6e2cbb5412de"
+    },
+    "f129": {
+      "name": "Panturrilha no leg press",
+      "files": {
+        "/media/f129.webp": "df0f4af529b6a975643629ee36fdcd10b97d5ddb8cd73550653bf2622f721c70",
+        "/media/f129-2.webp": "96f5ee6ca0ab9ce59cf5e1f59151706b50a6b1e4e2e300b803a864d963a5e92d"
+      },
+      "credit": "Panturrilha no leg press — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/0.jpg",
+      "signature": "1835201d1966cce41a5a811b093bc861cbfa12529753733ad7b38f086528e1b0"
+    },
+    "f130": {
+      "name": "Coice na polia",
+      "files": {
+        "/media/f130.webp": "1c5b613e555c2c095b1ebfe5a5b08a1ca4954e5d85b01c0ad50d8fce9a626d7b",
+        "/media/f130-2.webp": "fac11879ec7e19dedb99015d41d7c5be0b07ef5b3818750bafd313a34787d37c"
+      },
+      "credit": "Coice na polia — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Legged_Cable_Kickback/0.jpg",
+      "signature": "be0786dc41bab95f2228565b026cd09a0a1a20e5667102559d9af3b3c3b7fdfb"
+    },
+    "f131": {
+      "name": "Rosca concentrada",
+      "files": {
+        "/media/f131.webp": "c06776371e24d9a8b842275bee960bdee87c782ad0426fe484ecba5953dcdb20",
+        "/media/f131-2.webp": "1da23b783f7188a9adfc762cae706a446712a2a692ed75f2c8835c879a0544a8"
+      },
+      "credit": "Rosca concentrada — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Concentration_Curls/0.jpg",
+      "signature": "39d113912d1694e5887bf835da1feea0b65f0653756851c536569f7c17c1d6e6"
+    },
+    "f132": {
+      "name": "Desenvolvimento Arnold",
+      "files": {
+        "/media/f132.webp": "dce7d84093501769219ee33cd8580c13f5f6b33379c59c811bf6b8ea9f506739",
+        "/media/f132-2.webp": "ebe68c23e84fac9a5b2f6987086ba642d0acc73f0b836c50ff8043285b9903b2"
+      },
+      "credit": "Desenvolvimento Arnold — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg",
+      "signature": "864e0384a1be93b22e45839459e132e5c71bb1c1cf735c2102731778681c1e7d"
+    },
+    "f133": {
+      "name": "Rosca Zottman",
+      "files": {
+        "/media/f133.webp": "c00870334f6d8b704171796ea235c1fd3b75c5355641dc7bebf1a137fad3ed19",
+        "/media/f133-2.webp": "01df0d292a1a32e054c1fbf1ece8776007c6c5d3f1c2bb8f44b977645beee93e"
+      },
+      "credit": "Rosca Zottman — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zottman_Curl/0.jpg",
+      "signature": "9cdc2dcc889956a720fd94c9c9ddc344abd51b433fe8ec2514bd90b8aa5c0e59"
+    },
+    "f134": {
+      "name": "Rosca inversa com barra",
+      "files": {
+        "/media/f134.webp": "d1005ad866eea095af0ab744ed38e432af8ba71e350a18a264f9ee8503b39138",
+        "/media/f134-2.webp": "e82ed6cad4eed5dee5c4ecf6b90783491cc8b3cecfefbf924d84fda44d5cf6c5"
+      },
+      "credit": "Rosca inversa com barra — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/0.jpg",
+      "signature": "01b68202376c0a9ee77113cbbb8fc4108ebf27023dbd43bbb81a9583dd5c5dcd"
+    },
+    "f135": {
+      "name": "Flexão de punho na polia",
+      "files": {
+        "/media/f135.webp": "e780273a940b4b4ede578a191da34715273eae7ea7763c342f6479bcc087af06",
+        "/media/f135-2.webp": "d95c00dc1e8bbf92f9e9aae3dce392ae2e352bc0062f233d62efdecdd7bd1025"
+      },
+      "credit": "Flexão de punho na polia — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Wrist_Curl/0.jpg",
+      "signature": "df89021dbc1932b8934a3b10aebb1a54b2dbffbcc4e29cbec86c0c0868849a57"
+    },
+    "f136": {
+      "name": "Extensão de punho com halteres",
+      "files": {
+        "/media/f136.webp": "650e3fb8da36b6857c3fc29dc5d025d89a186857751e2f68fc4d439f3779b2f2",
+        "/media/f136-2.webp": "9409df8c2371d16ec0d9c0040d37d7f69aa563ffb792ad94b3db195c38c62dbd"
+      },
+      "credit": "Extensão de punho com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench/0.jpg",
+      "signature": "c6b85e190f9a57055d1f85cc3f1276521dcb03b0551e397be5aa350c2181a9e8"
+    },
+    "f137": {
+      "name": "Remada com halteres no banco inclinado",
+      "files": {
+        "/media/f137.webp": "bc64672abf917648ddd083977e5b6ff5ba8fc82e3cb25a60d252babc18adb60e",
+        "/media/f137-2.webp": "c47a77f3fa5274b451f9af3da3b9379b3488c334718e8339f05dd46d14a80929"
+      },
+      "credit": "Remada com halteres no banco inclinado — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg",
+      "signature": "e1a85d963e866f59dd1115000ecdfe4ad9a438abe886d657ccc492e51e431a1c"
+    },
+    "f138": {
+      "name": "Crucifixo inclinado com halteres",
+      "files": {
+        "/media/f138.webp": "07f9f00f614f50866086f6d2a99f86263a3a3997bb1b0fd3867e926481a81585",
+        "/media/f138-2.webp": "9f81a3c95d2ee24373b65708f511584b0a14dceb214e5c05e0f1fb1df6365b5c"
+      },
+      "credit": "Crucifixo inclinado com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Flyes/0.jpg",
+      "signature": "d2037b03884f5b1dc6700a15a470bce8b58a2e8669e853cd891d751fe9408308"
+    },
+    "f139": {
+      "name": "Supino no chão com halteres",
+      "files": {
+        "/media/f139.webp": "5ce5fbd9a7a8af2f7e1acfbc906a87633cc9eee3d20be35e6639b99f1eb9bb86",
+        "/media/f139-2.webp": "280481712c1fd54f1b761a71da1c98b66c604faf14d4cb6cebef1cf255a8f408"
+      },
+      "credit": "Supino no chão com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/0.jpg",
+      "signature": "ca04e095904ccbe0552e2c6c2e4a9aaed3c22cb6ffd49951470081b1dcf15796"
+    },
+    "f140": {
+      "name": "Supino fechado",
+      "files": {
+        "/media/f140.webp": "8fbc5c7ab1aeea2b83c129d24abdda00d6dc858dbe29764f6bd23025f0bbfd39",
+        "/media/f140-2.webp": "5068efb238c904645a3f5f78d0f480ac8d04f1c2290d3c4b2c16e18be0224f16"
+      },
+      "credit": "Supino fechado — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg",
+      "signature": "acb3b2bc1d7c1c828e886d5c44a13a828720a490252839bc22d680f3016b68fb"
+    },
+    "f141": {
+      "name": "Remada invertida",
+      "files": {
+        "/media/f141.webp": "c6ab883b05e6eef4227b0692b390480be7be931a1bcd1ecee918230d95cecdc0",
+        "/media/f141-2.webp": "acc86e69996d12910f8c51ae8a4ed409407e258377a23c26c4111a5d57164535"
+      },
+      "credit": "Remada invertida — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
+      "signature": "3a367a528c0620020ba2a52e20b1b4d79ccadfa76b274465a213db588990c736"
+    },
+    "f142": {
+      "name": "Barra fixa supinada",
+      "files": {
+        "/media/f142.webp": "fdb59de29c1b9a1075223d6c66a8511578a2563a3b76d27ecd91d8698907368d",
+        "/media/f142-2.webp": "8ede011600c6973a57952d8be06ebe50caffc76da4d7ea6697c0cefcc8d00ad6"
+      },
+      "credit": "Barra fixa supinada — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/0.jpg",
+      "signature": "169eddb0be01e8e24e66ef5cca36fa98ac724d3d695d65683652343fa7a953f4"
+    },
+    "f143": {
+      "name": "Retração escapular na barra",
+      "files": {
+        "/media/f143.webp": "42a7c34889da91f8609965a127d85ceeb1a6b5a0ae4453b5b28c7fd74a6c7315",
+        "/media/f143-2.webp": "cb62444ed90f22e6f00b56831c8e2ea8faf511e13e375bf5ec400c16d8d5f8fa"
+      },
+      "credit": "Retração escapular na barra — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Scapular_Pull-Up/0.jpg",
+      "signature": "377db299345aa0e51fe210f59c95cdcbd91a7869a287718dee87b85a7650a129"
+    },
+    "f144": {
+      "name": "Flexão inclinada",
+      "files": {
+        "/media/f144.webp": "79cf68b08d92da4bee1b2e4945045dc927f80fa57822d2c70f2936ad2c698c8d",
+        "/media/f144-2.webp": "c00fff89ecc779730c4da0b86cc3e686d9b80cef460f0b762c2a4b028ea32b95"
+      },
+      "credit": "Flexão inclinada — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/0.jpg",
+      "signature": "969b9cf46cc50f97e0aee88ca5fa9e435cf32098eebb1b5a539ab1caa4a311f0"
+    },
+    "f145": {
+      "name": "Flexão declinada",
+      "files": {
+        "/media/f145.webp": "44512037498b221b25ac12b41735a54ed1d49e0dd8663e68ac5fc7b71259b68f",
+        "/media/f145-2.webp": "921f442a47f59d36cbf83c75e18276468b0a0a712be884265ef36ebdc63edbbc"
+      },
+      "credit": "Flexão declinada — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Push-Up/0.jpg",
+      "signature": "4200b949dac8786219896fbb664566744391c92c168ae5f36ee6a04b5911cba9"
+    },
+    "f146": {
+      "name": "Flexão fechada",
+      "files": {
+        "/media/f146.webp": "04f7c3e5c9e3b56ec963e7bc40f41ea8200ef46e98faca0a110a8e760386e9ff",
+        "/media/f146-2.webp": "76730899a8e5f9f3ddea5c25a6506147d854d5b175a99da4451b41858a1ceda8"
+      },
+      "credit": "Flexão fechada — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_-_Close_Triceps_Position/0.jpg",
+      "signature": "c59699e04780c0bd99bd27ea7476bee37843c540d4046a5a2cd0160fa70aa000"
+    },
+    "f147": {
+      "name": "Tríceps no banco",
+      "files": {
+        "/media/f147.webp": "d734173c1ad9e8d2fa5baa863b4072d25e88d25571fb4ef9e91f49865ced1478",
+        "/media/f147-2.webp": "7e6c258fe911956a7edc28ba92480395e3766f16556d712b1dc8e2d84f57ae68"
+      },
+      "credit": "Tríceps no banco — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/0.jpg",
+      "signature": "c63414a03b7f73376c493c279bba7d633e64a44083f4d16ba759d1fd05db742e"
+    },
+    "f148": {
+      "name": "Pular corda",
+      "files": {
+        "/media/f148.webp": "3df738cfab64ec9dbfe5e943997294a71a6d71cbbe3bd2169f50b43631423d28",
+        "/media/f148-2.webp": "ba30af3b8610d33bec525e8eaf34359e61494614383effd13ae57e28f9cda88c"
+      },
+      "credit": "Pular corda — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rope_Jumping/0.jpg",
+      "signature": "74788dfafe2b9712b7edad46d46cdf5ba912180cd3dc5833d2af8bf04b3f002a"
+    },
+    "w121600435-0": {
+      "name": "Alcance de serrátil deitado no rolo",
+      "files": {
+        "/media/w121600435-0.webp": "eba6a37bf9116bdca1e71102c4ccf3bb2c7f06b19c93c2c3c529f57aa2b51ad6",
+        "/media/w121600435-0.mp4": "dbde64a50e0550c019878285638f6e7547d226f2287b60dc36b0837544bee734"
+      },
+      "credit": "Alcance de serrátil deitado no rolo — Buidhe (CC BY-SA 4.0) Serratus punch.webm — https://commons.wikimedia.org/wiki/File:Serratus_punch.webm (a partir de 0 s)",
+      "signature": "fb74f9df4738058dd73a0403901dc56764af0de0bbfa7bc5f1fa20b658e4082e"
+    },
+    "w74139627-111": {
+      "name": "Mobilidade de quadril com joelho elevado",
+      "files": {
+        "/media/w74139627-111.webp": "aca0b193d874749fc36ebc5d31cd8b5503d02a575ef95fe875d524acb03a8a60",
+        "/media/w74139627-111.mp4": "931f70dde6b0d201a6c2ddbd7a2fb3d1869dd8aaae5b06ac908cd2355ac758ed"
+      },
+      "credit": "Mobilidade de quadril com joelho elevado — 심으뜸의 마이너스 라이프 (CC BY 3.0) 누구나 해야하는 장요근 스트레칭 I The ultimate hip stretch, iliopsoas stretching.webm — https://commons.wikimedia.org/wiki/File:%EB%88%84%EA%B5%AC%EB%82%98_%ED%95%B4%EC%95%BC%ED%95%98%EB%8A%94_%EC%9E%A5%EC%9A%94%EA%B7%BC_%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%B9%AD_I_The_ultimate_hip_stretch,_iliopsoas_stretching.webm (a partir de 111 s)",
+      "signature": "5c13ec4687879a2964aea9f06ecb919918d45d3544c64191e32965f0ba9b600b"
+    },
+    "w74139627-209": {
+      "name": "Mobilidade na postura do pombo",
+      "files": {
+        "/media/w74139627-209.webp": "d089b3d3536e37daeb4d986bd4d22e503fa41790e5ac24fc555b4c3912ee38b8",
+        "/media/w74139627-209.mp4": "d5ccc7c6bd2cc01acdfed5e30a741fea0938a40edc2add7400e2aa4b3d70cf95"
+      },
+      "credit": "Mobilidade na postura do pombo — 심으뜸의 마이너스 라이프 (CC BY 3.0) 누구나 해야하는 장요근 스트레칭 I The ultimate hip stretch, iliopsoas stretching.webm — https://commons.wikimedia.org/wiki/File:%EB%88%84%EA%B5%AC%EB%82%98_%ED%95%B4%EC%95%BC%ED%95%98%EB%8A%94_%EC%9E%A5%EC%9A%94%EA%B7%BC_%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%B9%AD_I_The_ultimate_hip_stretch,_iliopsoas_stretching.webm (a partir de 209 s)",
+      "signature": "16feef3702ea2ea09a542fa92a9d8a93dd07ea80ed273975493bc03e2ffbe4ee"
+    },
+    "w74139627-294": {
+      "name": "Alongamento de quadríceps na postura do pombo",
+      "files": {
+        "/media/w74139627-294.webp": "ceb7394c6aebd5a826e0dfaded84a90a913c7362790356c4de348c1cd5bc9c72",
+        "/media/w74139627-294.mp4": "1036b716c3b701bca5c6faee72f1b3f311b3d5f4c4987a759002595ff36ef16f"
+      },
+      "credit": "Alongamento de quadríceps na postura do pombo — 심으뜸의 마이너스 라이프 (CC BY 3.0) 누구나 해야하는 장요근 스트레칭 I The ultimate hip stretch, iliopsoas stretching.webm — https://commons.wikimedia.org/wiki/File:%EB%88%84%EA%B5%AC%EB%82%98_%ED%95%B4%EC%95%BC%ED%95%98%EB%8A%94_%EC%9E%A5%EC%9A%94%EA%B7%BC_%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%B9%AD_I_The_ultimate_hip_stretch,_iliopsoas_stretching.webm (a partir de 294 s)",
+      "signature": "6b912e4c1b430cb37863b71533ab38e0cc3825dc680cb488be86021f8407be01"
+    },
+    "w74139627-358": {
+      "name": "Avanço dinâmico com apoio das mãos",
+      "files": {
+        "/media/w74139627-358.webp": "443ca5c9d0c8cd3d01097a4a33f79001efce7b2ade99c5d43a2cef9873a5fd7d",
+        "/media/w74139627-358.mp4": "ab2b3d296da08f8c95df6ebf630d4c7bcd6aa5f251f22a92c49aa769318185ae"
+      },
+      "credit": "Avanço dinâmico com apoio das mãos — 심으뜸의 마이너스 라이프 (CC BY 3.0) 누구나 해야하는 장요근 스트레칭 I The ultimate hip stretch, iliopsoas stretching.webm — https://commons.wikimedia.org/wiki/File:%EB%88%84%EA%B5%AC%EB%82%98_%ED%95%B4%EC%95%BC%ED%95%98%EB%8A%94_%EC%9E%A5%EC%9A%94%EA%B7%BC_%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%B9%AD_I_The_ultimate_hip_stretch,_iliopsoas_stretching.webm (a partir de 358 s)",
+      "signature": "d95c0601fd5278049be4fe47f713d72aa6e4bc1278300c8e0f586cbdd8224016"
+    },
+    "w74139627-415": {
+      "name": "Afundo com rotação torácica",
+      "files": {
+        "/media/w74139627-415.webp": "25940327638101251b308600d67ce1fb5db9df315ad7007e771fbaa392d7f143",
+        "/media/w74139627-415.mp4": "793515d5ddaccd50e0634ff8809ea35e980766a510fc8f417cd7e15bbb518a06"
+      },
+      "credit": "Afundo com rotação torácica — 심으뜸의 마이너스 라이프 (CC BY 3.0) 누구나 해야하는 장요근 스트레칭 I The ultimate hip stretch, iliopsoas stretching.webm — https://commons.wikimedia.org/wiki/File:%EB%88%84%EA%B5%AC%EB%82%98_%ED%95%B4%EC%95%BC%ED%95%98%EB%8A%94_%EC%9E%A5%EC%9A%94%EA%B7%BC_%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%B9%AD_I_The_ultimate_hip_stretch,_iliopsoas_stretching.webm (a partir de 415 s)",
+      "signature": "0f7152eb7f798d91208cfe09f71ea8988f8c1521b3899039e849b2cbe0ca9fe3"
+    },
+    "w74139627-624": {
+      "name": "Alongamento em afundo com joelho suspenso",
+      "files": {
+        "/media/w74139627-624.webp": "00c804054186017db3399bcaff6f43f0f50a1eef9ae031466c8bcbb3710d448b",
+        "/media/w74139627-624.mp4": "a3232064c0f3afa523db64e8ed4f17ba182642f64f481626d5e7d86e00aa4aed"
+      },
+      "credit": "Alongamento em afundo com joelho suspenso — 심으뜸의 마이너스 라이프 (CC BY 3.0) 누구나 해야하는 장요근 스트레칭 I The ultimate hip stretch, iliopsoas stretching.webm — https://commons.wikimedia.org/wiki/File:%EB%88%84%EA%B5%AC%EB%82%98_%ED%95%B4%EC%95%BC%ED%95%98%EB%8A%94_%EC%9E%A5%EC%9A%94%EA%B7%BC_%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%B9%AD_I_The_ultimate_hip_stretch,_iliopsoas_stretching.webm (a partir de 624 s)",
+      "signature": "669b8b70a87ffb296aaaeabdbc313042b6f4259460461ef065bd6b1ce2405cbb"
+    },
+    "w64498912-12": {
+      "name": "Caminhada com kettlebell acima da cabeça",
+      "files": {
+        "/media/w64498912-12.webp": "eee82f4263971f0037592a7645c5dcc1232029d06b281af74c34a7f29dc2eb24",
+        "/media/w64498912-12.mp4": "2329fea1c413fd41153ca96a8caaa8701564988440c014f4fe79fc84964dcf05"
+      },
+      "credit": "Caminhada com kettlebell acima da cabeça — Taco fleur (CC BY-SA 4.0) Kettlebell Overhead Walks.webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Overhead_Walks.webm (a partir de 12 s)",
+      "signature": "dfee523a1033c3c6d8d36ef0f9da9195a528f8ff86d3c219b89d81b7fb1211be"
+    },
+    "w64498917-19": {
+      "name": "Supino unilateral no solo com kettlebell",
+      "files": {
+        "/media/w64498917-19.webp": "56810b8a7a7f97a3aba1248a8decd705f36cc3ff4b955a87e5a99b8a1b65b020",
+        "/media/w64498917-19.mp4": "8edcc3c6e12521c5f87294ddff2016e4be0e3497901157c5d5b6a60dfd72167f"
+      },
+      "credit": "Supino unilateral no solo com kettlebell — Taco fleur (CC BY-SA 4.0) Kettlebell Chest Press.webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Chest_Press.webm (a partir de 19 s)",
+      "signature": "93bcd0f9c0e88636c600f2a034c96a71a8dc44fd493e6ec49302ff4d04bb4328"
+    },
+    "w64498930-20": {
+      "name": "Remada com kettlebell a partir do solo",
+      "files": {
+        "/media/w64498930-20.webp": "ebb31416dd88e4ee4723433452ccadfc47dce5e88b3997a8fb127b208fab7e1f",
+        "/media/w64498930-20.mp4": "3ddef9d1caf7d7fb43380a87b4752f75c82eccc69d964199f9c2cb9964a8d75b"
+      },
+      "credit": "Remada com kettlebell a partir do solo — Taco fleur (CC BY-SA 4.0) Kettlebell Bent-over Dead Rows (side view).webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Bent-over_Dead_Rows_(side_view).webm (a partir de 20 s)",
+      "signature": "798011edf20d69cf57d2f0a8983fe8a9c0dcce7ccd06f4385cfeed3b188dc084"
+    }
+  },
+  "changes": {}
+}
