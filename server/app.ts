@@ -14,6 +14,7 @@ import { openVault } from './vault.ts'
 import { progressPhotos } from './progressPhotos.ts'
 import type { Photos, Pose } from '../src/photos.ts'
 import { studios } from './studios.ts'
+import { pilot } from './pilot.ts'
 import { privacy } from './privacy.ts'
 import { mediaStore } from './media.ts'
 import { mailService } from './mail.ts'
@@ -129,7 +130,8 @@ app.post('/api/logout', (req, res) => {
   res.clearCookie('pm_session').json({})
 })
 const attempts = new Map<string, number[]>()
-const team = studios(app, db, requireOwner, token, fail)
+const trial = pilot(app, db, requireOwner, authorize, fail)
+const team = studios(app, db, requireOwner, token, fail, (uid) => trial.observe(uid, 'draft'))
 function rateLimit(key: string) {
   const cutoff = Date.now() - 60000
   if (attempts.size > 5000) for (const [k, v] of attempts) if (v.at(-1)! < cutoff) attempts.delete(k)
@@ -181,7 +183,7 @@ function forget(user: { id: string; email: string }) {
   attempts.delete('verify:' + user.id)
 }
 const mail = mailService(app, db, { requireOwner, fail, limit: rateLimit, hashPassword, reset })
-privacy(app, db, { requireOwner, authorize, fail, mail, vault, media, forget })
+privacy(app, db, { pilotData: trial.personal, requireOwner, authorize, fail, mail, vault, media, forget })
 app.post('/api/security', async (req, res) => {
   const { current, password } = schema.security.parse(req.body)
   const user = await authorize(req, current)
@@ -227,7 +229,15 @@ app.post('/api/:method', async (req, res, next) => {
     if (!name) fail(400, 'Informe seu nome.')
     if (user || db.prepare('SELECT id FROM owners WHERE email=?').get(email))
       fail(409, 'Esse e-mail já tem uma conta.')
-    uid = createOwner(name, email, hash.toString('hex'), salt)
+    db.exec('BEGIN IMMEDIATE')
+    try {
+      uid = createOwner(name, email, hash.toString('hex'), salt)
+      trial.register(uid)
+      db.exec('COMMIT')
+    } catch (e) {
+      db.exec('ROLLBACK')
+      throw e
+    }
   }
   attempts.delete(email)
   startSession(res, uid)
@@ -255,6 +265,7 @@ app.get('/api/workspace', (req, res) => {
     .all(user.id)
     .map((l) => JSON.parse(String(l.data)))
   res.json({
+    guide: trial.guide(user.id),
     mailEnabled: mail.enabled,
     workspaceId: user.id,
     data: JSON.parse(user.data),
@@ -289,7 +300,9 @@ app.put('/api/workspace', (req, res) => {
     fail(409, 'Revogue o link publicado antes de excluir.')
   // Purge the student's private records in the same transaction as the roster update.
   const ids = new Set(data.students.map((s) => s.id))
-  const removed = (JSON.parse(user.data) as Workspace).students.filter((s) => !ids.has(s.id))
+  const prior = (JSON.parse(user.data) as Workspace).students
+  const removed = prior.filter((s) => !ids.has(s.id))
+  const previousStudents = new Map(prior.map((s) => [s.id, s.weeks]))
   db.exec('BEGIN')
   try {
     for (const s of removed) {
@@ -298,6 +311,15 @@ app.put('/api/workspace', (req, res) => {
       db.prepare('DELETE FROM events WHERE owner=? AND student=?').run(user.id, s.id)
       db.prepare('DELETE FROM logs WHERE owner=? AND student=?').run(user.id, s.id)
     }
+    if (data.students.some((s) => !previousStudents.has(s.id))) trial.observe(user.id, 'roster')
+    if (
+      data.students.some(
+        (s) =>
+          s.weeks.some((w) => w.blocks.some((b) => b.rows.length)) &&
+          JSON.stringify(s.weeks) !== JSON.stringify(previousStudents.get(s.id)),
+      )
+    )
+      trial.observe(user.id, 'draft')
     if (removed.length)
       media.releaseStudentPhotos(
         user.id,
@@ -442,7 +464,7 @@ app.post(
 )
 let pending = 0
 app.post('/api/assist', async (req, res) => {
-  requireOwner(req)
+  const personal = requireOwner(req)
   const input = schema.brief.parse(req.body)
   if (pending >= 4) fail(429, 'O assistente está ocupado. Tente novamente em instantes.')
   pending++
@@ -451,6 +473,7 @@ app.post('/api/assist', async (req, res) => {
     const result = await suggest(input)
     if (!result)
       fail(422, 'Nenhum exercício atende aos filtros. Revise o foco, os equipamentos e as exclusões.')
+    trial.observe(personal.id, 'ai')
     res.json(result)
   } catch (e) {
     if (e instanceof Problem) throw e
@@ -607,6 +630,7 @@ function publish(
         version,
         created,
       )
+    if (kind === 'Publicação') trial.observe(owner, 'publish')
     log?.()
     db.exec('COMMIT')
     res.json({ token: kind === 'Revogação' ? '' : link, kind, version, slug: sheet.branding?.slug })
@@ -652,13 +676,10 @@ app.post('/api/t/:key', (req, res) => {
     sheet.block.rows.map((r) => [r.id, sheet.library.find((e) => e.id === r.exercise)?.name]),
   )
   const data = { ...log, title: sheet.block.title, student: link.student, label: sheet.label, names }
-  db.prepare('INSERT OR IGNORE INTO logs VALUES(?,?,?,?,?)').run(
-    log.id,
-    link.owner,
-    link.student,
-    link.token,
-    JSON.stringify(data),
-  )
+  const saved = db
+    .prepare('INSERT OR IGNORE INTO logs VALUES(?,?,?,?,?)')
+    .run(log.id, link.owner, link.student, link.token, JSON.stringify(data))
+  if (saved.changes) trial.observe(link.owner, 'session')
   res.json({ ok: true })
 })
 app.use('/api', (_req, res) => res.sendStatus(404))

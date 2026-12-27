@@ -1,0 +1,356 @@
+.guideBox {
+  padding: 12px 20px 18px;
+  margin-bottom: 16px;
+}
+.guideBox .between strong,
+.guideTask span {
+  margin-right: auto;
+}
+.guideProgress,
+.guideTask,
+.guideTask span,
+.guideStart li,
+.pilotChoices li,
+.pilotCurrent {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.guideTask {
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.guideTask span svg,
+.pilotChoices li svg {
+  color: #15836e;
+}
+.guideTask .btn {
+  height: 34px;
+}
+.guideProgress {
+  margin: 5px 0 16px;
+  gap: 5px;
+}
+.guideProgress span {
+  flex: 1;
+  height: 4px;
+  background: var(--stroke);
+  border-radius: 4px;
+}
+.guideProgress .reached {
+  background: var(--accent);
+}
+.guideStart {
+  max-width: 510px;
+  margin: clamp(5px, 7vh, 70px) auto;
+  background: linear-gradient(#fff8f4, white 40%);
+  padding: clamp(16px, 3vw, 32px);
+}
+.guideStart h2 {
+  font-size: 26px;
+  margin: 30px 0 6px;
+}
+.guideStart p,
+.guideDetails {
+  line-height: 1.6;
+  color: var(--sub);
+}
+.guideDetails {
+  margin: 0;
+  padding-left: 20px;
+}
+.guideDetails li {
+  margin-bottom: 9px;
+}
+.guideStart ol {
+  padding: 0;
+  margin: 23px 0;
+}
+.guideStart li {
+  margin: 9px 0;
+  font-weight: 550;
+}
+.guideStart li span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--sub);
+  font-size: 13px;
+}
+.guideStart li[aria-current] span {
+  background: var(--tint);
+  color: var(--deep);
+}
+.guideStart .primary {
+  width: 100%;
+}
+.pilot .between,
+.pilotQuestion .inline {
+  flex-wrap: wrap;
+}
+.pilot .between > p {
+  flex: 1 1 320px;
+}
+.pilot .managementHead h1 {
+  white-space: nowrap;
+}
+.pilotCard,
+.pilotStats .card {
+  padding: 21px 23px;
+  overflow-wrap: anywhere;
+}
+.pilotCard {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+}
+.pilotTop select {
+  font-size: 13px;
+  font-weight: 550;
+}
+.pilotStats,
+.pilotChoices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.pilotStats .inline {
+  font-weight: 550;
+  font-size: 13px;
+}
+.pilotStats svg {
+  color: var(--deep);
+  width: 18px;
+  height: 18px;
+}
+.pilotStats strong {
+  display: block;
+  font: 800 31px var(--title);
+  margin: 11px 0 1px;
+}
+.pilotKey {
+  font-size: 12px;
+  gap: 7px;
+  color: var(--sub);
+}
+.pilotKey span {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.pilotKey span:first-child,
+.pilotBars i:last-child {
+  background: var(--accent);
+}
+.pilotKey span:last-child,
+.pilotBars i:first-child {
+  background: #167d75;
+}
+.pilotKey span:last-child {
+  margin-left: 12px;
+}
+.pilotBars {
+  display: flex;
+  gap: 1px;
+  border-bottom: 1px solid var(--line);
+  height: 156px;
+  background: repeating-linear-gradient(to bottom, var(--soft) 0 1px, transparent 1px 25%);
+}
+.pilotBars button {
+  flex: 1;
+  gap: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding-top: 7px;
+}
+.pilotBars button[aria-pressed='true'] {
+  background: #ffefdf80;
+}
+.pilotBars i {
+  width: 77%;
+  max-width: 45px;
+  border-radius: 2px 2px 0 0;
+}
+.pilotRange strong {
+  font-size: 12px;
+}
+.pilotEmpty {
+  text-align: center;
+  padding: 35px 12px;
+  color: var(--sub);
+  background: var(--soft);
+  border-radius: 10px;
+}
+.pilotTable {
+  overflow: auto;
+}
+.pilotTable table {
+  width: 100%;
+  text-align: right;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.pilotTable th {
+  font-weight: 550;
+  color: var(--sub);
+  font-size: 12px;
+  background: var(--soft);
+}
+.pilotTable :is(th, td) {
+  padding: 13px;
+  border-bottom: 1px solid var(--stroke);
+}
+.pilotTable :is(th, td):first-child {
+  text-align: left;
+  font-weight: 600;
+}
+.pilotTable tr:last-child td {
+  border: 0;
+}
+.pilotChoices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pilotChoices ul {
+  padding: 0;
+  margin: 2px 0 10px;
+  flex: 1;
+}
+.pilotChoices li {
+  font-size: 13.5px;
+  padding: 7px 0;
+}
+.pilotChoices h3 {
+  font-size: 19px;
+}
+.currentChoice {
+  border-color: #ffad8d;
+  background: linear-gradient(145deg, #fff7f1, white 62%);
+}
+.pilotCurrent,
+.pilotQuestion button[aria-pressed='true'] {
+  background: var(--tint);
+  color: #bb3e0b;
+  border-color: #ffab89;
+}
+.pilotCurrent {
+  font-size: 13px;
+  justify-content: center;
+  font-weight: 650;
+  height: 40px;
+  border-radius: 9px;
+}
+.pilotStatus {
+  background: #e7f6f1;
+  border-radius: 12px;
+  padding: 18px 22px;
+  color: #136457;
+}
+.pilotStatus p,
+.pilotRequest p {
+  margin-top: 5px;
+  font-size: 13px;
+}
+.pilotStatus button {
+  color: var(--ink);
+}
+.pilotQuestion,
+.pilotRequest {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.pilotQuestion .inline {
+  margin-top: 14px;
+}
+.pilotId {
+  color: var(--sub);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.pilotId summary {
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.pilotLock {
+  width: min(100%, 480px);
+  margin: 2vh auto;
+}
+.pilotCount {
+  font-size: 13px;
+}
+.pilotCount progress {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 10px;
+  margin-top: 4px;
+}
+@media (max-width: 940px) {
+  .pilotStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pilotCard,
+  .pilotStats .card {
+    padding: 16px;
+  }
+  .pilotChoices li {
+    font-size: 13px;
+  }
+}
+@media (max-width: 749px) {
+  .pilotChoices {
+    grid-template-columns: 1fr;
+  }
+  .pilotStats {
+    gap: 9px;
+  }
+  .pilotStats .card {
+    padding: 13px;
+  }
+  .pilotStats strong {
+    font-size: 25px;
+    margin-top: 8px;
+  }
+  .pilotStats .inline {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .pilotStats small {
+    font-size: 11px;
+  }
+  .pilotRange strong {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+  .pilotBars {
+    height: 112px;
+    gap: 0;
+  }
+  .pilot .managementHead nav {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+  }
+  .guideBox {
+    padding: 12px 14px 16px;
+  }
+  .guideBox small {
+    font-size: 11px;
+  }
+  .guideTask {
+    gap: 10px;
+  }
+  .guideStart {
+    margin: 8px auto;
+  }
+  .guideStart h2 {
+    font-size: 22px;
+  }
+}

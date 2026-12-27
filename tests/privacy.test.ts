@@ -137,6 +137,7 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
     'ZIP individual exclui colegas, e-mails, chaves, endereços, fotos opcionais e dados de outros alunos',
     async () => {
       const zip = await trainer(download, request)
+      assert.equal(zip['piloto.json'], undefined)
       const text = Object.values(zip)
         .map((v) => strFromU8(v as Uint8Array))
         .join('\n')
@@ -193,6 +194,7 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
       ])
         assert.ok(!text.includes(secret))
       assert.ok(zip[two.photo.slice(1)])
+      assert.equal(JSON.parse(strFromU8(zip['piloto.json'])).subscription.active, 'free')
     },
   )
   const confirm = { current, email: login.email, confirm: true, confirmation: state.confirmation }

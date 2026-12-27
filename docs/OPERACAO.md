@@ -1,10 +1,10 @@
-# PersonalMax 0.6 · Instalação e operação
+# PersonalMax 0.7 · Instalação e operação
 
 A aplicação usa uma instância Node.js com SQLite em disco persistente. Os modelos de IA ficam no servidor. O Docker Compose expõe o serviço apenas no endereço local da máquina. A configuração abaixo prepara a aplicação para um proxy HTTPS.
 
 ## Subir uma instalação nova
 
-1. Instale Docker com BuildKit e Compose. Extraia o projeto em uma pasta privada.
+1. Instale Docker com BuildKit e Compose. Extraia o projeto em uma pasta privada. Se clonou o repositório, [baixe os modelos com Git LFS](../README.md#obter-o-projeto) antes da compilação.
 2. Crie `.env` a partir de `.env.example`, preserve arquivos já existentes e restrinja o acesso. Defina `PUBLIC_ORIGIN` com a origem HTTPS real, sem caminho ou barra final. Exemplo de valor válido para documentação — `https://treinos.example.com`.
 3. Na pasta do projeto, valide, compile e inicie o serviço.
 
@@ -28,6 +28,7 @@ A imagem usa Node 24, FFmpeg estático e o usuário sem privilégios `node`. O C
 | `PUBLIC_ORIGIN` | Origem HTTPS obrigatória no modo de produção |
 | `DATA_DIR` | Banco SQLite e diretório `uploads`. O padrão local é `data` |
 | `ASSESSMENT_KEY_FILE` | Arquivo de 32 bytes que protege avaliações e fotos. O padrão local é `data/assessments.key` |
+| `PILOT_ADMIN_IDS` | UUIDs administrativos separados por vírgula. Vazio desativa a administração e os pedidos de renovação do [piloto](PILOTO.md) |
 | `SMTP_HOST`, `SMTP_FROM` | Servidor de entrega e endereço do remetente, sem nome de exibição |
 | `SMTP_PORT` | 587 por padrão com STARTTLS obrigatório. A porta 465 usa TLS implícito |
 | `SMTP_USER`, `SMTP_PASSWORD` | Configure ambos quando o servidor exigir autenticação |

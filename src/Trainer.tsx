@@ -31,6 +31,8 @@ import {
   Bell,
   BriefcaseBusiness,
   ShieldCheck,
+  ChartNoAxesCombined,
+  ListChecks,
   LockKeyhole,
   Palette,
 } from 'lucide-react'
@@ -55,6 +57,9 @@ import {
 import { catalog } from './catalog'
 import { Library, Students, statusOf } from './Panels'
 import { useWorkspace } from './useWorkspace'
+import { FirstSteps } from './FirstSteps'
+import { Pilot } from './Pilot'
+import './pilot.css'
 import { Privacy } from './Privacy'
 import { Account } from './Account'
 import { Profile, StudentForm, ExerciseForm, Form, Field, val } from './Forms'
@@ -133,7 +138,21 @@ export default function Trainer({ initial }: { initial: Home }) {
     .filter((l) => l.student === student?.id)
     .sort((a, b) => b.date.localeCompare(a.date))
   const events = home.events.filter((l) => l.student === student?.id)
-  const [section, setSection] = useState<Section | null>(null)
+  const [section, setSection] = useState<Section | 'pilot' | null>(null)
+  const [guide, setGuide] = useState(!!initial.guide)
+  const guiding = !!home.email && guide && !home.events.length
+  async function guideVisibility(hidden: boolean) {
+    try {
+      await api('pilot/' + home.workspaceId + '/guide', { hidden }, 'PUT')
+      setGuide(!hidden)
+      if (!hidden) {
+        manage(null)
+        requestAnimationFrame(() => main.current?.scrollTo(0, 0))
+      } else toast('Reabra o guia em Minha conta → Primeiros passos.')
+    } catch (e) {
+      toast(errorMessage(e))
+    }
+  }
   const [committing, lock] = useState(false),
     [commitError, fail] = useState('')
   const alerts = useMemo(
@@ -141,7 +160,7 @@ export default function Trainer({ initial }: { initial: Home }) {
     [data, home],
   )
   const overdue = useMemo(() => collectBills(data).some((b) => b.status === 'Em atraso'), [data])
-  function manage(page: Section | null) {
+  function manage(page: Section | 'pilot' | null) {
     if (committing) return
     setPanel('')
     setNotice('')
@@ -422,6 +441,12 @@ export default function Trainer({ initial }: { initial: Home }) {
             title="Minha conta"
             cls="profile"
             items={[
+              {
+                label: 'Primeiros passos',
+                icon: <ListChecks />,
+                action: () => (!home.email || home.events.length ? open('guide') : guideVisibility(false)),
+              },
+              { label: 'Planos e uso', icon: <ChartNoAxesCombined />, action: () => manage('pilot') },
               { label: 'Meu perfil', icon: <UserRound />, action: () => open('profile') },
               { label: 'Minha marca', icon: <Palette />, action: () => manage('marca') },
               { label: 'Equipe e estúdios', icon: <Users />, action: () => manage('equipe') },
@@ -469,7 +494,9 @@ export default function Trainer({ initial }: { initial: Home }) {
           </Menu>
         </div>
       </header>
-      {section ? (
+      {section === 'pilot' ? (
+        <Pilot home={home} flush={flush} open={open} back={() => manage(null)} />
+      ) : section ? (
         <Management
           key={section}
           data={data}
@@ -503,6 +530,16 @@ export default function Trainer({ initial }: { initial: Home }) {
                   {error}
                   <button onClick={() => flush().catch(() => {})}>Tentar novamente</button>
                 </div>
+              )}
+              {guiding && (
+                <FirstSteps
+                  name={student?.name}
+                  block={b}
+                  open={open}
+                  dismiss={() => guideVisibility(true)}
+                  search={() => focus('library')}
+                  publish={confirmPublish}
+                />
               )}
               {student && b ? (
                 <>
@@ -658,7 +695,7 @@ export default function Trainer({ initial }: { initial: Home }) {
                     canRedo={canRedo}
                   />
                 </>
-              ) : (
+              ) : guiding ? null : (
                 <section className="card empty starter">
                   <Users size={38} />
                   <h2>Cadastre seu primeiro aluno</h2>
@@ -722,6 +759,62 @@ export default function Trainer({ initial }: { initial: Home }) {
             )
           }}
         />
+      )}
+      {modal === 'guide' && (
+        <Modal title="Primeiros passos" close={close}>
+          <div className="stack">
+            {home.email ? (
+              <p>
+                Você já publicou sua primeira ficha. Continue pelo editor ou consulte os registros no painel
+                de uso.
+              </p>
+            ) : (
+              <p>
+                Explore a demonstração com alunos fictícios. Ao criar uma conta gratuita você começa com uma
+                lista vazia.
+              </p>
+            )}
+            <ol className="guideDetails">
+              <li>
+                <strong>Cadastre o aluno</strong> com nome, objetivo e nível.
+              </li>
+              <li>
+                <strong>Monte a ficha</strong> na biblioteca ou aplique um modelo. Confira séries,
+                repetições e descansos.
+              </li>
+              <li>
+                <strong>Confirme o destinatário</strong> e envie o link pelo seu canal privado. O aluno pode
+                treinar sem criar uma conta.
+              </li>
+            </ol>
+            <div className="actions">
+              <button
+                className="btn"
+                onClick={() => {
+                  close()
+                  manage(null)
+                }}
+              >
+                Ir aos treinos
+              </button>
+              {home.email ? (
+                <button
+                  className="primary"
+                  onClick={() => {
+                    close()
+                    manage('pilot')
+                  }}
+                >
+                  Planos e uso
+                </button>
+              ) : (
+                <button className="primary" onClick={() => open('register')}>
+                  Criar conta gratuita
+                </button>
+              )}
+            </div>
+          </div>
+        </Modal>
       )}
       {modal === 'help' && (
         <Modal title="Ajuda e atalhos" close={close}>

@@ -74,8 +74,20 @@ O [guia de privacidade](PRIVACIDADE.md) descreve os controles para o titular. O 
 | E-mail | Confirmar o endereço e trocar a senha com códigos de finalidade e uso únicos por SMTP local com TLS |
 | Operação | Atualizar e restaurar banco de teste da 0.5, executar a imagem Docker sem privilégios e conferir conversão de mídia e IA |
 
+## Etapa 7 entregue na versão 0.7
+
+O [guia do piloto](PILOTO.md) descreve o ciclo gratuito, as métricas e o roteiro de validação em campo.
+
+| Entrega | Critério verificado |
+| --- | --- |
+| Primeiros passos | Ocultar e reabrir o guia, cadastrar um aluno, aplicar modelo e confirmar o destinatário |
+| Planos | Ativar e trocar de plano, expirar sem cobrança e continuar usando o link publicado |
+| Relatórios | Consultar períodos, conferir sessões e atividade de professores e baixar CSV |
+| Pesquisa | Iniciar sem coleta, aceitar, contabilizar por conta e excluir as contribuições ao sair |
+| Administração | Restringir por conta e sessão, aprovar ou recusar pedidos e impedir decisão duplicada |
+
 ## Próximas etapas
 
 Entrevistar de 8 a 12 profissionais com diferentes rotinas, conforme a recomendação do anexo. Cronometrar a montagem da mesma ficha de oito exercícios na ferramenta atual e no PersonalMax, registrar erros de destinatário, tempo até a primeira série, dificuldades de busca e perdas de progresso. Testar em academias com sinal intermitente e em aparelhos de entrada. Medir o fluxo de abertura com meta de 2 s em rede e hardware definidos. O projeto não recebeu dados detalhados de entrevistas ou de medição em campo.
 
-Validar interesse antes de definir preços. Avaliar a adoção das seções de gestão. Preparar um piloto controlado e medir o fluxo de montagem e entrega. Configurar e validar domínio, TLS, entregabilidade do remetente, monitoramento e backups externos em infraestrutura autorizada. Avaliar OCR para fichas digitalizadas conforme demanda. Garantir continuidade das fichas já entregues após qualquer mudança de plano. Não operar carteira. Antes da operação comercial, revisar LGPD, base legal, retenção, exclusão de dados, direitos das mídias, backups e segurança operacional.
+Validar interesse antes de definir preços. Avaliar a adoção das seções de gestão. Conduzir um piloto controlado e medir o fluxo de montagem e entrega. Configurar e validar domínio, TLS, entregabilidade do remetente, monitoramento e backups externos em infraestrutura autorizada. Avaliar OCR para fichas digitalizadas conforme demanda. Garantir continuidade das fichas já entregues após qualquer mudança de plano. Não operar carteira. Antes da operação comercial, revisar LGPD, base legal, retenção, exclusão de dados, direitos das mídias, backups e segurança operacional.

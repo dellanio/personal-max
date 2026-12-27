@@ -14,6 +14,7 @@ import { catalog } from '../src/catalog.ts'
 type User = { id: string; email: string; data: string; revision: number }
 type Fail = (status: number, message: string) => never
 type Services = {
+  pilotData: (id: string) => unknown
   requireOwner: (req: Request) => User
   authorize: (req: Request, password: string) => Promise<User>
   fail: Fail
@@ -153,6 +154,7 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
   const selectedMedia = [...sources(custom), student?.photo || '']
   if (student) json('aluno', student)
   else {
+    json('piloto', services.pilotData(uid))
     json('conta', { email: user.email, emailVerifiedAt: mail.verified(uid) || null, ...w })
     const members = db
       .prepare('SELECT id,email,expires,teacher IS NOT NULL AS active FROM members WHERE owner=?')

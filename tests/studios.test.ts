@@ -1,30 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
-import { launch } from './fixture.ts'
+import { launch, client } from './fixture.ts'
 import { seed } from '../server/seed.ts'
 import { id, week } from '../src/model.ts'
 
-function client(url: string) {
-  let cookie = ''
-  return async (
-    path: string,
-    body?: unknown,
-    status: number | number[] = 200,
-    method = body ? 'POST' : 'GET',
-  ) => {
-    const res = await fetch(url + '/api/' + path, {
-      method,
-      headers: { cookie, 'X-Personal-Max': '1', 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
-    const session = res.headers.get('set-cookie')
-    if (session) cookie = session.split(';')[0]
-    const result = await res.json()
-    assert.ok([status].flat().includes(res.status), path + ' ' + res.status + ' ' + (result?.message || ''))
-    return result
-  }
-}
 const password = 'palavra segura'
 const alice = { name: 'Alice', email: 'alice@example.com', password }
 const bob = { name: 'Bob', email: 'bob@example.com', password }
@@ -189,6 +169,8 @@ test('Estúdios com isolamento por professor e aluno', async (t) => {
     assert.equal(current.data.students[1].weeks[0].blocks[0].note, 'Nova anotação')
     assert.equal(current.data.students[0].phone, one.phone)
     assert.equal((await a('studios')).activity.length, 3)
+    const trial = await a('pilot/' + workspaceId, { action: 'plan', plan: 'studio', version: 1 })
+    assert.deepEqual(trial.teachers, [{ name: bob.name, edits: 2, publications: 1 }])
     await a('publication/revoke', {
       workspaceId,
       student: one.id,

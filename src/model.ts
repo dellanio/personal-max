@@ -78,6 +78,7 @@ export type RecordLog = Log & {
   names: Record<string, string>
 }
 export type Home = {
+  guide?: boolean
   mailEnabled?: boolean
   workspaceId: string
   data: Workspace

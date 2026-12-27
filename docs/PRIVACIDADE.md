@@ -1,4 +1,4 @@
-# PersonalMax 0.6 · Privacidade e dados
+# PersonalMax 0.7 · Privacidade e dados
 
 [Visão geral](exemplos/privacidade.png) · [Celular](exemplos/privacidade-celular.png) · [Exportação](exemplos/exportar.png) · [Visão do aluno](exemplos/privacidade-aluno.png)
 
@@ -20,6 +20,7 @@ Em **Minha conta → Privacidade e dados**, o responsável pode consultar os tot
 | `exportacao.json` | Data, escopo, totais, opções e lista de mídias indisponíveis |
 | `aluno.json` | Cadastro selecionado, semanas, treinos e cobranças |
 | `conta.json` e `equipe.json` | Apenas na cópia da conta. Perfil, configurações, financeiro, alunos próprios, modelos e vínculos de equipe |
+| `piloto.json` | Apenas na cópia da conta. Plano, histórico, preferência do guia, participação, resposta e marcações da [pesquisa opcional](PILOTO.md) |
 | `exercicios.json` | Referências para interpretar os identificadores dos exercícios |
 | `publicacoes/` e `links-ativos.json` | Versões publicadas e identificação das fichas ativas, sem os códigos que dão acesso aos links |
 | `sessoes/` | Sessões de treino sincronizadas com o servidor |

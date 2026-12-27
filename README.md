@@ -1,10 +1,16 @@
-# PersonalMax 0.6
+# PersonalMax 0.7
 
 Aplicação web em português do Brasil para montar, entregar e acompanhar treinos. O fluxo principal é gratuito e sem anúncios. A instalação da página do aluno é opcional.
 
 [Plano de produto](docs/PLANO.md) · [Editor](docs/exemplos/desktop.png) · [Página do aluno](docs/exemplos/aluno.png) · [Descanso](docs/exemplos/timer.png) · [PDF de exemplo](docs/exemplos/treino.pdf)
 
-## Novidades da versão 0.6
+## Novidades da versão 0.7
+
+O guia inicial acompanha a primeira publicação. Em **Minha conta → Planos e uso**, consulte a atividade dos alunos e teste os relatórios Profissional e Estúdio por 30 dias, sem cartão ou cobrança. A pesquisa de uso é opcional e começa desligada. A administração e a renovação manual dependem de configuração no servidor.
+
+[Guia do piloto](docs/PILOTO.md) · [Primeiros passos](docs/exemplos/primeiros-passos.png) · [Planos](docs/exemplos/piloto-planos.png)
+
+## Versão 0.6
 
 Abra **Minha conta → Privacidade e dados** para exportar a conta ou os dados de um aluno, confirmar o e-mail ou encerrar a conta. A cópia em ZIP contém dados pessoais sem criptografia. Confira o escopo antes de compartilhar. Na ficha, **Privacidade** explica o uso dos dados e permite remover a cópia do aparelho após sincronizar.
 
@@ -100,10 +106,10 @@ O vencimento é um lembrete para o personal. Ele não interrompe o acesso do alu
 
 ## Verificar
 
-Os testes usam bancos temporários e portas 3917 a 3927. Para o teste de e-mail local, instale o OpenSSL 3 no PATH. A automação usa Chromium local em `/usr/bin/chromium`. Defina CHROMIUM com o caminho do executável em outros sistemas.
+Os testes usam bancos temporários e portas 3917 a 3929. Para o teste de e-mail local, instale o OpenSSL 3 no PATH. A automação usa Chromium local em `/usr/bin/chromium`. Defina CHROMIUM com o caminho do executável em outros sistemas.
 
 ```sh
 npm run check
 ```
 
-O comando compila, roda os testes de API e catálogo e executa o fluxo no Chromium. Os testes de navegador geram imagens e PDF em `test-results/`. O fluxo verifica publicação, busca, edição, modelos, mídia, cronômetro após recarga sem rede, reconexão, registro retroativo, revogação e larguras de 320 a 1600 px. A segunda suíte de navegador verifica o acompanhamento, o ciclo de cobrança, a privacidade da ficha, o link personalizado, o PDF e a marca offline. A terceira exercita o arquivo de modelo, a associação de nomes, os rascunhos de IA, o histórico de avaliações, o PDF e a publicação com isolamento da anamnese. A quarta verifica o PDF importado, os controles de ditado, sete dobras, fotos privadas e relatório. A quinta usa duas contas para testar permissões, edição concorrente, publicação, revogação e recuperação de acesso. A sexta verifica o download individual, a confirmação e recuperação com SMTP local, a cópia offline do aluno e a exclusão de conta pelo celular. Para incluir a transcrição na automação, defina TEST_VOICE como o caminho de um áudio de teste e TEST_MIC como o caminho absoluto de um WAV para o dispositivo de áudio simulado do Chromium. Os testes opcionais esperam a palavra “pernas” no pedido em português e no microfone gravam cinco segundos. Os exemplos em [docs/exemplos](docs/exemplos/) saíram desses testes. Não houve entrevistas, medição em redes de academia ou homologação em dispositivos físicos.
+O comando compila, roda os testes de API e catálogo e executa o fluxo no Chromium. Os testes de navegador geram imagens e PDF em `test-results/`. O fluxo verifica publicação, busca, edição, modelos, mídia, cronômetro após recarga sem rede, reconexão, registro retroativo, revogação e larguras de 320 a 1600 px. A segunda suíte de navegador verifica o acompanhamento, o ciclo de cobrança, a privacidade da ficha, o link personalizado, o PDF e a marca offline. A terceira exercita o arquivo de modelo, a associação de nomes, os rascunhos de IA, o histórico de avaliações, o PDF e a publicação com isolamento da anamnese. A quarta verifica o PDF importado, os controles de ditado, sete dobras, fotos privadas e relatório. A quinta usa duas contas para testar permissões, edição concorrente, publicação, revogação e recuperação de acesso. A sexta verifica o download individual, a confirmação e recuperação com SMTP local, a cópia offline do aluno e a exclusão de conta pelo celular. A sétima cobre o guia até a primeira publicação, os planos, o CSV, a pesquisa e a renovação por uma conta administradora. Para incluir a transcrição na automação, defina TEST_VOICE como o caminho de um áudio de teste e TEST_MIC como o caminho absoluto de um WAV para o dispositivo de áudio simulado do Chromium. Os testes opcionais esperam a palavra “pernas” no pedido em português e no microfone gravam cinco segundos. Os exemplos em [docs/exemplos](docs/exemplos/) saíram desses testes. Não houve entrevistas, medição em redes de academia ou homologação em dispositivos físicos.

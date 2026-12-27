@@ -23,6 +23,7 @@ export function studios(
   requireOwner: (req: Request) => User,
   token: () => string,
   fail: Fail,
+  onDraft: (owner: string) => void,
 ) {
   db.exec(`
  CREATE TABLE IF NOT EXISTS studios(owner TEXT PRIMARY KEY REFERENCES owners(id),name TEXT NOT NULL);
@@ -251,6 +252,7 @@ export function studios(
       const json = JSON.stringify(a.data)
       if (Buffer.byteLength(json) > 8000000) fail(413, 'Limite de dados do estúdio atingido.')
       db.prepare('UPDATE owners SET data=?,revision=revision+1 WHERE id=?').run(json, a.owner)
+      if (blocks.some((b) => b.rows.length)) onDraft(a.owner)
       record(a, 'editou a ficha de')
       output = shared(a)
     })
