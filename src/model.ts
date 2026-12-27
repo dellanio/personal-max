@@ -1,3 +1,4 @@
+import { compileSteps, type Technique, type Kind } from './techniques.ts'
 import type { BrandSettings, Invoice, Payment } from './management.ts'
 export type Exercise = {
   id: string
@@ -20,7 +21,7 @@ export type Row = {
   note: string
   tempo: string
 }
-export type Block = { id: string; title: string; rows: Row[]; note: string }
+export type Block = { techniques?: Technique[]; id: string; title: string; rows: Row[]; note: string }
 export type CycleStamp = {
   id: string
   name: string
@@ -77,6 +78,9 @@ export type Feedback = {
   discomfort?: boolean
 }
 export type SetLog = {
+  technique?: Kind
+  round?: number
+  stage?: number
   row: string
   set: number
   load: string
@@ -149,12 +153,25 @@ export const block = (title = 'Novo treino', rows: Row[] = []): Block => ({
   note: '',
 })
 export const week = (blocks: Block[] = [block()]): Week => ({ id: id(), blocks })
-export const cloneBlock = (b: Block): Block => ({
-  ...b,
-  id: id(),
-  rows: b.rows.map((r) => ({ ...r, id: id() })),
-})
+export function cloneBlock(b: Block): Block {
+  const rows = b.rows.map((r) => ({ ...r, id: id() }))
+  const copy = { ...b, id: id(), rows }
+  if (b.techniques) {
+    const ids = new Map(b.rows.map((r, i) => [r.id, rows[i].id]))
+    copy.techniques = b.techniques.map((t) => ({
+      ...t,
+      rows: t.rows.map((key) => ids.get(key)!),
+      ...(t.drops ? { drops: t.drops.map((d) => ({ ...d })) } : {}),
+    }))
+  }
+  return copy
+}
 export function stats(b: Block) {
+  if (b.techniques?.length) {
+    const steps = compileSteps(b)
+    const seconds = steps.reduce((sum, s) => sum + s.rest + 45, 0)
+    return { sets: steps.length, minutes: Math.ceil(seconds / 300) * 5 }
+  }
   const sets = b.rows.reduce((n, r) => n + Number(r.sets || 0), 0)
   const seconds = b.rows.reduce((n, r) => n + (Number(r.rest) + 45) * Number(r.sets || 0), 0)
   return { sets, minutes: Math.ceil(seconds / 300) * 5 }

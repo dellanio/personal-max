@@ -1,3 +1,4 @@
+import { techniqueFor } from './techniques.ts'
 import { catalog } from './catalog.ts'
 import { exerciseHistory, loadOf, signals } from './evolution.ts'
 import {
@@ -42,7 +43,7 @@ export function cycleRows(base: Week, logs: RecordLog[], day = today()): CycleRo
       key: rowKey(blockIndex, i),
       blockIndex,
       row,
-      reason: reason(row),
+      reason: techniqueFor(b, row.id)?.kind ?? reason(row),
     })),
   )
 }
