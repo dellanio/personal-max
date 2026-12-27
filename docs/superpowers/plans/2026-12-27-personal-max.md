@@ -49,7 +49,7 @@ Conferir especialmente cinco riscos que atravessam as entregas.
 
 - [x] Publicar uma base e testar a gravação de novas semanas via `PUT /api/workspace`. Verificar que os metadados sobrevivem à leitura, que um conflito retorna 409 e que os links preservam a versão. Executar o teste isolado antes da mudança.
 - [x] Validar `Week.cycle?` como objeto estrito com `id` UUID, `name` de 1 a 48 caracteres, `position` entre 1 e `total`, `total` entre 2 e 8, `changeBps` inteiro permitido para a posição. A recuperação só ocorre na última posição. Reusar o mesmo esquema no estúdio.
-- [x] Recusar metadados incoerentes com 400. Confirmar que a publicação de cópia cria um novo token e omite o nome interno do ciclo. Reexecutar `node --test tests/periodization.test.ts tests/studios.test.ts` e registrar o commit.
+- [x] Recusar metadados incoerentes com 400, inclusive entre semanas do mesmo ciclo. Testar a remoção de uma semana intermediária. Confirmar que a publicação de cópia cria um novo token e omite o nome interno do ciclo. Reexecutar `node --test tests/periodization.test.ts tests/studios.test.ts` e registrar o commit.
 
 ### 3. Planejar, revisar e aplicar no editor
 
@@ -57,7 +57,7 @@ Conferir especialmente cinco riscos que atravessam as entregas.
 
 - [x] No Chromium, abrir **Opções de semana → Planejar ciclo**, conferir aluno e origem, cancelar e confirmar que nenhuma semana foi adicionada. Executar `npm run build && node tests/periodization.mjs` antes de integrar a ação.
 - [x] Implementar prévia por treino e controle de linhas, com nome, semanas, incremento e recuperação. Mostrar valores em kg. Bloquear confirmação inválida e lote acima de 8 MiB antes de mudar o editor. Usar uma única alteração de workspace, abrir a primeira semana gerada e mostrar a procedência do ciclo.
-- [x] Testar em larguras de 320 a 1440 px, conferir cargas, seleção, erro, desfazer e refazer, recarga e duplicação avulsa. Conferir o link anterior em paralelo. Incluir o roteiro no comando `npm run e2e`.
+- [x] Testar em larguras de 320 a 1440 px, conferir cargas, seleção, erro, desfazer e refazer, recarga e duplicação avulsa. Conferir o link anterior em paralelo. Testar retorno à seleção de origem em `src/useWorkspace.ts`, novo relato recebido no editor aberto, sessão expirada, erro de rede e conflito de edição. Incluir o roteiro no comando `npm run e2e`.
 - [ ] Rodar `npm run check`, depois `npm run opening` isolado. Revisar capturas, corrigir regressões, verificar `git diff --check` e registrar o commit com documentação.
 
 ## F02 · Ordem das séries e técnicas

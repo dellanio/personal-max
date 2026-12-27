@@ -98,6 +98,17 @@ try {
   await badge.waitFor({ state: 'hidden' })
   await savedStatus.waitFor()
   assert.equal((await home()).data.students[0].weeks[5].cycle, undefined)
+  // Undo must bring back the selected source, even outside week 1, workout A.
+  await click(p.locator('.tabs'), 'Treino B')
+  await open()
+  await create.click()
+  await badge.waitFor()
+  await p.keyboard.press('Control+z')
+  await badge.waitFor({ state: 'hidden' })
+  assert.equal(await p.locator('.week').innerText(), 'Semana 6')
+  assert.equal(await p.locator('.tabs .on').innerText(), 'Treino B')
+  await click(p.locator('.tabs'), 'Treino A')
+  await savedStatus.waitFor()
   // A student sends a report after the trainer has already opened the editor.
   const report = await p.request.post(link.replace('/t/', '/api/t/'), {
     headers: { 'X-Personal-Max': '1' },
@@ -133,10 +144,31 @@ try {
   await d.getByText(/Complete todos os treinos/).waitFor()
   assert.ok(await create.isDisabled())
   await click(d, 'Cancelar')
+  await savedStatus.waitFor()
   await p.route('**/api/workspace', (route) => route.abort())
   await click(p, 'Opções de semana')
   await click(p, 'Planejar ciclo')
   await d.getByText(/Não foi possível atualizar os relatos/).waitFor()
+  assert.equal(await create.count(), 0)
+  await click(d, 'Fechar')
+  await p.unroute('**/api/workspace')
+  const external = await home()
+  external.data.students[0].goal = 'Condicionamento'
+  assert.equal(
+    (
+      await p.request.put(url + '/api/workspace', { headers: { 'X-Personal-Max': '1' }, data: external })
+    ).status(),
+    200,
+  )
+  await click(p, 'Opções de semana')
+  await click(p, 'Planejar ciclo')
+  await d.getByText(/alterações em outra aba/).waitFor()
+  assert.equal(await create.count(), 0)
+  await click(d, 'Fechar')
+  await p.context().clearCookies()
+  await click(p, 'Opções de semana')
+  await click(p, 'Planejar ciclo')
+  await d.getByText(/sessão mudou/).waitFor()
   assert.equal(await create.count(), 0)
   await click(d, 'Fechar')
   assert.deepEqual(errors, [])

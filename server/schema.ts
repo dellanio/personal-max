@@ -37,6 +37,27 @@ const cycle = z
         ? position === total && recoveries.includes(-changeBps)
         : increments.includes(changeBps / position)),
   )
+// Individual weeks may be removed. The remaining stamps keep their original positions.
+const weeks = z
+  .array(z.object({ id: key, blocks: z.array(block).min(1), cycle: cycle.optional() }))
+  .min(1)
+  .refine((items) => {
+    const cycles = new Map<string, { name: string; total: number; positions: Set<number>; step?: number }>()
+    for (const { cycle: stamp } of items) {
+      if (!stamp) continue
+      const { id, name, position, total, changeBps } = stamp
+      const group = cycles.get(id) ?? { name, total, positions: new Set<number>(), step: undefined }
+      if (group.name !== name || group.total !== total || group.positions.has(position)) return false
+      group.positions.add(position)
+      if (changeBps >= 0) {
+        const step = changeBps / position
+        if (group.step !== undefined && group.step !== step) return false
+        group.step = step
+      }
+      cycles.set(id, group)
+    }
+    return true
+  })
 const optionalDate = z.union([z.literal(''), z.iso.date()])
 const invoices = z
   .array(
@@ -86,7 +107,7 @@ export const workspace = z.object({
       level: name,
       expires: optionalDate,
       last: z.union([z.literal(''), z.iso.date()]),
-      weeks: z.array(z.object({ id: key, blocks: z.array(block).min(1), cycle: cycle.optional() })).min(1),
+      weeks,
     }),
   ),
   templates: z.array(block),

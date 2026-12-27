@@ -99,7 +99,8 @@ export default function Trainer({ initial }: { initial: Home }) {
     error,
     flush,
     refresh,
-    travel,
+    refreshForCycle,
+    travel: restore,
     canUndo,
     canRedo,
     resetHistory,
@@ -217,6 +218,14 @@ export default function Trainer({ initial }: { initial: Home }) {
   }
   function changeBlock(next: Block, key = '') {
     changeWeek({ ...w, blocks: w.blocks.map((item) => (item.id === next.id ? next : item)) }, key)
+  }
+  function travel(redo = false) {
+    const selection = restore(redo)
+    if (selection && selection.student === student?.id) {
+      const [nextWeek, nextBlock] = redo ? selection.after : selection.before
+      setW(nextWeek)
+      setB(nextBlock)
+    }
   }
   function addWeek(duplicate: boolean) {
     update({ ...student, weeks: [...weeks, week(duplicate ? w.blocks.map(cloneBlock) : undefined)] })
@@ -739,7 +748,7 @@ export default function Trainer({ initial }: { initial: Home }) {
       )}
       {modal === 'cycle' && student && (
         <CyclePlanner
-          refresh={refresh}
+          refresh={refreshForCycle}
           student={student}
           base={w}
           library={library}
@@ -759,7 +768,7 @@ export default function Trainer({ initial }: { initial: Home }) {
               })
             )
               return 'O ciclo excede o limite de 8 MB da conta. Tente menos semanas.'
-            change(next)
+            change(next, '', { student: student.id, before: [weekIndex, index], after: [weeks.length, 0] })
             setW(weeks.length)
             setB(0)
             close()

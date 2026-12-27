@@ -2,6 +2,9 @@ import { useState, useRef, useEffect } from 'react'
 import type { Home, Workspace } from './model'
 import { api, errorMessage } from './common'
 
+type Selection = { student: string; before: [number, number]; after: [number, number] }
+type HistoryEntry = { data: Workspace; selection?: Selection }
+
 export function useWorkspace(initial: Home) {
   const [home, setHome] = useState(initial),
     [data, setData] = useState(initial.data)
@@ -11,12 +14,12 @@ export function useWorkspace(initial: Home) {
     persisted = useRef(data),
     revision = useRef(initial.revision),
     running = useRef<Promise<void> | null>(null)
-  const back = useRef<Workspace[]>([]),
-    forward = useRef<Workspace[]>([])
+  const back = useRef<HistoryEntry[]>([]),
+    forward = useRef<HistoryEntry[]>([])
   const last = useRef({ key: '', time: 0 })
-  function change(next: Workspace, key = '') {
+  function change(next: Workspace, key = '', selection?: Selection) {
     if (!key || key !== last.current.key || Date.now() - last.current.time > 800)
-      back.current = [...back.current.slice(-39), latest.current]
+      back.current = [...back.current.slice(-39), { data: latest.current, selection }]
     last.current = { key, time: Date.now() }
     forward.current = []
     latest.current = next
@@ -26,11 +29,12 @@ export function useWorkspace(initial: Home) {
   function travel(redo = false) {
     const entry = (redo ? forward : back).current.pop()
     if (!entry) return
-    ;(redo ? back : forward).current.push(latest.current)
+    ;(redo ? back : forward).current.push({ data: latest.current, selection: entry.selection })
     last.current.key = ''
-    latest.current = entry
-    setData(entry)
+    latest.current = entry.data
+    setData(entry.data)
     setStatus('Salvando…')
+    return entry.selection
   }
   async function flush(): Promise<number> {
     while (persisted.current !== latest.current) {
@@ -84,8 +88,12 @@ export function useWorkspace(initial: Home) {
       removeEventListener('online', resume)
     }
   }, [])
-  async function refresh() {
-    const updated = await api<Home>('workspace')
+  async function loadWorkspace(requireCurrent: boolean) {
+    function stale(message: string) {
+      setError(message)
+      if (requireCurrent) throw new Error(message)
+    }
+    const updated = await api<Home | null>('workspace')
     if (updated?.workspaceId === initial.workspaceId) {
       if (updated.revision > revision.current) {
         if (
@@ -100,11 +108,16 @@ export function useWorkspace(initial: Home) {
           setData(updated.data)
           setError('')
         } else {
-          setError('Há alterações em outra aba ou pela equipe. Recarregue antes de continuar.')
+          stale('Há alterações em outra aba ou pela equipe. Recarregue antes de continuar.')
         }
       }
       setHome(updated)
-    } else setError('A sessão mudou. Recarregue a página antes de editar.')
+    } else stale('A sessão mudou. Recarregue a página antes de editar.')
+  }
+  const refresh = () => loadWorkspace(false)
+  async function refreshForCycle() {
+    await flush()
+    await loadWorkspace(true)
   }
   useEffect(() => {
     const reload = () => refresh().catch(() => {})
@@ -134,6 +147,7 @@ export function useWorkspace(initial: Home) {
     change,
     flush,
     refresh,
+    refreshForCycle,
     status,
     error,
     travel,

@@ -5,11 +5,11 @@
 A primeira entrega da 1.1 cria semanas editáveis a partir de uma semana completa. O personal define os percentuais e confere os valores antes de aplicar. A função pertence à área do titular. Professores com permissão continuam podendo editar as fichas compartilhadas.
 
 1. No editor, confira o aluno e abra a semana que servirá de base. Preencha todos os treinos, inclusive as outras abas dessa semana.
-2. Abra **Opções de semana → Planejar ciclo**. Confira o aluno e a origem. O sistema verifica os relatos sincronizados antes de abrir o formulário. Se a consulta falhar, reconecte e reabra o planejador.
+2. Abra **Opções de semana → Planejar ciclo**. Confira o aluno e a origem. O sistema verifica os relatos sincronizados antes de abrir o formulário. Se a consulta falhar, reconecte e reabra o planejador. Se a sessão mudar ou alguém editar a ficha em outra aba, confira a conta e recarregue o editor para usar a versão atual.
 3. Escolha um nome e de 2 a 8 semanas adicionais. O incremento começa em 0% e a recuperação vem desativada. Assim é possível criar cópias sem mudar cargas.
 4. Selecione o incremento semanal de 0% a 2,5% em passos de 0,5 ponto percentual. Para reduzir a carga da última semana, escolha 10%, 15% ou 20% de recuperação. A redução usa a mesma base das demais semanas.
 5. Toque nas semanas da prévia e alterne os treinos. As linhas elegíveis de **todos os treinos da semana** começam selecionadas. Desmarque os exercícios que deseja manter. Confira se o equipamento permite cada carga e ajuste os rascunhos quando necessário.
-6. Clique em **Criar semanas** e aguarde **Alterações salvas**. O editor abre a primeira cópia. **Desfazer** e **Refazer** atuam sobre o lote enquanto o histórico da sessão estiver disponível. Cancelar a prévia mantém o editor intacto.
+6. Clique em **Criar 4 semanas** ou no número correspondente à sua seleção e aguarde **Alterações salvas**. O editor abre a primeira cópia. **Desfazer** e **Refazer** atuam sobre o lote enquanto o histórico da sessão estiver disponível. Cancelar a prévia mantém o editor intacto.
 7. Revise e publique cada treino desejado pelo fluxo habitual. Nenhum link muda ao criar o ciclo. Cada ficha nova terá o próprio link após a primeira publicação.
 
 ## Exemplo para conferir a prévia

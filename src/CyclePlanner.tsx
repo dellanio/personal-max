@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, CalendarDays, Check, ListChecks } from 'lucide-react'
-import { Modal, Avatar } from './common'
+import { Modal, Avatar, errorMessage } from './common'
 import { label, type Student, type RecordLog, type Exercise, type Week, type CycleStamp } from './model'
 import { kg, loadOf } from './evolution'
 import { createWeeks, cycleRows, planCycle, increments, recoveries } from './periodization'
@@ -33,22 +33,18 @@ type Props = {
 }
 
 export function CyclePlanner(props: Props) {
-  const [status, setStatus] = useState<'pending' | 'failed' | 'ready'>('pending')
+  const [message, setMessage] = useState('Conferindo os relatos do aluno…')
   // Reports can arrive while the editor is open. Always recheck before offering increases.
   useEffect(() => {
     props.refresh().then(
-      () => setStatus('ready'),
-      () => setStatus('failed'),
+      () => setMessage(''),
+      (e) => setMessage('Não foi possível atualizar os relatos. ' + errorMessage(e)),
     )
   }, [])
-  if (status !== 'ready')
+  if (message)
     return (
       <Modal title="Planejar ciclo" close={props.close}>
-        <p role="status">
-          {status === 'pending'
-            ? 'Conferindo os relatos do aluno…'
-            : 'Não foi possível atualizar os relatos. Confira a conexão e reabra o planejador.'}
-        </p>
+        <p role="status">{message}</p>
       </Modal>
     )
   return <CycleForm {...props} />

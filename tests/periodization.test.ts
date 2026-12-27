@@ -210,3 +210,28 @@ test('Servidor recusa metadados de ciclo inconsistentes sem salvar parcialmente'
   }
   assert.equal((await owner('workspace')).revision, home.revision)
 })
+
+test('Um ciclo permite semanas excluídas e rejeita posições repetidas ou parâmetros divergentes', async (t) => {
+  const { url, stop } = await launch(3936)
+  t.after(stop)
+  const owner = client(url)
+  await owner('demo', {})
+  const home = await owner('workspace')
+  const student = home.data.students[0]
+  const origin = student.weeks[0]
+  const copies = generate(origin)
+  for (const patch of [
+    { position: 1, changeBps: 250 },
+    { name: 'Outro ciclo' },
+    { total: 5 },
+    { changeBps: 300 },
+  ]) {
+    const changed = structuredClone(copies)
+    changed[1].cycle = { ...changed[1].cycle!, ...patch }
+    student.weeks = [origin, ...changed]
+    await owner('workspace', home, 400, 'PUT')
+  }
+  student.weeks = [origin, copies[0], copies[2], copies[3]]
+  await owner('workspace', home, 200, 'PUT')
+  assert.deepEqual((await owner('workspace')).data.students[0].weeks, student.weeks)
+})
