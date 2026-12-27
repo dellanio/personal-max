@@ -1,3 +1,4 @@
+import type { Step } from '../src/techniques.ts'
 import type { DatabaseSync } from 'node:sqlite'
 import { repTarget } from '../src/model.ts'
 import type { Feedback, Log, RecordLog, Sheet } from '../src/model.ts'
@@ -9,13 +10,27 @@ function identity(owner: string, student: string, log: Log) {
   return { owner, student, id: 'session:' + log.id, revision: log.version }
 }
 // Exercise identity, target and name always come from the version actually trained.
-export function storeSession(vault: Vault, owner: string, student: string, sheet: Sheet, log: Log): Stored {
-  const rows = new Map(sheet.block.rows.map((r) => [r.id, r]))
+export function storeSession(
+  vault: Vault,
+  owner: string,
+  student: string,
+  sheet: Sheet,
+  log: Log,
+  steps: Step[],
+): Stored {
   const feedback: Record<number, Feedback> = {}
   const sets = log.sets.map(({ feedback: report, ...set }, i) => {
     if (report && !log.manual) feedback[i] = report
-    const reps = rows.get(set.row)!.reps
-    return { ...set, reps, actualReps: !log.manual && repTarget(reps) ? set.actualReps : undefined }
+    const { reps, technique, load, round, stage } = steps[i]
+    return {
+      ...set,
+      reps,
+      technique,
+      round,
+      stage,
+      load: log.manual ? load : set.load,
+      actualReps: !log.manual && repTarget(reps) ? set.actualReps : undefined,
+    }
   })
   return {
     ...log,

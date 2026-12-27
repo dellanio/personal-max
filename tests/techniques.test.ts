@@ -153,3 +153,108 @@ test('Modelo e ciclo remapeiam os IDs sem reajustar cargas agrupadas', () => {
   )
   assert.equal(compileSteps(next)[1].load, '32,5')
 })
+
+import { client, launch } from './fixture.ts'
+import { id, today } from '../src/model.ts'
+import { exerciseHistory, shift, signals } from '../src/evolution.ts'
+import { progression } from '../src/progression.ts'
+import { kinds } from '../src/techniques.ts'
+
+test('Volume considera cada etapa uma vez e mantém os alertas sem sugerir progressão linear', () => {
+  for (const kind of kinds) {
+    const n = kind === 'Drop-set' ? 1 : kind === 'Tri-set' ? 3 : kind === 'Circuito' ? 4 : 2
+    const b = prescription(kind, n)
+    const logs = Array.from({ length: 4 }, (_, i) => ({
+      date: shift(today(), -i),
+      student: 'aluno',
+      id: id(),
+      version: 1,
+      title: b.title,
+      label: 'A',
+      manual: false,
+      duration: 300,
+      sets: compileSteps(b).map((s) => ({ ...s, actualReps: +s.reps, feedback: { rpe: 6 } })),
+      names: Object.fromEntries(b.rows.map((r) => [r.id, r.exercise])),
+      exercises: Object.fromEntries(b.rows.map((r) => [r.id, r.exercise])),
+    }))
+    const [first, other] = exerciseHistory(logs)
+    assert.equal(first.points[0].volume, n === 1 ? 1560 : 800)
+    if (n > 1) assert.equal(other.points[0].volume, 800 * (n - 1))
+    assert.equal(signals(first.points).plateau, false)
+    assert.match(progression(first.points).reason, /técnica/i)
+    first.points[0].discomfort = true
+    assert.match(progression(first.points).reason, /desconforto/)
+  }
+})
+test('API valida grupos, versão, ordem e prefixos e recupera metas da publicação original', async (t) => {
+  const { url, stop } = await launch(3938)
+  t.after(stop)
+  const owner = client(url),
+    guest = client(url)
+  await owner('demo', {})
+  const h = await owner('workspace'),
+    s = h.data.students[0]
+  const b = prescription('Drop-set', 1)
+  const pair = prescription()
+  pair.rows.forEach((r, i) => (r.id = 'P' + i))
+  pair.techniques![0].rows = pair.rows.map((r) => r.id)
+  b.rows.push(...pair.rows)
+  b.techniques!.push(...pair.techniques!)
+  s.weeks[0].blocks = [b]
+  b.rows[2].sets = '3'
+  await owner('workspace', h, 400, 'PUT')
+  b.rows[2].sets = '2'
+  const saved = await owner('workspace', h, 200, 'PUT')
+  const publication = {
+    workspaceId: h.workspaceId,
+    revision: saved.revision,
+    student: s.id,
+    block: b.id,
+    previous: 0,
+  }
+  const { token, version } = await owner('publication/publish', publication)
+  const old = 't/' + token,
+    path = old + '?executor=2'
+  await guest(old, undefined, 409)
+  assert.deepEqual((await guest(path)).sheet.block.techniques, b.techniques)
+  const sets = compileSteps(b).map((x) => ({
+    ...x,
+    actualReps: +x.reps,
+    feedback: { rpe: 6 },
+    reps: '1',
+    technique: 'falso',
+  }))
+  const log = { sets, version, id: id(), date: today(), manual: false, duration: 300 }
+  await guest(old, log, 409)
+  for (const patch of [{ stage: 3 }, { round: 2 }, { set: 2 }, { row: 'P0' }, { stage: undefined }])
+    await guest(path, { ...log, sets: [{ ...sets[0], ...patch }, ...sets.slice(1)] }, 400)
+  await guest(path, { ...log, sets: [...sets.slice(0, 6), sets[7], sets[6], ...sets.slice(8)] }, 400)
+  await guest(path, { ...log, sets: sets.slice(0, 2) }, 400)
+  const discomfort = { ...sets[1], feedback: { discomfort: true } }
+  await guest(path, { ...log, interrupted: true, sets: [discomfort] }, 400)
+  await guest(path, { ...log, interrupted: true, sets: [sets[0]] }, 400)
+  await guest(path, { ...log, interrupted: true, id: id(), sets: [sets[0], discomfort] })
+  await guest(path, { ...log, manual: true, id: id(), sets: sets.map((s) => ({ ...s, load: '77' })) })
+  h.revision = saved.revision
+  delete b.techniques
+  const newer = await owner('workspace', h, 200, 'PUT')
+  await owner('publication/publish', { ...publication, revision: newer.revision, previous: version })
+  assert.equal((await guest(old)).sheet.block.techniques, undefined)
+  await guest(old, log, 409)
+  await guest(path, log)
+  await guest(path, log)
+  const pub = await guest(path)
+  assert.equal(pub.logs.length, 2)
+  assert.equal(pub.logs[0].sets[1].reps, '8')
+  assert.equal(pub.logs[0].sets[1].technique, 'Drop-set')
+  assert.equal(pub.logs[0].sets[6].technique, 'Bi-set')
+  assert.equal(pub.logs[0].sets[1].feedback, undefined)
+  assert.equal(pub.logs[1].sets[1].load, '32,5')
+  const home = await owner('workspace')
+  assert.equal(home.interruptions.length, 1)
+  assert.equal(home.interruptions[0].sets.length, 2)
+  assert.equal(home.logs[0].sets[1].feedback.rpe, 6)
+  const [first] = exerciseHistory(home.logs)
+  assert.equal(first.points.length, 1)
+  assert.equal(first.points[0].volume, 2360)
+})

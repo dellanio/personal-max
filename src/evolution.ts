@@ -58,6 +58,7 @@ function measure(log: RecordLog, sets: SetLog[]) {
     date: log.date,
     title: log.title,
     sets,
+    advanced: sets.some((s) => !!s.technique),
     load: log.interrupted ? 0 : load,
     volume: counted && !log.interrupted ? Math.round(volume * 100) / 100 : null,
     reps,
@@ -99,6 +100,7 @@ export function signals(points: Session[], day = today()) {
     new Set(four.map((p) => p.date)).size === 4 &&
     four.every(
       (p) =>
+        !p.advanced &&
         p.load > 0 &&
         p.volume !== null &&
         p.load === four[0].load &&

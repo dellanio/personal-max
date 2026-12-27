@@ -1,3 +1,4 @@
+import { describeStep } from './techniques'
 import { useMemo, useState } from 'react'
 import {
   ArrowLeft,
@@ -222,7 +223,9 @@ function SessionRow({ point: p, trainer }: { point: Session; trainer: boolean })
             {p.title} ·{' '}
             {p.interrupted
               ? 'Sessão interrompida'
-              : p.sets.length + (p.sets.length === 1 ? ' série' : ' séries')}
+              : p.advanced
+                ? p.sets.length + (p.sets.length === 1 ? ' etapa' : ' etapas')
+                : p.sets.length + (p.sets.length === 1 ? ' série' : ' séries')}
           </small>
         </span>
         <span>
@@ -233,7 +236,8 @@ function SessionRow({ point: p, trainer }: { point: Session; trainer: boolean })
       </summary>
       {p.sets.map((s, i) => (
         <div key={i} className="evoSet">
-          <b>Série {s.set}</b> · {s.actualReps === undefined ? 'Meta ' + s.reps : s.actualReps + ' rep.'} ·{' '}
+          <b>{describeStep(s)}</b> ·{' '}
+          {s.actualReps === undefined ? 'Meta ' + s.reps : s.actualReps + ' rep.'} ·{' '}
           {s.load ? s.load + ' kg' : 'Sem carga'}
           {trainer && s.feedback && (
             <div>

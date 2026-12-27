@@ -1,3 +1,4 @@
+import { compileSteps, executor } from '../src/techniques.ts'
 import { storeSession, readSession, indexLegacySessions } from './logs.ts'
 import express, { type Request, type Response, type NextFunction } from 'express'
 import multer from 'multer'
@@ -651,8 +652,13 @@ function lookup(key: string, version?: number) {
   if (!item) fail(409, 'Versão não encontrada.')
   return { link, sheet: { ...JSON.parse(String(item.sheet)), version: version ?? link.version } as Sheet }
 }
+function checkExecutor(sheet: Sheet, version: unknown) {
+  if (sheet.block.techniques?.length && version !== executor)
+    fail(409, 'Esta ficha usa técnicas de intensidade. Atualize a página com internet antes de treinar.')
+}
 app.get('/api/t/:key', (req, res) => {
   const { sheet } = lookup(req.params.key)
+  checkExecutor(sheet, req.query.executor)
   const logs = db
     .prepare(
       "SELECT data FROM logs WHERE token=? AND json_extract(data,'$.interrupted') IS NULL ORDER BY rowid DESC",
@@ -667,19 +673,22 @@ app.get('/api/t/:key', (req, res) => {
 app.post('/api/t/:key', (req, res) => {
   const log: Log = schema.log.parse(req.body)
   const { link, sheet } = lookup(req.params.key, log.version)
-  const expected = sheet.block.rows.flatMap((r) =>
-    Array.from({ length: +r.sets }, (_, i) => r.id + '-' + (i + 1)),
-  )
-  const received = new Set(log.sets.map((s) => s.row + '-' + s.set))
-  // A stopped session may contain only the ordered prefix ending at the reported set.
-  const valid = log.interrupted
-    ? !log.manual &&
-      log.sets.at(-1)?.feedback?.discomfort &&
-      log.sets.every((s, i) => expected[i] === s.row + '-' + s.set)
-    : expected.length === log.sets.length && expected.every((k) => received.has(k))
+  checkExecutor(sheet, req.query.executor)
+  const expected = compileSteps(sheet.block)
+  const ordered = log.sets.every((s, i) => {
+    const step = expected[i]
+    return (
+      step && step.row === s.row && step.set === s.set && step.round === s.round && step.stage === s.stage
+    )
+  })
+  const valid =
+    ordered &&
+    (log.interrupted
+      ? !log.manual && log.sets.at(-1)?.feedback?.discomfort
+      : expected.length === log.sets.length)
   if (!valid || Date.parse(log.date) > Date.now() + 86400000)
     fail(400, 'Confira a data e as séries concluídas.')
-  const data = storeSession(vault, link.owner, link.student, sheet, log)
+  const data = storeSession(vault, link.owner, link.student, sheet, log, expected)
   const saved = db
     .prepare('INSERT OR IGNORE INTO logs VALUES(?,?,?,?,?)')
     .run(log.id, link.owner, link.student, link.token, JSON.stringify(data))

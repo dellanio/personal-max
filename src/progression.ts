@@ -12,7 +12,12 @@ export function progression(points: Session[], day = today()) {
   const latest = samples[0]
   if (!latest || latest.date < shift(day, -13))
     return { reason: 'Aguarde uma sessão recente antes de avaliar a carga.' }
+  if (latest.advanced)
+    return {
+      reason: 'Esta sessão usa uma técnica de intensidade. Revise as cargas e as pausas com o aluno.',
+    }
   const usable = (p: Session) =>
+    !p.advanced &&
     p.load > 0 &&
     !p.discomfort &&
     p.sets.every((s) => repTarget(s.reps) && s.actualReps && s.feedback?.rpe && loadOf(s.load) === p.load)

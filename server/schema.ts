@@ -1,3 +1,4 @@
+import { kinds, maxSteps, techniqueIssue } from '../src/techniques.ts'
 import { siteKeys, estimate, type Protocol } from '../src/skinfolds.ts'
 import { z } from 'zod'
 import { equipment, goals, levels } from '../src/assist.ts'
@@ -21,7 +22,23 @@ const row = z.object({
   note: text,
   tempo: z.string().max(30),
 })
-const block = z.object({ id: key, title: name, rows: z.array(row).max(120), note: text })
+const seconds = z.int().min(0).max(3600)
+const technique = z.strictObject({
+  kind: z.enum(kinds),
+  rows: z.array(key).min(1).max(12),
+  transition: seconds,
+  rest: seconds,
+  drops: z.array(z.strictObject({ load, reps })).min(1).max(3).optional(),
+})
+const block = z
+  .object({
+    id: key,
+    title: name,
+    rows: z.array(row).max(120),
+    note: text,
+    techniques: z.array(technique).max(120).optional(),
+  })
+  .refine((b) => !techniqueIssue(b))
 const cycle = z
   .strictObject({
     id: z.uuid(),
@@ -143,7 +160,7 @@ export const publication = z.object({
 export const log = z.object({
   id: z.uuid(),
   date: z.iso.date(),
-  version: z.number().int(),
+  version: z.int().positive(),
   duration: z.number().int().nonnegative(),
   interrupted: z.literal(true).optional(),
   manual: z.boolean(),
@@ -151,7 +168,9 @@ export const log = z.object({
     .array(
       z.object({
         row: key,
-        set: z.number().int().positive(),
+        set: z.int().min(1).max(99),
+        round: z.int().min(1).max(99).optional(),
+        stage: z.int().min(1).max(12).optional(),
         reps: reps.min(1),
         load,
         actualReps: z.int().min(0).max(999).optional(),
@@ -165,7 +184,7 @@ export const log = z.object({
       }),
     )
     .min(1)
-    .max(11880),
+    .max(maxSteps),
 })
 export const brief = z.strictObject({
   prompt: z.string().trim().min(2).max(400),
