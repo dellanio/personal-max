@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { equipment, goals, levels } from '../src/assist.ts'
 import { measureKeys, measures, type Measure } from '../src/assessment.ts'
 import { today } from '../src/model.ts'
+import { increments, recoveries } from '../src/periodization.ts'
 const name = z.string().trim().min(1).max(90)
 const key = z.string().regex(/^[a-zA-Z0-9_-]{1,70}$/)
 const text = z.string().max(1200)
@@ -21,6 +22,21 @@ const row = z.object({
   tempo: z.string().max(30),
 })
 const block = z.object({ id: key, title: name, rows: z.array(row).max(120), note: text })
+const cycle = z
+  .strictObject({
+    id: z.uuid(),
+    name: z.string().trim().min(1).max(48),
+    position: z.int().min(1).max(8),
+    total: z.int().min(2).max(8),
+    changeBps: z.int(),
+  })
+  .refine(
+    ({ position, total, changeBps }) =>
+      position <= total &&
+      (changeBps < 0
+        ? position === total && recoveries.includes(-changeBps)
+        : increments.includes(changeBps / position)),
+  )
 const optionalDate = z.union([z.literal(''), z.iso.date()])
 const invoices = z
   .array(
@@ -70,7 +86,7 @@ export const workspace = z.object({
       level: name,
       expires: optionalDate,
       last: z.union([z.literal(''), z.iso.date()]),
-      weeks: z.array(z.object({ id: key, blocks: z.array(block).min(1) })).min(1),
+      weeks: z.array(z.object({ id: key, blocks: z.array(block).min(1), cycle: cycle.optional() })).min(1),
     }),
   ),
   templates: z.array(block),

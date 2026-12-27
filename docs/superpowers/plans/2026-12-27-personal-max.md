@@ -47,9 +47,9 @@ Conferir especialmente cinco riscos que atravessam as entregas.
 
 **Arquivos** · Alterar `server/schema.ts` e acrescentar testes em `tests/periodization.test.ts`. O fluxo usa as rotas existentes de workspace, equipe e publicação.
 
-- [ ] Publicar uma base e testar a gravação de novas semanas via `PUT /api/workspace`. Verificar que os metadados sobrevivem à leitura, que um conflito retorna 409 e que os links preservam a versão. Executar o teste isolado antes da mudança.
-- [ ] Validar `Week.cycle?` como objeto estrito com `id` UUID, `name` de 1 a 48 caracteres, `position` entre 1 e `total`, `total` entre 2 e 8, `changeBps` inteiro permitido para a posição. A recuperação só ocorre na última posição. Reusar o mesmo esquema no estúdio.
-- [ ] Recusar metadados incoerentes com 400. Confirmar que a publicação de cópia cria um novo token e omite o nome interno do ciclo. Reexecutar `node --test tests/periodization.test.ts tests/studios.test.ts` e registrar o commit.
+- [x] Publicar uma base e testar a gravação de novas semanas via `PUT /api/workspace`. Verificar que os metadados sobrevivem à leitura, que um conflito retorna 409 e que os links preservam a versão. Executar o teste isolado antes da mudança.
+- [x] Validar `Week.cycle?` como objeto estrito com `id` UUID, `name` de 1 a 48 caracteres, `position` entre 1 e `total`, `total` entre 2 e 8, `changeBps` inteiro permitido para a posição. A recuperação só ocorre na última posição. Reusar o mesmo esquema no estúdio.
+- [x] Recusar metadados incoerentes com 400. Confirmar que a publicação de cópia cria um novo token e omite o nome interno do ciclo. Reexecutar `node --test tests/periodization.test.ts tests/studios.test.ts` e registrar o commit.
 
 ### 3. Planejar, revisar e aplicar no editor
 

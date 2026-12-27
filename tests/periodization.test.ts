@@ -1,3 +1,4 @@
+import { client, launch } from './fixture.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { block, id, newRow, week, type RecordLog, type Week } from '../src/model.ts'
@@ -147,4 +148,65 @@ test('O tamanho da requisição considera os bytes UTF-8 e o envelope de revisã
   assert.equal(fitsWorkspace(envelope, size), true)
   assert.equal(fitsWorkspace(envelope, size - 1), false)
   assert.equal(fitsWorkspace({ name: 'x'.repeat(8 * 1024 * 1024) }), false)
+})
+
+test('Ciclos persistem, respeitam conflitos e não alteram o histórico ou os links publicados', async (t) => {
+  const { url, stop, restart } = await launch(3936)
+  t.after(stop)
+  const owner = client(url),
+    guest = client(url)
+  await owner('demo', {})
+  const { workspaceId, revision, data } = await owner('workspace')
+  const student = data.students[0],
+    base: Week = student.weeks[0]
+  const publish = (wk: Week, rev: number) =>
+    owner('publication/publish', {
+      workspaceId,
+      revision: rev,
+      student: student.id,
+      block: wk.blocks[0].id,
+      previous: 0,
+    })
+  const original = await publish(base, revision)
+  const before = await guest('t/' + original.token)
+  const copies = generate(base)
+  student.weeks.push(...copies)
+  const saved = await owner('workspace', { workspaceId, revision, data }, 200, 'PUT')
+  await owner('workspace', { workspaceId, revision, data }, 409, 'PUT')
+  await restart({})
+  const refreshed = await owner('workspace')
+  assert.deepEqual(refreshed.data.students[0].weeks, [base, ...copies])
+  const second = await publish(copies[0], saved.revision)
+  assert.notEqual(second.token, original.token)
+  const newer = await guest('t/' + second.token)
+  assert.equal(newer.sheet.block.rows[0].load, '41')
+  assert.doesNotMatch(JSON.stringify(newer), /Força A|changeBps|cycle/)
+  assert.deepEqual(await guest('t/' + original.token), before)
+})
+test('Servidor recusa metadados de ciclo inconsistentes sem salvar parcialmente', async (t) => {
+  const { url, stop } = await launch(3936)
+  t.after(stop)
+  const owner = client(url)
+  await owner('demo', {})
+  const home = await owner('workspace')
+  const w = home.data.students[0].weeks[0]
+  const stamp = generate(w)[0].cycle!
+  for (const invalid of [
+    { id: 'a' },
+    { name: ' ' },
+    { name: 'x'.repeat(49) },
+    { position: 0 },
+    { position: 5 },
+    { total: 9 },
+    { total: 1 },
+    { changeBps: 100.5 },
+    { changeBps: 275 },
+    { changeBps: -1000 },
+    { position: 2, changeBps: 50 },
+    { extra: 'a' },
+  ]) {
+    w.cycle = { ...stamp, ...invalid }
+    await owner('workspace', home, 400, 'PUT')
+  }
+  assert.equal((await owner('workspace')).revision, home.revision)
 })
