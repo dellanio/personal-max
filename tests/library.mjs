@@ -1,3 +1,4 @@
+import { waitForAsync } from './waitForAsync.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { catalog, categories } from '../src/catalog.ts'
@@ -123,10 +124,13 @@ try {
   student.on('pageerror', (e) => errors.push(e.message))
   await student.goto(link)
   await student.locator('.go').waitFor()
-  await student.waitForFunction(
+  await waitForAsync(
+    student,
     async () =>
       navigator.serviceWorker.controller &&
       (await caches.match('/media/w63765020.mp4')) &&
+      (await caches.match('/media/w63765020.webp')) &&
+      (await caches.match('/media/f92.webp')) &&
       !!(await caches.match('/media/f92-2.webp')),
   )
   const cached = await student.evaluate(async () => {

@@ -1,3 +1,4 @@
+import { waitForAsync } from './waitForAsync.mjs'
 import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { launch } from './fixture.ts'
@@ -183,10 +184,11 @@ try {
   const pdfBytes = readFileSync('test-results/marca.pdf')
   assert.ok(pdfBytes.includes(Buffer.from('/SMask')), 'O PDF deve manter a transparência do logo')
   assert.ok(pdfBytes.length < 400000, 'A ficha com o logo de teste deve ser compacta')
-  await m.waitForFunction(
+  await waitForAsync(
+    m,
     async () =>
       navigator.serviceWorker.controller &&
-      (await caches.match(document.querySelector('.trainerLogo').src)),
+      !!(await caches.match(document.querySelector('.trainerLogo').src)),
   )
   await m.context().setOffline(true)
   await m.reload({ waitUntil: 'domcontentloaded' })

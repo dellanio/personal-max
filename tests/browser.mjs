@@ -1,3 +1,4 @@
+import { waitForAsync } from './waitForAsync.mjs'
 import { chromium } from 'playwright'
 import { launch } from './fixture.ts'
 import assert from 'node:assert/strict'
@@ -131,7 +132,8 @@ try {
   await click(m, 'Concluir série')
   await m.locator('.restBar').waitFor()
   await shot(m, 'timer')
-  await m.waitForFunction(
+  await waitForAsync(
+    m,
     async () => !!(navigator.serviceWorker.controller && (await caches.match('/media/73.mp4'))),
   )
   await m.context().setOffline(true)

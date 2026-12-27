@@ -1,3 +1,4 @@
+import { waitForAsync } from './waitForAsync.mjs'
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { launch } from './fixture.ts'
@@ -98,7 +99,8 @@ try {
     .getByText(/Revise a execução/)
     .waitFor()
   await p.getByLabel('Meta semanal', { exact: true }).selectOption('4')
-  await p.waitForFunction(
+  await waitForAsync(
+    p,
     async () => (await (await fetch('/api/workspace')).json()).data.students[0].weeklyGoal === 4,
   )
   const mobile = await browser.newPage({
