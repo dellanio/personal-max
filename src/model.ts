@@ -21,7 +21,14 @@ export type Row = {
   tempo: string
 }
 export type Block = { id: string; title: string; rows: Row[]; note: string }
-export type Week = { id: string; blocks: Block[] }
+export type CycleStamp = {
+  id: string
+  name: string
+  position: number
+  total: number
+  changeBps: number
+}
+export type Week = { id: string; blocks: Block[]; cycle?: CycleStamp }
 export type Person = { name: string; photo: string }
 export type Student = Person & {
   id: string

@@ -39,9 +39,9 @@ Conferir especialmente cinco riscos que atravessam as entregas.
 
 **Arquivos** · Criar `src/periodization.ts` e `tests/periodization.test.ts`. Estender `Week` em `src/model.ts`. Reutilizar `repTarget`, `validRow`, `cloneBlock`, `exerciseHistory` e `signals`.
 
-- [ ] Testar o exemplo de quatro semanas da especificação, cargas fracionárias, limites de nome e semana, sobrecarga acima de 9.999,99 kg, recuperação abaixo de 0,01 kg, base vazia e seleção vazia. Executar `node --test tests/periodization.test.ts` e confirmar a falha inicial.
-- [ ] Criar `CycleOptions` com nome, total, passo e recuperação em pontos-base. `cycleRows(base, logs, day)` identifica linhas elegíveis e motivo de bloqueio. `planCycle(base, rows, options, selected)` valida tudo e devolve prévia ou erro. `createWeeks(base, plan)` materializa a prévia validada com novos IDs. Somar cargas em centésimos inteiros.
-- [ ] Testar exclusão individual, mesmo exercício em duas fichas, peso corporal, exercícios por tempo, personalizados e sinais recentes. Verificar que 0% conserva o valor original e que editar uma cópia preserva a base e as irmãs. Reexecutar os testes até passarem e registrar o commit.
+- [x] Testar o exemplo de quatro semanas da especificação, cargas fracionárias, limites de nome e semana, sobrecarga acima de 9.999,99 kg, recuperação abaixo de 0,01 kg, base vazia e seleção vazia. Executar `node --test tests/periodization.test.ts` e confirmar a falha inicial.
+- [x] Criar `CycleOptions` com nome, total, passo e recuperação em pontos-base. `cycleRows(base, logs, day)` identifica linhas elegíveis e motivo de bloqueio. `planCycle(base, rows, options, selected)` valida tudo e devolve prévia ou erro. `createWeeks(base, plan)` materializa a prévia validada com novos IDs. Somar cargas em centésimos inteiros.
+- [x] Testar exclusão individual, mesmo exercício em duas fichas, peso corporal, exercícios por tempo, personalizados e sinais recentes. Verificar que 0% conserva o valor original e que editar uma cópia preserva a base e as irmãs. Reexecutar os testes até passarem e registrar o commit.
 
 ### 2. Persistência e versão da ficha
 
