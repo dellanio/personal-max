@@ -83,9 +83,12 @@ Conferir especialmente cinco riscos que atravessam as entregas.
 
 ## F05 · Lotes da biblioteca
 
-- [ ] Ampliar `tests/api.test.ts` e `tests/evolution.test.ts` com o piso de cada lote e verificações de identidade, autoria, arquivos e orientação. Fazer inventário inicial por categoria e equipamento.
+- [x] Inventariar a versão 1.1 e preparar o [plano de expansão](2026-12-27-biblioteca-600.md) e a [fila editorial](2026-12-27-biblioteca-600.xlsx) com 330 propostas de exercícios e 60 atualizações de mídia.
+- [ ] Ampliar `tests/api.test.ts` e `tests/evolution.test.ts` com o piso de cada lote e verificações de identidade, autoria, arquivos e orientação.
 - [ ] Para cada lote, registrar a fonte autorizada e a licença em `public/creditos.txt`, converter a mídia para `public/media/`, revisar o movimento, cadastrar em `src/catalog.ts` e mapear família em `src/technique.ts`. Rejeitar arquivo sem evidência de licença ou duplicado.
-- [ ] Medir os totais 380, 490 e 600 em entregas separadas. Rodar `node --test tests/api.test.ts tests/evolution.test.ts` e `node tests/library.mjs`. Decodificar novos vídeos sem áudio e rever nomes buscados, miniaturas, importação e cache offline. Publicar contagens em `docs/BIBLIOTECA.md`.
+- [ ] Verificar o lote 1 com 380 exercícios e pelo menos 216 vídeos.
+- [ ] Verificar o lote 2 com 490 exercícios e pelo menos 308 vídeos.
+- [ ] Verificar o lote 3 com 600 exercícios e pelo menos 400 vídeos, mantendo cobertura visual de 100%. Publicar as contagens verificadas em `docs/BIBLIOTECA.md` a cada entrega.
 
 ## F06 · Restrições
 

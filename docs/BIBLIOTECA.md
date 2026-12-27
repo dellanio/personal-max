@@ -16,7 +16,7 @@ Abra **Execução e erros comuns** na demonstração para consultar as orientaç
 
 Para encontrar movimentos em casa, combine **Peso corporal** e **Com vídeo** em **Mobilidade** ou **Alongamento**. A versão 1.0 acrescenta sete vídeos nessas duas categorias e três demonstrações com kettlebell. Algumas demonstrações mantêm as legendas originais em outro idioma. As instruções do aplicativo estão em português.
 
-## Catálogo da versão 1.0
+## Catálogo das versões 1.0 e 1.1
 
 | Categoria | Vídeo | Duas fotos | Exemplos |
 | --- | ---: | ---: | --- |
@@ -29,6 +29,8 @@ Para encontrar movimentos em casa, combine **Peso corporal** e **Com vídeo** em
 | Pliometria | 1 | 11 | Salto na caixa, salto do patinador |
 | Liberação | 0 | 6 | Liberação de glúteos e panturrilha com rolo |
 | **Total** | **124** | **146** | **270 exercícios** |
+
+O [plano de expansão](superpowers/plans/2026-12-27-biblioteca-600.md) prevê 600 exercícios e pelo menos 400 vídeos em três lotes. A [planilha de acompanhamento](superpowers/plans/2026-12-27-biblioteca-600.xlsx) separa as propostas das demonstrações já publicadas.
 
 O filtro de equipamento indica o material principal. Alguns movimentos exigem um banco, barra, apoio ou parceiro adicional. A busca aceita nomes alternativos como “dead bug”, “box jump” e “jumping jacks”. A importação da planilha usa os nomes do mesmo catálogo. A [montagem assistida](PRODUTIVIDADE.md) oferece objetivos para cardio, funcional e core. Pliometria e liberação ficam disponíveis para seleção manual.
 

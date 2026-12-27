@@ -64,7 +64,9 @@ O titular cadastra o e-mail do aluno para o portal e pode revogar o convite. O a
 
 Partir de 270 movimentos, 124 vídeos e 146 pares de fotos. Acrescentar pelo menos 330 movimentos distintos em três lotes com metas acumuladas de 380, 490 e 600. Priorizar lacunas de busca por equipamento e modalidade. Cada entrada exige identificador estável, nome e sinônimos em português, grupo muscular, categoria, equipamento, orientação, erro comum, autoria, licença e demonstração verificada. Planejar alternativas por família. Reservar revisão humana da execução e dos direitos de uso antes de publicar cada lote.
 
-**Aceite.** Contar somente entradas completas e distintas. Cada uma tem vídeo curto mudo com miniatura ou duas fotos distintas. Divulgar separadamente os totais de vídeos e exercícios. Verificar formato, créditos, busca, importação e cache só da ficha. Preservar referências e mídias das publicações existentes. Atingir 600 exercícios não pressupõe 600 vídeos.
+**Aceite.** Atingir pelo menos 600 exercícios completos e distintos, com pelo menos 400 vídeos distintos e demonstração visual em 100% do catálogo. Cada exercício tem vídeo curto mudo com miniatura ou duas fotos distintas. Trocar o par de fotos por um vídeo mantém o ID e aumenta apenas o total de vídeos. Divulgar separadamente os totais de vídeos e exercícios. Verificar formato, créditos, busca, importação e cache só da ficha. Preservar referências e mídias das publicações existentes.
+
+O [plano da biblioteca](../plans/2026-12-27-biblioteca-600.md) prioriza cardio, mobilidade, funcional, alongamento e pliometria. Os pisos de vídeo por lote são 216, 308 e 400.
 
 ### F06 · Adaptação assistida por restrições · média
 
