@@ -10,7 +10,7 @@ void runFeet(Pose& p, F t, F span = .217, F lift = .36, F width = .114, F air = 
             p.hips * (V(s * width, 0, d));
     p.plant(s, end, p.hips.z, p.hips.yaw(3 * s).pitch(56 * recover + 8 * kick));
   }
-  swingArms(p, -cs(360 * t), 1.12);
+  swingArms(p, cs(360 * t), 1.12);
 }
 void sideStep(Pose& p, F t, F distance, F knee = 0, F travel = 0, F lift = .062, F width = .136) {
   int dir = t < .5 ? 1 : -1;

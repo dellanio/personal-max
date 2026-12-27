@@ -185,6 +185,14 @@ test('O assistente usa os novos tipos e respeita os materiais disponíveis', asy
   const core = await suggest({ ...brief, goal: 'Core', prompt: 'Abdômen', available: ['Polia'] })
   assert.ok(core?.alternatives.length)
   assert.ok(core.alternatives.every((id) => entry(id).kind === 'Core' && !entry(id).name.includes('bola')))
+  const abdominal = await suggest({
+    ...brief,
+    goal: 'Força',
+    prompt: 'Fortalecer o abdômen somente com elásticos',
+    available: ['Elástico'],
+  })
+  assert.ok(abdominal && abdominal.alternatives.includes('pm182') && abdominal.alternatives.includes('pm183'))
+  assert.ok(abdominal.alternatives.every((id) => entry(id).muscle === 'Abdômen'))
   for (const [goal, prompt, item] of [
     ['Funcional', 'Treino apenas com kettlebells', 'Kettlebell'],
     ['Força', 'Somente com elásticos', 'Elástico'],
@@ -196,6 +204,7 @@ test('O assistente usa os novos tipos e respeita os materiais disponíveis', asy
         (id) =>
           entry(id).equipment === item && entry(id).kind === goal && !entry(id).name.includes('barra'),
       ),
+      prompt,
     )
   }
 })
@@ -212,4 +221,78 @@ test('A montagem iniciante exclui levantamentos complexos mesmo ao pedir kettleb
   })
   assert.ok(plan && plan.alternatives.includes('pm054'))
   assert.ok(!plan.alternatives.includes('pm049') && !plan.alternatives.includes('pm050'))
+})
+
+test('A montagem distingue corda de pular e corda naval, incluindo nomes no plural', async () => {
+  for (const item of ['Corda naval', 'Bastão'])
+    assert.ok(
+      equipment.some((name: string) => name === item),
+      item,
+    )
+  const q: Brief = {
+    goal: 'Cardio',
+    level: 'Intermediário',
+    available: [...equipment],
+    prompt: '',
+    exclude: [],
+    minutes: 30,
+    variation: 0,
+  }
+  for (const [prompt, material] of [
+    ['Somente com corda de pular', 'Corda'],
+    ['Apenas corda naval', 'Corda naval'],
+    ['Somente com cordas navais', 'Corda naval'],
+    ['Só cordas de pular', 'Corda'],
+    ['Somente com bastões', 'Bastão'],
+  ] as const) {
+    const result = await suggest({ ...q, prompt, goal: material === 'Bastão' ? 'Mobilidade' : 'Cardio' })
+    assert.ok(result && result.block.rows.length, prompt)
+    assert.ok(
+      result.alternatives.every((id) => catalog.find((e) => e.id === id)?.equipment === material),
+      prompt,
+    )
+  }
+  const none = await suggest({ ...q, prompt: 'Cardio sem corda naval' })
+  assert.ok(none && none.alternatives.includes('pm111') && !none.alternatives.includes('pm114'))
+  const skip = await suggest({ ...q, prompt: 'Cardio sem corda de pular' })
+  assert.ok(skip && skip.alternatives.includes('pm114') && !skip.alternatives.includes('pm111'))
+})
+test('Um halter sem banco não habilita o supino que precisa do banco', async () => {
+  const q: Brief = {
+    prompt: 'Peito com halteres',
+    goal: 'Hipertrofia',
+    level: 'Intermediário',
+    minutes: 40,
+    variation: 0,
+    available: ['Halteres'],
+    exclude: [],
+  }
+  const bench = await suggest({ ...q, available: ['Banco', 'Halteres'] })
+  assert.ok(bench?.alternatives.includes('pm197'))
+  for (const candidate of [
+    q,
+    { ...q, prompt: 'Peito sem banco', available: [...equipment] },
+    { ...q, prompt: 'Apenas halteres', available: [...equipment] },
+  ]) {
+    const p = await suggest(candidate)
+    assert.ok(p && p.alternatives.length)
+    assert.ok(
+      !p.alternatives.some((id) =>
+        [
+          '75',
+          '537',
+          '238',
+          'pm197',
+          'pm198',
+          'pm199',
+          'pm200',
+          'pm202',
+          'pm203',
+          'pm208',
+          'pm209',
+          'pm213',
+        ].includes(id),
+      ),
+    )
+  }
 })

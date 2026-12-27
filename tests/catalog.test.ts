@@ -25,7 +25,7 @@ test('A auditoria de mídia roda fora do aplicativo e encontra o acervo completo
   assert.equal(report.missing, 0)
   assert.equal(report.exercises, catalog.length)
   assert.equal(report.videos + report.pairs, report.exercises)
-  assert.ok(report.exercises >= 380 && report.videos >= 216)
+  assert.ok(report.exercises >= 490 && report.videos >= 308)
   assert.equal(Object.keys(reviews.base).length, 270)
   assert.equal(
     report.pending.length,

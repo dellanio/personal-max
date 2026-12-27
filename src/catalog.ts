@@ -63,7 +63,7 @@ const source = `
 1922|Crucifixo sentado|Peito|Polia|crossover sentado
 f0|Cadeira extensora|Quadríceps|Máquina|extensão joelho
 f1|Prancha isométrica|Abdômen|Peso corporal|core abdominal plank|Core|video
-f2|Flexão de braços|Peito|Peso corporal|apoio push up
+f2|Flexão de braços|Peito|Peso corporal|apoio push up|Força|video
 f3|Abdominal tradicional|Abdômen|Peso corporal|crunch|Core
 f4|Agachamento sem carga|Quadríceps|Peso corporal|squat
 f5|Círculos com os braços|Ombros|Peso corporal|braços|Mobilidade
@@ -74,8 +74,8 @@ f9|Gato e camelo|Costas|Peso corporal|coluna gato vaca|Mobilidade|video
 f10|Caminhada com as mãos|Corpo inteiro|Peso corporal|inchworm|Mobilidade
 f11|Círculos com os joelhos|Quadríceps|Peso corporal|joelho|Mobilidade
 f12|Alongamento de posterior|Posteriores|Peso corporal|posterior coxa|Alongamento|video
-f13|Alongamento de tríceps|Tríceps|Peso corporal|braço|Alongamento
-f14|Alongamento de ombro|Ombros|Peso corporal|deltoide|Alongamento
+f13|Alongamento de tríceps|Tríceps|Peso corporal|braço|Alongamento|video
+f14|Alongamento de ombro|Ombros|Peso corporal|deltoide|Alongamento|video
 f15|Torção da coluna|Costas|Peso corporal|lombar|Alongamento
 f16|Alongamento de quadríceps|Quadríceps|Peso corporal|coxa|Alongamento|video
 f17|Alongamento de panturrilha|Panturrilhas|Peso corporal|gêmeos|Alongamento
@@ -86,7 +86,7 @@ f21|Coice de glúteos|Glúteos|Peso corporal|quatro apoios
 f23|Prancha lateral|Abdômen|Peso corporal|oblíquos|Core|video
 f24|Escalador|Abdômen|Peso corporal|mountain climber|Cardio|video
 f25|Giro russo|Abdômen|Peso corporal|russian twist|Core
-f26|Bicicleta ergométrica|Corpo inteiro|Máquina|cardio|Cardio
+f26|Bicicleta ergométrica|Corpo inteiro|Máquina|cardio|Cardio|video
 f29|Flexão aberta|Peito|Peso corporal|pushup
 92|Rosca simultânea com halteres|Bíceps|Halteres|rosca direta curl
 349|Elevação lateral unilateral na polia|Ombros|Polia|lateral cabo
@@ -141,10 +141,10 @@ w60642751-13|Extensão alternada de braço e perna no solo|Costas|Peso corporal|
 w60642751-37|Extensão lombar com braços e pernas elevados|Costas|Peso corporal|lombar bilateral em decubito ventral|Core
 w60642672-12|Abdominal na máquina com apoio nos antebraços|Abdômen|Máquina|flexão de tronco crunch|Core
 w82334440-38|Salto com troca de base e toque no solo|Quadríceps|Peso corporal|salto alternado squat jump|Pliometria
-f30|Elíptico|Corpo inteiro|Máquina|transport cardio aeróbico|Cardio
+f30|Elíptico|Corpo inteiro|Máquina|transport cardio aeróbico|Cardio|video
 f31|Remo ergométrico|Corpo inteiro|Máquina|remo indoor ergometro rowing rower|Cardio|video
 f32|Caminhada na esteira|Corpo inteiro|Máquina|walking esteira caminhada|Cardio
-f33|Corrida na esteira|Corpo inteiro|Máquina|running correr esteira|Cardio
+f33|Corrida na esteira|Corpo inteiro|Máquina|running correr esteira|Cardio|video
 f34|Bicicleta horizontal|Corpo inteiro|Máquina|bike reclinada cardio|Cardio
 f35|Escada ergométrica|Corpo inteiro|Máquina|simulador de escada stairmaster|Cardio
 f36|Skipping alto|Corpo inteiro|Peso corporal|joelhos altos corrida estacionaria high knees|Cardio|video
@@ -156,12 +156,12 @@ f41|Salto lateral na caixa|Quadríceps|Caixa|box jump lateral|Pliometria
 f42|Salto com joelhos ao peito|Quadríceps|Peso corporal|tuck jump|Pliometria
 f43|Salto do patinador|Glúteos|Peso corporal|skater lateral bound|Pliometria|video
 f44|Flexão explosiva|Peito|Peso corporal|flexao pliometrica plyo push up|Pliometria
-f45|Agachamento com salto|Quadríceps|Peso corporal|jump squat agacho pliometrico|Pliometria
+f45|Agachamento com salto|Quadríceps|Peso corporal|jump squat agacho pliometrico|Pliometria|video
 f46|Salto horizontal|Quadríceps|Peso corporal|salto em distancia parado broad jump|Pliometria
 f47|Afundo com salto|Quadríceps|Peso corporal|lunge alternado split jump|Pliometria
 f48|Salto estrela|Corpo inteiro|Peso corporal|star jump|Pliometria
 f49|Arremesso de bola ao chão|Corpo inteiro|Bola medicinal|slam ball medicine ball|Funcional|video
-f50|Passe de peito com bola|Peito|Bola medicinal|medicine ball chest pass|Pliometria
+f50|Passe de peito com bola|Peito|Bola medicinal|medicine ball chest pass|Pliometria|video
 f51|Rotação em dupla com bola|Abdômen|Bola medicinal|core obliquos medicine ball|Funcional
 f52|Caminhada do fazendeiro com barras|Corpo inteiro|Barra|farmer walk farmer carry pegada|Funcional
 f53|Subida com elevação do joelho|Glúteos|Caixa|step up joelhada|Funcional
@@ -169,9 +169,9 @@ f54|Deslocamento aranha|Corpo inteiro|Peso corporal|spider crawl rastejar|Funcio
 f55|Flexão com rotação lateral|Corpo inteiro|Peso corporal|flexao com prancha lateral t push up|Funcional
 f56|Passada sem carga|Quadríceps|Peso corporal|afundo andando avanço walking lunge|Funcional
 f57|Remada em suspensão|Costas|Fita de suspensão|trx remada invertida|Funcional|video
-f58|Agachamento dividido em suspensão|Quadríceps|Fita de suspensão|trx afundo|Funcional
+f58|Agachamento dividido em suspensão|Quadríceps|Fita de suspensão|trx afundo|Funcional|video
 f59|Abdominal invertido em suspensão|Abdômen|Fita de suspensão|trx joelho core|Core
-f60|Abdominal bicicleta|Abdômen|Peso corporal|bike abdominal obliquo bicycle crunch|Core
+f60|Abdominal bicicleta|Abdômen|Peso corporal|bike abdominal obliquo bicycle crunch|Core|video
 f61|Toque alternado nos calcanhares|Abdômen|Peso corporal|abdominal obliquo heel tap|Core
 f62|Inseto morto|Abdômen|Peso corporal|dead bug deadbug estabilidade lombar|Core
 f63|Abdominal cruzado|Abdômen|Peso corporal|obliquo crunch cruzado|Core
@@ -181,9 +181,9 @@ f66|Abdominal reverso|Abdômen|Peso corporal|infra reverse crunch elevacao quadr
 f67|Canivete lateral|Abdômen|Peso corporal|obliquo side jackknife|Core
 f68|Abdominal com recolhimento de pernas|Abdômen|Peso corporal|infra leg pull in|Core
 f69|Abdominal com pernas flexionadas|Abdômen|Peso corporal|tuck crunch|Core
-f70|Pallof press|Abdômen|Polia|antirrotacao anti rotacao estabilidade|Core
-f71|Lenhador na polia|Abdômen|Polia|rotacao wood chop obliquos|Core
-f72|Abdominal na polia alta|Abdômen|Polia|abdominal ajoelhado cabo crunch|Core
+f70|Pallof press|Abdômen|Polia|antirrotacao anti rotacao estabilidade|Core|video
+f71|Lenhador na polia|Abdômen|Polia|rotacao wood chop obliquos|Core|video
+f72|Abdominal na polia alta|Abdômen|Polia|abdominal ajoelhado cabo crunch|Core|video
 f73|Giro russo na polia com bola suíça|Abdômen|Polia|obliquos russian twist|Core
 f74|Abdominal na máquina|Abdômen|Máquina|crunch maquina abdominal|Core
 f75|Abdominal com pernas na bola|Abdômen|Bola suíça|fitball crunch|Core
@@ -197,10 +197,10 @@ f82|Ponte de glúteos no solo|Glúteos|Peso corporal|elevação pelvica glute br
 f83|Abertura com elástico|Ombros|Elástico|band pull apart deltoide posterior
 f84|Adução de quadril com elástico|Adutores|Elástico|adutora faixa band
 f85|Rotação externa com elástico|Ombros|Elástico|manguito rotador faixa band|Mobilidade|video
-f86|Rotação interna com elástico|Ombros|Elástico|manguito rotador faixa band|Mobilidade
+f86|Rotação interna com elástico|Ombros|Elástico|manguito rotador faixa band|Mobilidade|video
 f87|Extensão de quadril com elástico|Glúteos|Elástico|coice band
 f88|Flexão de quadril com elástico|Quadríceps|Elástico|iliopsoas band
-f89|Caminhada com miniband|Glúteos|Elástico|monster walk miniband mini band abdução|Funcional
+f89|Caminhada com miniband|Glúteos|Elástico|monster walk miniband mini band abdução|Funcional|video
 f90|Desenvolvimento com elástico|Ombros|Elástico|shoulder press band
 f91|Agachamento com barra e elástico|Quadríceps|Elástico|squat band
 f92|Elevação lateral com elástico|Ombros|Elástico|lateral raise band
@@ -211,17 +211,17 @@ f96|Panturrilha com elástico|Panturrilhas|Elástico|gemeos sentado band
 f97|Liberação de panturrilha|Panturrilhas|Rolo|automassagem foam roller|Liberação|video
 f98|Liberação de posterior|Posteriores|Rolo|automassagem foam roller|Liberação
 f99|Liberação de quadríceps|Quadríceps|Rolo|automassagem foam roller|Liberação
-f100|Liberação de glúteos|Glúteos|Rolo|piriforme automassagem foam roller|Liberação
+f100|Liberação de glúteos|Glúteos|Rolo|piriforme automassagem foam roller|Liberação|video
 f101|Liberação dorsal|Costas|Rolo|automassagem foam roller|Liberação
 f102|Liberação da região escapular|Costas|Rolo|romboides foam roller|Liberação
 f103|Mobilidade dinâmica de costas|Costas|Peso corporal|coluna toracica|Mobilidade
-f104|Abertura dinâmica de peito|Peito|Peso corporal|peitoral bracos|Mobilidade
+f104|Abertura dinâmica de peito|Peito|Peso corporal|peitoral bracos|Mobilidade|video
 f105|Círculos com os cotovelos|Ombros|Peso corporal|mobilidade de bracos|Mobilidade
 f106|Balanço frontal de perna|Posteriores|Peso corporal|flexao dinamica quadril|Mobilidade|video
 f107|Círculos com os punhos|Antebraços|Peso corporal|mobilidade punho rotacao|Mobilidade
 f108|Rotação do tronco em pé com bola|Abdômen|Bola suíça|mobilidade toracica|Mobilidade
 f109|Círculos de quadril em quatro apoios|Glúteos|Peso corporal|mobilidade quadril|Mobilidade
-f110|Alongamento do flexor de quadril|Quadríceps|Peso corporal|ajoelhado iliopsoas|Alongamento
+f110|Alongamento do flexor de quadril|Quadríceps|Peso corporal|ajoelhado iliopsoas|Alongamento|video
 f111|Postura da criança|Costas|Peso corporal|balasana lombar|Alongamento|video
 f112|Alongamento de peitoral|Peito|Peso corporal|ombros peitoral|Alongamento
 f113|Joelhos ao peito|Costas|Peso corporal|lombar alongar|Alongamento
@@ -233,7 +233,7 @@ f118|Alongamento de sóleo|Panturrilhas|Peso corporal|aquiles panturrilha|Alonga
 f119|Remada unilateral com kettlebell|Costas|Kettlebell|row kb
 f120|Terra unilateral com kettlebell|Posteriores|Kettlebell|stiff kb
 f121|Oito com kettlebell|Corpo inteiro|Kettlebell|figure 8 kb|Funcional
-f122|Thruster com kettlebell|Corpo inteiro|Kettlebell|agachamento desenvolvimento kb|Funcional
+f122|Thruster com kettlebell|Corpo inteiro|Kettlebell|agachamento desenvolvimento kb|Funcional|video
 f123|Desenvolvimento sentado com kettlebell|Ombros|Kettlebell|press kb
 f124|Agachamento com halteres|Quadríceps|Halteres|agacho squat dumbbell
 f125|Afundo reverso com halteres|Glúteos|Halteres|passada reversa recuo
@@ -254,7 +254,7 @@ f139|Supino no chão com halteres|Peito|Halteres|floor press solo
 f140|Supino fechado|Tríceps|Barra|pegada fechada bench press
 f141|Remada invertida|Costas|Barra|australiana peso corporal
 f142|Barra fixa supinada|Costas|Barra|chin up biceps peso corporal
-f143|Retração escapular na barra|Costas|Barra|barra fixa escapular|Mobilidade
+f143|Retração escapular na barra|Costas|Barra|barra fixa escapular|Mobilidade|video
 f144|Flexão inclinada|Peito|Banco|apoio elevado push up
 f145|Flexão declinada|Peito|Banco|pes elevados push up
 f146|Flexão fechada|Tríceps|Peso corporal|flexao diamante push up triceps
@@ -379,7 +379,117 @@ pm106|Flexão escapular no solo|Ombros|Peso corporal|flexão de escápulas pranc
 pm107|Elevação de pernas deitado de bruços|Glúteos|Peso corporal|extensão de quadril de barriga para baixo elevar as duas pernas|Força|fotos
 pm108|Ponte de glúteo com plantas dos pés unidas|Glúteos|Peso corporal|ponte borboleta sapinho frog pump|Força|fotos
 pm109|Elevação de pontas dos pés na parede|Panturrilhas|Peso corporal|tibial anterior levantar antepé encostado na parede dorsiflexão|Força|fotos
-pm110|Caminhada de calcanhares a partir da ponte|Posteriores|Peso corporal|ponte com passinhos afastando os pés caminhada dos posteriores walkout|Força|fotos`
+pm110|Caminhada de calcanhares a partir da ponte|Posteriores|Peso corporal|ponte com passinhos afastando os pés caminhada dos posteriores walkout|Força|fotos
+pm111|Salto de corda no ritmo de boxe|Panturrilhas|Corda|pular corda passo de boxeador boxer step|Cardio|video
+pm112|Salto de corda cruzando os braços|Corpo inteiro|Corda|pular corda cruzada cruzamento de braços criss cross|Cardio|video
+pm113|Salto de corda em deslocamento lateral|Panturrilhas|Corda|pular corda esqui saltos de lado com pés juntos|Cardio|video
+pm114|Ondas alternadas com corda naval|Corpo inteiro|Corda naval|cordas navais batidas alternadas ondas verticais battle rope|Cardio|video
+pm115|Ondas simultâneas com corda naval|Corpo inteiro|Corda naval|cordas navais ondas duplas braços juntos|Cardio|video
+pm116|Círculos para fora com corda naval|Ombros|Corda naval|cordas navais giros externos círculos de braços|Cardio|video
+pm117|Esqui ergométrico com puxada dupla|Corpo inteiro|Máquina|simulador de esqui puxada simultânea ski erg|Cardio|video
+pm118|Pedalada na bicicleta de resistência a ar|Corpo inteiro|Máquina|bicicleta com ventilador bicicleta de ar air bike|Cardio|video
+pm119|Bicicleta de braços sentada|Ombros|Máquina|ergômetro de membros superiores pedal de mãos bicicleta manual|Cardio|video
+pm120|Corrida em esteira curva sem motor|Corpo inteiro|Máquina|corrida em esteira côncava autopropelida curva|Cardio|video
+pm121|Escalador vertical ergométrico|Corpo inteiro|Máquina|simulador de escalada vertical escalador mecânico|Cardio|video
+pm122|Caminhada para trás em pista plana|Quadríceps|Peso corporal|andar de costas caminhada retrógrada no plano|Cardio|fotos
+pm123|Marcha resistida com elástico na cintura|Glúteos|Elástico|marcha para frente contra faixa elástica na cintura|Cardio|fotos
+pm124|Corrida lateral em zigue-zague|Corpo inteiro|Peso corporal|deslocamento lateral em ziguezague corrida entre marcas|Cardio|fotos
+pm125|Mobilização do tornozelo com faixa ancorada|Panturrilhas|Elástico|dorsiflexão do tornozelo ajoelhado com elástico|Mobilidade|video
+pm126|Abertura diagonal de ombros com faixa|Ombros|Elástico|abertura alternada em diagonal com elástico pull apart diagonal|Mobilidade|video
+pm127|Deslizamento dos antebraços com rolo na parede|Ombros|Rolo|elevação de antebraços na parede com rolo wall slide|Mobilidade|video
+pm128|Círculos de pelve sentado na bola suíça|Glúteos|Bola suíça|circundução pélvica sentada em bola de estabilidade|Mobilidade|video
+pm129|Deslizamento frontal de ombros na bola suíça|Costas|Bola suíça|flexão de ombros de joelhos com mãos na bola|Mobilidade|video
+pm130|Agachamento assistido com abertura torácica|Costas|Fita de suspensão|agachamento com rotação de tronco na fita|Mobilidade|video
+pm131|Rotação de tronco em suspensão com braços estendidos|Abdômen|Fita de suspensão|rotação torácica com braços longos na fita de suspensão|Mobilidade|video
+pm132|Rotação interna de quadril sentado no banco|Glúteos|Banco|rotação medial do quadril sentado perna para fora|Mobilidade|video
+pm133|Mobilidade de punho com apoio no banco|Antebraços|Banco|balanço para extensão dos punhos no banco|Mobilidade|video
+pm134|Halo em meio-ajoelhado com kettlebell|Ombros|Kettlebell|círculo do peso ao redor da cabeça com um joelho no solo|Mobilidade|video
+pm135|Rotação de tronco com bastão sobre os ombros|Costas|Bastão|giro de tronco em pé com bastão nas costas|Mobilidade|video
+pm136|Flexão de ombros deitada com bastão|Ombros|Bastão|elevação de braços de costas no chão com bastão|Mobilidade|video
+pm137|Rotação externa assistida com bastão|Ombros|Bastão|rotação lateral do ombro guiada por bastão|Mobilidade|fotos
+pm138|Abertura de braços deitado ao longo do rolo|Peito|Rolo|abertura dinâmica dos braços sobre rolo longitudinal|Mobilidade|fotos
+pm139|Pronação e supinação do antebraço com halter leve|Antebraços|Halteres|giro do antebraço palma para cima e para baixo com peso|Mobilidade|fotos
+pm140|Inclinação pélvica para frente e atrás na bola suíça|Abdômen|Bola suíça|anteversão e retroversão sentado na bola basculação da pelve|Mobilidade|fotos
+pm141|Arrasto de trenó para trás|Quadríceps|Trenó|caminhada de costas puxando trenó arrasto reverso|Funcional|video
+pm142|Tração de trenó com corda sentado|Costas|Trenó|puxada de trenó mão sobre mão com corda|Funcional|video
+pm143|Arrasto lateral de trenó|Glúteos|Trenó|deslocamento lateral com trenó na alça|Funcional|video
+pm144|Arremesso rotacional de bola contra a parede|Abdômen|Bola medicinal|lançamento de bola medicinal com giro na parede|Funcional|video
+pm145|Agachamento com arremesso de bola na parede|Corpo inteiro|Bola medicinal|agachar e lançar a bola medicinal ao alvo wall ball|Funcional|video
+pm146|Avanço com rotação de bola medicinal|Quadríceps|Bola medicinal|passada à frente com giro de tronco e bola|Funcional|video
+pm147|Transporte de bola medicinal junto ao peito|Corpo inteiro|Bola medicinal|caminhada abraçando bola medicinal transporte frontal|Funcional|video
+pm148|Remada em suspensão com abertura unilateral|Costas|Fita de suspensão|remada unilateral com rotação na fita power pull|Funcional|video
+pm149|Avanço lateral assistido em suspensão|Glúteos|Fita de suspensão|passada lateral com auxílio das fitas|Funcional|video
+pm150|Swing com troca de mãos|Glúteos|Kettlebell|balanço alternado de kettlebell mão a mão|Funcional|video
+pm151|Encaixe do kettlebell no ombro a partir do chão|Corpo inteiro|Kettlebell|levantamento ao ombro com peso russo clean do chão|Funcional|video
+pm152|Caminhada com dois kettlebells nos ombros|Abdômen|Kettlebell|transporte em posição frontal dupla caminhada double rack|Funcional|video
+pm153|Agachamento com pressão de halteres acima da cabeça|Corpo inteiro|Halteres|agachamento e desenvolvimento com halteres thruster|Funcional|video
+pm154|Remada renegada com flexão|Costas|Halteres|flexão de braços com remada alternada em halteres|Funcional|video
+pm155|Avanço lateral com halter em taça|Glúteos|Halteres|passada para o lado com halter vertical goblet lateral|Funcional|video
+pm156|Afundo reverso com flexão de cotovelos|Bíceps|Halteres|passada para trás combinada com rosca de halteres|Funcional|fotos
+pm157|Agachamento com remada elástica|Costas|Elástico|agachar e puxar a faixa em remada|Funcional|fotos
+pm158|Agachamento com bola suíça na parede|Quadríceps|Bola suíça|agachamento com bola de estabilidade apoiada nas costas|Funcional|fotos
+pm159|Alongamento de quadríceps com pé apoiado no banco|Quadríceps|Banco|alongar a frente da coxa ajoelhado junto ao banco couch stretch|Alongamento|video
+pm160|Alongamento do flexor do quadril deitado no banco|Quadríceps|Banco|alongamento do iliopsoas na borda do banco posição de Thomas|Alongamento|video
+pm161|Alongamento de adutores com calcanhar no banco|Adutores|Banco|alongar parte interna da coxa em pé com apoio lateral|Alongamento|video
+pm162|Alongamento de glúteo sentado no banco|Glúteos|Banco|alongar piriforme sentado em quatro no banco|Alongamento|video
+pm163|Alongamento de dorsal em suspensão|Costas|Fita de suspensão|alongar grande dorsal segurando a fita de suspensão|Alongamento|video
+pm164|Alongamento peitoral em suspensão|Peito|Fita de suspensão|abertura peitoral com fita ancorada atrás do corpo|Alongamento|fotos
+pm165|Alongamento de panturrilha sentado com elástico|Panturrilhas|Elástico|alongar a batata da perna com faixa nos pés|Alongamento|fotos
+pm166|Alongamento de cadeia anterior sobre a bola suíça|Corpo inteiro|Bola suíça|extensão do tronco apoiado na bola de estabilidade|Alongamento|fotos
+pm167|Alongamento de peitoral em cruz sobre rolo|Peito|Rolo|abertura peitoral estática em T com rolo transversal|Alongamento|fotos
+pm168|Alongamento de tríceps com bastão atrás das costas|Tríceps|Bastão|alongar a parte posterior do braço com auxílio de bastão|Alongamento|fotos
+pm169|Salto na caixa a partir da posição sentada|Quadríceps|Caixa|salto do banco para a caixa box jump sentado|Pliometria|video
+pm170|Salto unilateral para caixa baixa|Quadríceps|Caixa|salto em um pé para plataforma baixa|Pliometria|video
+pm171|Queda da caixa com salto vertical|Quadríceps|Caixa|salto em profundidade com rebote para cima depth jump|Pliometria|video
+pm172|Lançamento de bola medicinal para trás por cima da cabeça|Corpo inteiro|Bola medicinal|arremesso posterior de medicine ball sobre a cabeça|Pliometria|video
+pm173|Passe explosivo de peito ajoelhado|Peito|Bola medicinal|arremesso de peito de joelhos com bola medicinal|Pliometria|video
+pm174|Arremesso lateral de bola com salto|Corpo inteiro|Bola medicinal|salto e lançamento rotacional lateral de medicine ball|Pliometria|video
+pm175|Flexão explosiva com palmas|Peito|Peso corporal|flexão de braços com palma no ar clap push up|Pliometria|fotos
+pm176|Saltos alternados de passada longa|Glúteos|Peso corporal|passadas saltadas alternadas no plano bounding|Pliometria|fotos
+pm177|Prancha com círculos dos antebraços na bola suíça|Abdômen|Bola suíça|prancha girando os cotovelos na bola mexer a panela stir the pot|Core|video
+pm178|Rolamento à frente ajoelhado com bola suíça|Abdômen|Bola suíça|extensão de tronco ajoelhado com antebraços na bola rollout|Core|video
+pm179|Passagem de bola suíça dos pés para as mãos|Abdômen|Bola suíça|transferência da bola entre tornozelos e mãos abdominal canivete|Core|video
+pm180|Prancha com recolhimento oblíquo de joelhos em suspensão|Abdômen|Fita de suspensão|prancha suspensa com joelhos alternando de lado abdominal oblíquo na fita|Core|video
+pm181|Elevação de quadril em V na suspensão|Abdômen|Fita de suspensão|prancha canivete invertido na fita de suspensão pike|Core|video
+pm182|Pressão antirrotação ajoelhada com elástico|Abdômen|Elástico|pressão Pallof nos dois joelhos com faixa lateral|Core|fotos
+pm183|Inseto morto com elástico ancorado|Abdômen|Elástico|inseto morto com tração de faixa acima da cabeça dead bug|Core|fotos
+pm184|Prancha alta com arrasto de halter|Abdômen|Halteres|prancha com puxada de halter por baixo do corpo|Core|fotos
+pm185|Elevação diagonal na polia baixa|Abdômen|Polia|puxada de baixo para cima na polia em diagonal reverse wood chop|Core|fotos
+pm186|Abdominal com lançamento de bola medicinal|Abdômen|Bola medicinal|subida abdominal e passe de bola sit up com arremesso|Core|fotos
+pm187|Flexão lateral em pé com halter|Abdômen|Halteres|inclinação lateral do tronco com peso unilateral side bend|Core|fotos
+pm188|Liberação de tríceps com rolo no banco|Tríceps|Rolo|automassagem da parte de trás do braço com rolo elevado|Liberação|video
+pm189|Liberação de bíceps com rolo na mesa|Bíceps|Rolo|automassagem anterior do braço sobre rolo em apoio elevado|Liberação|fotos
+pm190|Liberação de flexores do antebraço com rolo|Antebraços|Rolo|automassagem da face interna do antebraço com rolo|Liberação|fotos
+pm191|Levantamento terra romeno com halteres|Posteriores|Halteres|stiff romeno com dois halteres peso morto romeno|Força|video
+pm192|Levantamento romeno unilateral com halteres|Posteriores|Halteres|stiff em uma perna com dois halteres avião com pesos|Força|video
+pm193|Elevação pélvica com halter apoiado no quadril|Glúteos|Halteres|ponte no solo com halter sobre a pelve|Força|video
+pm194|Agachamento dividido com o pé da frente elevado e halteres|Quadríceps|Halteres|afundo estático em déficit com dois halteres pé da frente no degrau|Força|video
+pm195|Passada lateral com halteres ao lado do corpo|Glúteos|Halteres|afundo lateral com dois halteres nas mãos|Força|video
+pm196|Panturrilha unilateral com halter|Panturrilhas|Halteres|elevação de calcanhar em um pé com peso livre|Força|video
+pm197|Supino com halteres em pegada neutra|Peito|Halteres|supino reto pegada paralela com halteres palmas voltadas para dentro|Força|video
+pm198|Supino declinado com halteres|Peito|Halteres|supino com pesos livres em banco declinado|Força|video
+pm199|Supino com pressão entre os halteres|Peito|Halteres|supino fechado apertando os halteres squeeze press|Força|video
+pm200|Crucifixo declinado com halteres|Peito|Halteres|abertura de braços com halteres em declive fly declinado|Força|video
+pm201|Remada alta com halteres|Ombros|Halteres|puxada vertical com dois halteres remada em pé|Força|video
+pm202|Elevação em Y no banco inclinado|Trapézio|Halteres|elevação diagonal em ípsilon de bruços no banco com pesos|Força|video
+pm203|Rosca inclinada com halteres|Bíceps|Halteres|rosca de bíceps com encosto inclinado e halteres|Força|video
+pm204|Rosca martelo cruzada|Bíceps|Halteres|rosca diagonal alternada com pegada neutra martelo cruzado|Força|video
+pm205|Tríceps francês unilateral com halter|Tríceps|Halteres|extensão de um braço atrás da cabeça com halter|Força|video
+pm206|Levantamento terra com kettlebell|Glúteos|Kettlebell|peso morto com kettlebell entre os pés terra com peso russo|Força|video
+pm207|Desenvolvimento em meio-ajoelhado com kettlebell|Ombros|Kettlebell|press unilateral com joelho no solo e peso russo|Força|video
+pm208|Rosca aranha com halteres|Bíceps|Halteres|rosca de bruços com pesos livres spider curl|Força|fotos
+pm209|Rosca Scott com halteres|Bíceps|Halteres|rosca no apoio inclinado com halteres banco Scott|Força|fotos
+pm210|Desenvolvimento alternado com halteres|Ombros|Halteres|press em pé alternando os braços com halteres|Força|fotos
+pm211|Elevação no plano escapular com halteres|Ombros|Halteres|elevação diagonal em pé com halteres no plano da escápula scaption|Força|fotos
+pm212|Rotação externa deitado de lado com halter|Ombros|Halteres|rotação lateral do ombro em decúbito lateral com halter|Força|fotos
+pm213|Crucifixo invertido no banco inclinado|Ombros|Halteres|voador inverso de bruços com halteres e apoio inclinado|Força|fotos
+pm214|Elevação lateral deitado de lado|Ombros|Halteres|abertura lateral de ombro em decúbito lateral com halter|Força|fotos
+pm215|Elevação pélvica com kettlebell|Glúteos|Kettlebell|ponte com peso russo no quadril no chão|Força|fotos
+pm216|Afundo reverso com kettlebell em taça|Glúteos|Kettlebell|passada para trás com kettlebell junto ao peito goblet|Força|fotos
+pm217|Supino duplo no solo com kettlebells|Peito|Kettlebell|supino com dois pesos russos deitado no chão floor press|Força|fotos
+pm218|Rosca de bíceps em suspensão|Bíceps|Fita de suspensão|rosca de braços com fita de suspensão|Força|fotos
+pm219|Extensão de tríceps em suspensão|Tríceps|Fita de suspensão|extensão dos cotovelos de frente para fora na fita|Força|fotos
+pm220|Flexão de joelhos em suspensão|Posteriores|Fita de suspensão|flexora com calcanhares nas alças da fita|Força|fotos`
 export const catalog: Exercise[] = source
   .trim()
   .split('\n')

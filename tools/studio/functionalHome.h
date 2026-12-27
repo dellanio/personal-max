@@ -126,7 +126,7 @@ bool functionalHome(Scene& sc, int id) {
     } else {
       F pull = sm(up, .404, 1);
       for (int s : both)
-        p.reach(s, p.clavicle() + V(.064 * s, -.61 + .491 * pull, -.207 + .432 * up), {s, 1, -.41});
+        p.reach(s, p.clavicle() + V(.064 * s, -.61 + .491 * pull, -.207 + .432 * up), {s * 1., 1, -.41});
       kb((p.hand(-1) + p.hand(1)) * .5);
     }
   } else if (id == 52) {

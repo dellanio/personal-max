@@ -21,6 +21,8 @@ export const equipment = [
   'Bola suíça',
   'Caixa',
   'Corda',
+  'Corda naval',
+  'Bastão',
   'Elástico',
   'Fita de suspensão',
   'Kettlebell',

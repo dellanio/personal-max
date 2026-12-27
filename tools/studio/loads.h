@@ -66,7 +66,6 @@ void harness(Pose& p, F z, F height = 2.118) {
 }
 void suspensionAssist(Pose& p, F dip, F hook = .896, F length = .911) {
   for (int s : both) {
-    V pin = {s * .128, 2.068, hook};
     F z = .466 - .191 * dip;
     V target = {s * .242, 2.068 - sqrtf(max(.008f, length * length - powf(hook - z, 2))), z};
     p.reach(s, target, {s * .27, -.91, -.76});

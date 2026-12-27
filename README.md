@@ -6,7 +6,7 @@ Aplicação web em português do Brasil para montar, entregar e acompanhar trein
 
 ## Biblioteca em revisão
 
-O catálogo em revisão reúne **380 exercícios, 216 vídeos e 164 pares de imagens**. 110 exercícios são novos e 20 já existentes ganharam vídeo. As 92 animações e os 38 pares de ilustrações originais têm selo **3D**.
+O catálogo em revisão reúne **490 exercícios, 308 vídeos e 182 pares de imagens**. 220 exercícios são novos e 40 já existentes ganharam vídeo. As 184 animações e os 76 pares de ilustrações originais têm selo **3D**.
 
 Consulte o [guia da biblioteca](docs/BIBLIOTECA.md) e a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado da versão 1.1 continua com 270 exercícios e 124 vídeos.
 

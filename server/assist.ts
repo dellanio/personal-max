@@ -55,19 +55,72 @@ function prescription(e: (typeof catalog)[number], q: Brief) {
 }
 // Secondary equipment visible in the demo must also be available.
 const supports: Record<string, Brief['available']> = {
+  '73': ['Banco'],
+  '75': ['Banco'],
+  '81': ['Banco'],
+  '161': ['Banco'],
+  '238': ['Banco'],
+  '245': ['Banco'],
+  '246': ['Banco'],
+  '294': ['Banco'],
+  '465': ['Banco'],
+  '537': ['Banco'],
+  '538': ['Banco'],
+  '566': ['Banco'],
+  '567': ['Banco'],
+  '655': ['Banco'],
+  '1480': ['Banco'],
+  '1706': ['Banco'],
   '475': ['Barra'],
   '194': ['Barra'],
   f73: ['Bola suíça'],
   f91: ['Barra'],
   f93: ['Barra', 'Banco'],
+  f123: ['Banco'],
   f126: ['Banco'],
+  f131: ['Banco'],
+  f132: ['Banco'],
+  f136: ['Banco'],
   f137: ['Banco'],
   f138: ['Banco'],
+  f140: ['Banco'],
   pm015: ['Banco'],
   pm017: ['Banco'],
+  pm169: ['Banco'],
+  pm188: ['Banco'],
+  pm189: ['Banco'],
+  pm194: ['Caixa'],
+  pm197: ['Banco'],
+  pm198: ['Banco'],
+  pm199: ['Banco'],
+  pm200: ['Banco'],
+  pm202: ['Banco'],
+  pm203: ['Banco'],
+  pm208: ['Banco'],
+  pm209: ['Banco'],
+  pm213: ['Banco'],
 }
 // Coordination, single-leg balance or a loaded overhead transition.
-const advanced = new Set(['pm049', 'pm051', 'pm077', 'pm095', 'pm097', 'pm101', 'pm105'])
+const advanced = new Set([
+  'pm049',
+  'pm051',
+  'pm077',
+  'pm095',
+  'pm097',
+  'pm101',
+  'pm105',
+  'pm112',
+  'pm134',
+  'pm144',
+  'pm145',
+  'pm151',
+  'pm154',
+  'pm177',
+  'pm179',
+  'pm184',
+  'pm186',
+  'pm192',
+])
 export async function suggest(q: Brief): Promise<Suggestion | undefined> {
   // Handle common explicit restrictions separately from semantic similarity.
   // A negative phrase should never boost the movement it excludes.
@@ -83,12 +136,15 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     omitted.some((t) => /^(?:equipamento|material|aparelho|peso|carga)/.test(t)) ||
     /\b(?:so|somente|apenas) (?:com )?(?:o )?peso (?:do corpo|corporal)/.test(prompt)
   const only = prompt.match(
-    /\b(?:so|somente|apenas) (?:com )?(halter(?:es)?|barras?|polias?|maquinas?|elasticos?|kettlebells?|bancos?|bolas? (?:medicinais|medicinal|suicas?)|caixas?|cordas?|fitas? de suspensao|rolos?|trenos?)\b/,
+    /\b(?:so|somente|apenas) (?:com )?(?:a |o |as |os )?(halter(?:es)?|barras?|polias?|maquinas?|elasticos?|kettlebells?|bancos?|bolas? (?:medicinais|medicinal|suicas?)|caixas?|cordas?(?: de pular| nava(?:l|is))?|bast(?:ao|oes)|fitas? de suspensao|rolos?|trenos?)\b/,
   )?.[1]
   const root = (t: string) =>
     t
       .replace(/^(?:a |o |as |os )/, '')
       .trim()
+      .replace(/^bastoes$/, 'bastao')
+      .replace(/^cordas? nava(?:l|is)$/, 'corda naval')
+      .replace(/^cordas? de pular$/, 'corda')
       .replace(/^bolas medicinais$/, 'bola medicinal')
       .replace(/^(bola|fita)s /, '$1 ')
       .replace(/s$/, '')
@@ -102,6 +158,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     return !omitted.some((term) => {
       const key = root(term)
       if (!key || /^(equipamento|material|aparelho|peso|carga)$/.test(key)) return false
+      if (key === 'corda' || key === 'corda naval') return root(plain(ex.equipment)) === key
       return (
         plain([ex.name, ex.equipment, ex.muscle, ex.kind, ...required].join(' ')).includes(key) ||
         (/^(perna|inferiore)$/.test(key) && lower.includes(ex.muscle)) ||
@@ -116,8 +173,11 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
   ]
   const full = /corpo (inteiro|todo)|full ?body|geral/.test(prompt)
   const strength = q.goal === 'Força' || q.goal === 'Hipertrofia'
+  const includeCore = full || focus.includes('Abdômen')
   const kinds = strength
-    ? ['Força', 'Core']
+    ? includeCore
+      ? ['Força', 'Core']
+      : ['Força']
     : q.goal === 'Condicionamento'
       ? ['Força', 'Core', 'Cardio', 'Funcional']
       : [q.goal]

@@ -192,6 +192,116 @@ pm107|Deite de bruços com a testa apoiada nas mãos. Contraia os glúteos e tir
 pm108|De costas, junte as plantas dos pés e deixe os joelhos abrirem. Eleve a pelve contraindo os glúteos e volte ao chão sem mudar a abertura.|Forçar os joelhos contra o piso ou hiperestender a lombar.
 pm109|Apoie as costas na parede e avance os pés. Com os calcanhares no chão, levante a parte da frente dos dois pés e desça devagar.|Empurrar o quadril para fora da parede ou dobrar apenas os dedos.
 pm110|Eleve o quadril em ponte. Dê passos curtos com os calcanhares para afastar os pés da pelve. Retorne pelos mesmos passos antes de baixar o quadril.|Afastar tanto os pés que a pelve cai ou gira.
+pm111|Gire a corda com os punhos. Em pequenos saltos, transfira o peso suavemente de um pé para o outro enquanto o pé livre toca de leve o chão. Mantenha o ritmo.|Dar passadas altas de corrida ou pousar com o joelho travado.
+pm112|Comece com saltos baixos. Quando a corda descer à frente, cruze os antebraços abaixo do peito e salte pelo laço. Descruze na volta seguinte e amorteça o contato.|Cruzar as mãos muito alto ou estreitar o laço ao aterrissar.
+pm113|Com os pés próximos, salte alguns centímetros para o lado a cada passagem da corda. Amorteça a aterrissagem e mude de lado sem parar o giro dos punhos.|Aumentar tanto a distância que a corda prende nos pés.
+pm114|Confira o ponto de fixação e segure uma ponta em cada mão. Flexione um pouco joelhos e quadris. Suba um braço enquanto desce o outro para criar ondas alternadas até a âncora.|Encolher os ombros ou balançar o tronco para produzir as ondas.
+pm115|Com as pontas da corda firme nas mãos e a base estável, eleve as duas mãos juntas e baixe-as ao mesmo tempo. Mantenha as ondas regulares sem puxar a corda para trás.|Esticar a corda até perder a folga ou estender a lombar a cada subida.
+pm116|Mantenha os joelhos soltos e a corda ancorada. Com uma ponta em cada mão, desenhe círculos espelhados que abrem para fora e voltam pelo centro.|Usar círculos grandes demais para controlar o tronco ou unir as pontas da corda.
+pm117|De frente para o aparelho, comece com as alças altas. Dobre quadris e joelhos enquanto puxa as duas alças para baixo, terminando junto às coxas. Estenda-se para recuperar.|Puxar só com os braços ou arredondar a lombar no fim da descida.
+pm118|Regule o selim para manter leve flexão no joelho mais baixo. Pedale e acompanhe as alavancas móveis, empurrando uma enquanto puxa a outra.|Balançar o quadril no selim ou agarrar os apoios com os ombros elevados.
+pm119|Sente de frente para o eixo das manivelas, com os pés firmes. Segure as duas manoplas e gire de forma contínua, sem precisar se inclinar para alcançar a fase distante.|Tirar o quadril do banco ou travar os cotovelos a cada volta.
+pm120|Familiarize-se com a lona em caminhada. Inicie a corrida com passos curtos na região central. Aumente a cadência aos poucos e volte ao centro para desacelerar antes de sair.|Avançar demais na curva ou tentar saltar da lona em movimento.
+pm121|Ajuste as alças, suba nos apoios e estabilize o tronco. Pressione um pedal enquanto a alça do mesmo lado sobe. Alterne em passadas curtas e regulares.|Pendurar o peso nos braços ou deixar os pedais baterem no fim do curso.
+pm122|Confira se o percurso é plano e está livre. Caminhe de costas em passos curtos, tocando o solo com a frente do pé e abaixando o calcanhar com controle.|Recuar depressa sem verificar o caminho ou cruzar os pés.
+pm123|Fixe a faixa atrás de você em ponto estável. Mantenha o corpo levemente inclinado à frente e marche com passos curtos. Controle a volta sem deixar a faixa puxar de uma vez.|Dobrar só a cintura ou aumentar a distância além do limite da faixa.
+pm124|Distribua as marcas com espaço livre. Avance na diagonal em passos laterais curtos, freie perto de cada marca e empurre o solo para trocar de direção.|Cruzar as pernas nas trocas ou tentar virar sem desacelerar.
+pm125|Prenda a faixa em ponto baixo atrás do pé da frente e ajuste-a à dobra do tornozelo. Com o outro joelho no chão, leve o joelho da frente na direção dos dedos e volte com o calcanhar apoiado. Troque de lado.|Levantar o calcanhar ou deixar o joelho desviar para dentro.
+pm126|Segure a faixa à frente do peito. Separe as pontas em diagonal, elevando uma mão enquanto abaixa a outra. Retorne devagar e inverta a diagonal.|Compensar com inclinação lateral do tronco ou soltar a tensão de uma vez.
+pm127|De frente para a parede, apoie os antebraços paralelos no rolo. Mantenha leve pressão para fazê-lo subir e descer. Vá só até onde consegue manter as costelas baixas.|Arquear as costas para alcançar mais alto ou deixar o rolo escapar.
+pm128|Sente no centro da bola com os dois pés afastados e firmes. Desenhe círculos pequenos com a pelve, transferindo o apoio entre os lados. Repita no outro sentido.|Girar o peito em bloco ou deixar os pés perderem contato com o chão.
+pm129|Ajoelhe perto da bola e apoie as mãos sobre ela. Deslize a bola para a frente, levando o quadril um pouco para trás e baixando o peito entre os braços. Volte sem perder o apoio.|Empurrar a bola além do alcance ou forçar a lombar para baixo.
+pm130|Teste a fixação e segure a alça com uma mão. Agache mantendo os pés inteiros no chão. Na posição baixa, abra o braço livre para cima acompanhando-o com o olhar. Volte ao centro, levante e mude de lado.|Puxar o corpo pela alça ou girar os joelhos junto com o peito.
+pm131|Com o corpo levemente inclinado para trás e as alças juntas à frente, gire o peito e as mãos para um lado. Passe pelo centro e gire para o outro mantendo a pelve voltada para a frente.|Dobrar os cotovelos para fazer uma remada ou virar os pés.
+pm132|Sente em banco firme com os joelhos dobrados. Mantendo uma coxa apoiada e o joelho no lugar, leve o pé para fora e retorne. Faça dos dois lados em amplitude confortável.|Deslizar a coxa para o lado ou erguer um dos lados da pelve.
+pm133|Ajoelhe com as palmas no banco e os dedos para a frente. Avance os ombros aos poucos para distribuir o peso pela mão inteira e recue quando sentir uma tensão leve.|Descolar a base da palma ou insistir numa amplitude dolorosa.
+pm134|Com um joelho apoiado e o outro pé à frente, segure um kettlebell leve pelas laterais da alça com a base para cima. Contorne a cabeça sem tocá-la. Inverta o sentido e troque a base.|Projetar a cabeça para abrir espaço ou perder o equilíbrio ao passar o peso atrás.
+pm135|Apoie o bastão transversalmente na parte alta das costas, abaixo do pescoço. Segure as pontas e gire o peito para os lados mantendo os pés apoiados e o quadril estável.|Pressionar a cervical com o bastão ou girar os joelhos.
+pm136|Deite de costas com os joelhos dobrados. Comece com o bastão sobre o peito e os braços alongados. Leve-o para trás da cabeça até o limite confortável e traga-o de volta.|Levantar as costelas para encostar o bastão no chão.
+pm137|Mantenha o cotovelo do lado trabalhado junto ao tronco e dobrado em ângulo reto. Use a outra mão para guiar o bastão de modo que o antebraço se abra para fora. Volte e troque de lado.|Afastar o cotovelo da cintura ou usar a outra mão para forçar o fim do movimento.
+pm138|Apoie cabeça, coluna e pelve no rolo longo. Com os pés firmes, aproxime as mãos sobre o peito e abra os braços em arco até uma amplitude cômoda. Feche e repita.|Deixar a cabeça sem suporte ou perder o equilíbrio ao abrir os braços.
+pm139|Segure um halter leve no centro. Apoie o cotovelo flexionado junto ao tronco. Rode o antebraço de um lado para o outro sem dobrar o punho. Repita com a outra mão.|Acelerar com o ombro ou deixar o punho cair sob o peso.
+pm140|Sente com os pés inteiros no chão e as mãos sobre o quadril. Incline a pelve devagar para a frente e para trás, sentindo a bola rolar poucos centímetros.|Balançar o tronco todo ou exagerar a curvatura lombar.
+pm141|Em uma faixa livre, segure as duas alças de frente para o trenó. Incline o corpo inteiro levemente para trás, tensione as tiras e recue em passos curtos apoiando os pés por inteiro.|Iniciar com um tranco ou deixar os joelhos cederem para dentro.
+pm142|Sente de frente para o trenó com os pés afastados e a corda presa à base. Puxe uma mão de cada vez em direção ao abdômen e deposite a sobra de corda ao lado do corpo.|Enrolar a corda nas mãos ou arredondar a coluna a cada puxada.
+pm143|Fique de lado para o trenó e segure a alça junto ao tronco. Dê um passo lateral para longe da carga e aproxime o outro pé mantendo a tensão. Inverta o lado de trabalho.|Cruzar os pés ou inclinar o tronco na direção do trenó.
+pm144|Use bola de rebote adequada e parede resistente, com a área livre. Leve a bola ao lado do quadril, gire quadris e peito em direção à parede e lance com as duas mãos. Amorteça a volta e troque de lado.|Girar o tronco com os pés travados ou receber a bola de braços rígidos.
+pm145|Segure uma bola apropriada junto ao peito em frente a uma parede segura. Agache e, ao subir, estenda quadris, joelhos e braços para lançar a bola ao alto. Receba o retorno dobrando os joelhos.|Lançar cedo demais ou deixar os calcanhares saírem do chão durante o agachamento.
+pm146|Com a bola junto ao peito, dê um passo à frente e flexione os dois joelhos. Gire o tronco para o lado da perna da frente, volte ao centro e empurre o chão para retornar. Alterne a base.|Desviar o joelho da frente para dentro quando o peito gira.
+pm147|Abrace a bola à frente do peito com os cotovelos próximos ao corpo. Caminhe em linha reta com passos firmes mantendo o peso junto ao tronco e respiração regular.|Inclinar-se para trás para apoiar a bola na barriga ou perder a visão do trajeto.
+pm148|Confira a ancoragem e segure a alça em uma mão. Incline o corpo em linha e abra o peito para o lado do braço livre. Puxe o cotovelo para trás enquanto alcança a fita com a outra mão. Retorne devagar e troque.|Deixar o quadril cair ou dar impulso com o pescoço.
+pm149|Com a fita firme nas duas mãos, dê um passo para o lado. Flexione a perna que recebeu o peso e sente o quadril para trás, alongando a outra. Empurre o chão para voltar e repita do outro lado.|Ficar pendurado nas alças ou perder o apoio do calcanhar na perna dobrada.
+pm150|Domine primeiro o balanço unilateral e use carga leve com espaço livre. Impulsione o peso pela extensão do quadril. Na altura do peito, assuma a alça com a outra mão antes de liberar a primeira e acompanhe a descida.|Arremessar o peso para trocar a pegada ou conduzir o balanço pela lombar.
+pm151|Parta com o peso entre os pés. Flexione quadris e joelhos, agarre a alça e estenda as pernas guiando a carga rente ao tronco. Passe a mão pela alça para acomodar o peso no antebraço. Devolva ao solo e troque.|Deixar a esfera tombar e bater no antebraço ou curvar o dorso na saída.
+pm152|Comece com os dois pesos apoiados nos antebraços, mãos perto dos ombros e punhos alinhados. Caminhe em passos curtos, mantendo o tronco ereto e a carga simétrica.|Abrir demais os cotovelos ou jogar a pelve para a frente.
+pm153|Sustente os halteres junto aos ombros. Agache com os pés apoiados e suba empurrando o chão. Continue a subida estendendo os braços acima da cabeça e desça os pesos aos ombros com controle.|Arquear a lombar para terminar a pressão ou perder a base na transição.
+pm154|Use halteres de base plana que não rolem e afaste os pés. Faça uma flexão entre as duas pegadas. No alto, reme um peso até a lateral do tronco, devolva ao chão e repita com o outro braço.|Usar pesos instáveis ou rodar o quadril para levantar o halter.
+pm155|Sustente uma extremidade do halter com as duas mãos junto ao peito. Dê um passo lateral, leve o quadril para trás e dobre a perna do lado que avançou. Empurre o chão e volte ao centro. Troque de lado.|Deixar o peso afastar do peito ou virar o joelho para dentro.
+pm156|Parta com os halteres junto às coxas. Recue um pé e dobre os joelhos enquanto flexiona os cotovelos. Baixe os pesos ao voltar à posição inicial e alterne as pernas.|Balançar os halteres para recuperar o equilíbrio ou levar o joelho de trás ao chão com impacto.
+pm157|Fixe o elástico à frente em apoio seguro. Comece com os braços estendidos e uma ponta em cada mão. Agache levando os cotovelos para trás, depois levante devolvendo a faixa aos poucos.|Encolher os ombros ou deixar a faixa puxar o peso do corpo até a ponta dos pés.
+pm158|Apoie a bola entre a região lombar e uma parede firme. Avance os pés e dobre os joelhos para descer enquanto a bola rola pelas costas. Empurre o chão para subir.|Descer até perder o apoio da bola ou aproximar os joelhos um do outro.
+pm159|De costas para um banco firme, apoie o joelho de trás no chão e o peito do pé no banco. Plante o outro pé à frente. Contraia de leve o glúteo de trás e erga o tronco até sentir tensão suave na coxa. Troque.|Empurrar o quadril além do confortável ou arquear as costas para ficar ereto.
+pm160|Deite com o quadril perto da borda e a cabeça apoiada. Abrace uma perna dobrada e deixe a outra coxa descer lentamente além da borda. Mantenha a lombar confortável. Alterne as pernas.|Soltar as duas pernas ao mesmo tempo ou deslizar para fora do banco.
+pm161|Ao lado do banco firme, leve um calcanhar ao apoio com os dedos voltados para cima. Dobre aos poucos a perna de base, levando o quadril para trás, até sentir o lado interno da outra coxa. Repita do outro lado.|Torcer o tronco em direção ao banco ou travar com força o joelho estendido.
+pm162|Sente e cruze um tornozelo sobre a coxa oposta, acima do joelho. Alongue a coluna e incline o peito à frente a partir do quadril até sentir o glúteo. Desfaça o cruzamento e troque de lado.|Empurrar o joelho cruzado para baixo ou arredondar as costas para descer mais.
+pm163|Confira a ancoragem. Com os braços longos e os pés apoiados, dobre o quadril para trás e deixe o peito descer entre os braços. Mantenha uma tração leve e volte aproximando o quadril.|Relaxar o tronco sobre as alças ou elevar os ombros até as orelhas.
+pm164|Fique de costas para a ancoragem segura com um pé à frente. Abra os braços em uma altura confortável e transfira parte do peso para a frente. Retorne pela força das pernas e alterne a base.|Avançar até perder o controle dos ombros ou exagerar a curva lombar.
+pm165|Sente com as pernas à frente. Passe o centro da faixa pela parte larga dos pés. Traga os dedos em direção às canelas puxando as pontas de leve. Mantenha a coluna longa e solte aos poucos.|Posicionar a faixa na ponta dos dedos onde pode escapar ou puxar com trancos.
+pm166|Com os pés firmes e afastados, apoie as costas no centro da bola. Role devagar sobre ela, elevando o quadril e levando os braços ao lado da cabeça. Retorne com ajuda dos pés. Use só uma amplitude estável.|Deixar a cabeça cair para trás ou afastar os pés a ponto de perder o equilíbrio.
+pm167|Coloque o rolo atravessado sob a parte alta das costas, abaixo do pescoço. Mantenha os joelhos dobrados e apoie os pés. Abra os braços em cruz, respire e sustente onde sentir tensão leve no peito.|Apoiar o rolo na cervical ou empurrar os braços à força contra o chão.
+pm168|Segure uma ponta do bastão atrás da cabeça com o cotovelo apontado para cima. Alcance a outra ponta por baixo, atrás do tronco. Guie o bastão levemente para baixo e depois troque as mãos.|Inclinar o pescoço ou puxar bruscamente com a mão inferior.
+pm169|Fixe um banco e uma caixa baixa à frente, com espaço para os pés. Sente, plante os pés e leve os braços para trás. Salte com as duas pernas e pouse com os pés inteiros na caixa. Amorteça, estabilize e desça um pé por vez.|Usar uma caixa alta demais ou aterrissar só na borda.
+pm170|Use caixa baixa e estável. Equilibre-se em um pé, dobre um pouco quadril e joelho e salte para o centro da caixa. Aterrisse no mesmo pé com o joelho solto. Estabilize antes de descer em passos. Alterne a perna.|Pousar com o joelho voltado para dentro ou saltar para trás ao descer.
+pm171|Parta de uma caixa baixa. Dê um passo para sair, toque o chão com os dois pés e flexione quadris e joelhos. Impulsione-se para cima e amorteça a segunda aterrissagem até ficar estável.|Saltar para longe da caixa ou travar os joelhos no contato com o chão.
+pm172|Libere e confira a área atrás de você. Com bola própria para lançar e pés afastados, dobre quadris e joelhos. Estenda as pernas e conduza a bola para cima, soltando-a por cima da cabeça para trás. Termine equilibrado.|Olhar para trás durante o lançamento ou arquear a coluna no lugar de estender os quadris.
+pm173|Ajoelhe de frente para uma parede resistente com a área livre. Segure uma bola de rebote junto ao peito e faça um passe rápido com as duas mãos. Receba flexionando os cotovelos e mantenha a pelve sobre os joelhos.|Projetar o quadril para trás ou tentar agarrar a bola com os cotovelos travados.
+pm174|Com a zona de lançamento livre, leve a bola leve ao lado do quadril. Flexione as pernas, salte girando o corpo para o alvo lateral e solte a bola com as duas mãos. Amorteça a volta ao chão nos dois pés. Inverta o sentido.|Deixar os pés presos enquanto o tronco gira ou cair sem flexionar os joelhos.
+pm175|Só avance se já controla a flexão com saída das mãos. Em piso aderente, baixe o peito, empurre com força e bata uma palma no ar. Reabra as mãos sob os ombros e receba o peso dobrando os cotovelos.|Tentar bater a palma sem tempo para reposicionar as mãos ou cair com braços rígidos.
+pm176|Em pista livre, impulsione o chão com uma perna e avance o joelho oposto, alternando o braço. Aterrisse com o joelho flexionado e transfira o impulso para a passada seguinte. Reduza a distância para finalizar.|Esticar a perna muito à frente para ganhar distância e frear com o calcanhar.
+pm177|Apoie os antebraços na bola e mantenha os pés afastados no chão. Em linha dos ombros aos calcanhares, trace círculos pequenos movendo os antebraços sobre a bola. Troque o sentido.|Deixar o abdômen cair ou balançar o quadril para ajudar o giro.
+pm178|Apoie joelhos no chão e antebraços na bola. Mantendo o abdômen firme, deixe a bola avançar e o corpo inclinar a partir dos joelhos. Volte antes de perder o alinhamento da lombar.|Empurrar a bola para longe demais e deixar a barriga cair.
+pm179|Deite de costas segurando uma bola leve entre os pés. Aproxime pernas e braços, elevando os ombros. Pegue a bola com as mãos e abaixe os membros até onde a lombar permanece estável. Na volta, devolva aos pés.|Soltar a bola antes da troca de apoio ou baixar as pernas até arquear a lombar.
+pm180|Teste as fitas e apoie nelas os pés na mesma altura. Com as mãos sob os ombros, aproxime os dois joelhos de um cotovelo. Estenda as pernas pelo centro e repita na diagonal oposta.|Arredondar demais os ombros ou balançar para embalar as pernas.
+pm181|A partir da prancha com os pés nas alças, empurre o chão e suba o quadril formando um V invertido. Mantenha as pernas alongadas e os ombros próximos da linha das mãos. Volte devagar.|Dobrar os joelhos para encurtar o movimento ou soltar o quadril na descida.
+pm182|Ajoelhe de lado para a faixa presa na altura do peito. Com as duas mãos no centro, estenda os braços e resista ao giro do tronco. Recolha as mãos e troque o lado da ancoragem.|Inclinar o corpo para compensar a tração ou deixar a pelve girar.
+pm183|Deite com a faixa ancorada atrás da cabeça e quadris e joelhos dobrados. Tracione as pontas para cima do peito enquanto estende uma perna sem perder o apoio lombar. Recolha e alterne.|Baixar o calcanhar além do que consegue controlar ou deixar a faixa levar os braços de uma vez.
+pm184|Comece em prancha alta com os pés afastados. Com uma mão, alcance um halter de base plana do outro lado e arraste-o junto ao solo para o seu lado. Reapoie a mão e inverta.|Girar a pelve junto com a carga ou cruzar o halter sobre os dedos do apoio.
+pm185|Fique de lado para a polia baixa e segure a alça com as duas mãos perto do quadril. Estenda as pernas e gire o tronco conduzindo a alça até o lado oposto, acima do ombro. Controle a volta e inverta.|Puxar só pelos braços ou forçar a rotação com os joelhos travados.
+pm186|Com os joelhos dobrados e pés apoiados, segure uma bola leve sobre o peito. Eleve o tronco com controle e lance para um parceiro preparado ou uma área livre. Volte ao chão antes da próxima repetição.|Lançar sem verificar o destino ou deixar o corpo cair na volta.
+pm187|Segure um halter ao lado de uma coxa. Mantendo a pelve nivelada, incline o tronco na direção do peso em amplitude pequena. Volte ao centro sem impulso. Repita do outro lado.|Rodar o peito para a frente ou projetar o quadril para o lado.
+pm188|Ajoelhe diante do banco e apoie a parte de trás do braço sobre o rolo, com o cotovelo dobrado. Transfira pouco peso e desloque o tronco devagar para percorrer o músculo. Troque de braço.|Passar sobre a ponta do cotovelo ou insistir em dor ou formigamento.
+pm189|Coloque o rolo em uma superfície firme e estável à frente. Apoie a parte da frente do braço estendido e ajuste a pressão com a mão livre. Desloque-se poucos centímetros no ventre muscular e troque de braço.|Comprimir a dobra do cotovelo ou a axila em vez da parte muscular.
+pm190|Ajoelhe diante do rolo e apoie nele a face interna do antebraço. Distribua o peso entre a outra mão e os joelhos. Deslize devagar pela parte muscular entre punho e cotovelo. Repita do outro lado.|Pressionar as articulações ou continuar se houver dormência.
+pm191|De pé, mantenha os halteres próximos à frente das coxas e os joelhos levemente dobrados. Leve o quadril para trás e deslize os pesos junto às pernas. Pare ao sentir tensão na parte de trás das coxas e estenda o quadril para voltar.|Buscar o chão arredondando as costas ou empurrar os pesos para longe das pernas.
+pm192|Equilibre-se em um pé com um halter em cada mão. Incline o tronco a partir do quadril enquanto a outra perna se estende para trás. Mantenha a pelve nivelada e retorne pelo pé de apoio. Troque de perna.|Girar o quadril para abrir a perna elevada ou travar o joelho de base.
+pm193|Deite com os pés apoiados. Estabilize o halter na dobra do quadril com as duas mãos e use proteção se precisar. Eleve a pelve apertando os glúteos até alinhar ombros, quadris e joelhos. Abaixe devagar.|Empurrar a carga sobre o abdômen ou estender a coluna para subir mais.
+pm194|Apoie todo o pé da frente em plataforma baixa e firme. Recue o outro pé e mantenha os pesos ao lado do corpo. Dobre os dois joelhos e suba pressionando a plataforma sem deslocar a base. Troque.|Usar um apoio instável ou levantar o calcanhar da frente para ganhar profundidade.
+pm195|Comece com um halter em cada mão. Dê um passo para o lado e leve o quadril para trás, dobrando a perna que recebeu o peso. Deixe os halteres descerem ao lado da perna sem encostar no joelho. Volte e alterne.|Arrastar o pé de apoio ou balançar os pesos para voltar ao centro.
+pm196|Em piso firme, segure o halter do lado da perna de base e suspenda o outro pé. Eleve o calcanhar mantendo o peso distribuído na frente do pé. Desça devagar até o chão e troque de lado.|Deixar o tornozelo virar para fora ou usar o balanço do outro pé para subir.
+pm197|Deite com a cabeça e as costas apoiadas no banco e os pés firmes. Mantenha as palmas frente a frente. Empurre os pesos acima do peito e desça com os cotovelos próximos ao tronco, sem perder o alinhamento dos punhos.|Girar as mãos durante a descida ou abrir os cotovelos até a linha dos ombros.
+pm198|Trave o banco em declive leve, fixe as pernas e peça ajuda para receber e devolver os halteres. Desça os pesos perto da parte inferior do peito. Empurre para cima com os punhos alinhados aos cotovelos.|Começar sem fixar as pernas ou conduzir os pesos na direção do pescoço.
+pm199|Deite no banco e encoste dois halteres estáveis sobre o centro do peito. Pressione um contra o outro durante toda a subida. Desça com os cotovelos próximos ao tronco mantendo o contato.|Perder o contato entre os pesos ou dobrar os punhos para dentro.
+pm200|Com as pernas fixas no banco declinado e ajuda para posicionar os pesos, comece com os halteres acima do peito. Abra os braços em arco mantendo os cotovelos pouco dobrados. Volte pelo mesmo caminho em amplitude confortável.|Abaixar os cotovelos além do controle do ombro ou virar o movimento em supino.
+pm201|Comece com os pesos à frente das coxas. Conduza os cotovelos para os lados e para cima, mantendo os halteres próximos ao tronco. Pare antes de os cotovelos passarem dos ombros e desça com controle.|Forçar a subida até o queixo ou dobrar os punhos para levantar mais.
+pm202|Deite o peito no encosto inclinado e deixe os braços pendentes. Com pesos leves, eleve os braços na diagonal formando um Y com o tronco. Pause com o pescoço longo e retorne devagar.|Encolher os ombros ou levantar o peito do encosto para ganhar altura.
+pm203|Sente com as costas apoiadas no encosto inclinado e os braços pendendo ao lado do corpo. Mantenha as palmas à frente e flexione os cotovelos. Retorne sem deslocar os braços para a frente.|Projetar os ombros ou balançar os cotovelos ao iniciar a subida.
+pm204|Com os braços ao lado do corpo e as palmas voltadas para dentro, leve um halter na diagonal em direção ao ombro oposto. Mantenha o cotovelo perto das costelas, baixe e alterne.|Girar o tronco para encontrar o peso ou deixar o cotovelo avançar em excesso.
+pm205|Erga um halter leve com uma mão. Mantenha o braço ao lado da cabeça e dobre o cotovelo levando a carga para trás sem tocar a nuca. Estenda o cotovelo e repita com o outro braço.|Abrir o cotovelo para o lado ou empinar as costelas ao estender o braço.
+pm206|Posicione o kettlebell entre os pés. Leve o quadril para trás, dobre os joelhos e agarre a alça com as duas mãos. Pressione o chão e estenda joelhos e quadris juntos. Devolva a base do peso ao chão devagar.|Puxar a carga com a lombar arredondada ou inclinar o tronco para trás no alto.
+pm207|Apoie um joelho no chão e o pé oposto à frente. Segure o peso junto ao ombro do lado ajoelhado com o punho reto. Eleve a mão acima do ombro e abaixe até a posição inicial. Troque o braço e o joelho.|Inclinar o tronco para o lado oposto à carga ou abrir demais o cotovelo.
+pm208|Apoie o peito em banco inclinado e deixe os braços penderem em direção ao chão. Com as palmas à frente, dobre os cotovelos e aproxime os halteres dos ombros. Mantenha os braços verticais ao descer.|Levantar o peito do apoio ou levar os cotovelos para trás como em uma remada.
+pm209|Ajuste o assento para apoiar a parte de trás dos braços na almofada. Flexione os cotovelos trazendo os halteres para cima sem tirar os braços do apoio. Desça até perto da extensão com controle.|Deixar os pesos caírem no fim da descida ou afastar os cotovelos da almofada.
+pm210|Mantenha um halter em cada ombro e os pés firmes. Estenda um braço acima da cabeça enquanto o outro peso permanece perto do ombro. Traga o primeiro de volta e só então troque de lado.|Inclinar o tronco para ajudar a subida ou deixar o peso parado cair.
+pm211|Deixe os braços ligeiramente à frente da linha lateral do corpo com os polegares apontando para cima. Eleve os halteres nesse plano até a altura confortável dos ombros e desça sem impulso.|Girar os polegares para baixo ou encolher os ombros no alto.
+pm212|Deite de lado e apoie o cotovelo de cima contra o tronco, dobrado em ângulo reto. Segure um peso leve e gire o antebraço para cima sem afastar o cotovelo. Desça aos poucos e troque de lado.|Rolar o tronco para trás ou abrir o cotovelo para ampliar a rotação.
+pm213|Apoie o peito no banco inclinado com os braços pendentes. Eleve os halteres para os lados, mantendo leve flexão dos cotovelos. Pare com os braços perto da linha do tronco e retorne devagar.|Transformar a abertura em remada ou forçar a cabeça para trás.
+pm214|Deite de lado com o tronco estável. Parta com o halter junto à coxa de cima e eleve o braço em arco lateral até perto da vertical. Controle a descida e repita depois do outro lado.|Balançar o tronco para iniciar o arco ou travar o cotovelo com força.
+pm215|Deite com joelhos dobrados e pés apoiados. Segure o kettlebell pela alça com a base estável sobre a dobra do quadril, protegendo a região se preciso. Eleve a pelve contraindo os glúteos e desça com controle.|Deixar o peso rolar sobre o abdômen ou buscar altura arqueando as costas.
+pm216|Segure as laterais da alça perto do peito. Dê um passo para trás e flexione os joelhos com o pé da frente inteiro no chão. Empurre o solo com a perna da frente para voltar. Alterne os lados.|Deixar o peso afastar do peito ou cruzar o pé ao recuar.
+pm217|Deite com um kettlebell por mão apoiado na parte externa de cada antebraço. Com as pernas dobradas e os punhos alinhados, empurre os pesos para cima. Desça até tocar de leve os braços no chão.|Deixar os pesos baterem no antebraço ou soltar os cotovelos contra o piso.
+pm218|De frente para uma ancoragem firme, segure as alças com as palmas para cima e incline o corpo em linha para trás. Flexione os cotovelos trazendo as mãos para perto da testa. Estenda os braços aos poucos.|Baixar os cotovelos para remar ou empurrar o quadril à frente.
+pm219|De costas para a ancoragem firme, apoie o peso nas alças e incline o corpo em linha. Dobre os cotovelos até as mãos chegarem perto da testa. Empurre as alças para se afastar estendendo só os cotovelos.|Deixar os cotovelos abrirem ou arquear a lombar para vencer a resistência.
+pm220|Deite de costas e encaixe os calcanhares nas fitas firmes e alinhadas. Eleve o quadril e puxe os calcanhares na direção dos glúteos. Estenda as pernas mantendo a pelve elevada e depois abaixe o quadril.|Deixar a pelve cair a cada extensão ou puxar mais com uma perna.
 `
 const cues = new Map<string, { family: string; execution: string; mistake: string }>()
 for (const row of families.trim().split('\n')) {
@@ -227,6 +337,56 @@ const variations = [
   'pm053 pm054',
   'pm074 pm077',
   'pm098 pm101',
+  'f148 pm111 pm112 pm113',
+  'pm114 pm115 pm116',
+  'f26 pm118',
+  'f33 pm120',
+  'f35 pm121',
+  'pm002 pm123',
+  'pm014 pm124',
+  'pm021 pm125',
+  'pm023 pm127',
+  'pm025 pm130',
+  'f108 pm131 pm135',
+  'pm030 pm133',
+  'f38 pm141 pm143',
+  'w63807731 pm146',
+  'f52 pm147 pm152',
+  'f57 pm148',
+  'pm149 pm155',
+  'w63765020 pm050 pm150',
+  'f122 pm153',
+  'f16 pm159',
+  'f110 pm160',
+  'pm055 pm058 pm161',
+  'pm004 pm063 pm162',
+  'pm064 pm163',
+  'pm056 pm164 pm167',
+  'f17 pm165',
+  'f40 pm169 pm170',
+  'f50 pm173',
+  'f44 pm175',
+  'f1 pm177 pm184',
+  'f65 pm179',
+  'f59 pm180 pm181',
+  'f70 pm182',
+  'f62 pm183',
+  'f71 pm185',
+  'f120 pm191 pm192 pm206',
+  'f82 pm193 pm215',
+  'f56 pm194 pm216',
+  'pm098 pm195',
+  'f96 pm196',
+  'f139 pm197 pm198 pm199 pm217',
+  'f138 pm200',
+  '693 pm201',
+  'f131 pm203 pm204 pm208 pm209 pm218',
+  '211 pm205 pm219',
+  'f90 pm207 pm210',
+  'f92 pm211 pm214',
+  'f85 pm212',
+  'f83 pm213',
+  'f95 pm220',
 ]
 for (const row of variations) {
   const ids = row.split(' ')
