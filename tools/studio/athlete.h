@@ -22,7 +22,7 @@ Link ik(V root, V target, V pole, F l1, F l2) {
 struct Arm {
   V e, h;
   B wrist;
-  bool open = true;
+  bool open = true, hinge = false;
 };
 struct Leg {
   V k, a;
@@ -36,6 +36,7 @@ struct Pose {
   Arm arms[2];
   Leg legs[2];
   bool hide = false, bare = false;
+  int tee = ::tee, seam = ::seam, hair = ::hair;
   F bigToe[2] = {}, littleToes[2] = {}, arch[2] = {};
   Arm& arm(int s) { return arms[s > 0]; }
   Leg& leg(int s) { return legs[s > 0]; }
@@ -173,7 +174,7 @@ struct Pose {
   void drawArm(int s) {
     V a = shoulder(s), b = elbow(s), c = hand(s);
     auto ar = arm(s);
-    auto d = (b - a).unit(), g = (c - b).unit();
+    auto d = (b - a).unit(), g = (c - b - (ar.hinge ? ar.wrist.y * .061 : O)).unit();
     B upper = axis(d, trunk.x), lower = axis(g, ar.wrist.x);
     // Seamless cap, sleeve, biceps, forearm, wrist.
     oval(a + d * .02, upper, .083, .083, .091, tee);
@@ -204,6 +205,10 @@ struct Pose {
       oval(b + lower * V(.028, .235, 0), lower, .011, .023, .019, black, 32, 12);
     }
     B grip = ar.wrist;
+    if (ar.hinge) {
+      capsule(c - grip.y * .064, c - grip.y * .017, .026, skin);
+      g = grip.y;
+    }
     if (ar.open) {
       oval(c - grip.y * .019, grip, .046, .066, .028, skin);
       for (int k = -1; k <= 2; k++) {
@@ -225,19 +230,41 @@ struct Pose {
   }
   void barefoot(int s, V c, B f) {
     F curve = arch[s > 0];
-    oval(c - f.z * .027 - f.y * .043, f, .043, .045, .054, skin);
-    oval(c + f.z * .039 - f.y * (.032 - .016 * curve), f.pitch(17), .045, .041, .096, skin);
-    oval(c + f.z * (.105 - .011 * curve) - f.y * .057, f, .056, .032, .054, skin);
+    // Heel and metatarsals stay planted while the medial arch shortens.
+    B forward = f.pitch(90);
+    loft(c, forward,
+         {{-.073, 0, 0, .048},
+          {-.072, .005, .012, .048},
+          {-.066, .022, .028, .047},
+          {-.052, .032, .04, .044},
+          {-.029, .036, .045, .042},
+          {-.008, .037, .047, .039},
+          {.014, .036, .041, .037 - .004 * curve, .004 * s},
+          {.041, .036, .035, .036 - .02 * curve, .006 * s},
+          {.071 - .005 * curve, .041, .032, .043 - .017 * curve, .004 * s},
+          {.098 - .009 * curve, .049, .03, .053 - .004 * curve},
+          {.117 - .012 * curve, .055, .026, .061},
+          {.136 - .012 * curve, .053, .02, .064},
+          {.149 - .012 * curve, .042, .013, .07, -.005 * s},
+          {.154 - .012 * curve, 0, 0, .072, -.013 * s}},
+         skin, 6, 28);
+    oval(c + f * V(.031 * s, -.002, -.005), f, .008, .015, .012, skin);
+    oval(c + f * V(-.029 * s, .004, .004), f, .008, .013, .012, skin);
     for (int k = 0; k < 5; k++) {
-      V pin = c + f * V((k - 2) * s * .021, -.066, .129 - .011 * curve - .002 * k);
-      B toe = f.pitch(k ? littleToes[s > 0] : bigToe[s > 0]);
-      V end = pin + toe.z * (.054 - .0047 * k);
-      capsule(pin, end, .013 - .0012 * k, skin);
-      oval(end + toe.y * (.012 - .001 * k), toe, .008 - .001 * k, .002, .009 - .0007 * k, 0xd59670, 8, 10);
-      stage.shadow(end, .021);
+      F w = k == 0 ? .0147 : .0115 - .00067 * k;
+      F len = .051 - .0031 * k - .00065 * k * k;
+      F x = k == 0 ? -.04 : -.034 + .0199 * k;
+      V pin = c + f * V(x * s, -.0683, .136 - .012 * curve - .0012 * k);
+      B toe = f.pitch(k ? littleToes[s > 0] : bigToe[s > 0]).yaw((k - 1) * s * 1.9);
+      V knuckle = pin + toe.z * (len * .496);
+      V end = pin + toe.z * len - toe.y * .003;
+      capsule(pin, knuckle, w, skin);
+      capsule(knuckle, end, w * .911, skin);
+      oval(end + toe.y * (w * .885) - toe.z * .003, toe, w * .621, .0018, w * .754, 0xdb9c7c, 9, 14);
+      stage.shadow(end, .022);
     }
     stage.shadow(c, .075);
-    stage.shadow(c + f.z * .095, .063);
+    stage.shadow(c + f.z * .121, .063);
   }
   void drawLeg(int s) {
     auto& legS = leg(s);

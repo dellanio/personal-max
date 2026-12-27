@@ -25,8 +25,8 @@ void behindLeg(Pose& p) {
   palm(p, 1, {.377, .041, .34});
 }
 void lieSideLegs(Pose& p) {
-  sideLie(p, .192, 0, 27);
-  forearm(p, -1, {0, .045, .479}, X);
+  sideLie(p, .192, 0, 32);
+  forearm(p, -1, {0, .045, .455}, X);
   palm(p, 1, {.33, .042, .368});
   for (int s : both) {
     p.leg(s).shoe = I.yaw(90).roll(90);

@@ -248,3 +248,23 @@ test('As variações 3D conservam instruções próprias ao trocar de equipament
     assert.notEqual(technique(id)?.execution, technique(option)?.execution)
   }
 })
+
+test('Alternativas distinguem direções, apoios e regiões específicas da mesma família', () => {
+  const byId = new Map(catalog.map((entry) => [entry.id, entry]))
+  for (const [target, compatible, incompatible] of [
+    ['f85', 'pm212', 'pm327'],
+    ['f86', 'pm327', 'pm212'],
+    ['pm327', 'f86', 'f85'],
+    ['pm326', 'f85', 'f86'],
+    ['pm329', 'f136', 'f135'],
+    ['pm292', 'f100', 'f102'],
+    ['pm285', 'f23', 'pm184'],
+    ['pm184', 'pm284', 'f23'],
+    ['pm288', 'f66', 'f65'],
+    ['pm286', 'pm182', 'pm285'],
+  ]) {
+    const choices = alternatives(byId.get(target)!, catalog).map((entry) => entry.id)
+    assert.ok(choices.includes(compatible), target + ' deve sugerir ' + compatible)
+    assert.ok(!choices.includes(incompatible), target + ' não deve sugerir ' + incompatible)
+  }
+})

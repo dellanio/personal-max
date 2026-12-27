@@ -24,7 +24,7 @@ void supportFeet(Pose& p, F hook, F high = 1.653) {
         navy);
   }
 }
-void coreFolds(Pose& p, F amount, bool up, int side = 0) {
+void coreFolds(Pose& p, F amount, bool up, int side = 0, bool useBall = false) {
   F z = .841 + (up ? .219 : .188) * amount;
   F y = .536 + (up ? .56 : .119) * amount;
   F lean = 90 + angleUp(y - .679, .532);
@@ -39,7 +39,13 @@ void coreFolds(Pose& p, F amount, bool up, int side = 0) {
     p.plant(s, foot, {shift * .88, -.48, 1}, I.yaw(31 * shift).pitch(66 + 45 * amount));
     palm(p, s, {s * .22, .043, 1.396 + .019 * amount});
   }
-  supportFeet(p, .149);
+  if (useBall) {
+    V center = {0, .247, .056 + .419 * amount};
+    swiss(center, .247);
+    for (int s : both)
+      p.plant(s, {s * .133, .542, -.032 + .618 * amount}, V(0, -.561, 1), I.pitch(82 + 56 * amount));
+  } else
+    supportFeet(p, .149);
 }
 void ballPlank(Pose& p, F t) {
   straight(p, .874, .211);

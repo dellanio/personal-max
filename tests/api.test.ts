@@ -10,7 +10,7 @@ test('Todas as mídias do catálogo estão disponíveis e identificadas', () => 
   const credits = readFileSync('public/creditos.txt', 'utf8')
   assert.equal(new Set(catalog.map((x) => x.id)).size, catalog.length)
   assert.equal(new Set(catalog.map((x) => x.name)).size, catalog.length)
-  assert.ok(catalog.length >= 490 && catalog.filter((e) => e.video).length >= 308)
+  assert.ok(catalog.length >= 600 && catalog.filter((e) => e.video).length >= 400)
   assert.deepEqual([...categories].sort(), [
     'Alongamento',
     'Cardio',

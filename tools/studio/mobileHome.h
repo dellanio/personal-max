@@ -54,9 +54,9 @@ bool mobileHome(Scene& sc, int id) {
     p.look = 17 * k * s;
     p.gaze = -19 - 20 * k;
     for (int b : both) {
-      V begin = {b * .246, .201, .101};
-      p.reach(b, mix(begin, p.shoulder(b) + V(s * .183, .594, .142), s == b ? k : 0), V(b * .38, -.65, -.09),
-              true);
+      V begin = {b * .174, .136, .256};
+      p.reach(b, mix(begin, p.shoulder(b) + V(s * .183, .594, .142), s == b ? k : 0),
+              V(-b * .382, -.604, .441), true);
     }
   } else if (id == 26) {
     sc.at(65, 14);

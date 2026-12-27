@@ -79,10 +79,11 @@ bool coreHome(Scene& sc, int id) {
   } else if (id == 86) {
     sc.at(128, 21);
     sideLie(p, .315, .195 * a, 19);
-    forearm(p, -1, {0, .044, .557 + p.p.z}, X);
+    forearm(p, -1, {0, .044, .733 + p.p.z}, X);
     p.plant(-1, {0, .18, -.848 + p.p.z}, X, I.yaw(90).roll(90));
     p.plant(1, {.357, .09, -.236 + p.p.z}, X, I.yaw(106));
-    palm(p, 1, {.419, .042, .317 + p.p.z});
+    p.shift[1] = V(.058, -.069, 0);
+    palm(p, 1, {.319, .046, .396 + p.p.z});
     roller({0, .078, -.649 + .095 * a}, .395, .078);
   } else
     return false;

@@ -62,7 +62,7 @@ void baby(Pose& p, F amount, F lateral = 0) {
   p.gaze = 2;
   for (int s : both) {
     ankleKnee(p, s, {s * .169, .063, 0});
-    palm(p, s, {s * .194 + .426 * lateral, .043, .58 + .135 * k}, V(s * .65, .1, -1),
+    palm(p, s, {s * .194 + .366 * lateral, .043, .58 + .135 * k - .076 * lateral}, V(s * .65, .1, -1),
          I.yaw(lateral * 26).pitch(90));
   }
 }
@@ -90,7 +90,8 @@ void lateralPlank(Pose& p, F lift, bool knee = false, F surface = 0) {
     else
       p.plant(s, end, X, I.yaw(90).roll(90).pitch(0));
   }
-  forearm(p, -1, {0, .045, e}, X);
+  V lowShoulder = p.shoulder(-1);
+  forearm(p, -1, {0, .045, lowShoulder.z - .045}, X);
   p.aim(1, p.hip(1) + V(.034, .094, 0), false);
 }
 void sideLie(Pose& p, F height = .175, F z = 0, F lean = 5) {

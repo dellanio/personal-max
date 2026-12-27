@@ -137,7 +137,8 @@ void walk(Pose& p, F t, F span = .27, F lift = .135, F width = .125, bool back =
 void ropeJump(Pose& p, F t, int variation) {
   // Lowest point at mid flight. The arms keep the handles just outside the hips.
   F r = variation == 6 ? .212 : .108;
-  F j = pulse(t, .16, .49, .51, .84), dip = wave(2 * t) * .023;
+  F j = variation == 6 ? pulse(t, .047, .47, .523, .945) : pulse(t, .16, .49, .51, .84),
+    dip = wave(2 * t) * .023;
   F phase = 360 * (t - .5);
   if (variation == 6) phase = 720 * (t - .5) + 180;
   F offset = variation == 5 ? .27 * sn(t * 180) : 0;

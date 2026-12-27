@@ -24,7 +24,7 @@ bool stretchHome(Scene& sc, int id) {
     p.swing(-1, -4, 12);
   } else if (id == 58) {
     sc.at(21, 13, 1);
-    lateralSquat(p, hold(t), .606, 8, .315);
+    lateralSquat(p, hold(t), .528, 8, .315);
     handsChest(p);
   } else if (id == 59) {
     sc.at(62, 18, 1);
@@ -67,10 +67,10 @@ bool stretchHome(Scene& sc, int id) {
       for (int s : both) palm(p, s, {s * .452, .047, .29 + .215 * a});
   } else if (id == 64) {
     sc.at(114, 13);
-    wall(.869, 1.57, .787);
+    wall(.779, 1.57, .787);
     p.body(.927 - .065 * a, 19 + 53 * a, -.259 * a);
     p.feet(.167);
-    for (int s : both) pressWall(p, s, {s * .18, 1.114, .829});
+    for (int s : both) pressWall(p, s, {s * .18, 1.114, .739});
     p.gaze = 1;
   } else if (id == 65) {
     sc.at(63, 14);

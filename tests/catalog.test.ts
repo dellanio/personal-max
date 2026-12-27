@@ -25,7 +25,7 @@ test('A auditoria de mídia roda fora do aplicativo e encontra o acervo completo
   assert.equal(report.missing, 0)
   assert.equal(report.exercises, catalog.length)
   assert.equal(report.videos + report.pairs, report.exercises)
-  assert.ok(report.exercises >= 490 && report.videos >= 308)
+  assert.ok(report.exercises >= 600 && report.videos >= 400)
   assert.equal(Object.keys(reviews.base).length, 270)
   assert.equal(
     report.pending.length,
@@ -126,4 +126,72 @@ test('Uma aprovação vale só para a licença, mídia, texto e orientação rev
   assert.equal(changed.approved, 0)
   assert.match(changed.issues.join('\n'), /assinatura/)
   assert.match((await run({ ...approved, author: 'Outra pessoa' })).issues.join('\n'), /assinatura/)
+})
+
+test('Cada categoria tem vídeo em pelo menos metade dos movimentos', () => {
+  const breakdown = new Map<string, number[]>()
+  for (const e of catalog) {
+    const row = breakdown.get(e.kind) || [0, 0]
+    row[0]++
+    if (e.video) row[1]++
+    breakdown.set(e.kind, row)
+  }
+  assert.equal(breakdown.size, 8)
+  for (const [name, [total, videos]] of breakdown)
+    assert.ok(videos * 2 >= total, name + ' ' + videos + '/' + total)
+})
+
+test('Os três lotes separam as inclusões das novas mídias de exercícios existentes', () => {
+  const { base, changes } = JSON.parse(readFileSync('docs/biblioteca/revisoes.json', 'utf8'))
+  for (const n of [1, 2, 3]) {
+    const entries = catalog.filter((e) => changes[e.id]?.batch === n)
+    const added = entries.filter((e) => !base[e.id])
+    const updated = entries.filter((e) => base[e.id])
+    assert.equal(added.length, 110)
+    assert.equal(updated.length, 20)
+    assert.ok(updated.every((e) => e.video && base[e.id].files['/media/' + e.id + '-2.webp']))
+    assert.ok(added.filter((e) => e.video).length >= 72)
+    for (const e of entries) {
+      assert.ok(e.illustrated && changes[e.id].credit.includes('3D'))
+      assert.equal(e.image, '/media/' + e.id + '-v1.webp')
+      assert.ok(!e.video || !e.secondImage)
+    }
+  }
+  for (let n = 1; n <= 330; n++) {
+    const id = 'pm' + String(n).padStart(3, '0')
+    assert.equal(changes[id]?.batch, Math.ceil(n / 110), id)
+  }
+  for (const [one, other] of [['pm180', 'f59'], ['pm321', '1775']]) {
+    const novel = catalog.find((e) => e.id === one)!
+    assert.match(novel.name, /oblíquo|unilateral/)
+    assert.notEqual(novel.name, catalog.find((e) => e.id === other)?.name)
+  }
+})
+
+test('Um vídeo com revisão não libera um crédito ausente nem um link antigo quebrado', async (t) => {
+  const { auditLibrary } = await import('../scripts/libraryAudit.ts')
+  const tmp = mkdtempSync(join(tmpdir(), 'pm-snapshot-'))
+  t.after(() => rmSync(tmp, { recursive: true, force: true }))
+  mkdirSync(tmp + '/media')
+  const e = catalog.find((x) => x.id === 'f148')!
+  const { base, changes } = JSON.parse(readFileSync('docs/biblioteca/revisoes.json', 'utf8'))
+  const proof = { by: 'Equipe de teste', signature: changes.f148.signature, date: '2025-03-21' }
+  const entry = { ...changes.f148, rights: proof, coach: proof }
+  const inv = { base: { f148: base.f148 }, changes: { f148: entry } }
+  const credits = tmp + '/creditos.txt'
+  const run = () => auditLibrary([e], inv, tmp)
+  for (const path of [e.image, e.video, '/media/f148.webp']) copyFileSync('public' + path, tmp + path)
+  writeFileSync(credits, [base.f148.credit, entry.credit].join('\n'))
+  const missing = await run()
+  assert.match(missing.issues.join('\n'), /original ausente .*f148-2.webp/)
+  assert.equal(missing.approved, 0)
+  assert.equal(missing.missing, 1)
+  copyFileSync('public/media/f148-2.webp', tmp + '/media/f148-2.webp')
+  assert.equal((await run()).approved, 1)
+  for (const loneCredit of [base.f148.credit, entry.credit]) {
+    writeFileSync(credits, loneCredit)
+    const rejected = await run()
+    assert.match(rejected.issues.join('\n'), /crédito/)
+    assert.equal(rejected.approved, 0)
+  }
 })

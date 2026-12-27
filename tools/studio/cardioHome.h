@@ -44,11 +44,13 @@ bool cardioHome(Scene& sc, int id) {
     int s = t < .5 ? 1 : -1;
     F side = s * wave(2 * t);
     p.body(.926 - .452 * bend, 5 + 62 * bend, -.224 * bend, side * .507);
-    p.trunk = p.trunk.yaw(19 * side);
+    p.trunk = p.trunk.yaw(-21 * side);
     p.foot(s, {s * (.162 + .562 * abs(side)), ankleY + .096 * wave(abs(side)), 0});
     p.foot(-s, {-s * (.147 - .224 * abs(side)), ankleY + .077 * wave(bend), 0});
-    p.reach(s, mix(p.p + V(.28 * s, .084, .201), V(s * .573, .041, .315), bend), {s * .83, -.11, -1}, true);
-    p.swing(-s, 12 - 28 * bend, 64 - 48 * bend, 27);
+    for (int b : both) {
+      p.swing(b, 6 - 14 * bend, 36 - 41 * bend, 14 + 19 * bend);
+      if (b == s) p.reach(b, mix(p.hand(b), V(s * .565, .041, .479), bend), {.28 * b, -.133, -.834}, true);
+    }
   } else if (id == 11) {
     sc.at(44, 10, 3);
     F q = frac(t * 2);

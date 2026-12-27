@@ -8,12 +8,12 @@ void boxLeap(Pose& p, F t, bool one) {
   F q = sat((t - .327) / .087), air = rise(q), on = smooth(q);
   F catchIt = pulse(t, .376, .465, .496, .622), swing = pulse(t, .235, .365, .399, .624);
   F backA = sm(t, .686, .824), backB = sm(t, .829, .973);
-  F step = sm(t, .716, .936);
+  F step = sm(t, .686, .913);
   F bend = (one ? .278 * pre : .414) * (1 - drive) + .313 * catchIt;
   F x = one ? .081 * (1 - step) : 0;
   F c = z * (on - step);
   F shift = (one ? -.156 * pre : -.335 + .114 * pre) * (1 - drive) - .149 * catchIt;
-  F high = .942 + h * (on - step) + .212 * air - bend - .135 * wave(step);
+  F high = .942 + h * (on - step) + .212 * air - bend - .232 * wave(step);
   p.body(high, 5 + 33 * pre * (1 - drive) + 27 * catchIt + 11 * wave(step), c + shift, x);
   for (int s : both) {
     F back = s > 0 ? backB : backA;

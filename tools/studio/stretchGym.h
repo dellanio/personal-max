@@ -17,8 +17,8 @@ bool stretchGym(Scene& sc, int id) {
     stepper(-Z * .534, .547, .576, 1.165);
     supine(p, 0, .688);
     p.stride(-1, 55 - 63 * k, -58 - 26 * k, 4);
-    p.stride(1, 71 + 49 * k, -29 + 32 * k, -72);
-    V shin = mix(p.knee(1), p.ankle(1), .15);
+    p.stride(1, 110 + 16 * k, -9 + 27 * k, -72);
+    V shin = mix(p.knee(1), p.ankle(1), .074);
     for (int s : both) p.aim(s, shin + V(s * .072, .034, 0), true);
   } else if (id == 161) {
     sc.at(21, 11, 1);

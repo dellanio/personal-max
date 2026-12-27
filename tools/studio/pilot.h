@@ -35,18 +35,23 @@ bool pilot(Scene& sc, const string& id) {
     F drop = pulse(t, .30, .51, .62, .91);
     F lift = pulse(t, 0, .22, .27, .425);
     p.body(.94 - drop * .39, 10 - 16 * lift + 55 * drop, -.285 * drop);
-    p.feet(.25, 0, 19);
+    p.feet(.311, 0, 27);
     V hi = p.clavicle() + p.trunk * V(0, .582, .17);
     V b = mix(p.clavicle() + p.trunk * V(0, -.15, .33), hi, lift);
-    V low = {0, .14, .369};
+    V low = {0, .14, .405};
     V target = mix(b, low, drop);
     if (t > .332 && t < .578) {
       F q = sat((t - .332f) / .125);
       med({0, .139 + 1.49 * (1 - q * q * .62 - .38 * q) + .064 * pulse(t, .457, .50, .50, .56), .405});
       for (int s : both)
-        p.aim(s, target + V(s * (.121 + .069 * sn(180 * q)), .46 * pulse(t, .332, .40, .43, .55), 0), false);
-    } else
-      slamHold(p, target);
+        p.reach(s, target + V(s * (.121 + .069 * sn(180 * q)), .46 * pulse(t, .332, .40, .43, .55), 0),
+                {s * .283, -.117, .98});
+    } else {
+      med(target);
+      for (int s : both)
+        p.reach(s, target + X * (s * .119),
+                mix(p.trunk * V(.47 * s, -1, -.18), V(s * .283, -.117, .98), drop));
+    }
   } else if (id == "f57") {
     sc.at(61, 10);
     F lean = 39 - 22 * a;
@@ -109,11 +114,12 @@ bool pilot(Scene& sc, const string& id) {
     sc.at(-43, 38, 1);
     F pull = pulse(t, .18, .44, .73, .98);
     supine(p, 0, .137);
-    p.stride(-1, 70 + 48 * pull, -12 + 35 * pull, 24 + 21 * pull, 2);
+    p.stride(-1, 91 + 31 * pull, -11 + 32 * pull, 24 + 21 * pull, 2);
     V target = p.knee(-1) + V(-.054, -.058, -.039);
     p.plant(1, target, {1, .36, .23}, I.yaw(85).pitch(-40));
     for (int s : both)
-      p.reach(s, mix(p.hip(-1), p.knee(-1), .72) + V(s * .082, -.008, .042), {s * .33, -.4, .92}, false);
+      p.reach(s, mix(p.hip(-1), p.knee(-1), .632 + .112 * pull) + V(s * .071, -.028, .006),
+              {s * .33, -.4, .92}, false);
   } else if (id == "f40") {
     sc.at(79, 10, 1);
     F bend = pulse(t, .02, .16, .17, .235) * .33 + pulse(t, .245, .335, .401, .54) * .266;
@@ -122,13 +128,13 @@ bool pilot(Scene& sc, const string& id) {
     F fly = sat((t - .209) / .182);
     F jump = 4 * fly * (1 - fly);
     F back = pulse(t, .564, .663, .725, .929);
-    p.body(.954 + .319 * lift + .37 * jump - bend - .102 * back, 4 + 107 * bend + 9 * back,
+    p.body(.954 + .319 * lift + .345 * jump - bend - .109 * back, 4 + 107 * bend + 9 * back,
            .742 * advance - .23 - .70 * bend);
     for (int s : both) {
       F down = s == 1 ? sm(t, .58, .77) : sm(t, .773, .975);
       F contact = s == 1 ? sm(t, .609, .733) : sm(t, .853, .975);
       F rise = .082 * wave(down);
-      V target = {s * .159, ankleY + .32 * (sm(t, .217, .333) - contact) + .30 * jump + rise,
+      V target = {s * .159, ankleY + .32 * (sm(t, .217, .333) - contact) + .327 * jump + rise,
                   .742 * (sm(t, .206, .375) - down) - .23};
       p.foot(s, target, 7 * jump + wave(down) * 9, 3);
       F swing = 120 * pulse(t, .148, .259, .307, .541) - 31 * pulse(t, .024, .13, .143, .21);

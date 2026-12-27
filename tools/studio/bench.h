@@ -65,9 +65,11 @@ void chestWeights(Pose& p, F k, int variation) {
 }
 void onPelvis(Pose& p, F k, bool bell = false) {
   bridge(p, k, .459, .456);
-  V h = p.p + Y * (bell ? .318 : .196);
+  V h = p.p + Y * (bell ? .303 : .196) - Z * (bell ? .058 : .014 * k);
   if (bell)
-    kb(h, -Y, X, .792);
+    for (int s : both) p.shift[s > 0] = V(-s * .042, .065, .079) * k;
+  if (bell)
+    kb(h, -Y, X, .691);
   else
     dumb(h, X, .904);
   for (int s : both) p.aim(s, h + X * (s * (bell ? .069 : .129)));

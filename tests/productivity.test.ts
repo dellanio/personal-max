@@ -296,3 +296,40 @@ test('Um halter sem banco não habilita o supino que precisa do banco', async ()
     )
   }
 })
+
+test('A montagem reconhece equipamentos, apoios e trabalho em dupla no terceiro lote', async () => {
+  const { brief } = await import('../server/schema.ts')
+  const q: Brief = {
+    goal: 'Funcional',
+    level: 'Avançado',
+    minutes: 45,
+    prompt: 'Corpo inteiro',
+    available: [...equipment],
+    exclude: [],
+    variation: 0,
+  }
+  assert.ok(brief.safeParse({ ...q, available: ['Bola de massagem'] }).success)
+  const all = await suggest(q)
+  assert.ok(all?.alternatives.includes('pm256'))
+  assert.ok(!all?.alternatives.includes('pm259'))
+  assert.ok(!(await suggest({ ...q, goal: 'Alongamento' }))?.alternatives.includes('f112'))
+  for (const [id, goal, missing] of [
+    ['pm224', 'Cardio', 'Cones'],
+    ['pm247', 'Funcional', 'Base para barra'],
+    ['pm256', 'Funcional', 'Banco'],
+    ['pm293', 'Força', 'Barra hexagonal'],
+    ['pm294', 'Força', 'Blocos'],
+    ['pm296', 'Força', 'Banco'],
+    ['pm297', 'Força', 'Caixa'],
+    ['pm301', 'Força', 'Banco'],
+    ['pm303', 'Força', 'Base para barra'],
+    ['pm305', 'Força', 'Banco'],
+    ['pm322', 'Força', 'Banco'],
+  ] as const) {
+    assert.ok((await suggest({ ...q, goal }))?.alternatives.includes(id), id)
+    const eligible = await suggest({ ...q, goal, available: equipment.filter((item) => item !== missing) })
+    assert.ok(eligible && !eligible.alternatives.includes(id), id + ' exige ' + missing)
+  }
+  const body = await suggest({ ...q, goal: 'Cardio', prompt: 'Sem materiais' })
+  assert.ok(body && !body.alternatives.includes('pm224'))
+})

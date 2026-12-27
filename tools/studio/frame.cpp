@@ -13,8 +13,12 @@ struct Scene {
   }
   void move(string id, F time);
 };
+#include "agility.h"
+#include "barGear.h"
+#include "barLifts.h"
 #include "bench.h"
 #include "bridges.h"
+#include "cableLifts.h"
 #include "cardioGym.h"
 #include "flight.h"
 #include "gym.h"
@@ -27,8 +31,10 @@ struct Scene {
 #include "moves.h"
 #include "pilot.h"
 #include "pulley.h"
+#include "resistance.h"
 #include "ropes.h"
 #include "stability.h"
+#include "stations.h"
 #include "training.h"
 int main(int argc, char** argv) {
   if (argc < 5) return 1;

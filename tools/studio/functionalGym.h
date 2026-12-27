@@ -61,9 +61,10 @@ bool functionalGym(Scene& sc, int id) {
     sc.at(44, 13, 2);
     F up = pulse(t, .067, .386, .687, .959), curl = sm(up, .379, .995);
     hinge(p, 1 - up, .358, 58);
+    p.feet(.278, 0, 21);
     V start = {.032, .237, .186}, finish = {.239, 1.53, .161};
     V h = mix(start, finish, up) + V(.02, .019, .134) * wave(up);
-    p.reach(1, h, V(.556, -.816, -.577));
+    p.reach(1, h, V(.226, -.756, .45));
     p.swing(-1, -27 + 38 * up, 23 + 41 * up, 23);
     kb(p.hand(1), V(.953 * curl, -1 + .349 * curl, -.549 * curl), I.yaw(-89 * curl).x, .916);
   } else if (id == 153) {

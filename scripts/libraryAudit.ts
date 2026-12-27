@@ -162,8 +162,9 @@ export async function auditLibrary(
   const active = new Set(entries.map((e) => e.id))
   const byCategory: Record<string, number[]> = Object.create(null)
   const byEquipment: Record<string, number[]> = Object.create(null)
-  let missing = 0,
-    videos = 0,
+  const missing = new Set<string>()
+  const damagedHistory = new Set<string>()
+  let videos = 0,
     pairs = 0,
     approved = 0
   const decoded = new Map<string, Awaited<ReturnType<typeof readClip>>>()
@@ -183,15 +184,18 @@ export async function auditLibrary(
   )
 
   for (const [id, old] of Object.entries(reviews.base)) {
+    const before = issues.length
     if (!active.has(id)) issues.push(id + ': ID original removido')
     for (const [path, expected] of Object.entries(old.files)) {
       try {
         if (hashFile(publicDir, path) !== expected) issues.push(id + ': mídia original alterada ' + path)
       } catch {
         issues.push(id + ': mídia original ausente ' + path)
+        missing.add(id)
       }
     }
     if (!credits.has(old.credit)) issues.push(id + ': crédito original ausente')
+    if (issues.length > before) damagedHistory.add(id)
   }
   for (const id of Object.keys(reviews.changes))
     if (!active.has(id)) issues.push(id + ': revisão sem cadastro')
@@ -268,10 +272,10 @@ export async function auditLibrary(
     } catch {
       if (paths(e).some((p) => !p || !existsSync(join(publicDir, p)))) {
         issue('mídia ausente')
-        missing++
+        missing.add(id)
       } else issue('falha de decodificação ou caminho inválido')
     }
-    if (issues.length !== start) continue
+    if (issues.length !== start || damagedHistory.has(id)) continue
     if (ready) approved++
     if (e.video) videos++
     else pairs++
@@ -288,7 +292,7 @@ export async function auditLibrary(
     exercises: videos + pairs,
     videos,
     pairs,
-    missing,
+    missing: missing.size,
     issues,
     pending,
     approved,

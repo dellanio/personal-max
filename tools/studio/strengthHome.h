@@ -65,8 +65,8 @@ bool strengthHome(Scene& sc, int id) {
     p.stride(-1, 38, 34, 36);
   } else if (id == 98 || id == 101) {
     sc.at(19, 15);
-    lateralSquat(p, a, id == 101 ? .648 : .536, id == 101 ? 46 : 8, id == 101 ? .467 : .343);
-    if (id == 101) p.foot(-1, {-.648, .087 + .018 * a, 0}, -48 * a, 23);
+    lateralSquat(p, a, id == 101 ? .545 : .53, id == 101 ? 46 : 8, id == 101 ? .467 : .343);
+    if (id == 101) p.foot(-1, {-.545, .087 + .018 * a, 0}, -48 * a, 23);
     handsChest(p);
   } else if (id == 99) {
     sc.at(-26, 14);

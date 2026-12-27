@@ -19,6 +19,7 @@ export const equipment = [
   'Banco',
   'Bola medicinal',
   'Bola suíça',
+  'Bola de massagem',
   'Caixa',
   'Corda',
   'Corda naval',
@@ -28,6 +29,10 @@ export const equipment = [
   'Kettlebell',
   'Rolo',
   'Trenó',
+  'Cones',
+  'Base para barra',
+  'Barra hexagonal',
+  'Blocos',
 ] as const
 export type Brief = {
   prompt: string

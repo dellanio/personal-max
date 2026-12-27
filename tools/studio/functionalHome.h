@@ -51,7 +51,7 @@ bool functionalHome(Scene& sc, int id) {
     p.plant(1, mix(V(.13, .069, -.433), end, one) + Y * (.232 * wave(one)),
             V(.41 + .34 * wave(one), -.53 + one, 1), I.pitch(165 - 165 * one));
     if (one == 0) ankleKnee(p, 1, k);
-    swingArms(p, .55 * (one - two), .6);
+    for (int s : both) p.swing(s, 4 + s * 11 * (one - two), 68 + s * 17 * (one - two), 17, 0, false);
   } else if (id == 43 || id == 44) {
     sc.at(id == 43 ? 33 : 17, 16, 2);
     sideStep(p, t, .542, .23, id == 43 ? .419 : 0, .083, .184);
@@ -78,7 +78,7 @@ bool functionalHome(Scene& sc, int id) {
       squat(p, a, .212, 17, .442, .26, 13);
     else
       lunge(p, t);
-    suspensionAssist(p, a);
+    suspensionAssist(p, a, .896, id == 47 ? .975 : .911);
   } else if (id == 48) {
     sc.at(61, 13);
     F tilt = 29 + 16 * a;
@@ -109,7 +109,7 @@ bool functionalHome(Scene& sc, int id) {
     left += V(.049 * rise, .151 * wave(rise), .821 * rise);
     p.plant(-1, left, V(-.26 - .61 * wave(sweep) + .26 * sweep, .73 - 1.72 * sweep + rise, .41 + .6 * rise),
             I.pitch(-83 + 249 * sweep - 166 * rise));
-    V hand = mix(V(-.818, .056, -.43), V(-.694, .042, -.313), seat);
+    V hand = mix(V(-.818, .056, -.43), V(-.627, .042, -.223), seat);
     p.reach(-1, mix(hand, p.p + V(-.303, .031, .113), tall), {-.34, -1, -.61}, true);
     if (tall < .34) p.arm(-1).wrist = I.pitch(-93);
     p.reach(1, p.shoulder(1) + Y * .646, {1, 0, -.16});

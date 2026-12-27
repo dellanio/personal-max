@@ -12,25 +12,25 @@
 
 ## Execução e alternativas
 
-Abra **Execução e erros comuns** na demonstração para consultar as orientações de cada movimento. O aluno pode consultá-las durante a série. Em 297 exercícios do catálogo em revisão, **Alternativas por equipamento** permite escolher outro material e conferir uma variação da mesma família de movimentos. Revise a técnica, a carga e a amplitude antes de adicionar a variação à ficha.
+Abra **Execução e erros comuns** na demonstração para consultar as orientações de cada movimento. O aluno pode consultá-las durante a série. Em 347 exercícios do catálogo em revisão, **Alternativas por equipamento** permite escolher outro material e conferir uma variação da mesma família de movimentos. Revise a técnica, a carga e a amplitude antes de adicionar a variação à ficha.
 
 Para encontrar movimentos em casa, combine **Peso corporal** e **Com vídeo** em **Mobilidade** ou **Alongamento**. A versão 1.0 acrescenta sete vídeos nessas duas categorias e três demonstrações com kettlebell. Algumas demonstrações mantêm as legendas originais em outro idioma. As instruções do aplicativo estão em português.
 
 ## Biblioteca em revisão
 
-O catálogo em revisão reúne **490 exercícios, 308 vídeos e 182 pares de imagens**. 220 exercícios são novos e 40 já existentes ganharam vídeo. As 184 animações e os 76 pares de ilustrações originais têm selo **3D**. A tabela inclui os lotes implementados em ambiente de teste. As contagens de publicação dependem das revisões de execução e direitos.
+O catálogo em revisão reúne **600 exercícios, 400 vídeos e 200 pares de imagens**. 330 exercícios são novos e 60 já existentes ganharam vídeo. As 276 animações e os 114 pares de ilustrações originais têm selo **3D**. A tabela inclui os lotes implementados em ambiente de teste. As contagens de publicação dependem das revisões de execução e direitos.
 
 | Categoria | Exercícios | Vídeos | Pares | Com vídeo |
 | --- | ---: | ---: | ---: | ---: |
-| Força | 202 | 130 | 72 | 64,4% |
-| Core | 50 | 22 | 28 | 44,0% |
-| Mobilidade | 56 | 38 | 18 | 67,9% |
-| Alongamento | 42 | 19 | 23 | 45,2% |
-| Cardio | 43 | 32 | 11 | 74,4% |
-| Funcional | 57 | 44 | 13 | 77,2% |
-| Pliometria | 28 | 18 | 10 | 64,3% |
-| Liberação | 12 | 5 | 7 | 41,7% |
-| **Total** | **490** | **308** | **182** | **62,9%** |
+| Força | 240 | 153 | 87 | 63,8% |
+| Core | 60 | 33 | 27 | 55,0% |
+| Mobilidade | 70 | 50 | 20 | 71,4% |
+| Alongamento | 50 | 25 | 25 | 50,0% |
+| Cardio | 55 | 43 | 12 | 78,2% |
+| Funcional | 75 | 61 | 14 | 81,3% |
+| Pliometria | 35 | 27 | 8 | 77,1% |
+| Liberação | 15 | 8 | 7 | 53,3% |
+| **Total** | **600** | **400** | **200** | **66,7%** |
 
 Os pares novos mostram duas posições do movimento em ilustrações 3D. Use **Posição 1** e **Posição 2** para alternar entre elas. As fotos da versão 1.1 continuam disponíveis nas fichas já publicadas. [Origem das animações](biblioteca/ORIGINAIS.md).
 

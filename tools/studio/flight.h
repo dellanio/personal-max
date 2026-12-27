@@ -34,6 +34,10 @@ void hopLanding(Pose& p, F t, bool lateral, bool single) {
   F step1 = sm(t, .738, .856), step2 = sm(t, .849, .985);
   V delta = lateral ? V(.744, 0, 0) : V(0, 0, .873);
   takeoff(p, t, bend, leap, go, delta, .256, swing, fold);
+  if (t > .396 && t < .699)
+    for (int s : both)
+      p.swing(s, 114 * swing - 38 * bend, 19 + 109 * swing - 49 * bend,
+              6 + 24 * pulse(t, .396, .452, .565, .698));
   if (t > .73) {
     F shift = (step1 + step2) * .5;
     p.body(.945 - .108 * wave(shift), 6, delta.z * (1 - shift), delta.x * (1 - shift) + .138 * fold);
