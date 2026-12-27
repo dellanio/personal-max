@@ -153,7 +153,7 @@ export function pilot(
     )
     for (const row of db
       .prepare(
-        "SELECT student,json_extract(data,'$.date') AS d FROM logs WHERE owner=? AND d BETWEEN ? AND ?",
+        "SELECT student,json_extract(data,'$.date') AS d FROM logs WHERE owner=? AND json_extract(data,'$.interrupted') IS NULL AND d BETWEEN ? AND ?",
       )
       .iterate(uid, start, end)) {
       const d = String(row.d),

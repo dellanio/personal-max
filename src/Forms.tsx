@@ -136,6 +136,7 @@ export function StudentForm({
           goal: val(f, 'goal'),
           phone: whatsappNumber(val(f, 'phone')),
           level: val(f, 'level'),
+          weeklyGoal: Number(val(f, 'weeklyGoal')) || undefined,
           expires: val(f, 'expires'),
         })
       }}
@@ -157,6 +158,17 @@ export function StudentForm({
         <select name="level" defaultValue={s?.level}>
           {['Iniciante', 'Intermediário', 'Avançado'].map((x) => (
             <option key={x}>{x}</option>
+          ))}
+        </select>
+      </label>
+      <label className="formLabel">
+        Meta semanal do aluno
+        <select name="weeklyGoal" defaultValue={s?.weeklyGoal || ''}>
+          <option value="">Sem meta definida</option>
+          {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+            <option key={n} value={n}>
+              {n} {n === 1 ? 'dia' : 'dias'} de treino
+            </option>
           ))}
         </select>
       </label>

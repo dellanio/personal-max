@@ -1,3 +1,4 @@
+import { readSession } from './logs.ts'
 import type { Express, Request } from 'express'
 import { createHash } from 'node:crypto'
 import type { DatabaseSync } from 'node:sqlite'
@@ -201,7 +202,7 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
     json('publicacoes/' + ++events, { ...row, sheet: value })
   }
   for (const row of db.prepare('SELECT data FROM logs' + where + ' ORDER BY rowid').iterate(...params)) {
-    json('sessoes/' + ++logs, JSON.parse(String(row.data)))
+    json('sessoes/' + ++logs, readSession(String(row.data), uid, vault))
   }
   for (const row of db
     .prepare('SELECT student,id,revision,data FROM assessments' + where + ' ORDER BY rowid')

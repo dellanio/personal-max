@@ -448,3 +448,70 @@
   color: var(--sub);
   font-weight: 500;
 }
+.openEvolution {
+  width: 100%;
+  padding: 10px 14px;
+  gap: 10px;
+  background: var(--soft);
+  border-radius: 13px;
+  margin: 5px 0 13px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.openEvolution svg:first-child {
+  color: var(--accent);
+}
+.openEvolution svg:last-child {
+  margin-left: auto;
+}
+.effortForm {
+  padding: 14px;
+  background: var(--white);
+  border-radius: 14px;
+  margin-top: 10px;
+}
+.effortFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+  gap: 8px;
+}
+.effortFields label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 0;
+}
+.effortFields input,
+.effortFields select {
+  min-width: 0;
+  width: 100%;
+  padding: 8px 5px;
+  background: var(--soft);
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  height: 43px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.painCheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+}
+.painCheck input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.effortWarning {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.effortForm small {
+  color: var(--sub);
+  font-size: 12px;
+  display: block;
+}

@@ -1,6 +1,8 @@
+import { CoachEvolution } from './CoachEvolution'
 import { useState } from 'react'
 import {
   BellRing,
+  TrendingUp,
   ChevronRight,
   CalendarClock,
   Ellipsis,
@@ -30,6 +32,7 @@ type Props = ManageProps & {
   open: (name: string) => void
   flush: () => Promise<number>
   refresh: () => Promise<void>
+  initialStudent?: string
   section: Section
   switchTo: (page: Section) => void
   choose: (s: Student) => void
@@ -41,6 +44,7 @@ export function Management({
   data,
   home,
   section,
+  initialStudent,
   open,
   flush,
   refresh,
@@ -61,6 +65,7 @@ export function Management({
             {(
               [
                 ['acompanhamento', 'Acompanhamento', <BellRing />],
+                ['evolucao', 'Evolução', <TrendingUp />],
                 ['financeiro', 'Financeiro', <Wallet />],
                 ['marca', 'Minha marca', <Palette />],
                 ['equipe', 'Equipe', <Users />],
@@ -86,6 +91,15 @@ export function Management({
             choose={choose}
             create={create}
             goFinance={() => switchTo('financeiro')}
+          />
+        )}
+        {section === 'evolucao' && (
+          <CoachEvolution
+            {...props}
+            logs={[...(home.interruptions || []), ...home.logs]}
+            initial={initialStudent}
+            choose={choose}
+            busy={busy}
           />
         )}
         {section === 'equipe' && (

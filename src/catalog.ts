@@ -259,7 +259,17 @@ f144|Flexão inclinada|Peito|Banco|apoio elevado push up
 f145|Flexão declinada|Peito|Banco|pes elevados push up
 f146|Flexão fechada|Tríceps|Peso corporal|flexao diamante push up triceps
 f147|Tríceps no banco|Tríceps|Banco|mergulho no banco dips
-f148|Pular corda|Corpo inteiro|Corda|jump rope cardio|Cardio`
+f148|Pular corda|Corpo inteiro|Corda|jump rope cardio|Cardio
+w121600435-0|Alcance de serrátil deitado no rolo|Ombros|Rolo|serratus punch escapula|Mobilidade
+w74139627-111|Mobilidade de quadril com joelho elevado|Glúteos|Peso corporal|quatro apoios abertura hip|Mobilidade
+w74139627-209|Mobilidade na postura do pombo|Glúteos|Peso corporal|pombo giro quadril|Mobilidade
+w74139627-294|Alongamento de quadríceps na postura do pombo|Quadríceps|Peso corporal|pombo flexores coxa|Alongamento
+w74139627-358|Avanço dinâmico com apoio das mãos|Quadríceps|Peso corporal|mobilidade afundo quadril|Mobilidade
+w74139627-415|Afundo com rotação torácica|Corpo inteiro|Peso corporal|avanço mobilidade torax|Mobilidade
+w74139627-624|Alongamento em afundo com joelho suspenso|Quadríceps|Peso corporal|passada quadril flexores|Alongamento
+w64498912-12|Caminhada com kettlebell acima da cabeça|Corpo inteiro|Kettlebell|overhead carry kb|Funcional
+w64498917-19|Supino unilateral no solo com kettlebell|Peito|Kettlebell|floor press kb
+w64498930-20|Remada com kettlebell a partir do solo|Costas|Kettlebell|dead row kb`
 export const catalog: Exercise[] = source
   .trim()
   .split('\n')

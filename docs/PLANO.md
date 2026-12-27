@@ -109,6 +109,19 @@ A [biblioteca](BIBLIOTECA.md) reúne 260 exercícios em oito categorias e manté
 | Prescrição | Sugerir cardio por duração e respeitar restrições de equipamento nos novos objetivos |
 | Ficha | Reproduzir o vídeo e alternar fotos no celular após recarregar sem rede, com cache restrito à ficha |
 
+## Etapa 10 entregue na versão 1.0
+
+A [evolução](EVOLUCAO.md) reúne histórico por exercício, metas e alertas para revisão pelo profissional.
+
+| Entrega | Critério verificado |
+| --- | --- |
+| Aluno | Registrar repetições, esforço e dificuldade, recarregar sem rede e enviar após reconexão |
+| Calendário | Contar cada dia uma vez, incluir retroativos e excluir interrupções |
+| Personal | Comparar carga e volume, acompanhar recordes e localizar alunos com alertas |
+| Progressão | Exigir quatro dias comparáveis, limitar o aumento a 2,5% e suspender a sugestão diante de desconforto recente |
+| Privacidade | Isolar relatos no servidor, conferir a exportação e recuperar a identidade dos exercícios da versão 0.9 |
+| Biblioteca | Conferir 270 orientações, 124 vídeos, 146 pares de fotos e alternativas por equipamento |
+
 ## Próximas etapas
 
 Entrevistar de 8 a 12 profissionais com diferentes rotinas, conforme a recomendação do anexo. Cronometrar a montagem da mesma ficha de oito exercícios na ferramenta atual e no PersonalMax, registrar erros de destinatário, tempo até a primeira série, dificuldades de busca e perdas de progresso. Testar em academias com sinal intermitente e em aparelhos de entrada. Repetir a medição de abertura em aparelhos físicos e comparar com o ensaio automatizado de 2 s. O projeto não recebeu dados detalhados de entrevistas ou de medição em campo.

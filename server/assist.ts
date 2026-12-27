@@ -27,7 +27,7 @@ function plain(t: string) {
     .trim()
 }
 const hard =
-  /terra|livre|búlgaro|paralelas|barra fixa|militar|nórdico|pendlay|meadows|burpee|sprawl|swing|thruster|moinho|canivete|na barra|com salto|suspensão|oito com kettlebell/i
+  /terra|livre|búlgaro|paralelas|barra fixa|militar|nórdico|pendlay|meadows|burpee|sprawl|swing|thruster|moinho|canivete|na barra|com salto|suspensão|oito com kettlebell|acima da cabeça|postura do pombo|joelho suspenso/i
 const compound =
   /supino|remada|agachamento|puxada|press|flexão|terra|passada|afundo|desenvolvimento|barra fixa|elevação pélvica/i
 function prescription(e: (typeof catalog)[number], q: Brief) {
@@ -79,7 +79,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     omitted.some((t) => /^(?:equipamento|material|aparelho|peso|carga)/.test(t)) ||
     /\b(?:so|somente|apenas) (?:com )?(?:o )?peso (?:do corpo|corporal)/.test(prompt)
   const only = prompt.match(
-    /\b(?:so|somente|apenas) (?:com )?(halter(?:es)?|barras?|polias?|maquinas?|elasticos?|kettlebells?|bancos?|bolas? (?:medicinais|medicinal|suicas?)|caixas?|cordas?|fitas? de suspensao|trenos?)\b/,
+    /\b(?:so|somente|apenas) (?:com )?(halter(?:es)?|barras?|polias?|maquinas?|elasticos?|kettlebells?|bancos?|bolas? (?:medicinais|medicinal|suicas?)|caixas?|cordas?|fitas? de suspensao|rolos?|trenos?)\b/,
   )?.[1]
   const root = (t: string) =>
     t

@@ -1,3 +1,4 @@
+import { storeSession, readSession, indexLegacySessions } from './logs.ts'
 import express, { type Request, type Response, type NextFunction } from 'express'
 import multer from 'multer'
 import { DatabaseSync } from 'node:sqlite'
@@ -117,6 +118,7 @@ app.use((req, res, next) => {
   next()
 })
 app.use(express.json({ limit: '8mb' }))
+indexLegacySessions(db)
 app.get('/api/health', (_req, res) => {
   db.prepare('SELECT 1 FROM vault_meta WHERE id=1').get()
   res.json({ ok: true })
@@ -263,7 +265,7 @@ app.get('/api/workspace', (req, res) => {
   const logs = db
     .prepare('SELECT data FROM logs WHERE owner=? ORDER BY rowid DESC')
     .all(user.id)
-    .map((l) => JSON.parse(String(l.data)))
+    .map((l) => readSession(String(l.data), user.id, vault))
   res.json({
     guide: trial.guide(user.id),
     mailEnabled: mail.enabled,
@@ -273,7 +275,8 @@ app.get('/api/workspace', (req, res) => {
     email: user.email || '',
     links,
     events,
-    logs,
+    logs: logs.filter((l) => !l.interrupted),
+    interruptions: logs.filter((l) => l.interrupted),
   })
 })
 app.put('/api/workspace', (req, res) => {
@@ -651,10 +654,12 @@ function lookup(key: string, version?: number) {
 app.get('/api/t/:key', (req, res) => {
   const { sheet } = lookup(req.params.key)
   const logs = db
-    .prepare('SELECT data FROM logs WHERE token=? ORDER BY rowid DESC')
+    .prepare(
+      "SELECT data FROM logs WHERE token=? AND json_extract(data,'$.interrupted') IS NULL ORDER BY rowid DESC",
+    )
     .all(req.params.key)
     .map((x) => {
-      const { student, ...log } = JSON.parse(String(x.data))
+      const { student, privateFeedback, ...log } = JSON.parse(String(x.data))
       return log
     })
   res.json({ sheet, logs })
@@ -666,20 +671,19 @@ app.post('/api/t/:key', (req, res) => {
     Array.from({ length: +r.sets }, (_, i) => r.id + '-' + (i + 1)),
   )
   const received = new Set(log.sets.map((s) => s.row + '-' + s.set))
-  if (
-    expected.length !== log.sets.length ||
-    expected.some((k) => !received.has(k)) ||
-    Date.parse(log.date) > Date.now() + 86400000
-  )
+  // A stopped session may contain only the ordered prefix ending at the reported set.
+  const valid = log.interrupted
+    ? !log.manual &&
+      log.sets.at(-1)?.feedback?.discomfort &&
+      log.sets.every((s, i) => expected[i] === s.row + '-' + s.set)
+    : expected.length === log.sets.length && expected.every((k) => received.has(k))
+  if (!valid || Date.parse(log.date) > Date.now() + 86400000)
     fail(400, 'Confira a data e as séries concluídas.')
-  const names = Object.fromEntries(
-    sheet.block.rows.map((r) => [r.id, sheet.library.find((e) => e.id === r.exercise)?.name]),
-  )
-  const data = { ...log, title: sheet.block.title, student: link.student, label: sheet.label, names }
+  const data = storeSession(vault, link.owner, link.student, sheet, log)
   const saved = db
     .prepare('INSERT OR IGNORE INTO logs VALUES(?,?,?,?,?)')
     .run(log.id, link.owner, link.student, link.token, JSON.stringify(data))
-  if (saved.changes) trial.observe(link.owner, 'session')
+  if (saved.changes && !log.interrupted) trial.observe(link.owner, 'session')
   res.json({ ok: true })
 })
 app.use('/api', (_req, res) => res.sendStatus(404))

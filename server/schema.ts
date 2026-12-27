@@ -63,6 +63,7 @@ export const workspace = z.object({
         .string()
         .regex(/^($|55[1-9]\d[2-9]\d{7,8})$/)
         .optional(),
+      weeklyGoal: z.int().min(1).max(7).optional(),
       snooze: optionalDate.optional(),
       invoices: invoices.optional(),
       goal: name,
@@ -107,9 +108,25 @@ export const log = z.object({
   date: z.iso.date(),
   version: z.number().int(),
   duration: z.number().int().nonnegative(),
+  interrupted: z.literal(true).optional(),
   manual: z.boolean(),
   sets: z
-    .array(z.object({ row: key, set: z.number().int().positive(), reps: reps.min(1), load }))
+    .array(
+      z.object({
+        row: key,
+        set: z.number().int().positive(),
+        reps: reps.min(1),
+        load,
+        actualReps: z.int().min(0).max(999).optional(),
+        feedback: z
+          .strictObject({
+            rpe: z.int().min(1).max(10).optional(),
+            difficulty: z.enum(['Fácil', 'Adequada', 'Difícil']).optional(),
+            discomfort: z.boolean().optional(),
+          })
+          .optional(),
+      }),
+    )
     .min(1)
     .max(11880),
 })

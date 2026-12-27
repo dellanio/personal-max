@@ -1,4 +1,4 @@
-# PersonalMax 0.8 · Privacidade e dados
+# PersonalMax 1.0 · Privacidade e dados
 
 [Visão geral](exemplos/privacidade.png) · [Celular](exemplos/privacidade-celular.png) · [Exportação](exemplos/exportar.png) · [Visão do aluno](exemplos/privacidade-aluno.png)
 
@@ -25,7 +25,7 @@ O teste de montagem usa uma ficha fictícia. Para apagar o último resultado com
 | `piloto.json` | Apenas na cópia da conta. Plano, histórico, preferência do guia, participação, resposta, marcações da [pesquisa opcional](PILOTO.md) e último resultado voluntário do [teste de montagem](VALIDACAO.md) |
 | `exercicios.json` | Referências para interpretar os identificadores dos exercícios |
 | `publicacoes/` e `links-ativos.json` | Versões publicadas e identificação das fichas ativas, sem os códigos que dão acesso aos links |
-| `sessoes/` | Sessões de treino sincronizadas com o servidor |
+| `sessoes/` | Sessões e interrupções sincronizadas, com os relatos opcionais de esforço, dificuldade e desconforto em texto legível |
 | `avaliacoes/` | Histórico de medidas e anamnese. Os metadados incluem datas de autorização das fotos. As imagens WebP dependem da opção de fotos privadas |
 | `uploads/` | Arquivos enviados, quando selecionados. A cópia individual inclui a imagem de perfil atual e as mídias associadas aos exercícios daquele aluno |
 
@@ -47,7 +47,7 @@ Os arquivos vinculados exclusivamente à conta deixam de ser servidos e são rem
 
 ## Na página do aluno
 
-O link permite abrir a ficha, consultar o histórico e registrar sessões. Em **Privacidade**, o aluno encontra as finalidades do armazenamento no navegador e o nome do profissional a quem solicitar acesso, correção ou exclusão. **Remover cópia deste aparelho** limpa o armazenamento local da ficha e o cache específico do link neste navegador. Feche as outras abas do treino primeiro. Sincronize as sessões pendentes antes de limpar o aparelho. Abrir o link novamente pode recriar a cópia. Downloads, histórico de navegação, outros dispositivos e registros do servidor permanecem separados.
+O link permite abrir a ficha, consultar o histórico de sessões concluídas e registrar treinos. O servidor não devolve interrupções nem relatos de esforço, dificuldade e desconforto pelo link. Esses relatos ficam no navegador durante o registro e até a sincronização. O servidor os cifra com a chave das avaliações. Consulte o [guia de evolução](EVOLUCAO.md). Em **Privacidade**, o aluno encontra as finalidades do armazenamento no navegador e o nome do profissional a quem solicitar acesso, correção ou exclusão. **Remover cópia deste aparelho** limpa o armazenamento local da ficha e o cache específico do link neste navegador. Feche as outras abas do treino primeiro. Sincronize as sessões pendentes antes de limpar o aparelho. Abrir o link novamente pode recriar a cópia. Downloads, histórico de navegação, outros dispositivos e registros do servidor permanecem separados.
 
 ## Antes de operar com dados reais
 

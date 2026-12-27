@@ -1,3 +1,4 @@
+import { TechniqueGuide } from './TechniqueGuide'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Plus, Save, Send, Trash2, Lock, Check } from 'lucide-react'
 import { type SharedPlan, roleNames } from './studios'
@@ -419,6 +420,7 @@ export function SharedWorkout({
         ) : 'exercise' in panel ? (
           <Modal title={panel.exercise.name} close={hide}>
             <Media e={panel.exercise} />
+            <TechniqueGuide e={panel.exercise} />
             <p>
               {panel.exercise.muscle} · {panel.exercise.equipment}
             </p>

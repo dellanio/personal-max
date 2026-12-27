@@ -612,3 +612,58 @@ kbd {
   color: var(--sub);
   font-weight: 400;
 }
+.techniqueGuide {
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 9px 12px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.techniqueGuide summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.techniqueGuide summary svg {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.techniqueGuide p {
+  margin: 8px 0 4px;
+}
+.player .techniqueGuide {
+  margin-top: 10px;
+  padding-block: 2px;
+}
+.otherEquipment label,
+.otherEquipment button {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.otherEquipment label {
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.otherEquipment select {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px;
+}
+.otherEquipment button {
+  padding-block: 10px;
+  border-top: 1px solid var(--stroke);
+  text-align: left;
+}
+.otherEquipment small {
+  display: block;
+  color: var(--sub);
+  margin-top: 3px;
+}
+.otherEquipment button:hover {
+  color: var(--deep);
+}

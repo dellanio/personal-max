@@ -875,3 +875,30 @@
     padding-bottom: 9px;
   }
 }
+@media (max-width: 990px) {
+  .managementHead nav button svg {
+    display: none;
+  }
+  .managementHead nav {
+    gap: 14px;
+  }
+}
+@media (max-width: 570px) {
+  .managementHead nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding-bottom: 8px;
+  }
+  .managementHead nav button {
+    font-size: 12px;
+    padding: 9px 2px;
+    border-radius: 8px;
+  }
+  .managementHead nav button[aria-pressed='true'] {
+    background: var(--tint);
+  }
+  .managementHead nav button[aria-pressed='true']:after {
+    display: none;
+  }
+}

@@ -10,19 +10,25 @@
 
 [Exemplo com filtros combinados](exemplos/biblioteca.png) · [Fotos no celular](exemplos/fotos-aluno.png)
 
-## Catálogo da versão 0.9
+## Execução e alternativas
+
+Abra **Execução e erros comuns** na demonstração para consultar as orientações de cada movimento. O aluno pode consultá-las durante a série. Em 169 exercícios do catálogo, **Alternativas por equipamento** permite escolher outro material e conferir uma variação da mesma família de movimentos. Revise a técnica, a carga e a amplitude antes de adicionar a variação à ficha.
+
+Para encontrar movimentos em casa, combine **Peso corporal** e **Com vídeo** em **Mobilidade** ou **Alongamento**. A versão 1.0 acrescenta sete vídeos nessas duas categorias e três demonstrações com kettlebell. Algumas demonstrações mantêm as legendas originais em outro idioma. As instruções do aplicativo estão em português.
+
+## Catálogo da versão 1.0
 
 | Categoria | Vídeo | Duas fotos | Exemplos |
 | --- | ---: | ---: | --- |
-| Força | 99 | 47 | Remada Pendlay, elevação lateral com elástico |
+| Força | 101 | 47 | Remada Pendlay, elevação lateral com elástico |
 | Core | 6 | 23 | Elevação de joelhos na barra, abdominal bicicleta |
 | Cardio | 2 | 11 | Polichinelo, remo ergométrico |
-| Funcional | 6 | 13 | Swing com kettlebell, remada em suspensão |
-| Mobilidade | 0 | 17 | Círculos de quadril, rotação externa com elástico |
-| Alongamento | 0 | 18 | Postura da criança, alongamento de sóleo |
+| Funcional | 7 | 13 | Swing com kettlebell, remada em suspensão |
+| Mobilidade | 5 | 17 | Círculos de quadril, rotação externa com elástico |
+| Alongamento | 2 | 18 | Postura da criança, alongamento de sóleo |
 | Pliometria | 1 | 11 | Salto na caixa, salto do patinador |
 | Liberação | 0 | 6 | Liberação de glúteos e panturrilha com rolo |
-| **Total** | **114** | **146** | **260 exercícios** |
+| **Total** | **124** | **146** | **270 exercícios** |
 
 O filtro de equipamento indica o material principal. Alguns movimentos exigem um banco, barra, apoio ou parceiro adicional. A busca aceita nomes alternativos como “dead bug”, “box jump” e “jumping jacks”. A importação da planilha usa os nomes do mesmo catálogo. A [montagem assistida](PRODUTIVIDADE.md) oferece objetivos para cardio, funcional e core. Pliometria e liberação ficam disponíveis para seleção manual.
 

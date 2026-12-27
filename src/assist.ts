@@ -24,6 +24,7 @@ export const equipment = [
   'Elástico',
   'Fita de suspensão',
   'Kettlebell',
+  'Rolo',
   'Trenó',
 ] as const
 export type Brief = {

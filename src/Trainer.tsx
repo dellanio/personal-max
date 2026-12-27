@@ -1,3 +1,4 @@
+import { TechniqueGuide, Alternatives } from './TechniqueGuide'
 import { useState, useMemo, useEffect, useRef, lazy, Suspense } from 'react'
 import {
   Dumbbell,
@@ -503,6 +504,7 @@ export default function Trainer({ initial }: { initial: Home }) {
           home={home}
           save={saveOperation}
           section={section}
+          initialStudent={student?.id}
           switchTo={manage}
           open={open}
           flush={flush}
@@ -587,6 +589,10 @@ export default function Trainer({ initial }: { initial: Home }) {
                       <span>
                         Avaliação<span> física</span>
                       </span>
+                    </button>
+                    <button onClick={() => manage('evolucao')}>
+                      <ChartNoAxesCombined size={16} />
+                      Evolução
                     </button>
                     <button onClick={() => open('import')} aria-label="Importar planilha ou PDF">
                       <FileSpreadsheet size={16} />
@@ -966,6 +972,7 @@ export default function Trainer({ initial }: { initial: Home }) {
         <Modal title={ex.name} close={close}>
           <div className="stack">
             <Media e={ex} />
+            <TechniqueGuide key={ex.id} e={ex} />
             <div className="between">
               <span className="muted">
                 {ex.muscle} · {ex.equipment} · {ex.kind}
@@ -989,6 +996,7 @@ export default function Trainer({ initial }: { initial: Home }) {
               <Plus />
               Adicionar ao treino
             </button>
+            <Alternatives e={ex} key={'alt' + ex.id} library={library} show={show} />
           </div>
         </Modal>
       )}
@@ -1304,7 +1312,7 @@ export default function Trainer({ initial }: { initial: Home }) {
                     <b>{l.names[key]}</b> ·{' '}
                     {l.sets
                       .filter((x) => x.row === key)
-                      .map((x) => x.reps + ' × ' + (x.load || '0') + ' kg')
+                      .map((x) => (x.actualReps ?? x.reps) + ' × ' + (x.load || '0') + ' kg')
                       .join(', ')}
                   </p>
                 ))}

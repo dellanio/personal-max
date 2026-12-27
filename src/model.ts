@@ -26,6 +26,7 @@ export type Person = { name: string; photo: string }
 export type Student = Person & {
   id: string
   phone?: string
+  weeklyGoal?: number
   snooze?: string
   invoices?: Invoice[]
   goal: string
@@ -63,13 +64,26 @@ export type LinkInfo = {
   version: number
 }
 export type Event = Omit<LinkInfo, 'token'> & { title: string; label: string; kind: string }
-export type SetLog = { row: string; set: number; load: string; reps: string }
+export type Feedback = {
+  rpe?: number
+  difficulty?: 'Fácil' | 'Adequada' | 'Difícil'
+  discomfort?: boolean
+}
+export type SetLog = {
+  row: string
+  set: number
+  load: string
+  reps: string
+  actualReps?: number
+  feedback?: Feedback
+}
 export type Log = {
   id: string
   date: string
   sets: SetLog[]
   version: number
   duration: number
+  interrupted?: boolean
   manual: boolean
 }
 export type RecordLog = Log & {
@@ -77,6 +91,7 @@ export type RecordLog = Log & {
   student: string
   label: string
   names: Record<string, string>
+  exercises?: Record<string, string>
 }
 export type Home = {
   guide?: boolean
@@ -87,6 +102,7 @@ export type Home = {
   email: string
   links: LinkInfo[]
   events: Event[]
+  interruptions?: RecordLog[]
   logs: RecordLog[]
 }
 export const id = () => crypto.randomUUID()
@@ -96,6 +112,11 @@ export const today = (d = new Date()) =>
   )
 export const formatDate = (d: string) => d.split('-').reverse().join('/')
 export const label = (i: number) => 'Treino ' + (i < 26 ? String.fromCharCode(65 + i) : i + 1)
+export function repTarget(reps: string) {
+  const range = reps.trim().match(/^(\d{1,3})(?:\s*[-–a]\s*(\d{1,3}))?$/i)
+  if (!range || +range[1] < 1 || (range[2] && +range[2] < +range[1])) return
+  return Number(range[2] || range[1])
+}
 export const newRow = (exercise: string, sets = '3', reps = '12', load = '', rest = '60'): Row => ({
   id: id(),
   exercise,

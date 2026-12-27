@@ -69,7 +69,14 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
     previous: 0,
   })
   const sets = b.rows.flatMap((r) =>
-    Array.from({ length: +r.sets }, (_, i) => ({ row: r.id, set: i + 1, reps: r.reps, load: '20' })),
+    Array.from({ length: +r.sets }, (_, i) => ({
+      row: r.id,
+      set: i + 1,
+      reps: r.reps,
+      load: '20',
+      actualReps: 8,
+      feedback: { rpe: 8, difficulty: 'Difícil', discomfort: true },
+    })),
   )
   await guest('t/' + token, { sets, manual: false, date: today(), version, id: id(), duration: 1300 })
   const assessmentPath = 'assessments/' + workspaceId + '/' + one.id
@@ -150,6 +157,9 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
     async () => {
       const zip = await trainer(download, request)
       assert.equal(zip['piloto.json'], undefined)
+      const session = JSON.parse(strFromU8(zip['sessoes/1.json']))
+      assert.equal(session.sets[0].feedback.discomfort, true)
+      assert.equal(session.privateFeedback, undefined)
       const text = Object.values(zip)
         .map((v) => strFromU8(v as Uint8Array))
         .join('\n')

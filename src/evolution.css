@@ -1,0 +1,368 @@
+.coachEvo,
+.evolution,
+.evoCard,
+.evoStudent label,
+.evoPick {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+.coachEvo {
+  gap: 19px;
+}
+.coachEvo .intro p,
+.evoNote,
+.evolution small,
+.evoStudent span {
+  color: var(--sub);
+  line-height: 1.5;
+}
+.evolution small {
+  font-size: 12px;
+}
+.evoOverview,
+.evoStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.evoOverview > *,
+.evoCard,
+.evoStats > div {
+  background: var(--white);
+  border: 1px solid var(--stroke);
+  border-radius: 15px;
+  padding: 18px;
+}
+.evoOverview > * {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 550;
+  text-align: left;
+}
+.evoOverview strong,
+.evoValue {
+  font: 800 24px var(--title);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.evoOverview [aria-pressed='true'] {
+  background: #fff5ee;
+  border-color: #ffb58b;
+  color: #ac360c;
+}
+.evoOverview svg,
+.evoStats svg,
+.evolution h3 svg,
+.reviewFlags svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.evoStudent,
+.evoHeading,
+.weekMover,
+.evolution h3,
+.recordWin,
+.evoNote,
+.reviewFlags,
+.reviewFlags > * {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.evoStudent {
+  gap: 13px;
+}
+.evoStudent label,
+.evoPick {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+  gap: 6px;
+}
+.evoStudent label {
+  width: min(310px, 100%);
+}
+.evoStudent span {
+  margin-left: auto;
+  font-size: 13px;
+}
+.evolution select,
+.evoStudent select {
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 9px 8px;
+  border-radius: 9px;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 600;
+}
+.evoPick select,
+.evoStudent select {
+  width: 100%;
+}
+.evoHeading,
+.weekMover {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.weekMover {
+  gap: 4px;
+}
+.weekMover button {
+  width: 30px;
+  min-height: 32px !important;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.weekMover svg {
+  width: 15px;
+}
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.weekDays div {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+}
+.weekDays b {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  border-radius: 12px;
+  width: min(100%, 38px);
+  aspect-ratio: 1;
+  font-size: 13px;
+}
+.weekDays svg {
+  width: 18px;
+}
+.weekDays .attended b {
+  background: #13745e;
+  color: #fff;
+}
+.weekDays .currentDay b {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.evoStats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.evoStats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px;
+}
+.evoStats span {
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 500;
+}
+.evoStats strong {
+  font: 800 19px var(--title);
+  overflow-wrap: anywhere;
+}
+.evoTabs {
+  display: flex;
+  background: var(--soft);
+  padding: 4px;
+  border-radius: 10px;
+}
+.evoTabs button {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  min-height: 34px !important;
+  color: var(--sub);
+  border-radius: 8px;
+}
+.evoTabs button[aria-pressed='true'] {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1px 5px #0001;
+}
+.evoPlot {
+  width: 100%;
+  max-height: 215px;
+  overflow: visible;
+}
+.evoPlot text {
+  font-size: 8px;
+  fill: var(--ink);
+  text-anchor: middle;
+  font-weight: 650;
+}
+.evoPlot .evoDate {
+  font-weight: 450;
+  fill: var(--sub);
+}
+.evoValue small {
+  letter-spacing: 0;
+}
+.evoCard {
+  align-content: start;
+  gap: 13px;
+}
+.evoCard h3 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.evoBlank {
+  padding: 24px 0;
+  color: var(--sub);
+  line-height: 1.55;
+}
+.evoSession {
+  border-top: 1px solid var(--stroke);
+  padding-top: 10px;
+}
+.evoSession summary {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) auto 16px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.evoSession summary span {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.evoSession summary span:nth-child(2) {
+  text-align: right;
+}
+.evoSession[open] svg {
+  transform: rotate(90deg);
+}
+.evoSet {
+  font-size: 13px;
+  background: var(--soft);
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+.evoSet div {
+  padding-top: 4px;
+}
+.reviewFlags {
+  flex-wrap: wrap;
+}
+.reviewFlags > *,
+.recordWin {
+  background: #fff0df;
+  color: #97400d;
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: left;
+}
+.reviewFlags button:hover {
+  box-shadow: inset 0 0 0 1px #ffb58b;
+}
+.evoAdvice {
+  background: linear-gradient(128deg, #fff6ed, var(--white));
+  border-color: #ffd5ba;
+  line-height: 1.45;
+}
+.evoAdvice summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.evoAdvice p,
+.evoNote,
+.evoAdvice details {
+  font-size: 13px;
+}
+.evoNote svg {
+  flex: none;
+}
+.evoDialog p {
+  margin: 0 0 14px;
+}
+@media (min-width: 850px) {
+  .coachEvo .evolution {
+    grid-template-columns: minmax(0, 1.4fr) minmax(325px, 1fr);
+    align-items: start;
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+  .coachEvo .evoPick {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .coachEvo .evoWeek {
+    grid-column: 2;
+    grid-row: 1/4;
+  }
+  .coachEvo .evoStats {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .coachEvo .recordWin {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .coachEvo .evoTrend {
+    grid-column: 1;
+    grid-row: 4;
+  }
+  .coachEvo .evoSessions {
+    grid-column: 1;
+    grid-row: 5;
+  }
+  .coachEvo .evoAdvice {
+    grid-column: 2;
+    grid-row: 4/6;
+  }
+}
+@media (max-width: 849px) {
+  .evoOverview {
+    gap: 6px;
+  }
+  .evoOverview > * {
+    padding: 11px;
+    flex-direction: column;
+    align-items: start;
+    font-size: 12px;
+    gap: 3px;
+  }
+  .evoStudent span {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .coachEvo .intro {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .evoCard {
+    padding: 13px;
+  }
+  .evoStats strong {
+    font-size: 16px;
+  }
+  .evoTabs button {
+    font-size: 11px;
+  }
+  .evoDialog > div {
+    padding-inline: 12px;
+  }
+}
+.evoPlot {
+  height: auto;
+}

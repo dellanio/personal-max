@@ -1,6 +1,8 @@
+import { TechniqueGuide } from './TechniqueGuide'
 import { useEffect, useState, useRef } from 'react'
 import {
   Moon,
+  TrendingUp,
   Sun,
   Download,
   History,
@@ -26,8 +28,10 @@ import {
   type Sheet,
   type Log,
   type SetLog,
+  type Feedback,
   type RecordLog,
   type Row,
+  repTarget,
   stats,
   id,
   today,
@@ -36,6 +40,7 @@ import {
 import { Avatar, Media, api, HttpError, Modal, Brand, Thumb } from './common'
 import { themeColor } from './brand'
 import { pdf } from './pdf'
+import { Evolution } from './Evolution'
 import './student.css'
 type Progress = {
   sheet: Sheet
@@ -44,8 +49,10 @@ type Progress = {
   until: number
   paused: number
   loads: Record<string, string>
+  actual?: string
+  feedback?: Feedback
 }
-type Local = { sheet?: Sheet; logs: RecordLog[]; queue: RecordLog[]; progress?: Progress }
+type Local = { goal?: number; sheet?: Sheet; logs: RecordLog[]; queue: RecordLog[]; progress?: Progress }
 const blank: Local = { logs: [], queue: [] }
 const mmss = (s: number) =>
   String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
@@ -57,12 +64,16 @@ function read(key: string): Local {
     return blank
   }
 }
+function publicHistory(log: RecordLog): RecordLog {
+  return { ...log, sets: log.sets.map(({ feedback, ...set }) => set) }
+}
 function asLog(log: Log, sheet: Sheet): RecordLog {
   return {
     ...log,
     student: '',
     label: sheet.label,
     title: sheet.block.title,
+    exercises: Object.fromEntries(sheet.block.rows.map((r) => [r.id, r.exercise])),
     names: Object.fromEntries(
       sheet.block.rows.map((r) => [r.id, sheet.library.find((e) => e.id === r.exercise)!.name]),
     ),
@@ -145,7 +156,10 @@ export default function Student({
       }
       const response = await api<{ sheet: Sheet; logs: RecordLog[] }>('t/' + token)
       const pending = current.current.queue
-      const logs = [...pending, ...response.logs.filter((l) => !pending.some((p) => p.id === l.id))]
+      const logs = [
+        ...pending.filter((l) => !l.interrupted).map(publicHistory),
+        ...response.logs.filter((l) => !pending.some((p) => p.id === l.id)),
+      ]
       write({ ...current.current, logs, sheet: response.sheet })
       setOffline(false)
       setError('')
@@ -297,6 +311,12 @@ export default function Student({
     index = rows.indexOf(r)
   const exercise = (row: Row) => active.library.find((e) => e.id === row.exercise)!
   const load = progress?.loads[r?.id] ?? r?.load ?? ''
+  const countable = !!repTarget(r?.reps || '')
+  const actual = progress?.actual ?? (/^\d{1,3}$/.test(r?.reps.trim()) ? r.reps.trim() : '')
+  const feedback = progress?.feedback || {}
+  function reportSet(data: Feedback) {
+    patch({ feedback: { ...feedback, ...data } })
+  }
   const remaining = progress?.paused || Math.max(0, Math.ceil(((progress?.until || 0) - now) / 1000))
   const ordered = local.logs.slice().sort((a, b) => b.date.localeCompare(a.date))
   function changeLoad(value: string) {
@@ -309,13 +329,14 @@ export default function Student({
       progress: { sheet: active, sets: [], started: Date.now(), until: 0, paused: 0, loads: {} },
     })
   }
-  function finish(sets: SetLog[], manual = false) {
+  function finish(sets: SetLog[], manual = false, interrupted?: true) {
     const log = asLog(
       {
         id: id(),
         version: active.version,
         sets,
         manual,
+        interrupted,
         date: manual ? date : today(),
         duration: manual
           ? 0
@@ -326,7 +347,7 @@ export default function Student({
     write({
       ...local,
       progress: undefined,
-      logs: [log, ...local.logs],
+      logs: interrupted ? local.logs : [publicHistory(log), ...local.logs],
       queue: preview ? [] : [log, ...local.queue],
     })
     setDone(log)
@@ -340,18 +361,40 @@ export default function Student({
     }
     saving.current = true
     setTimeout(() => (saving.current = false), 350)
-    const sets = [...completed, { ...next, load: load ? String(numberValue(load)).replace('.', ',') : '' }]
+    const sets = [
+      ...completed,
+      {
+        ...next,
+        actualReps: countable && actual !== '' ? Number(actual) : undefined,
+        feedback: Object.values(feedback).some(Boolean) ? feedback : undefined,
+        load: load ? String(numberValue(load)).replace('.', ',') : '',
+      },
+    ]
     if (sets.length === all.length) {
       finish(sets)
       return
     }
     const t = Date.now()
     time(t)
-    patch({ sets, until: Number(r.rest) ? t + Number(r.rest) * 1000 : 0, paused: 0 })
+    patch({
+      sets,
+      feedback: undefined,
+      actual: undefined,
+      until: Number(r.rest) ? t + Number(r.rest) * 1000 : 0,
+      paused: 0,
+    })
     if (all[sets.length].row !== r.id) scroll.current?.scrollTo({ top: 0, behavior: 'smooth' })
   }
   function rewind() {
-    patch({ sets: completed.slice(0, -1), until: 0, paused: 0 })
+    const last = completed.at(-1)!
+    patch({
+      sets: completed.slice(0, -1),
+      until: 0,
+      paused: 0,
+      actual: last.actualReps?.toString() ?? '',
+      feedback: last.feedback,
+      loads: { ...progress?.loads, [last.row]: last.load },
+    })
   }
   function download() {
     pdf(active).catch(() => warn('Conecte-se à internet para baixar o PDF.'))
@@ -429,7 +472,19 @@ export default function Student({
             </button>
           )}
           {warning && <p className="notice">{warning}</p>}
-          {done ? (
+          {done?.interrupted ? (
+            <div className="congrats">
+              <h1>Treino interrompido</h1>
+              <p>
+                {preview
+                  ? 'Simulação encerrada.'
+                  : local.queue.length
+                    ? 'Relato salvo neste aparelho. Reconecte-se com o link aberto para enviar.'
+                    : 'Seu relato foi enviado ao personal.'}
+              </p>
+              <p>Esta sessão não conta como treino concluído.</p>
+            </div>
+          ) : done ? (
             <div className="congrats">
               <div className="trophy">
                 <Trophy size={40} />
@@ -486,6 +541,9 @@ export default function Student({
                   <Clock3 size={16} />~{statistics.minutes} min
                 </span>
               </div>
+              <button className="openEvolution" onClick={() => setModal('evolution')}>
+                <TrendingUp size={20} /> Minha evolução <ChevronRight size={17} />
+              </button>
               {sheet.block.note && <p className="guidance">{sheet.block.note}</p>}
               <div className="between workoutSection">
                 <h3>Exercícios</h3>
@@ -515,6 +573,7 @@ export default function Student({
                     {selected === item.id && (
                       <div className="playerMore">
                         <Media e={e} />
+                        <TechniqueGuide e={e} />
                         <p>
                           {e.muscle} · {e.equipment}
                         </p>
@@ -611,6 +670,76 @@ export default function Student({
                   </button>
                 </div>
               </div>
+              <div className="effortForm">
+                <div className="effortFields">
+                  {countable && (
+                    <label>
+                      Reps feitas
+                      <input
+                        aria-label="Repetições feitas"
+                        inputMode="numeric"
+                        value={actual}
+                        placeholder="—"
+                        onFocus={(e) => e.target.select()}
+                        onChange={(e) => {
+                          if (/^\d{0,3}$/.test(e.target.value)) patch({ actual: e.target.value })
+                        }}
+                      />
+                    </label>
+                  )}
+                  <label>
+                    Esforço (RPE)
+                    <select
+                      aria-label="Esforço (RPE)"
+                      value={feedback.rpe || ''}
+                      onChange={(e) => reportSet({ rpe: +e.target.value || undefined })}
+                    >
+                      <option value="">Opcional</option>
+                      {Array.from({ length: 10 }, (_, i) => (
+                        <option key={i} value={i + 1}>
+                          {i + 1}
+                          {i === 0 ? ' · Leve' : i === 9 ? ' · Máximo' : ''}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Dificuldade
+                    <select
+                      aria-label="Dificuldade"
+                      value={feedback.difficulty || ''}
+                      onChange={(e) =>
+                        reportSet({ difficulty: (e.target.value as Feedback['difficulty']) || undefined })
+                      }
+                    >
+                      <option value="">Opcional</option>
+                      <option>Fácil</option>
+                      <option>Adequada</option>
+                      <option>Difícil</option>
+                    </select>
+                  </label>
+                </div>
+                <label className="painCheck">
+                  <input
+                    type="checkbox"
+                    checked={!!feedback.discomfort}
+                    onChange={(e) => reportSet({ discomfort: e.target.checked || undefined })}
+                  />
+                  Senti desconforto
+                </label>
+                {feedback.discomfort && (
+                  <div className="effortWarning" role="status">
+                    Interrompa o movimento se houver dor. Fale com o personal antes de continuar.
+                    <button className="aux" onClick={complete}>
+                      Concluir série
+                    </button>
+                  </div>
+                )}
+                <small>
+                  RPE de 1 (leve) a 10 (máximo). Ao finalizar o treino, o personal recebe os relatos
+                  opcionais.
+                </small>
+              </div>
               {(r.tempo || r.note || sheet.block.note) && (
                 <p className="guidance">
                   {[r.tempo ? 'Cadência ' + r.tempo : '', r.note, sheet.block.note]
@@ -618,13 +747,17 @@ export default function Student({
                     .join('\n')}
                 </p>
               )}
+              <TechniqueGuide key={r.id} e={exercise(r)} />
               <div className="setList">
                 {Array.from({ length: +r.sets }, (_, i) => {
                   const recorded = completed.find((x) => x.row === r.id && x.set === i + 1)
                   return (
                     <div key={i} className={i + 1 === next.set ? 'currentSet' : ''}>
                       <span>Série {i + 1}</span>
-                      <span>{r.reps} reps</span>
+                      <span>
+                        {recorded?.actualReps ?? r.reps}
+                        {countable ? ' reps' : ''}
+                      </span>
                       <span>{recorded?.load || (!recorded && load) || '–'} kg</span>
                       {recorded ? (
                         <Check size={18} />
@@ -652,30 +785,46 @@ export default function Student({
               <CloudOff size={14} /> Aguardando sincronização
             </small>
           )}
-          <button
-            disabled={!rows.length}
-            className="go"
-            onClick={done ? () => setDone(undefined) : progress ? complete : start}
-          >
-            {done ? (
-              <>
-                <ArrowLeft />
-                Voltar ao treino
-              </>
-            ) : progress ? (
-              <>
-                <Check />
-                Concluir série
-              </>
-            ) : (
-              <>
-                <Play size={19} fill="currentColor" />
-                Iniciar treino
-              </>
-            )}
-          </button>
+          {progress && feedback.discomfort ? (
+            <button className="go" onClick={() => setModal('stop')}>
+              Interromper e registrar relato
+            </button>
+          ) : (
+            <button
+              disabled={!rows.length}
+              className="go"
+              onClick={done ? () => setDone(undefined) : progress ? complete : start}
+            >
+              {done ? (
+                <>
+                  <ArrowLeft />
+                  Voltar ao treino
+                </>
+              ) : progress ? (
+                <>
+                  <Check />
+                  Concluir série
+                </>
+              ) : (
+                <>
+                  <Play size={19} fill="currentColor" />
+                  Iniciar treino
+                </>
+              )}
+            </button>
+          )}
         </div>
       </div>
+      {modal === 'evolution' && (
+        <Modal title="Minha evolução" cls="evoDialog" close={close}>
+          <p className="muted">{sheet.label} · Apenas registros deste link</p>
+          <Evolution
+            logs={local.logs}
+            goal={local.goal || 1}
+            changeGoal={(goal) => write({ ...current.current, goal })}
+          />
+        </Modal>
+      )}
       {modal === 'privacy' && (
         <Modal title="Privacidade da ficha" close={close}>
           <div className="stack">
@@ -685,7 +834,10 @@ export default function Student({
             </p>
             <p>
               O navegador guarda a ficha, mídias, cargas e progresso para uso sem internet. Ao concluir o
-              treino, as séries, a data e a duração são enviadas ao servidor quando houver conexão.
+              treino ou registrar uma interrupção, as séries, a data, a duração e os relatos opcionais de
+              esforço, dificuldade e desconforto são enviados ao servidor quando houver conexão. Os relatos
+              ficam neste aparelho até a sincronização e são visíveis para o personal. O link não permite
+              consultar esses relatos no servidor.
             </p>
             <p>
               Para pedir uma cópia, corrigir ou excluir seus dados ou trocar o link, fale com{' '}
@@ -722,6 +874,34 @@ export default function Student({
             </label>
             <button className="go" disabled={!date || date > today()} onClick={() => finish(all, true)}>
               Registrar treino
+            </button>
+          </div>
+        </Modal>
+      )}
+      {modal === 'stop' && progress && next && feedback.discomfort && (
+        <Modal title="Interromper e registrar relato?" close={close}>
+          <div className="stack">
+            <p>
+              O personal receberá as séries já realizadas e o relato de {exercise(r).name}. O treino não
+              contará na meta semanal.
+            </p>
+            <button
+              className="go"
+              onClick={() =>
+                finish(
+                  [
+                    ...completed,
+                    { ...next, load: load ? String(numberValue(load)).replace('.', ',') : '', feedback },
+                  ],
+                  false,
+                  true,
+                )
+              }
+            >
+              Confirmar interrupção
+            </button>
+            <button className="aux" onClick={close}>
+              Voltar
             </button>
           </div>
         </Modal>
@@ -765,7 +945,11 @@ export default function Student({
                     {l.names[key]} ·{' '}
                     {l.sets
                       .filter((x) => x.row === key)
-                      .map((x) => (x.load ? x.load + ' kg' : 'Sem carga'))
+                      .map(
+                        (x) =>
+                          (x.actualReps !== undefined ? x.actualReps + ' × ' : '') +
+                          (x.load ? x.load + ' kg' : 'Sem carga'),
+                      )
                       .join(' / ')}
                   </p>
                 ))}
