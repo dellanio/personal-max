@@ -2441,7 +2441,7 @@
       "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
       "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
       "credit": "Pular corda — PersonalMax, animação 3D (f148). Origem própria, LicenseRef-PersonalMax-Original.",
-      "signature": "c7ba3a135e935bca2e90b159df32c7bebd191e089f60b1ad99469408f5f341b4"
+      "signature": "e0a29aafb4ef3bef215e949e7735ed01fb3aea61ead2e292282f5295d59c2586"
     },
     "f38": {
       "batch": 1,
@@ -2471,7 +2471,7 @@
       "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
       "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
       "credit": "Remada em suspensão — PersonalMax, animação 3D (f57). Origem própria, LicenseRef-PersonalMax-Original.",
-      "signature": "c46d076815b709c772a6050af9daba73654430a100345b26e9a72b0d2d39e043"
+      "signature": "ef8b7768a482f43f01aa99d4d4a950f02024257b77a6f807bb9de80be6d89a1f"
     },
     "f76": {
       "batch": 1,
@@ -2481,7 +2481,7 @@
       "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
       "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
       "credit": "Abdominal sobre a bola suíça — PersonalMax, animação 3D (f76). Origem própria, LicenseRef-PersonalMax-Original.",
-      "signature": "e2eb2932f1ff3fa3278f6848fc66a96aa3b4a83e902d41fa98b36db4b6f02d88"
+      "signature": "11fbda05fcbc6367b51e4aae6bc2da1027030fdd851cb36f0526ef1e621451cb"
     },
     "f85": {
       "batch": 1,
@@ -2553,6 +2553,226 @@
       "credit": "Liberação de panturrilha — PersonalMax, animação 3D (f97). Origem própria, LicenseRef-PersonalMax-Original.",
       "signature": "ab55ecfc4ebdd831d26c76d833ec852daf289871c18cbafbe76bf2f30f2e89be"
     },
+    "f24": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f24",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Escalador — PersonalMax, animação 3D (f24). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "9c26e1b4d72df518e96741d145f5e1cd75899b77ca3c99cd6e138cae8cf05ce1"
+    },
+    "f31": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f31",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Remo ergométrico — PersonalMax, animação 3D (f31). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "53e17c8b86557aee73efb41a6d5f32215356d6432f0eab3707835b2bd824d2c6"
+    },
+    "f36": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f36",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Skipping alto — PersonalMax, animação 3D (f36). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "daae6f3629e029d2c7dcededa287f05b1bd860880360d5421ba2c129d4c06ea8"
+    },
+    "f7": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f7",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Mobilidade de tornozelo — PersonalMax, animação 3D (f7). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "76642a67f9c129bc526740d4c4341b7de787ece29d2eec63346357eab8720c8f"
+    },
+    "f9": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f9",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Gato e camelo — PersonalMax, animação 3D (f9). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "10ab0a88f92fb54c2c67d7073af858ae1b22ec8e7aff467b755bec591ca4ea15"
+    },
+    "f106": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f106",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Balanço frontal de perna — PersonalMax, animação 3D (f106). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "22a64d12d741e4cc3b8c19e97aa6d81fb4a4aa3cdb09b9fb790a56f734194bb4"
+    },
+    "f12": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f12",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Alongamento de posterior — PersonalMax, animação 3D (f12). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "eff70b7019fbde220b0df848a40b0f54be9a26efd887c5166f11ff2bd08e0c39"
+    },
+    "f16": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f16",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Alongamento de quadríceps — PersonalMax, animação 3D (f16). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "067f724c6eceb730d97a60ed7837776b10132c6d9a42c60b7ab7b8fa0aef1af8"
+    },
+    "f111": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f111",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Postura da criança — PersonalMax, animação 3D (f111). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "de92459c4ebdbbc612f6fa823875d73f1c606ca540d3516e8c69d16c9a4d82f6"
+    },
+    "f43": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f43",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Salto do patinador — PersonalMax, animação 3D (f43). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "5376d0092c4d0f10965605f430903399ec3bf5e34a715681e5b5175b87645d05"
+    },
+    "f1": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f1",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Prancha isométrica — PersonalMax, animação 3D (f1). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "f2b06bdb129a1f474a0b598ff1601b151c0627eed30cc2616dd8b0082d7cd764"
+    },
+    "f23": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#f23",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Prancha lateral — PersonalMax, animação 3D (f23). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "0945d774762ced08180984dbd19e28f1be0282659a3e843beccf950ade1a9943"
+    },
+    "pm005": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm005",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Polichinelo sem salto — PersonalMax, animação 3D (pm005). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "4e393472077fc2589f0ca7e0d304ebd2089fcbbdb14f33c72a24570943ab9b64"
+    },
+    "pm006": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm006",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Passo lateral com toque do pé — PersonalMax, animação 3D (pm006). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "a22660db09e144cca9db060919c149da524357a0f02ac631bd6559a29c32c663"
+    },
+    "pm007": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm007",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Corrida estacionária com calcanhares aos glúteos — PersonalMax, animação 3D (pm007). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "a8e1ebec052019444e9df718acd8d1794acf9e2f5e3c0324cb33b52b0b3b46b9"
+    },
+    "pm008": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm008",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Boxe sombra com deslocamento frontal — PersonalMax, animação 3D (pm008). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "fbd8f6f05c1bb67629f00fa914ffde7c31669145b7298a79e1e498411be11e1c"
+    },
+    "pm009": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm009",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Escalador cruzado — PersonalMax, animação 3D (pm009). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "65eadef372d48ac4ce78674b5595332c82b767b6edcdfc93996895530a47787f"
+    },
+    "pm010": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm010",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Deslocamento lateral com toque no chão — PersonalMax, animação 3D (pm010). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "0bc4e646aee937ea10d1393afdbe6fb7c38ea0e29762ef0535aade8de8ec132f"
+    },
+    "pm011": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm011",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Salto de corda com pés alternados — PersonalMax, animação 3D (pm011). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "e252d46d78ed7bdbb46db9342f7f9db65fa7226c1cdd99fa92e4159e3d1dd5e3"
+    },
+    "pm012": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm012",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Salto de corda com balanço lateral — PersonalMax, animação 3D (pm012). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "624c51aaaaeed91fc3947e41336fe3bf7d74fdbc8e6d2dd94763b356c259f5b1"
+    },
+    "pm013": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm013",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Agachamento com alcance acima da cabeça — PersonalMax, animação 3D (pm013). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "9934e8a3de07d532bdba5e197148bc6266e5bf621dab120649725b3965ce5183"
+    },
+    "pm014": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm014",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Corrida de ida e volta entre marcas — PersonalMax, animação 3D (pm014). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "a127e3ee98602a18732e1b4cea2e5af9d464985ca5732de6ccf3e7e03ab7cb48"
+    },
     "pm015": {
       "batch": 1,
       "author": "PersonalMax",
@@ -2562,6 +2782,956 @@
       "adaptation": "Duas posições em WebP, 640 × 480",
       "credit": "Marcha sentada com elevação de braços — PersonalMax, duas ilustrações 3D (pm015). Origem própria, LicenseRef-PersonalMax-Original.",
       "signature": "3954521178c4341085b8dc6cfa89c194a40cb036c26cb4001cf38fd9e80cc342"
+    },
+    "pm016": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm016",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Passo em V à frente e atrás — PersonalMax, duas ilustrações 3D (pm016). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "db3b2e706f4bf589abe725ef22a54a4fea93c84100689bdb1b4d49b67525f453"
+    },
+    "pm017": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm017",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Toque alternado dos pés em degrau baixo — PersonalMax, duas ilustrações 3D (pm017). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "e16e8c47823bbab962a76d2d029ff7cd01e0ecfb93bd77dac02f0b5d47fbb211"
+    },
+    "pm018": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm018",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Caminhada lateral com elevação de joelho — PersonalMax, duas ilustrações 3D (pm018). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "3f41950add9ca366e5cf0d0e56ad16c2dabf958cbb18c151047a190cd5862183"
+    },
+    "pm019": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm019",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Rotação torácica em livro aberto — PersonalMax, animação 3D (pm019). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "9734a1e3e26b7a89f56b02c257399c514d79c4dca9e3ec24554d64a49be76549"
+    },
+    "pm020": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm020",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Passagem do braço sob o tronco em quatro apoios — PersonalMax, animação 3D (pm020). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "50902f4a52e962f3ab321b479afd2f1400aa68d22dec42a4322ce399973b8095"
+    },
+    "pm021": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm021",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Dorsiflexão de tornozelo com joelho na parede — PersonalMax, animação 3D (pm021). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "7ba89c06a626864d22a5c49e36e78b87d9ff82813c965989a4fb352e278edc74"
+    },
+    "pm022": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm022",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Balanço lateral de perna com apoio — PersonalMax, animação 3D (pm022). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "9a00dc14475f06f43760dba498e2ec4c58f576af3260ff628632ad28a8f1b083"
+    },
+    "pm023": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm023",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Deslizamento dos braços na parede — PersonalMax, animação 3D (pm023). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "2ff02e5effda9a572b9c8a978a21f94e35b4d85dc6c2a4a0f0d8df0bf5b1def6"
+    },
+    "pm024": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm024",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Rotação controlada do ombro em quatro apoios — PersonalMax, animação 3D (pm024). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "e7f7dc9cce28b2b8cf5671d3b613a3656cbb06de6b6012354ab4974fc93c0779"
+    },
+    "pm025": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm025",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Agachamento profundo com alcance alternado — PersonalMax, animação 3D (pm025). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "686c6b1ee4ac3cb15b191758fc7eb22c6b63c45f22b7aa2907a6ad28108247cb"
+    },
+    "pm026": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm026",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Extensão torácica sobre rolo — PersonalMax, animação 3D (pm026). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "18dfd65dc10bf73d2cee6e8443cc8131f437fff8162dab175022027e36598931"
+    },
+    "pm027": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm027",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Passagem de elástico por cima da cabeça — PersonalMax, animação 3D (pm027). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "730f9936ed7a940a33b281f70e342bd1f1e2e568b9fed597e066d15c029edfdd"
+    },
+    "pm028": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm028",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Deslizamento de braços com miniband na parede — PersonalMax, animação 3D (pm028). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "c46b80c10963e5625aa1f0b7f0e548de0ead63df0f92e906560616df097a0104"
+    },
+    "pm029": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm029",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Rotação torácica com cotovelos no banco — PersonalMax, animação 3D (pm029). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "74ae7ef6c45e4814a0644eaa129e79583276547a34a5c767f30ac00b92fd9809"
+    },
+    "pm030": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm030",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Flexão e extensão dos punhos em quatro apoios — PersonalMax, animação 3D (pm030). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "2fdbf1a1c16b4c61635c97ecc816761b026f3bcd087d99de5476a53dee2a3c73"
+    },
+    "pm031": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm031",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Círculos de tornozelo sentado — PersonalMax, animação 3D (pm031). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "3682d009d63f9c606cd58d687a0760c92d745f85c16d4cead68e44b16e502c86"
+    },
+    "pm032": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm032",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Elevação alternada dos dedos dos pés — PersonalMax, duas ilustrações 3D (pm032). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "985409c825fabc6175bf71d69d019576c3c00a6d44e9bab9949c196ca0345332"
+    },
+    "pm033": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm033",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Transição de quatro apoios para apoio em V — PersonalMax, duas ilustrações 3D (pm033). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "f5a2f72961dbaa1343f8bba494a228d4496dd51b64a1bab13aeb71da31cab470"
+    },
+    "pm034": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm034",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Recuo de quadril com uma perna estendida ao lado — PersonalMax, duas ilustrações 3D (pm034). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "17c4ef2ef9341c85fa22cd88ae20c9416d436525f50288b1ca31f87a86d3df81"
+    },
+    "pm035": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm035",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Flexão e extensão dos dedos das mãos — PersonalMax, duas ilustrações 3D (pm035). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "aa9c013574a6dace347fe3e6b50004e2699af6b71e9460c567c99827f6b23299"
+    },
+    "pm036": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm036",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Subida lateral no banco — PersonalMax, animação 3D (pm036). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "0e3669dd4c6c0cc65f0f506ea1838b263dca9dc4426c75a4a16bf286e3e5830d"
+    },
+    "pm037": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm037",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Sentar e levantar com apoio de um pé — PersonalMax, animação 3D (pm037). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "f9a43327a29ff8dd37cb32d4ad279d958899fdf74481bf606643b67210d58ca7"
+    },
+    "pm038": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm038",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Passada para trás com apoio das mãos no banco — PersonalMax, animação 3D (pm038). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "6407a877e4d06cc9ab6ffa754ca470708d7b70e157c166078a2e391d63146f4b"
+    },
+    "pm039": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm039",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Caminhada do urso — PersonalMax, animação 3D (pm039). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "b5d7d63caec5ac65e8aa20bf6bd1039d75b38e4336c2ceca5c9433c8ded64e0d"
+    },
+    "pm040": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm040",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Caminhada de caranguejo — PersonalMax, animação 3D (pm040). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "67db124a0ae53039a2a80158f254f926c713e21e191f0e29052575848b49d9ee"
+    },
+    "pm041": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm041",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Passagem do chão para a posição em pé sem salto — PersonalMax, animação 3D (pm041). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "dfaad578711b622aca94ad2db70fb6d5ce8b8d60806574826e824a38c1db6940"
+    },
+    "pm042": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm042",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Caminhada lateral do urso — PersonalMax, animação 3D (pm042). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "a2de1e5d7a3c37e4c1a36673344abdcb286aca17fe143186e80a57ee7913f17e"
+    },
+    "pm043": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm043",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Deslocamento diagonal com miniband — PersonalMax, animação 3D (pm043). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "0dce5d3e6702d760a2527ea767563b09bf5e0f400c0715a15d2bae341b533a9f"
+    },
+    "pm044": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm044",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Marcha lateral com faixa na cintura — PersonalMax, animação 3D (pm044). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "0b3f58c1c40b45ee0621fcc18af70963f91e6d443aa006285b75ae651d3df9a1"
+    },
+    "pm045": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm045",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Avanço com pressão de elástico à frente — PersonalMax, animação 3D (pm045). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "64186a094832da4cf91b4785622554f0f27cb4f9e3ac6f031648671a4f268f83"
+    },
+    "pm046": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm046",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Agachamento assistido em suspensão — PersonalMax, animação 3D (pm046). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "ec9edfce7b007fd8690e67c0f5e187830987d82ba9aae1d5159bec78f4e64bc7"
+    },
+    "pm047": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm047",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Afundo reverso em suspensão — PersonalMax, animação 3D (pm047). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "488e1da25f7610d112d442faec4c0b097ef8cbf2659e885a0a3f5aa8eedffd6f"
+    },
+    "pm048": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm048",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Flexão de braços em suspensão — PersonalMax, animação 3D (pm048). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "d8c6e6e789756aaafd1ad77e08bab4d12a330e2da6c22267792cb35caa4207b1"
+    },
+    "pm049": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm049",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Levantamento turco com kettlebell — PersonalMax, animação 3D (pm049). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "631681bab8fb675ffed62761079094e5379f9c2e3f40972a95b0bda6b0490587"
+    },
+    "pm050": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm050",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Swing unilateral com kettlebell — PersonalMax, animação 3D (pm050). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "1395158e9e9746baf0429d9c7a54eb96e507797d7e396766009f7bd9c3622b4b"
+    },
+    "pm051": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm051",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Puxada alta com kettlebell em duas mãos — PersonalMax, animação 3D (pm051). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "6c8966e60d8ab92bc34e965c33c1793e4af6978fec382e34d7c3b3a64042b530"
+    },
+    "pm052": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm052",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Transporte de halteres apoiados sobre os ombros — PersonalMax, duas ilustrações 3D (pm052). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "b0e03229e07b6a45872c4a517bb5ae0fbffbd53898d618e95b8d866a7b1d7db9"
+    },
+    "pm053": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm053",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Marcha no lugar com um halter ao lado — PersonalMax, duas ilustrações 3D (pm053). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "f4f20b12b5df5dc08e921f2c4ee7916c15aea0c42c9a8bb148082af4b86785f7"
+    },
+    "pm054": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm054",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Marcha com kettlebell em posição de taça — PersonalMax, duas ilustrações 3D (pm054). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "123a56d87fe4204486e1c410164863dffe6031c7030e9a41ff5772595e81247d"
+    },
+    "pm055": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm055",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Alongamento de adutores em borboleta — PersonalMax, animação 3D (pm055). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "dca06ebc4ef6dcea578c651ae97b8449c6fb0f7fe77913ed6b3d13f87f70fe75"
+    },
+    "pm056": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm056",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Alongamento de peitoral com antebraço no batente — PersonalMax, animação 3D (pm056). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "b1b5959b0a0a33bf03366dd74a6d40ef18820b9eb298235ade7afab67c1db9ae"
+    },
+    "pm057": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm057",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Alongamento lateral na postura da criança — PersonalMax, animação 3D (pm057). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "6906bd6aff30b4340db427253a06cee721e9b042ea196eee2177e44034d34763"
+    },
+    "pm058": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm058",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Alongamento de adutores no afundo lateral — PersonalMax, animação 3D (pm058). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "0d9fd38aac84a8e40eac9f01c6118554d7421a004a93bad57cff88f5c81f8e33"
+    },
+    "pm059": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm059",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Alongamento de isquiotibiais deitado com faixa — PersonalMax, animação 3D (pm059). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "93e4e485e0d336f9e437cb13a59c54adb839c58509cf4e5511d76e124ab827df"
+    },
+    "pm060": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm060",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Alongamento de flexores do punho com palma para cima — PersonalMax, duas ilustrações 3D (pm060). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "4160429108beefd4245b447dfb2774b4fbc050c3130d9b0a411fbc866e05da44"
+    },
+    "pm061": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm061",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Alongamento de extensores do punho com palma para baixo — PersonalMax, duas ilustrações 3D (pm061). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "d6c85353ecc02462abb7403973ae70c2b878b72edd18323d085cd842f6ceca14"
+    },
+    "pm062": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm062",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Alongamento de trapézio superior sentado — PersonalMax, duas ilustrações 3D (pm062). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "ab81a4bdf2207539f34307fa91121c581b3fac33901cc7a1a410264f0a918f9d"
+    },
+    "pm063": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm063",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Alongamento de glúteos com pernas cruzadas sentado — PersonalMax, duas ilustrações 3D (pm063). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "44c3fc01ff5260e6c05a743d700e34c68eb900d9a84329da4df954b3118c92a6"
+    },
+    "pm064": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm064",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Alongamento dorsal com mãos na parede — PersonalMax, duas ilustrações 3D (pm064). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "2c7e8b5ff6fd328ae221be662abcc2bbce67f78d580ef724b1abccdf89a41613"
+    },
+    "pm065": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm065",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Alongamento de tibial anterior em pé — PersonalMax, duas ilustrações 3D (pm065). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "f4a90f7e6178a8db90630676d3b33592e8e2a0b22899941e37c5f8c713f0c4ef"
+    },
+    "pm066": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm066",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Saltitos verticais de tornozelo — PersonalMax, animação 3D (pm066). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "85ebc1025aca6c10ae496b5cd2815a61e48bb4d227362362df1f39d1c8956633"
+    },
+    "pm067": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm067",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Saltos laterais sobre uma linha — PersonalMax, animação 3D (pm067). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "5df8526511e053763f27ccd7c57c5678e16a55d38fd63a1af814cf023b3230b4"
+    },
+    "pm068": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm068",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Saltos para frente e para trás sobre uma linha — PersonalMax, animação 3D (pm068). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "64dba55ba18a2049815f26a01e87dd5a5dba76cdd868679e20940e325cd332f8"
+    },
+    "pm069": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm069",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Salto vertical com balanço de braços — PersonalMax, animação 3D (pm069). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "d52a195164be58f20e2cc581f6be59f9c8b2f609ce40fc75fbe0ce8fe597600d"
+    },
+    "pm070": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm070",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Salto horizontal com aterrissagem unilateral — PersonalMax, animação 3D (pm070). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "7b14db9c6efe5d0aa36d9dc81c4b6124d49af17680340146ddc5ecebd4c0e01d"
+    },
+    "pm071": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm071",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Salto lateral com estabilização em um pé — PersonalMax, animação 3D (pm071). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "8d3b6b102eec14ccd1766248b2dc517520877684fb42565a0cb466fe3c418846"
+    },
+    "pm072": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm072",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Salto vertical partindo de pausa no agachamento — PersonalMax, animação 3D (pm072). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "525077c91b0d0184ab6b125860106f85f939339a86014279892e2b03e42cb3f4"
+    },
+    "pm073": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm073",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Queda da caixa baixa com estabilização — PersonalMax, duas ilustrações 3D (pm073). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "97f4fc334ea43dfe1397b8494d6da666ac7ef80c5ea09a382fd3f4b051131b38"
+    },
+    "pm074": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm074",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Prancha alta com toque nos ombros — PersonalMax, animação 3D (pm074). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "65d3209133ed7bafb1784c669154ead6a0d46b70b2116fa868014e01a7e905ad"
+    },
+    "pm075": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm075",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Prancha lateral com elevação de quadril — PersonalMax, animação 3D (pm075). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "60790b5296ffd726707a8a394e93fde95f6eeec8c8539318b10734d76aa0d178"
+    },
+    "pm076": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm076",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Prancha de urso com joelhos suspensos — PersonalMax, animação 3D (pm076). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "587c810505e2147b6f284235316aba3d014f1c91827157e38a9fbefa627d0e19"
+    },
+    "pm077": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm077",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Prancha com passagem de antebraços para mãos — PersonalMax, animação 3D (pm077). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "bed9ece6425635935507efe2254ec8eda0d39212ba8dd8d8c37ef3610fa608f0"
+    },
+    "pm078": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm078",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Sustentação em canoa — PersonalMax, duas ilustrações 3D (pm078). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "15135f7fc7ea9b2f8a469f5f16fe483723997a11abb2d6c2d7a05fc27d565388"
+    },
+    "pm079": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm079",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Abdominal com alcance aos pés elevados — PersonalMax, duas ilustrações 3D (pm079). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "241043cf5dd5714c29f3366d1ec9b7dbc1d758674446852c004c42febe656d20"
+    },
+    "pm080": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm080",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Prancha com apoio alternado de um pé — PersonalMax, duas ilustrações 3D (pm080). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "2cececb323190b47f137a9e8d48c09d1b5ecf81a3f100794f0556d50feb3a96d"
+    },
+    "pm081": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm081",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Prancha lateral com joelho apoiado — PersonalMax, duas ilustrações 3D (pm081). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "4c43f81843d042b827fab9497a24ec941f1c56ba947338e329d7c6cef83a9905"
+    },
+    "pm082": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm082",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Pressão isométrica cruzada de mão e joelho deitado — PersonalMax, duas ilustrações 3D (pm082). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "79f575cfbe31f5e854679029de47e2f686dbcc7075c4e037dd7365b38d6e5fca"
+    },
+    "pm083": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm083",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Elevação de pernas estendidas no solo — PersonalMax, duas ilustrações 3D (pm083). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "a2ac3c97c395295f93ce0d717e90a82f55277389d42f59c3639741f32d334ea0"
+    },
+    "pm084": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm084",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Liberação de adutores com rolo — PersonalMax, animação 3D (pm084). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "2a232f6a78b2df80c5b55912fa8720302b15b6f47416459599d2503f55ef7d0f"
+    },
+    "pm085": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm085",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Liberação de grande dorsal em decúbito lateral — PersonalMax, animação 3D (pm085). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "3dba1115b7946e25da52a1e46d118fa09ecc6ecb738021dab8003f01b7001bf7"
+    },
+    "pm086": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm086",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Liberação de fibulares com rolo — PersonalMax, duas ilustrações 3D (pm086). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "651e52eadbcbb9e2a3ade32a3530865aa175af885549bf14ab526ee92347e794"
+    },
+    "pm087": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm087",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Remada sentada com elástico — PersonalMax, animação 3D (pm087). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "9c5561b37743433c79a33385f5adeda72719cbc92ba24ba32b363eac3f5b8897"
+    },
+    "pm088": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm088",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Puxada alta com elástico ancorado — PersonalMax, animação 3D (pm088). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "efec3a8a087158f97ba75b716b89e4dab2dafc24e5b64399b8e8d0cf3e15797a"
+    },
+    "pm089": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm089",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Supino em pé com elástico — PersonalMax, animação 3D (pm089). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "654da36dac3d2ff755299c00027ba52c260397cc283520554926665d7ab73f9a"
+    },
+    "pm090": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm090",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Rosca de bíceps com elástico — PersonalMax, animação 3D (pm090). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "7729ed09d7c071430581fc62b651c9b0efb92d029b5dab18b928c1779647e9de"
+    },
+    "pm091": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm091",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Extensão de tríceps com elástico ancorado — PersonalMax, animação 3D (pm091). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "62c11879cf71f15fc486af83e981abbc1484084eb88bed08a5024086620fcafd"
+    },
+    "pm092": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm092",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Abdução de quadril em pé com elástico — PersonalMax, animação 3D (pm092). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "03a24380e2f6440875cae8d45cdf0f449c44350722c191c01e1138b9a61a84f6"
+    },
+    "pm093": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm093",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Agachamento com miniband nos joelhos — PersonalMax, animação 3D (pm093). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "dc1d0a2c15c93d4c176e7a49a5eb4d3517c0f6d7b6356860af54ec247d31fdaf"
+    },
+    "pm094": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm094",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Elevação pélvica com miniband — PersonalMax, animação 3D (pm094). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "ce3204da6b50669597d68808368f30e30bb36510529b5f7339cac9a2d28301a0"
+    },
+    "pm095": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm095",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Agachamento unilateral até o banco — PersonalMax, animação 3D (pm095). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "24df05a6f957c58d055a8e16b81fa7b00f886243072fa8d2abec75a588786269"
+    },
+    "pm096": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm096",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Flexão de braços com mãos no banco e pegada estreita — PersonalMax, animação 3D (pm096). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "accac771fc1c7679756944c676b4e4c01491b0a52bd15fbca6fc3df794290f63"
+    },
+    "pm097": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm097",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
+      "credit": "Flexão de joelhos unilateral na bola suíça — PersonalMax, animação 3D (pm097). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "f18807a42b074aeb0100fa1032a259095bb12ce336bd2e228c2d568c1791c1a1"
+    },
+    "pm098": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm098",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Agachamento lateral sem carga — PersonalMax, duas ilustrações 3D (pm098). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "f3ec201f8658f78745c227ba708f42f59370884b800c09dd26801cd1dc27005e"
+    },
+    "pm099": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm099",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Afundo cruzado sem carga — PersonalMax, duas ilustrações 3D (pm099). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "4fafbaf89cbe7e5e638d3902f03cb4c78c05b1649fd77a7973add0c8f4c65032"
+    },
+    "pm100": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm100",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Afundo estático sem carga — PersonalMax, duas ilustrações 3D (pm100). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "5809e27add9885121c10f048108c1688135feac14c951c537bc7b2d58f087817"
+    },
+    "pm101": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm101",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Agachamento cossaco — PersonalMax, duas ilustrações 3D (pm101). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "27fc08ecbe586bc34cfb7acb52ba658c5252c82db0839f171ddab7a0d3eac698"
+    },
+    "pm102": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm102",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Adução de quadril deitado de lado — PersonalMax, duas ilustrações 3D (pm102). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "0a7e9907fb6d7df77d5af84c59aac74d0a2f9d149fbe095e0b445fb9dc35e6af"
+    },
+    "pm103": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm103",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Abdução de quadril deitado de lado — PersonalMax, duas ilustrações 3D (pm103). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "d8ac64fbd4d89ac196e26d7b1e37ac2c1c7ee421013a7187339bd60264fb3bc9"
+    },
+    "pm104": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm104",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Elevação de panturrilha unilateral em pé — PersonalMax, duas ilustrações 3D (pm104). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "e32f494e63b9c292f57d31f983410078bb68ea1117c3dd38deba5dca05782cb0"
+    },
+    "pm105": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm105",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Flexão de braços com quadril elevado — PersonalMax, duas ilustrações 3D (pm105). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "6bb7aa70ea799ce44fe6abcaf6475c69003c16bf1184916aecdf4039fce89c45"
+    },
+    "pm106": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm106",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Flexão escapular no solo — PersonalMax, duas ilustrações 3D (pm106). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "0d254742169181472938383a39d80ffab5bd8052910fd6586f829d17e162bfb8"
+    },
+    "pm107": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm107",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Elevação de pernas deitado de bruços — PersonalMax, duas ilustrações 3D (pm107). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "3cbad0d3504207af940b6929c96cd53c89b324ee40c6520a7437371a39a74e70"
+    },
+    "pm108": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm108",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Ponte de glúteo com plantas dos pés unidas — PersonalMax, duas ilustrações 3D (pm108). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "5d17b4161dfce7639d1d562fa5ac320ae9869b608ec8cf4c9433030dc7108245"
+    },
+    "pm109": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm109",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Elevação de pontas dos pés na parede — PersonalMax, duas ilustrações 3D (pm109). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "4da2a64ee9870980aff6d955de304f34b795b94ec4f8bff90162fa0f8ad88561"
+    },
+    "pm110": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm110",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Caminhada de calcanhares a partir da ponte — PersonalMax, duas ilustrações 3D (pm110). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "33ad850ecfcf54a8d36e9f6a023631ee1e8fcbe6c1f904e505592aef94f65585"
     }
   }
 }

@@ -291,4 +291,121 @@ Troca de quadril 90/90 sentada — PersonalMax, animação 3D (pm003). Origem pr
 Alongamento de glúteo em quatro deitado — PersonalMax, animação 3D (pm004). Origem própria, LicenseRef-PersonalMax-Original.
 Salto na caixa — PersonalMax, animação 3D (f40). Origem própria, LicenseRef-PersonalMax-Original.
 Liberação de panturrilha — PersonalMax, animação 3D (f97). Origem própria, LicenseRef-PersonalMax-Original.
+Escalador — PersonalMax, animação 3D (f24). Origem própria, LicenseRef-PersonalMax-Original.
+Remo ergométrico — PersonalMax, animação 3D (f31). Origem própria, LicenseRef-PersonalMax-Original.
+Skipping alto — PersonalMax, animação 3D (f36). Origem própria, LicenseRef-PersonalMax-Original.
+Mobilidade de tornozelo — PersonalMax, animação 3D (f7). Origem própria, LicenseRef-PersonalMax-Original.
+Gato e camelo — PersonalMax, animação 3D (f9). Origem própria, LicenseRef-PersonalMax-Original.
+Balanço frontal de perna — PersonalMax, animação 3D (f106). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de posterior — PersonalMax, animação 3D (f12). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de quadríceps — PersonalMax, animação 3D (f16). Origem própria, LicenseRef-PersonalMax-Original.
+Postura da criança — PersonalMax, animação 3D (f111). Origem própria, LicenseRef-PersonalMax-Original.
+Salto do patinador — PersonalMax, animação 3D (f43). Origem própria, LicenseRef-PersonalMax-Original.
+Prancha isométrica — PersonalMax, animação 3D (f1). Origem própria, LicenseRef-PersonalMax-Original.
+Prancha lateral — PersonalMax, animação 3D (f23). Origem própria, LicenseRef-PersonalMax-Original.
+Polichinelo sem salto — PersonalMax, animação 3D (pm005). Origem própria, LicenseRef-PersonalMax-Original.
+Passo lateral com toque do pé — PersonalMax, animação 3D (pm006). Origem própria, LicenseRef-PersonalMax-Original.
+Corrida estacionária com calcanhares aos glúteos — PersonalMax, animação 3D (pm007). Origem própria, LicenseRef-PersonalMax-Original.
+Boxe sombra com deslocamento frontal — PersonalMax, animação 3D (pm008). Origem própria, LicenseRef-PersonalMax-Original.
+Escalador cruzado — PersonalMax, animação 3D (pm009). Origem própria, LicenseRef-PersonalMax-Original.
+Deslocamento lateral com toque no chão — PersonalMax, animação 3D (pm010). Origem própria, LicenseRef-PersonalMax-Original.
+Salto de corda com pés alternados — PersonalMax, animação 3D (pm011). Origem própria, LicenseRef-PersonalMax-Original.
+Salto de corda com balanço lateral — PersonalMax, animação 3D (pm012). Origem própria, LicenseRef-PersonalMax-Original.
+Agachamento com alcance acima da cabeça — PersonalMax, animação 3D (pm013). Origem própria, LicenseRef-PersonalMax-Original.
+Corrida de ida e volta entre marcas — PersonalMax, animação 3D (pm014). Origem própria, LicenseRef-PersonalMax-Original.
 Marcha sentada com elevação de braços — PersonalMax, duas ilustrações 3D (pm015). Origem própria, LicenseRef-PersonalMax-Original.
+Passo em V à frente e atrás — PersonalMax, duas ilustrações 3D (pm016). Origem própria, LicenseRef-PersonalMax-Original.
+Toque alternado dos pés em degrau baixo — PersonalMax, duas ilustrações 3D (pm017). Origem própria, LicenseRef-PersonalMax-Original.
+Caminhada lateral com elevação de joelho — PersonalMax, duas ilustrações 3D (pm018). Origem própria, LicenseRef-PersonalMax-Original.
+Rotação torácica em livro aberto — PersonalMax, animação 3D (pm019). Origem própria, LicenseRef-PersonalMax-Original.
+Passagem do braço sob o tronco em quatro apoios — PersonalMax, animação 3D (pm020). Origem própria, LicenseRef-PersonalMax-Original.
+Dorsiflexão de tornozelo com joelho na parede — PersonalMax, animação 3D (pm021). Origem própria, LicenseRef-PersonalMax-Original.
+Balanço lateral de perna com apoio — PersonalMax, animação 3D (pm022). Origem própria, LicenseRef-PersonalMax-Original.
+Deslizamento dos braços na parede — PersonalMax, animação 3D (pm023). Origem própria, LicenseRef-PersonalMax-Original.
+Rotação controlada do ombro em quatro apoios — PersonalMax, animação 3D (pm024). Origem própria, LicenseRef-PersonalMax-Original.
+Agachamento profundo com alcance alternado — PersonalMax, animação 3D (pm025). Origem própria, LicenseRef-PersonalMax-Original.
+Extensão torácica sobre rolo — PersonalMax, animação 3D (pm026). Origem própria, LicenseRef-PersonalMax-Original.
+Passagem de elástico por cima da cabeça — PersonalMax, animação 3D (pm027). Origem própria, LicenseRef-PersonalMax-Original.
+Deslizamento de braços com miniband na parede — PersonalMax, animação 3D (pm028). Origem própria, LicenseRef-PersonalMax-Original.
+Rotação torácica com cotovelos no banco — PersonalMax, animação 3D (pm029). Origem própria, LicenseRef-PersonalMax-Original.
+Flexão e extensão dos punhos em quatro apoios — PersonalMax, animação 3D (pm030). Origem própria, LicenseRef-PersonalMax-Original.
+Círculos de tornozelo sentado — PersonalMax, animação 3D (pm031). Origem própria, LicenseRef-PersonalMax-Original.
+Elevação alternada dos dedos dos pés — PersonalMax, duas ilustrações 3D (pm032). Origem própria, LicenseRef-PersonalMax-Original.
+Transição de quatro apoios para apoio em V — PersonalMax, duas ilustrações 3D (pm033). Origem própria, LicenseRef-PersonalMax-Original.
+Recuo de quadril com uma perna estendida ao lado — PersonalMax, duas ilustrações 3D (pm034). Origem própria, LicenseRef-PersonalMax-Original.
+Flexão e extensão dos dedos das mãos — PersonalMax, duas ilustrações 3D (pm035). Origem própria, LicenseRef-PersonalMax-Original.
+Subida lateral no banco — PersonalMax, animação 3D (pm036). Origem própria, LicenseRef-PersonalMax-Original.
+Sentar e levantar com apoio de um pé — PersonalMax, animação 3D (pm037). Origem própria, LicenseRef-PersonalMax-Original.
+Passada para trás com apoio das mãos no banco — PersonalMax, animação 3D (pm038). Origem própria, LicenseRef-PersonalMax-Original.
+Caminhada do urso — PersonalMax, animação 3D (pm039). Origem própria, LicenseRef-PersonalMax-Original.
+Caminhada de caranguejo — PersonalMax, animação 3D (pm040). Origem própria, LicenseRef-PersonalMax-Original.
+Passagem do chão para a posição em pé sem salto — PersonalMax, animação 3D (pm041). Origem própria, LicenseRef-PersonalMax-Original.
+Caminhada lateral do urso — PersonalMax, animação 3D (pm042). Origem própria, LicenseRef-PersonalMax-Original.
+Deslocamento diagonal com miniband — PersonalMax, animação 3D (pm043). Origem própria, LicenseRef-PersonalMax-Original.
+Marcha lateral com faixa na cintura — PersonalMax, animação 3D (pm044). Origem própria, LicenseRef-PersonalMax-Original.
+Avanço com pressão de elástico à frente — PersonalMax, animação 3D (pm045). Origem própria, LicenseRef-PersonalMax-Original.
+Agachamento assistido em suspensão — PersonalMax, animação 3D (pm046). Origem própria, LicenseRef-PersonalMax-Original.
+Afundo reverso em suspensão — PersonalMax, animação 3D (pm047). Origem própria, LicenseRef-PersonalMax-Original.
+Flexão de braços em suspensão — PersonalMax, animação 3D (pm048). Origem própria, LicenseRef-PersonalMax-Original.
+Levantamento turco com kettlebell — PersonalMax, animação 3D (pm049). Origem própria, LicenseRef-PersonalMax-Original.
+Swing unilateral com kettlebell — PersonalMax, animação 3D (pm050). Origem própria, LicenseRef-PersonalMax-Original.
+Puxada alta com kettlebell em duas mãos — PersonalMax, animação 3D (pm051). Origem própria, LicenseRef-PersonalMax-Original.
+Transporte de halteres apoiados sobre os ombros — PersonalMax, duas ilustrações 3D (pm052). Origem própria, LicenseRef-PersonalMax-Original.
+Marcha no lugar com um halter ao lado — PersonalMax, duas ilustrações 3D (pm053). Origem própria, LicenseRef-PersonalMax-Original.
+Marcha com kettlebell em posição de taça — PersonalMax, duas ilustrações 3D (pm054). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de adutores em borboleta — PersonalMax, animação 3D (pm055). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de peitoral com antebraço no batente — PersonalMax, animação 3D (pm056). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento lateral na postura da criança — PersonalMax, animação 3D (pm057). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de adutores no afundo lateral — PersonalMax, animação 3D (pm058). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de isquiotibiais deitado com faixa — PersonalMax, animação 3D (pm059). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de flexores do punho com palma para cima — PersonalMax, duas ilustrações 3D (pm060). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de extensores do punho com palma para baixo — PersonalMax, duas ilustrações 3D (pm061). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de trapézio superior sentado — PersonalMax, duas ilustrações 3D (pm062). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de glúteos com pernas cruzadas sentado — PersonalMax, duas ilustrações 3D (pm063). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento dorsal com mãos na parede — PersonalMax, duas ilustrações 3D (pm064). Origem própria, LicenseRef-PersonalMax-Original.
+Alongamento de tibial anterior em pé — PersonalMax, duas ilustrações 3D (pm065). Origem própria, LicenseRef-PersonalMax-Original.
+Saltitos verticais de tornozelo — PersonalMax, animação 3D (pm066). Origem própria, LicenseRef-PersonalMax-Original.
+Saltos laterais sobre uma linha — PersonalMax, animação 3D (pm067). Origem própria, LicenseRef-PersonalMax-Original.
+Saltos para frente e para trás sobre uma linha — PersonalMax, animação 3D (pm068). Origem própria, LicenseRef-PersonalMax-Original.
+Salto vertical com balanço de braços — PersonalMax, animação 3D (pm069). Origem própria, LicenseRef-PersonalMax-Original.
+Salto horizontal com aterrissagem unilateral — PersonalMax, animação 3D (pm070). Origem própria, LicenseRef-PersonalMax-Original.
+Salto lateral com estabilização em um pé — PersonalMax, animação 3D (pm071). Origem própria, LicenseRef-PersonalMax-Original.
+Salto vertical partindo de pausa no agachamento — PersonalMax, animação 3D (pm072). Origem própria, LicenseRef-PersonalMax-Original.
+Queda da caixa baixa com estabilização — PersonalMax, duas ilustrações 3D (pm073). Origem própria, LicenseRef-PersonalMax-Original.
+Prancha alta com toque nos ombros — PersonalMax, animação 3D (pm074). Origem própria, LicenseRef-PersonalMax-Original.
+Prancha lateral com elevação de quadril — PersonalMax, animação 3D (pm075). Origem própria, LicenseRef-PersonalMax-Original.
+Prancha de urso com joelhos suspensos — PersonalMax, animação 3D (pm076). Origem própria, LicenseRef-PersonalMax-Original.
+Prancha com passagem de antebraços para mãos — PersonalMax, animação 3D (pm077). Origem própria, LicenseRef-PersonalMax-Original.
+Sustentação em canoa — PersonalMax, duas ilustrações 3D (pm078). Origem própria, LicenseRef-PersonalMax-Original.
+Abdominal com alcance aos pés elevados — PersonalMax, duas ilustrações 3D (pm079). Origem própria, LicenseRef-PersonalMax-Original.
+Prancha com apoio alternado de um pé — PersonalMax, duas ilustrações 3D (pm080). Origem própria, LicenseRef-PersonalMax-Original.
+Prancha lateral com joelho apoiado — PersonalMax, duas ilustrações 3D (pm081). Origem própria, LicenseRef-PersonalMax-Original.
+Pressão isométrica cruzada de mão e joelho deitado — PersonalMax, duas ilustrações 3D (pm082). Origem própria, LicenseRef-PersonalMax-Original.
+Elevação de pernas estendidas no solo — PersonalMax, duas ilustrações 3D (pm083). Origem própria, LicenseRef-PersonalMax-Original.
+Liberação de adutores com rolo — PersonalMax, animação 3D (pm084). Origem própria, LicenseRef-PersonalMax-Original.
+Liberação de grande dorsal em decúbito lateral — PersonalMax, animação 3D (pm085). Origem própria, LicenseRef-PersonalMax-Original.
+Liberação de fibulares com rolo — PersonalMax, duas ilustrações 3D (pm086). Origem própria, LicenseRef-PersonalMax-Original.
+Remada sentada com elástico — PersonalMax, animação 3D (pm087). Origem própria, LicenseRef-PersonalMax-Original.
+Puxada alta com elástico ancorado — PersonalMax, animação 3D (pm088). Origem própria, LicenseRef-PersonalMax-Original.
+Supino em pé com elástico — PersonalMax, animação 3D (pm089). Origem própria, LicenseRef-PersonalMax-Original.
+Rosca de bíceps com elástico — PersonalMax, animação 3D (pm090). Origem própria, LicenseRef-PersonalMax-Original.
+Extensão de tríceps com elástico ancorado — PersonalMax, animação 3D (pm091). Origem própria, LicenseRef-PersonalMax-Original.
+Abdução de quadril em pé com elástico — PersonalMax, animação 3D (pm092). Origem própria, LicenseRef-PersonalMax-Original.
+Agachamento com miniband nos joelhos — PersonalMax, animação 3D (pm093). Origem própria, LicenseRef-PersonalMax-Original.
+Elevação pélvica com miniband — PersonalMax, animação 3D (pm094). Origem própria, LicenseRef-PersonalMax-Original.
+Agachamento unilateral até o banco — PersonalMax, animação 3D (pm095). Origem própria, LicenseRef-PersonalMax-Original.
+Flexão de braços com mãos no banco e pegada estreita — PersonalMax, animação 3D (pm096). Origem própria, LicenseRef-PersonalMax-Original.
+Flexão de joelhos unilateral na bola suíça — PersonalMax, animação 3D (pm097). Origem própria, LicenseRef-PersonalMax-Original.
+Agachamento lateral sem carga — PersonalMax, duas ilustrações 3D (pm098). Origem própria, LicenseRef-PersonalMax-Original.
+Afundo cruzado sem carga — PersonalMax, duas ilustrações 3D (pm099). Origem própria, LicenseRef-PersonalMax-Original.
+Afundo estático sem carga — PersonalMax, duas ilustrações 3D (pm100). Origem própria, LicenseRef-PersonalMax-Original.
+Agachamento cossaco — PersonalMax, duas ilustrações 3D (pm101). Origem própria, LicenseRef-PersonalMax-Original.
+Adução de quadril deitado de lado — PersonalMax, duas ilustrações 3D (pm102). Origem própria, LicenseRef-PersonalMax-Original.
+Abdução de quadril deitado de lado — PersonalMax, duas ilustrações 3D (pm103). Origem própria, LicenseRef-PersonalMax-Original.
+Elevação de panturrilha unilateral em pé — PersonalMax, duas ilustrações 3D (pm104). Origem própria, LicenseRef-PersonalMax-Original.
+Flexão de braços com quadril elevado — PersonalMax, duas ilustrações 3D (pm105). Origem própria, LicenseRef-PersonalMax-Original.
+Flexão escapular no solo — PersonalMax, duas ilustrações 3D (pm106). Origem própria, LicenseRef-PersonalMax-Original.
+Elevação de pernas deitado de bruços — PersonalMax, duas ilustrações 3D (pm107). Origem própria, LicenseRef-PersonalMax-Original.
+Ponte de glúteo com plantas dos pés unidas — PersonalMax, duas ilustrações 3D (pm108). Origem própria, LicenseRef-PersonalMax-Original.
+Elevação de pontas dos pés na parede — PersonalMax, duas ilustrações 3D (pm109). Origem própria, LicenseRef-PersonalMax-Original.
+Caminhada de calcanhares a partir da ponte — PersonalMax, duas ilustrações 3D (pm110). Origem própria, LicenseRef-PersonalMax-Original.

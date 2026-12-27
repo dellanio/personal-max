@@ -168,7 +168,11 @@ test('O assistente usa os novos tipos e respeita os materiais disponíveis', asy
   const entry = (id: string) => catalog.find((e) => e.id === id)!
   const cardio = await suggest(brief)
   assert.ok(cardio?.block.rows.length)
-  assert.ok(!cardio.alternatives.includes('pm001') && !cardio.alternatives.includes('pm015'))
+  assert.ok(
+    !cardio.alternatives.includes('pm001') &&
+      !cardio.alternatives.includes('pm015') &&
+      !cardio.alternatives.includes('pm017'),
+  )
   assert.ok(cardio.block.rows.every((r) => r.reps.endsWith(' s')))
   assert.ok(
     cardio.alternatives.every(
@@ -194,4 +198,18 @@ test('O assistente usa os novos tipos e respeita os materiais disponíveis', asy
       ),
     )
   }
+})
+
+test('A montagem iniciante exclui levantamentos complexos mesmo ao pedir kettlebell', async () => {
+  const plan = await suggest({
+    available: ['Kettlebell'],
+    exclude: [],
+    goal: 'Funcional',
+    level: 'Iniciante',
+    minutes: 25,
+    variation: 0,
+    prompt: 'Condicionamento com kettlebell',
+  })
+  assert.ok(plan && plan.alternatives.includes('pm054'))
+  assert.ok(!plan.alternatives.includes('pm049') && !plan.alternatives.includes('pm050'))
 })

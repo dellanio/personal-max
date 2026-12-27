@@ -55,7 +55,14 @@ export function signature(
   return digest(
     JSON.stringify([
       Object.entries(e).sort(([a], [b]) => a.localeCompare(b)),
-      cue?.family,
+      // The 1.1 inventory captured family membership before pm001–pm330.
+      // Each new association is bound to its own candidate's complete signature.
+      typeof source === 'string'
+        ? cue?.family
+            .split(' ')
+            .filter((id) => !/^pm\d{3}$/.test(id))
+            .join(' ')
+        : cue?.family,
       cue?.execution,
       cue?.mistake,
       scope,

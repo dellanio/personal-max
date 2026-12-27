@@ -12,9 +12,27 @@
 
 ## Execução e alternativas
 
-Abra **Execução e erros comuns** na demonstração para consultar as orientações de cada movimento. O aluno pode consultá-las durante a série. Em 169 exercícios do catálogo, **Alternativas por equipamento** permite escolher outro material e conferir uma variação da mesma família de movimentos. Revise a técnica, a carga e a amplitude antes de adicionar a variação à ficha.
+Abra **Execução e erros comuns** na demonstração para consultar as orientações de cada movimento. O aluno pode consultá-las durante a série. Em 200 exercícios do catálogo em revisão, **Alternativas por equipamento** permite escolher outro material e conferir uma variação da mesma família de movimentos. Revise a técnica, a carga e a amplitude antes de adicionar a variação à ficha.
 
 Para encontrar movimentos em casa, combine **Peso corporal** e **Com vídeo** em **Mobilidade** ou **Alongamento**. A versão 1.0 acrescenta sete vídeos nessas duas categorias e três demonstrações com kettlebell. Algumas demonstrações mantêm as legendas originais em outro idioma. As instruções do aplicativo estão em português.
+
+## Biblioteca em revisão
+
+O catálogo em revisão reúne **380 exercícios, 216 vídeos e 164 pares de imagens**. 110 exercícios são novos e 20 já existentes ganharam vídeo. As 92 animações e os 38 pares de ilustrações originais têm selo **3D**. A tabela inclui os lotes implementados em ambiente de teste. As contagens de publicação dependem das revisões de execução e direitos.
+
+| Categoria | Exercícios | Vídeos | Pares | Com vídeo |
+| --- | ---: | ---: | ---: | ---: |
+| Força | 172 | 112 | 60 | 65,1% |
+| Core | 39 | 13 | 26 | 33,3% |
+| Mobilidade | 40 | 23 | 17 | 57,5% |
+| Alongamento | 32 | 11 | 21 | 34,4% |
+| Cardio | 29 | 18 | 11 | 62,1% |
+| Funcional | 39 | 26 | 13 | 66,7% |
+| Pliometria | 20 | 10 | 10 | 50,0% |
+| Liberação | 9 | 3 | 6 | 33,3% |
+| **Total** | **380** | **216** | **164** | **56,8%** |
+
+Os pares novos mostram duas posições do movimento em ilustrações 3D. Use **Posição 1** e **Posição 2** para alternar entre elas. As fotos da versão 1.1 continuam disponíveis nas fichas já publicadas. [Origem das animações](biblioteca/ORIGINAIS.md).
 
 ## Catálogo das versões 1.0 e 1.1
 

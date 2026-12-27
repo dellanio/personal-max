@@ -62,29 +62,29 @@ const source = `
 275|Rosca martelo na polia|Bíceps|Polia|corda
 1922|Crucifixo sentado|Peito|Polia|crossover sentado
 f0|Cadeira extensora|Quadríceps|Máquina|extensão joelho
-f1|Prancha isométrica|Abdômen|Peso corporal|core abdominal plank|Core
+f1|Prancha isométrica|Abdômen|Peso corporal|core abdominal plank|Core|video
 f2|Flexão de braços|Peito|Peso corporal|apoio push up
 f3|Abdominal tradicional|Abdômen|Peso corporal|crunch|Core
 f4|Agachamento sem carga|Quadríceps|Peso corporal|squat
 f5|Círculos com os braços|Ombros|Peso corporal|braços|Mobilidade
 f6|Rotação de ombros|Ombros|Peso corporal|ombro|Mobilidade
-f7|Mobilidade de tornozelo|Panturrilhas|Peso corporal|rotação|Mobilidade
+f7|Mobilidade de tornozelo|Panturrilhas|Peso corporal|rotação|Mobilidade|video
 f8|Mobilidade de quadril|Glúteos|Peso corporal|rotação|Mobilidade
-f9|Gato e camelo|Costas|Peso corporal|coluna gato vaca|Mobilidade
+f9|Gato e camelo|Costas|Peso corporal|coluna gato vaca|Mobilidade|video
 f10|Caminhada com as mãos|Corpo inteiro|Peso corporal|inchworm|Mobilidade
 f11|Círculos com os joelhos|Quadríceps|Peso corporal|joelho|Mobilidade
-f12|Alongamento de posterior|Posteriores|Peso corporal|posterior coxa|Alongamento
+f12|Alongamento de posterior|Posteriores|Peso corporal|posterior coxa|Alongamento|video
 f13|Alongamento de tríceps|Tríceps|Peso corporal|braço|Alongamento
 f14|Alongamento de ombro|Ombros|Peso corporal|deltoide|Alongamento
 f15|Torção da coluna|Costas|Peso corporal|lombar|Alongamento
-f16|Alongamento de quadríceps|Quadríceps|Peso corporal|coxa|Alongamento
+f16|Alongamento de quadríceps|Quadríceps|Peso corporal|coxa|Alongamento|video
 f17|Alongamento de panturrilha|Panturrilhas|Peso corporal|gêmeos|Alongamento
 f18|Alongamento dorsal|Costas|Peso corporal|costas|Alongamento
 f19|Alongamento global|Corpo inteiro|Peso corporal|quadril|Alongamento
 f20|Inclinação lateral|Abdômen|Peso corporal|tronco|Alongamento
 f21|Coice de glúteos|Glúteos|Peso corporal|quatro apoios
-f23|Prancha lateral|Abdômen|Peso corporal|oblíquos|Core
-f24|Escalador|Abdômen|Peso corporal|mountain climber|Cardio
+f23|Prancha lateral|Abdômen|Peso corporal|oblíquos|Core|video
+f24|Escalador|Abdômen|Peso corporal|mountain climber|Cardio|video
 f25|Giro russo|Abdômen|Peso corporal|russian twist|Core
 f26|Bicicleta ergométrica|Corpo inteiro|Máquina|cardio|Cardio
 f29|Flexão aberta|Peito|Peso corporal|pushup
@@ -142,19 +142,19 @@ w60642751-37|Extensão lombar com braços e pernas elevados|Costas|Peso corporal
 w60642672-12|Abdominal na máquina com apoio nos antebraços|Abdômen|Máquina|flexão de tronco crunch|Core
 w82334440-38|Salto com troca de base e toque no solo|Quadríceps|Peso corporal|salto alternado squat jump|Pliometria
 f30|Elíptico|Corpo inteiro|Máquina|transport cardio aeróbico|Cardio
-f31|Remo ergométrico|Corpo inteiro|Máquina|remo indoor ergometro rowing rower|Cardio
+f31|Remo ergométrico|Corpo inteiro|Máquina|remo indoor ergometro rowing rower|Cardio|video
 f32|Caminhada na esteira|Corpo inteiro|Máquina|walking esteira caminhada|Cardio
 f33|Corrida na esteira|Corpo inteiro|Máquina|running correr esteira|Cardio
 f34|Bicicleta horizontal|Corpo inteiro|Máquina|bike reclinada cardio|Cardio
 f35|Escada ergométrica|Corpo inteiro|Máquina|simulador de escada stairmaster|Cardio
-f36|Skipping alto|Corpo inteiro|Peso corporal|joelhos altos corrida estacionaria high knees|Cardio
+f36|Skipping alto|Corpo inteiro|Peso corporal|joelhos altos corrida estacionaria high knees|Cardio|video
 f37|Passada carioca|Corpo inteiro|Peso corporal|deslocamento lateral cruzado agilidade|Cardio
 f38|Empurrar trenó|Corpo inteiro|Trenó|sled push prowler sprint|Funcional|video
 f39|Salto do sapo|Quadríceps|Peso corporal|frog jumps saltos|Pliometria
 f40|Salto na caixa|Quadríceps|Caixa|box jump salto frontal|Pliometria|video
 f41|Salto lateral na caixa|Quadríceps|Caixa|box jump lateral|Pliometria
 f42|Salto com joelhos ao peito|Quadríceps|Peso corporal|tuck jump|Pliometria
-f43|Salto do patinador|Glúteos|Peso corporal|skater lateral bound|Pliometria
+f43|Salto do patinador|Glúteos|Peso corporal|skater lateral bound|Pliometria|video
 f44|Flexão explosiva|Peito|Peso corporal|flexao pliometrica plyo push up|Pliometria
 f45|Agachamento com salto|Quadríceps|Peso corporal|jump squat agacho pliometrico|Pliometria
 f46|Salto horizontal|Quadríceps|Peso corporal|salto em distancia parado broad jump|Pliometria
@@ -217,12 +217,12 @@ f102|Liberação da região escapular|Costas|Rolo|romboides foam roller|Liberaç
 f103|Mobilidade dinâmica de costas|Costas|Peso corporal|coluna toracica|Mobilidade
 f104|Abertura dinâmica de peito|Peito|Peso corporal|peitoral bracos|Mobilidade
 f105|Círculos com os cotovelos|Ombros|Peso corporal|mobilidade de bracos|Mobilidade
-f106|Balanço frontal de perna|Posteriores|Peso corporal|flexao dinamica quadril|Mobilidade
+f106|Balanço frontal de perna|Posteriores|Peso corporal|flexao dinamica quadril|Mobilidade|video
 f107|Círculos com os punhos|Antebraços|Peso corporal|mobilidade punho rotacao|Mobilidade
 f108|Rotação do tronco em pé com bola|Abdômen|Bola suíça|mobilidade toracica|Mobilidade
 f109|Círculos de quadril em quatro apoios|Glúteos|Peso corporal|mobilidade quadril|Mobilidade
 f110|Alongamento do flexor de quadril|Quadríceps|Peso corporal|ajoelhado iliopsoas|Alongamento
-f111|Postura da criança|Costas|Peso corporal|balasana lombar|Alongamento
+f111|Postura da criança|Costas|Peso corporal|balasana lombar|Alongamento|video
 f112|Alongamento de peitoral|Peito|Peso corporal|ombros peitoral|Alongamento
 f113|Joelhos ao peito|Costas|Peso corporal|lombar alongar|Alongamento
 f114|Alongamento de antebraços|Antebraços|Peso corporal|punho antebraco|Alongamento
@@ -274,7 +274,112 @@ pm001|Subida alternada no banco|Quadríceps|Banco|subir degrau alternado step up
 pm002|Marcha estacionária com balanço de braços|Corpo inteiro|Peso corporal|marcha no lugar caminhar parado|Cardio|video
 pm003|Troca de quadril 90/90 sentada|Glúteos|Peso corporal|rotação quadril sentado noventa noventa 90 90|Mobilidade|video
 pm004|Alongamento de glúteo em quatro deitado|Glúteos|Peso corporal|figura quatro piriforme glúteo deitado|Alongamento|video
-pm015|Marcha sentada com elevação de braços|Corpo inteiro|Peso corporal|marcha na cadeira braços alternados sentado|Cardio|fotos`
+pm005|Polichinelo sem salto|Corpo inteiro|Peso corporal|polichinelo alternado sem impacto abre e fecha step jack|Cardio|video
+pm006|Passo lateral com toque do pé|Glúteos|Peso corporal|passo toque lateral step touch dança|Cardio|video
+pm007|Corrida estacionária com calcanhares aos glúteos|Posteriores|Peso corporal|corrida parada calcanhar atrás butt kicks|Cardio|video
+pm008|Boxe sombra com deslocamento frontal|Corpo inteiro|Peso corporal|socos no ar avançando jab direto boxe sem saco|Cardio|video
+pm009|Escalador cruzado|Abdômen|Peso corporal|escalada diagonal prancha joelho cotovelo oposto mountain climber cruzado|Cardio|video
+pm010|Deslocamento lateral com toque no chão|Corpo inteiro|Peso corporal|passada lateral toca solo patinador sem salto|Cardio|video
+pm011|Salto de corda com pés alternados|Panturrilhas|Corda|pular corda corrida alternando pernas passo alternado|Cardio|video
+pm012|Salto de corda com balanço lateral|Corpo inteiro|Corda|pular corda giro ao lado balanço lateral side swing|Cardio|video
+pm013|Agachamento com alcance acima da cabeça|Corpo inteiro|Peso corporal|agachar e alcançar o alto extensão braços agachamento dinâmico|Cardio|video
+pm014|Corrida de ida e volta entre marcas|Corpo inteiro|Peso corporal|corrida vaivém tiros curtos entre cones shuttle run|Cardio|video
+pm015|Marcha sentada com elevação de braços|Corpo inteiro|Peso corporal|marcha na cadeira braços alternados sentado|Cardio|fotos
+pm016|Passo em V à frente e atrás|Quadríceps|Peso corporal|passo vê abre à frente fecha atrás v step|Cardio|fotos
+pm017|Toque alternado dos pés em degrau baixo|Panturrilhas|Peso corporal|toques na plataforma ponta do pé step tap|Cardio|fotos
+pm018|Caminhada lateral com elevação de joelho|Glúteos|Peso corporal|passo de lado com joelho alto marcha lateral com joelhada|Cardio|fotos
+pm019|Rotação torácica em livro aberto|Costas|Peso corporal|livro aberto de lado rotação coluna torácica open book|Mobilidade|video
+pm020|Passagem do braço sob o tronco em quatro apoios|Costas|Peso corporal|enfiar a agulha rotação de coluna em quatro apoios|Mobilidade|video
+pm021|Dorsiflexão de tornozelo com joelho na parede|Panturrilhas|Peso corporal|joelho ao muro teste de dorsiflexão tornozelo meio ajoelhado|Mobilidade|video
+pm022|Balanço lateral de perna com apoio|Glúteos|Peso corporal|balanço de perna de um lado ao outro pêndulo lateral de quadril|Mobilidade|video
+pm023|Deslizamento dos braços na parede|Ombros|Peso corporal|anjo na parede deslizar cotovelos costas apoiadas wall angel|Mobilidade|video
+pm024|Rotação controlada do ombro em quatro apoios|Ombros|Peso corporal|círculo articular de ombro em quadrupedia rotação controlada CAR|Mobilidade|video
+pm025|Agachamento profundo com alcance alternado|Costas|Peso corporal|agachamento baixo com rotação torácica e abertura de braço|Mobilidade|video
+pm026|Extensão torácica sobre rolo|Costas|Rolo|extensão de coluna dorsal no rolo de espuma foam roller|Mobilidade|video
+pm027|Passagem de elástico por cima da cabeça|Ombros|Elástico|passagem de faixa frente atrás mobilidade escapular pass through|Mobilidade|video
+pm028|Deslizamento de braços com miniband na parede|Ombros|Elástico|deslize na parede com faixa nos punhos wall slide com elástico|Mobilidade|video
+pm029|Rotação torácica com cotovelos no banco|Costas|Banco|rotação dorsal ajoelhado com cotovelos apoiados no banco|Mobilidade|video
+pm030|Flexão e extensão dos punhos em quatro apoios|Antebraços|Peso corporal|balanço de punhos no solo mobilidade de mãos em quadrupedia|Mobilidade|video
+pm031|Círculos de tornozelo sentado|Panturrilhas|Peso corporal|rotação de pé sentado circundução tornozelo no chão|Mobilidade|video
+pm032|Elevação alternada dos dedos dos pés|Panturrilhas|Peso corporal|levantar artelhos de um pé por vez mobilidade dos dedos|Mobilidade|fotos
+pm033|Transição de quatro apoios para apoio em V|Corpo inteiro|Peso corporal|quadrupedia para cachorro olhando para baixo cão em V invertido|Mobilidade|fotos
+pm034|Recuo de quadril com uma perna estendida ao lado|Adutores|Peso corporal|balanço para trás adutor em quatro apoios rock back lateral|Mobilidade|fotos
+pm035|Flexão e extensão dos dedos das mãos|Antebraços|Peso corporal|abrir e fechar mãos mobilidade dos dedos e punhos|Mobilidade|fotos
+pm036|Subida lateral no banco|Quadríceps|Banco|subir degrau de lado step up lateral|Funcional|video
+pm037|Sentar e levantar com apoio de um pé|Quadríceps|Banco|levantar da cadeira em uma perna senta levanta unilateral|Funcional|video
+pm038|Passada para trás com apoio das mãos no banco|Glúteos|Banco|afundo reverso assistido banco mãos apoiadas passada atrás|Funcional|video
+pm039|Caminhada do urso|Corpo inteiro|Peso corporal|engatinhar para frente quatro apoios sem joelhos bear crawl|Funcional|video
+pm040|Caminhada de caranguejo|Corpo inteiro|Peso corporal|deslocamento em quatro apoios invertido marcha caranguejo crab walk|Funcional|video
+pm041|Passagem do chão para a posição em pé sem salto|Corpo inteiro|Peso corporal|levantar do solo ajoelhado para em pé sem pulo|Funcional|video
+pm042|Caminhada lateral do urso|Corpo inteiro|Peso corporal|engatinhar de lado urso lateral quadrupedia lateral|Funcional|video
+pm043|Deslocamento diagonal com miniband|Glúteos|Elástico|passo diagonal faixa nas coxas caminhada monstro monster walk|Funcional|video
+pm044|Marcha lateral com faixa na cintura|Glúteos|Elástico|passo lateral resistido faixa elástica presa à cintura|Funcional|video
+pm045|Avanço com pressão de elástico à frente|Corpo inteiro|Elástico|passada para frente com supino elástico afundo e empurrar|Funcional|video
+pm046|Agachamento assistido em suspensão|Quadríceps|Fita de suspensão|agachar com fitas trx agachamento com apoio|Funcional|video
+pm047|Afundo reverso em suspensão|Glúteos|Fita de suspensão|passada atrás trx afundo para trás com fitas|Funcional|video
+pm048|Flexão de braços em suspensão|Peito|Fita de suspensão|flexão nas alças trx peito suspenso chest press|Funcional|video
+pm049|Levantamento turco com kettlebell|Corpo inteiro|Kettlebell|levantada turca peso russo turkish get up TGU|Funcional|video
+pm050|Swing unilateral com kettlebell|Glúteos|Kettlebell|balanço de kettlebell com uma mão swing de um braço|Funcional|video
+pm051|Puxada alta com kettlebell em duas mãos|Corpo inteiro|Kettlebell|puxada ao peito peso russo high pull bilateral|Funcional|video
+pm052|Transporte de halteres apoiados sobre os ombros|Corpo inteiro|Halteres|caminhada com halteres no ombro transporte frontal front rack carry|Funcional|fotos
+pm053|Marcha no lugar com um halter ao lado|Abdômen|Halteres|marcha unilateral mala com halter suitcase march|Funcional|fotos
+pm054|Marcha com kettlebell em posição de taça|Abdômen|Kettlebell|marcha frontal em taça com peso russo goblet march|Funcional|fotos
+pm055|Alongamento de adutores em borboleta|Adutores|Peso corporal|borboleta sentado solas juntas virilha|Alongamento|video
+pm056|Alongamento de peitoral com antebraço no batente|Peito|Peso corporal|peitoral na porta cotovelo dobrado alongar peito unilateral|Alongamento|video
+pm057|Alongamento lateral na postura da criança|Costas|Peso corporal|postura da criança com mãos de lado alongar dorsal lateral|Alongamento|video
+pm058|Alongamento de adutores no afundo lateral|Adutores|Peso corporal|alongar virilha em pé abertura lateral flexão de uma perna|Alongamento|video
+pm059|Alongamento de isquiotibiais deitado com faixa|Posteriores|Elástico|posterior de coxa deitado com elástico perna elevada|Alongamento|video
+pm060|Alongamento de flexores do punho com palma para cima|Antebraços|Peso corporal|alongar face interna antebraço estender punho palma para cima|Alongamento|fotos
+pm061|Alongamento de extensores do punho com palma para baixo|Antebraços|Peso corporal|alongar dorso do antebraço flexionar punho palma para baixo|Alongamento|fotos
+pm062|Alongamento de trapézio superior sentado|Trapézio|Peso corporal|inclinação de pescoço sentado alongar trapézio cervical|Alongamento|fotos
+pm063|Alongamento de glúteos com pernas cruzadas sentado|Glúteos|Peso corporal|alongar bumbum sentado no chão pernas cruzadas|Alongamento|fotos
+pm064|Alongamento dorsal com mãos na parede|Costas|Peso corporal|alongar grande dorsal em pé mãos apoiadas na parede|Alongamento|fotos
+pm065|Alongamento de tibial anterior em pé|Panturrilhas|Peso corporal|alongar frente da canela peito do pé em pé|Alongamento|fotos
+pm066|Saltitos verticais de tornozelo|Panturrilhas|Peso corporal|pulos curtos tornozelo em dois pés pogo jumps|Pliometria|video
+pm067|Saltos laterais sobre uma linha|Panturrilhas|Peso corporal|pular linha de um lado ao outro saltitos laterais|Pliometria|video
+pm068|Saltos para frente e para trás sobre uma linha|Panturrilhas|Peso corporal|saltos anteroposteriores cruzando linha no chão|Pliometria|video
+pm069|Salto vertical com balanço de braços|Quadríceps|Peso corporal|salto para cima com contramovimento impulso de braços|Pliometria|video
+pm070|Salto horizontal com aterrissagem unilateral|Glúteos|Peso corporal|salto em distância dois pés para um pouso unilateral|Pliometria|video
+pm071|Salto lateral com estabilização em um pé|Glúteos|Peso corporal|salto de lado com freio em uma perna estabilização lateral|Pliometria|video
+pm072|Salto vertical partindo de pausa no agachamento|Quadríceps|Peso corporal|salto agachado com pausa salto sem contramovimento squat jump|Pliometria|video
+pm073|Queda da caixa baixa com estabilização|Quadríceps|Caixa|descer da caixa baixa aterrissagem parada drop landing|Pliometria|fotos
+pm074|Prancha alta com toque nos ombros|Abdômen|Peso corporal|prancha alta mão no ombro oposto shoulder tap|Core|video
+pm075|Prancha lateral com elevação de quadril|Abdômen|Peso corporal|ponte lateral sobe e desce prancha lateral dinâmica hip dips|Core|video
+pm076|Prancha de urso com joelhos suspensos|Abdômen|Peso corporal|quadrupedia suspensa prancha quadrada bear hover|Core|video
+pm077|Prancha com passagem de antebraços para mãos|Abdômen|Peso corporal|prancha sobe desce comando troca de cotovelos para mãos|Core|video
+pm078|Sustentação em canoa|Abdômen|Peso corporal|canoa parada sustentação oca hollow hold|Core|fotos
+pm079|Abdominal com alcance aos pés elevados|Abdômen|Peso corporal|abdominal tocando pés elevados toque nos tornozelos toe reach|Core|fotos
+pm080|Prancha com apoio alternado de um pé|Abdômen|Peso corporal|prancha nos antebraços com elevação alternada de perna|Core|fotos
+pm081|Prancha lateral com joelho apoiado|Abdômen|Peso corporal|prancha de lado curta com apoio no joelho ponte lateral modificada|Core|fotos
+pm082|Pressão isométrica cruzada de mão e joelho deitado|Abdômen|Peso corporal|pressão contralateral parada mão contra joelho oposto no solo|Core|fotos
+pm083|Elevação de pernas estendidas no solo|Abdômen|Peso corporal|elevação bilateral de pernas retas deitado leg raise|Core|fotos
+pm084|Liberação de adutores com rolo|Adutores|Rolo|automassagem da face interna da coxa no rolo|Liberação|video
+pm085|Liberação de grande dorsal em decúbito lateral|Costas|Rolo|automassagem da lateral das costas dorsal no rolo|Liberação|video
+pm086|Liberação de fibulares com rolo|Panturrilhas|Rolo|automassagem face externa da perna fibular no rolo|Liberação|fotos
+pm087|Remada sentada com elástico|Costas|Elástico|remada baixa sentado faixa nos pés puxar elástico|Força|video
+pm088|Puxada alta com elástico ancorado|Costas|Elástico|puxada vertical ajoelhada faixa presa no alto costas|Força|video
+pm089|Supino em pé com elástico|Peito|Elástico|empurrar elástico em pé pressão de peito com faixa|Força|video
+pm090|Rosca de bíceps com elástico|Bíceps|Elástico|rosca direta em pé faixa elástica pisada|Força|video
+pm091|Extensão de tríceps com elástico ancorado|Tríceps|Elástico|tríceps na faixa alta empurrar elástico para baixo|Força|video
+pm092|Abdução de quadril em pé com elástico|Glúteos|Elástico|abrir perna em pé miniband nos tornozelos abdutor|Força|video
+pm093|Agachamento com miniband nos joelhos|Quadríceps|Elástico|agachar com faixa circular acima dos joelhos agachamento elástico curto|Força|video
+pm094|Elevação pélvica com miniband|Glúteos|Elástico|ponte no solo faixa elástica nas coxas miniband|Força|video
+pm095|Agachamento unilateral até o banco|Quadríceps|Banco|agachar em uma perna até o banco pistol assistido por banco|Força|video
+pm096|Flexão de braços com mãos no banco e pegada estreita|Tríceps|Banco|flexão inclinada fechada mãos próximas no banco|Força|video
+pm097|Flexão de joelhos unilateral na bola suíça|Posteriores|Bola suíça|mesa flexora de uma perna na bola suíça ponte e flexão unilateral|Força|video
+pm098|Agachamento lateral sem carga|Quadríceps|Peso corporal|agachamento para o lado base aberta peso do corpo|Força|fotos
+pm099|Afundo cruzado sem carga|Glúteos|Peso corporal|passada cruzada para trás reverência curtsy lunge|Força|fotos
+pm100|Afundo estático sem carga|Quadríceps|Peso corporal|agachamento dividido parado passada estática split squat|Força|fotos
+pm101|Agachamento cossaco|Adutores|Peso corporal|agachamento lateral profundo cossack com ponta do pé elevada|Força|fotos
+pm102|Adução de quadril deitado de lado|Adutores|Peso corporal|elevação da perna de baixo deitado lateral parte interna da coxa|Força|fotos
+pm103|Abdução de quadril deitado de lado|Glúteos|Peso corporal|elevação da perna de cima deitado lateral abdutor|Força|fotos
+pm104|Elevação de panturrilha unilateral em pé|Panturrilhas|Peso corporal|subir na ponta de um pé gêmeos unilateral em pé|Força|fotos
+pm105|Flexão de braços com quadril elevado|Ombros|Peso corporal|flexão em V invertido pike push up|Força|fotos
+pm106|Flexão escapular no solo|Ombros|Peso corporal|flexão de escápulas prancha protração escapular push up plus|Força|fotos
+pm107|Elevação de pernas deitado de bruços|Glúteos|Peso corporal|extensão de quadril de barriga para baixo elevar as duas pernas|Força|fotos
+pm108|Ponte de glúteo com plantas dos pés unidas|Glúteos|Peso corporal|ponte borboleta sapinho frog pump|Força|fotos
+pm109|Elevação de pontas dos pés na parede|Panturrilhas|Peso corporal|tibial anterior levantar antepé encostado na parede dorsiflexão|Força|fotos
+pm110|Caminhada de calcanhares a partir da ponte|Posteriores|Peso corporal|ponte com passinhos afastando os pés caminhada dos posteriores walkout|Força|fotos`
 export const catalog: Exercise[] = source
   .trim()
   .split('\n')

@@ -4,6 +4,12 @@ Aplicação web em português do Brasil para montar, entregar e acompanhar trein
 
 [Plano de produto](docs/PLANO.md) · [Memória do projeto](.memory/README.md) · [Editor](docs/exemplos/desktop.png) · [Página do aluno](docs/exemplos/aluno.png) · [Descanso](docs/exemplos/timer.png) · [PDF de exemplo](docs/exemplos/treino.pdf)
 
+## Biblioteca em revisão
+
+O catálogo em revisão reúne **380 exercícios, 216 vídeos e 164 pares de imagens**. 110 exercícios são novos e 20 já existentes ganharam vídeo. As 92 animações e os 38 pares de ilustrações originais têm selo **3D**.
+
+Consulte o [guia da biblioteca](docs/BIBLIOTECA.md) e a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado da versão 1.1 continua com 270 exercícios e 124 vídeos.
+
 ## Novidades da versão 1.1
 
 O editor agora oferece **bi-set, tri-set, supersérie, circuito e drop-set**. Na ficha, abra **Técnicas de intensidade** para escolher exercícios, voltas, pausas e reduções de carga. Confira a ordem em **Visualizar** ou no PDF. O aluno pode registrar cada etapa, desfazer e continuar sem internet.
@@ -134,7 +140,7 @@ O vencimento é um lembrete para o personal. Ele não interrompe o acesso do alu
 - **API** — Node, Express, Zod, SQLite em WAL e sessões com cookie HttpOnly por 30 dias. As senhas usam scrypt com sal aleatório. O editor envia o estado por conta com controle de revisão. Uma aba desatualizada precisa recarregar em caso de conflito. A API verifica o vínculo entre personal, aluno e ficha antes de publicar. As versões publicadas, sessões e registros ficam em tabelas separadas.
 - **Link** — Funciona como credencial. Quem tiver a URL pode ver a ficha e seu histórico e registrar treinos. A API não expõe a lista de alunos ao portador do link. Use apenas canais privados. Revogar impede novos acessos ao servidor. Quando o navegador recebe a revogação, ele limpa o estado local da ficha. PDFs, arquivos já baixados e cópias offline não podem ser recolhidos remotamente.
 - **Offline** — Requer HTTPS ou localhost, armazenamento disponível e uma primeira visita com rede. O service worker guarda a aplicação e as mídias da ficha progressivamente. O navegador pode descartar o cache. O progresso, a carga e a fila de sessões ficam no aparelho. Mantenha a página aberta ou reabra o link ao recuperar a conexão para sincronizar. Cada sessão tem um identificador único. O personal precisa de rede para salvar. Em aparelhos compartilhados, apague os dados do site após sincronizar.
-- **Mídia** — 270 exercícios com miniaturas. Há 124 vídeos locais sem faixa de áudio e 146 demonstrações com duas fotos. Créditos, adaptações e links das licenças em [creditos.txt](public/creditos.txt) e [retratos](docs/RETRATOS.md). Vídeos próprios aceitam MP4, WebM e MOV. O servidor aceita até 30 MB e mantém até 30 segundos sem áudio. A entrada JSON da API tem limite técnico de 8 MB e cada ficha admite até 120 exercícios.
+- **Mídia** — Cada exercício tem vídeo local silencioso com miniatura ou duas posições em WebP. Créditos, adaptações e links das licenças em [creditos.txt](public/creditos.txt) e [retratos](docs/RETRATOS.md). Vídeos próprios aceitam MP4, WebM e MOV. O servidor aceita até 30 MB e mantém até 30 segundos sem áudio. A entrada JSON da API tem limite técnico de 8 MB e cada ficha admite até 120 exercícios.
 - **Operação** — A prévia privada do ambiente depende da autenticação do proprietário. Para enviar links a alunos externos, hospede o serviço com HTTPS em domínio acessível a eles. Não use dados reais na demonstração. A recuperação aceita o código de uso único do cadastro ou um código enviado ao e-mail previamente confirmado, quando há SMTP. Antes da operação com clientes, revisar LGPD e termos, políticas de retenção e descarte dos arquivos enviados e sessões de demonstração, licenças, backups, limites de uso, isolamento do conversor de mídia, monitoramento e TLS. Excluir um aluno exige revogar os links ativos e apaga as fichas e registros do banco. A remoção dos arquivos de mídia órfãos exige uma política separada.
 
 ## Verificar

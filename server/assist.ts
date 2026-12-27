@@ -64,7 +64,10 @@ const supports: Record<string, Brief['available']> = {
   f137: ['Banco'],
   f138: ['Banco'],
   pm015: ['Banco'],
+  pm017: ['Banco'],
 }
+// Coordination, single-leg balance or a loaded overhead transition.
+const advanced = new Set(['pm049', 'pm051', 'pm077', 'pm095', 'pm097', 'pm101', 'pm105'])
 export async function suggest(q: Brief): Promise<Suggestion | undefined> {
   // Handle common explicit restrictions separately from semantic similarity.
   // A negative phrase should never boost the movement it excludes.
@@ -129,7 +132,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
         !q.exclude.includes(ex.id) &&
         !['f51', 'f116'].includes(ex.id) && // Exercises that require a partner are added manually.
         (full || !focus.length || focus.includes(ex.muscle)) &&
-        !(q.level === 'Iniciante' && hard.test(ex.name)),
+        !(q.level === 'Iniciante' && (advanced.has(ex.id) || hard.test(ex.name))),
     )
   if (!candidates.length) return
   const chosen: typeof catalog = [],

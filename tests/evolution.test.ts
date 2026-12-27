@@ -230,3 +230,21 @@ test('Relatos ficam cifrados e isolados, com reenvio idempotente e migração da
   assert.equal(old.sets[0].actualReps, undefined)
   assert.deepEqual(restored.logs.find((l: RecordLog) => l.id === log.id).sets[0].feedback, sets[0].feedback)
 })
+
+test('As variações 3D conservam instruções próprias ao trocar de equipamento', () => {
+  for (const [id, option] of [
+    ['pm087', 'f57'],
+    ['pm093', 'f4'],
+    ['pm094', 'f82'],
+    ['pm097', 'f95'],
+    ['pm102', 'f84'],
+  ]) {
+    const entry = catalog.find((e) => e.id === id)
+    assert.ok(entry, id)
+    assert.ok(
+      alternatives(entry, catalog).some((e) => e.id === option),
+      id,
+    )
+    assert.notEqual(technique(id)?.execution, technique(option)?.execution)
+  }
+})
