@@ -1,3 +1,4 @@
+import { summaryFor, techniqueIssue } from './techniques'
 import { TechniqueGuide } from './TechniqueGuide'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Plus, Save, Send, Trash2, Lock, Check } from 'lucide-react'
@@ -261,7 +262,7 @@ export function SharedWorkout({
                     <strong>{ex.name}</strong>
                     <small>
                       {r.sets} × {r.reps} · {r.load ? r.load + ' kg · ' : ''}
-                      {r.rest} s de descanso
+                      {summaryFor(b, r.id) ?? r.rest + ' s de descanso'}
                     </small>
                     {r.tempo && <small>Cadência {r.tempo}</small>}
                     {r.note && <p>{r.note}</p>}
@@ -394,7 +395,10 @@ export function SharedWorkout({
                 className="studioRow studentAccess"
                 key={ex.id}
                 onClick={() => {
-                  update({ ...b, rows: [...b.rows, exerciseRow(ex)] })
+                  const next = { ...b, rows: [...b.rows, exerciseRow(ex)] }
+                  const issue = techniqueIssue(next)
+                  if (issue) fail(issue)
+                  else update(next)
                   hide()
                 }}
               >

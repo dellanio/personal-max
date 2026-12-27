@@ -1,3 +1,4 @@
+import { compileSteps, techniqueFor, describeGroup, reductions } from './techniques'
 import { estimate, sites, requiredSites } from './skinfolds'
 import { themeColor } from './brand'
 import type { Sheet } from './model'
@@ -62,6 +63,7 @@ async function documentBase(sheet: Pick<Sheet, 'trainer' | 'branding'>) {
 }
 export async function pdf(sheet: Sheet) {
   const { doc, header, line, brand, mute } = await documentBase(sheet)
+  const entries = compileSteps(sheet.block).filter((step) => step.set === 1)
   let y = 0
   function newPage() {
     if (y) doc.addPage()
@@ -85,7 +87,7 @@ export async function pdf(sheet: Sheet) {
         sheet.block.rows.length +
         ' exercícios   /   ' +
         stats(sheet.block).sets +
-        ' séries',
+        (sheet.block.techniques?.length ? ' etapas' : ' séries'),
       15,
       y,
       10,
@@ -116,14 +118,20 @@ export async function pdf(sheet: Sheet) {
       .setFont('helvetica', 'bold')
       .setFontSize(10)
       .splitTextToSize(i + 1 + '. ' + ex.name, 71)
-    if (y + title.length * 5 + 8 > 271) newPage()
-    ;[r.sets, r.reps, r.load || '-', r.rest + ' s'].forEach((v, j) =>
+    const group = techniqueFor(sheet.block, r.id)
+    const first = group?.rows[0] === r.id
+    const step = entries.find((s) => s.row === r.id)
+    const pageBreak = y + title.length * 5 + 8 + (first ? 12 : 0) + (group?.drops ? 10 : 0) > 271
+    if (pageBreak) newPage()
+    if (group && (first || pageBreak)) writeNote(describeGroup(sheet.block, group))
+    ;[r.sets, r.reps, r.load || '-', (group ? step?.rest : r.rest) + ' s'].forEach((v, j) =>
       line(v, [92, 108, 144, 171][j], y, 10),
     )
     for (const l of title) {
       line(l, 18, y, 10, true)
       y += 5
     }
+    if (group?.drops) writeNote(reductions(group)!)
     writeNote([r.tempo ? 'Cadência ' + r.tempo : '', r.note].filter(Boolean).join(' / '))
     doc.setDrawColor(225, 228, 232).line(15, y, 195, y)
     y += 8

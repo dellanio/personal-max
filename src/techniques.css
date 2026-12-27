@@ -1,0 +1,167 @@
+.workout .addRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.workout .addRow button {
+  flex: 1 1 210px;
+}
+.workout .addRow button + button {
+  color: var(--ink);
+  border-style: solid;
+}
+.row.techLinked {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.techLinked .grip {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--deep);
+  cursor: default;
+}
+.techLinked input:read-only {
+  background: var(--soft);
+  cursor: pointer;
+}
+.techBand {
+  grid-column: 1/-1;
+  gap: 8px;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--tint);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #943508;
+  justify-content: flex-start;
+}
+.techBand span {
+  flex: 1;
+}
+.techBand small {
+  display: block;
+  color: inherit;
+}
+.techBand svg {
+  flex-shrink: 0;
+}
+.modal.techniqueDialog {
+  width: 536px;
+}
+.techChoices {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.techChoices button {
+  border: 1px solid var(--line);
+  flex: auto;
+  min-height: 36px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.techChoices button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.techDescription {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+.techDescription p {
+  font-size: 13px;
+  margin: 4px 0 0;
+  color: var(--sub);
+  line-height: 1.5;
+}
+.techTiming,
+.techStage {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+}
+.techSequence,
+.techDrops {
+  background: var(--soft);
+  padding: 12px 14px;
+  border-radius: 12px;
+  display: grid;
+  gap: 12px;
+  font-size: 13px;
+}
+.techSequence > div,
+.techStage strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.techSequence small {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.techSequence b {
+  background: var(--white);
+  border: 1px solid var(--line);
+  height: 24px;
+  width: 24px;
+  flex-shrink: 0;
+  text-align: center;
+  line-height: 22px;
+  border-radius: 7px;
+}
+.techStage {
+  grid-template-columns: 1fr 1fr 0.8fr 32px;
+}
+.techStage strong {
+  height: 40px;
+  gap: 3px;
+}
+.techStage svg {
+  color: var(--deep);
+}
+.techDrops .textBtn {
+  justify-self: start;
+}
+.techniqueDialog small {
+  line-height: 1.5;
+}
+.techniqueDialog .actions .danger {
+  margin-right: auto;
+}
+@media (max-width: 660px) {
+  .techBand {
+    margin-right: 38px;
+  }
+}
+@media (max-width: 500px) {
+  .modal.techniqueDialog > div {
+    padding: 16px;
+  }
+  .techStage {
+    grid-template-columns: 60px 1fr 0.75fr 26px;
+    gap: 6px;
+  }
+  .techStage strong,
+  .techniqueDialog .formLabel {
+    font-size: 12px;
+  }
+  .techStage strong svg {
+    display: none;
+  }
+  .techDrops {
+    padding: 10px;
+  }
+  .techniqueDialog .formLabel input {
+    padding-inline: 8px;
+  }
+  .techTiming {
+    gap: 6px;
+  }
+  .techniqueDialog .stack {
+    gap: 12px;
+  }
+}

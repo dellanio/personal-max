@@ -515,3 +515,11 @@
   font-size: 12px;
   display: block;
 }
+.playerTechnique {
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 1.5;
+  font-size: 13px;
+  padding: 12px;
+  border-bottom: 1px solid var(--stroke);
+}

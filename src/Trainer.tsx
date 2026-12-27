@@ -1,3 +1,4 @@
+import { summaryFor, techniqueIssue, describeStep } from './techniques'
 import { CyclePlanner, CycleStampLabel } from './CyclePlanner'
 import { fitsWorkspace } from './periodization'
 import { TechniqueGuide, Alternatives } from './TechniqueGuide'
@@ -251,7 +252,13 @@ export default function Trainer({ initial }: { initial: Home }) {
       toast('Divida a ficha em mais treinos.')
       return
     }
-    changeBlock({ ...b, rows: [...b.rows, exerciseRow(e)] })
+    const next = { ...b, rows: [...b.rows, exerciseRow(e)] }
+    const issue = techniqueIssue(next)
+    if (issue) {
+      toast(issue)
+      return
+    }
+    changeBlock(next)
     toast(e.name + ' adicionado')
     setPanel('')
     close()
@@ -342,7 +349,7 @@ export default function Trainer({ initial }: { initial: Home }) {
   }
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
-      if (modal || section) return
+      if (modal || section || document.querySelector('dialog[open]')) return
       const k = e.key.toLowerCase(),
         typing = /INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName),
         ctrl = e.metaKey || e.ctrlKey
@@ -1122,7 +1129,8 @@ export default function Trainer({ initial }: { initial: Home }) {
                     <span className="twoLines">
                       <strong>{t.title}</strong>
                       <small>
-                        {t.rows.length} exercícios · {stats(t).sets} séries
+                        {t.rows.length} exercícios · {stats(t).sets}{' '}
+                        {t.techniques?.length ? 'etapas' : 'séries'}
                       </small>
                     </span>
                     <ChevronRight size={18} />
@@ -1137,7 +1145,10 @@ export default function Trainer({ initial }: { initial: Home }) {
           <div className="stack">
             {model.rows.map((r) => (
               <div className="between" key={r.id}>
-                {library.find((e) => e.id === r.exercise)?.name}
+                <span className="twoLines">
+                  {library.find((e) => e.id === r.exercise)?.name}
+                  {summaryFor(model, r.id) && <small>{summaryFor(model, r.id)}</small>}
+                </span>
                 <b>
                   {r.sets} × {r.reps}
                 </b>
@@ -1353,17 +1364,25 @@ export default function Trainer({ initial }: { initial: Home }) {
             {records.map((l) => (
               <details key={l.id}>
                 <summary>
-                  {formatDate(l.date)} · {l.title} · {l.sets.length} séries
+                  {formatDate(l.date)} · {l.title} · {l.sets.length}{' '}
+                  {l.sets.some((x) => x.technique) ? 'etapas' : 'séries'}
                 </summary>
-                {Array.from(new Set(l.sets.map((s) => s.row))).map((key) => (
-                  <p key={key}>
-                    <b>{l.names[key]}</b> ·{' '}
-                    {l.sets
-                      .filter((x) => x.row === key)
-                      .map((x) => (x.actualReps ?? x.reps) + ' × ' + (x.load || '0') + ' kg')
-                      .join(', ')}
-                  </p>
-                ))}
+                {l.sets.some((x) => x.technique)
+                  ? l.sets.map((x, i) => (
+                      <p key={i}>
+                        <b>{l.names[x.row]}</b> · {describeStep(x)} · {x.actualReps ?? x.reps} ×{' '}
+                        {x.load || '0'} kg
+                      </p>
+                    ))
+                  : Array.from(new Set(l.sets.map((s) => s.row))).map((key) => (
+                      <p key={key}>
+                        <b>{l.names[key]}</b> ·{' '}
+                        {l.sets
+                          .filter((x) => x.row === key)
+                          .map((x) => (x.actualReps ?? x.reps) + ' × ' + (x.load || '0') + ' kg')
+                          .join(', ')}
+                      </p>
+                    ))}
               </details>
             ))}
             <h3>Publicações</h3>

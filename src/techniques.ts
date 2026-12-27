@@ -122,3 +122,14 @@ export function describeStep(s: SetLog) {
       : 'Volta ' + s.round + ' · Exercício ' + s.stage)
   )
 }
+
+export function reductions(t: Technique) {
+  return t.drops?.map((d, i) => 'Etapa ' + (i + 2) + ' · ' + d.reps + ' × ' + d.load + ' kg').join('  /  ')
+}
+export function summaryFor(b: Block, id: string) {
+  const t = techniqueFor(b, id)
+  if (!t) return
+  return t.rows[0] === id
+    ? [describeGroup(b, t), reductions(t)].filter(Boolean).join(' · ')
+    : t.kind + ' · Exercício ' + (t.rows.indexOf(id) + 1) + ' de ' + t.rows.length
+}

@@ -1,6 +1,9 @@
+import { TechniqueEditor } from './TechniqueEditor'
+import { techniqueIssue, techniqueFor, describeGroup, reductions, type Technique } from './techniques'
 import { useState, type KeyboardEvent, type DragEvent } from 'react'
 import {
   GripVertical,
+  Zap,
   Ellipsis,
   ArrowUp,
   ArrowDown,
@@ -50,23 +53,37 @@ type Props = {
 )
 export default function Editor(props: Props) {
   const { b, library, update, rowDetail, dup, add, view, shared } = props
+  const [config, configure] = useState<{ start: number; editing?: Technique }>()
+  const [warning, warn] = useState('')
+  const free = b.rows.findIndex((r) => !techniqueFor(b, r.id))
+  function commit(next: Block, key?: string) {
+    const issue = techniqueIssue(next)
+    warn(issue || '')
+    if (!issue) update(next, key)
+  }
+  function linked(index: number) {
+    if (!techniqueFor(b, b.rows[index].id)) return false
+    warn('Desfaça o vínculo da técnica antes de mover ou duplicar este exercício.')
+    return true
+  }
   const full = b.rows.length >= 120
   const [editing, edit] = useState(false),
     [over, dropOver] = useState(-1)
   const { sets, minutes } = stats(b)
   function changeRow(index: number, patch: Partial<Row>, key?: string) {
-    update({ ...b, rows: b.rows.map((r, i) => (i === index ? { ...r, ...patch } : r)) }, key)
+    commit({ ...b, rows: b.rows.map((r, i) => (i === index ? { ...r, ...patch } : r)) }, key)
   }
   function move(from: number, to: number) {
+    if (linked(from)) return
     const rows = b.rows.slice()
     rows.splice(to, 0, ...rows.splice(from, 1))
-    update({ ...b, rows })
+    commit({ ...b, rows })
   }
   function duplicate(index: number) {
-    if (full) return
+    if (full || linked(index)) return
     const rows = b.rows.slice()
     rows.splice(index + 1, 0, { ...rows[index], id: id() })
-    update({ ...b, rows })
+    commit({ ...b, rows })
   }
   function drop(e: DragEvent, index: number) {
     e.preventDefault()
@@ -77,7 +94,7 @@ export default function Editor(props: Props) {
     if (!full && exercise) {
       const rows = b.rows.slice()
       rows.splice(index, 0, exerciseRow(exercise))
-      update({ ...b, rows })
+      commit({ ...b, rows })
       return
     }
     const row = e.dataTransfer.getData('row'),
@@ -175,7 +192,7 @@ export default function Editor(props: Props) {
               </span>
               <span>
                 <Layers3 size={15} />
-                {sets} {sets === 1 ? 'série' : 'séries'}
+                {sets} {b.techniques?.length ? 'etapas' : sets === 1 ? 'série' : 'séries'}
               </span>
               <span title="Duração estimada">
                 <Timer size={15} />~{minutes} min
@@ -235,6 +252,23 @@ export default function Editor(props: Props) {
             )}{' '}
           </div>
         </div>
+        {config && (
+          <TechniqueEditor
+            {...config}
+            b={b}
+            library={library}
+            close={() => configure(undefined)}
+            save={(next) => {
+              commit(next)
+              configure(undefined)
+            }}
+          />
+        )}
+        {warning && (
+          <div className="notice danger" role="alert">
+            {warning}
+          </div>
+        )}
         <div className="tableHead gridRow">
           <span>Exercício</span>
           {fields.map(([, s]) => (
@@ -245,9 +279,17 @@ export default function Editor(props: Props) {
         <div className="rows">
           {b.rows.map((r, i) => {
             const ex = library.find((x) => x.id === r.exercise)!
+            const group = techniqueFor(b, r.id)
+            const initial = group?.rows[0] === r.id
+            const dropSet = group?.kind === 'Drop-set'
+            const settings = () =>
+              configure({
+                start: group ? b.rows.findIndex((x) => x.id === group.rows[0]) : i,
+                editing: group,
+              })
             return (
               <div
-                className={'gridRow row ' + (over === i ? 'over' : '')}
+                className={'gridRow row ' + (group ? 'techLinked ' : '') + (over === i ? 'over' : '')}
                 key={r.id}
                 onDragOver={(e) => {
                   e.preventDefault()
@@ -255,10 +297,21 @@ export default function Editor(props: Props) {
                 }}
                 onDrop={(e) => drop(e, i)}
               >
+                {group && initial && (
+                  <button className="techBand" onClick={settings}>
+                    <Zap size={16} />
+                    <span>
+                      <b>{group.kind}</b>
+                      {describeGroup(b, group).slice(group.kind.length)}
+                      {dropSet && <small>{reductions(group)}</small>}
+                    </span>
+                    <Pencil size={14} />
+                  </button>
+                )}
                 <div className="rowInfo">
                   <span
-                    title="Arraste para reordenar"
-                    draggable
+                    title={group ? 'Editar técnica' : 'Arraste para reordenar'}
+                    draggable={!group}
                     onDragStart={(e) => {
                       e.dataTransfer.setData('row', r.id)
                       e.dataTransfer.effectAllowed = 'move'
@@ -266,7 +319,7 @@ export default function Editor(props: Props) {
                     onDragEnd={() => dropOver(-1)}
                     className="grip"
                   >
-                    <GripVertical size={17} />
+                    {group ? group.rows.indexOf(r.id) + 1 : <GripVertical size={17} />}
                   </span>
                   <button
                     tabIndex={-1}
@@ -289,7 +342,20 @@ export default function Editor(props: Props) {
                     <input
                       aria-label={s + ' · ' + ex.name}
                       inputMode={k === 'reps' ? 'text' : k === 'load' ? 'decimal' : 'numeric'}
-                      value={r[k]}
+                      readOnly={!!group && (dropSet || k === 'sets' || k === 'rest')}
+                      onClick={(e) => {
+                        if (e.currentTarget.readOnly) settings()
+                      }}
+                      title={
+                        group && (dropSet || k === 'sets' || k === 'rest') ? 'Editar técnica' : undefined
+                      }
+                      value={
+                        group && k === 'rest'
+                          ? group.rows.at(-1) === r.id
+                            ? group.rest
+                            : group.transition
+                          : r[k]
+                      }
                       onKeyDown={(e) => keypress(e, i)}
                       onChange={(e) => {
                         const v = e.target.value
@@ -316,31 +382,41 @@ export default function Editor(props: Props) {
                       icon: <MessageSquareText />,
                       action: () => rowDetail(r),
                     },
+                    ...(dup
+                      ? [
+                          {
+                            label: group ? 'Editar técnica' : 'Aplicar técnica',
+                            icon: <Zap />,
+                            action: settings,
+                          },
+                        ]
+                      : []),
                     { label: 'Ver exercício', icon: <PlayCircle />, action: () => view(ex) },
                     {
                       label: 'Duplicar exercício',
                       icon: <Copy />,
                       action: () => duplicate(i),
-                      disabled: full,
+                      disabled: full || !!group,
                     },
                     {
                       label: 'Mover para cima',
                       icon: <ArrowUp />,
                       action: () => move(i, i - 1),
-                      disabled: !i,
+                      disabled: !i || !!group,
                     },
                     {
                       label: 'Mover para baixo',
                       icon: <ArrowDown />,
                       action: () => move(i, i + 1),
-                      disabled: i === b.rows.length - 1,
+                      disabled: i === b.rows.length - 1 || !!group,
                     },
                     {
                       label: 'Remover',
+                      disabled: !!group,
                       danger: true,
                       line: true,
                       icon: <Trash2 />,
-                      action: () => update({ ...b, rows: b.rows.filter((x) => x.id !== r.id) }),
+                      action: () => commit({ ...b, rows: b.rows.filter((x) => x.id !== r.id) }),
                     },
                   ]}
                 >
@@ -364,6 +440,16 @@ export default function Editor(props: Props) {
             <Plus size={17} />
             {full ? 'Limite de 120 exercícios' : 'Adicionar exercício'}
           </button>
+          {dup && b.rows.length > 0 && (
+            <button
+              disabled={free < 0}
+              title={free < 0 ? 'Edite a técnica pelo nome do grupo' : undefined}
+              onClick={() => configure({ start: free })}
+            >
+              <Zap size={16} />
+              Técnicas de intensidade
+            </button>
+          )}
         </div>
       </section>
       <div className="note card">

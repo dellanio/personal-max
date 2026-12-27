@@ -1,3 +1,4 @@
+import { summaryFor } from './techniques'
 import { TechniqueGuide } from './TechniqueGuide'
 import { useEffect, useState, useRef } from 'react'
 import {
@@ -554,8 +555,10 @@ export default function Student({
               </div>
               {rows.map((item) => {
                 const e = exercise(item)
+                const technique = summaryFor(sheet.block, item.id)
                 return (
                   <div className="playerRow" key={item.id}>
+                    {technique && <div className="playerTechnique">{technique}</div>}
                     <button
                       onClick={() => select(selected === item.id ? '' : item.id)}
                       aria-expanded={selected === item.id}
@@ -564,8 +567,8 @@ export default function Student({
                       <span className="twoLines">
                         <strong>{e.name}</strong>
                         <small>
-                          {item.sets} × {item.reps} {item.load ? '· ' + item.load + ' kg' : ''} ·{' '}
-                          {item.rest}s
+                          {item.sets} × {item.reps} {item.load ? '· ' + item.load + ' kg' : ''}{' '}
+                          {!technique && ' · ' + item.rest + 's'}
                         </small>
                       </span>
                       <ChevronDown size={18} />
