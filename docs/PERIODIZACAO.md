@@ -33,4 +33,3 @@ O cálculo arredonda para baixo com duas casas decimais. A partir de 32,50 kg, o
 - Só recebem ajuste exercícios de força do catálogo com equipamento, carga positiva e meta de repetições numérica ou em faixa. O planejador mantém as demais linhas e as que apresentem [sinais recentes de desconforto ou dificuldade](EVOLUCAO.md#como-o-painel-seleciona-o-que-revisar). O bloqueio de ajuste conserva a carga original. Revise a adequação de cada movimento antes de publicar.
 - Os avisos dependem dos relatos recebidos até a consulta. Registros ainda offline não estão disponíveis. A seleção manual permanece sob responsabilidade do personal.
 - Um erro de limite ou de preenchimento não cria um lote parcial. A gravação usa a mesma revisão do editor. Em caso de conflito com outra aba, confira o estado salvo antes de repetir a operação.
-- Esta entrega trata de progressão linear e recuperação de carga. Técnicas de intensidade e ordem de execução em grupo são a próxima etapa.

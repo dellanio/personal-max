@@ -5,7 +5,14 @@ import { progression } from '../src/progression.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { id, today, block, newRow, cloneBlock, stats, week, type Block } from '../src/model.ts'
-import { kinds, compileSteps, techniqueIssue, type Technique, type Kind } from '../src/techniques.ts'
+import {
+  describeGroup,
+  kinds,
+  compileSteps,
+  techniqueIssue,
+  type Technique,
+  type Kind,
+} from '../src/techniques.ts'
 import { cycleRows, createWeeks, planCycle } from '../src/periodization.ts'
 
 function prescription(kind: Kind = 'Bi-set', n = 2) {
@@ -258,4 +265,15 @@ test('API valida grupos, versão, ordem e prefixos e recupera metas da publicaç
   const [first] = exerciseHistory(home.logs)
   assert.equal(first.points.length, 1)
   assert.equal(first.points[0].volume, 2360)
+})
+
+test('Última volta única não anuncia um descanso inexistente', () => {
+  for (const kind of kinds) {
+    const b = prescription(kind, kind === 'Drop-set' ? 1 : kind === 'Tri-set' ? 3 : 2)
+    b.rows.forEach((r) => (r.sets = '1'))
+    const t = b.techniques![0]
+    assert.doesNotMatch(describeGroup(b, t), /60 s após/)
+    b.rows.push(newRow('73'))
+    assert.match(describeGroup(b, t), /60 s após/)
+  }
 })

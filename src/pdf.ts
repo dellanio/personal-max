@@ -123,7 +123,13 @@ export async function pdf(sheet: Sheet) {
     const step = entries.find((s) => s.row === r.id)
     const pageBreak = y + title.length * 5 + 8 + (first ? 12 : 0) + (group?.drops ? 10 : 0) > 271
     if (pageBreak) newPage()
-    if (group && (first || pageBreak)) writeNote(describeGroup(sheet.block, group))
+    if (group && (first || pageBreak)) {
+      const start = i + 1 - group.rows.indexOf(r.id)
+      const range = group.drops
+        ? 'Exercício ' + start
+        : 'Exercícios ' + start + ' a ' + (start + group.rows.length - 1)
+      writeNote(range + ' · ' + describeGroup(sheet.block, group))
+    }
     ;[r.sets, r.reps, r.load || '-', (group ? step?.rest : r.rest) + ' s'].forEach((v, j) =>
       line(v, [92, 108, 144, 171][j], y, 10),
     )

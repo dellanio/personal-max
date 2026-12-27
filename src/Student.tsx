@@ -59,12 +59,35 @@ const mmss = (s: number) =>
   String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
 const numberValue = (s: string) => Number(s.replace(',', '.')) || 0
 const loadKey = (s: SetLog) => (s.technique === 'Drop-set' ? s.row + ':' + s.stage : s.row)
-function read(key: string, legacy: string): Local {
+function read(key: string): { local: Local; raw: string | null } {
   try {
-    return JSON.parse(localStorage.getItem(key) || localStorage.getItem(legacy) || 'null') || blank
+    const raw = localStorage.getItem(key)
+    if (raw) return { local: JSON.parse(raw), raw }
   } catch {
-    return blank
+    // Storage can be unavailable or contain a damaged copy.
   }
+  return { local: blank, raw: null }
+}
+function restore(storage: string, legacy: string) {
+  const latest = read(storage)
+  const prior = read(legacy)
+  if (!prior.raw) return { local: latest.local, migrated: null }
+  if (!latest.raw) return { local: prior.local, migrated: prior.raw }
+  // A tab running 1.0 can finish offline after a newer tab has saved a copy.
+  const current = latest.local,
+    old = prior.local
+  const queue = [...new Map([...old.queue, ...current.queue].map((l) => [l.id, l])).values()]
+  const history = new Map([...current.logs, ...old.logs].map((l) => [l.id, l]))
+  const local: Local = {
+    ...current,
+    sheet: current.sheet ?? old.sheet,
+    progress: current.progress ?? old.progress,
+    queue,
+    logs: [...history.values()],
+  }
+  // If both tabs started different sessions, keep the second draft for the next load.
+  const competing = current.progress && old.progress && current.progress.started !== old.progress.started
+  return { local, migrated: competing ? null : prior.raw }
 }
 function publicHistory(log: RecordLog): RecordLog {
   return { ...log, sets: log.sets.map(({ feedback, ...set }) => set) }
@@ -108,9 +131,13 @@ export default function Student({
   const legacy = 'personalmax:' + token
   const storage = 'personalmax:v' + executor + ':' + token
   const path = 't/' + token + '?executor=' + executor
-  const [local, setLocal] = useState<Local>(() =>
-    preview ? { ...blank, sheet: preview } : read(storage, legacy),
-  )
+  const migration = useRef<string | null>(null)
+  const [local, setLocal] = useState<Local>(() => {
+    if (preview) return { ...blank, sheet: preview }
+    const { local, migrated } = restore(storage, legacy)
+    migration.current = migrated
+    return local
+  })
   const current = useRef(local),
     syncing = useRef(false),
     resync = useRef(false)
@@ -141,7 +168,10 @@ export default function Student({
     if (!preview) {
       try {
         localStorage.setItem(storage, JSON.stringify(next))
-        localStorage.removeItem(legacy)
+        // Only remove the exact copy we imported. Another tab may have written since load.
+        if (migration.current && localStorage.getItem(legacy) === migration.current)
+          localStorage.removeItem(legacy)
+        migration.current = null
       } catch {
         warn('Sem espaço no aparelho. Mantenha esta tela aberta até sincronizar.')
       }
@@ -176,6 +206,11 @@ export default function Student({
     } catch (e) {
       if (e instanceof HttpError && e.status === 404) {
         write(blank)
+        try {
+          localStorage.removeItem(legacy)
+        } catch {
+          /* Storage may be unavailable. */
+        }
         setError(e.message)
         setModal('')
         setDone(undefined)
@@ -264,6 +299,11 @@ export default function Student({
       }
   }
   async function forgetDevice() {
+    const old = read(legacy).local
+    if (old.queue.length || old.progress) {
+      report('Há uma sessão anterior neste aparelho. Reabra a ficha para concluir a sincronização.')
+      return
+    }
     if (!token || preview || current.current.queue.length || current.current.progress || syncing.current) {
       report('Aguarde a sincronização antes de remover esta cópia.')
       return

@@ -101,19 +101,21 @@ export default function Editor(props: Props) {
       i = b.rows.findIndex((r) => r.id === row)
     if (i >= 0) move(i, index)
   }
-  function keypress(e: KeyboardEvent, index: number) {
+  function keypress(e: KeyboardEvent<HTMLInputElement>, index: number) {
     if (e.key === 'Enter') {
       e.preventDefault()
-      if (!full) add()
+      if (e.currentTarget.readOnly) e.currentTarget.click()
+      else if (!full) add()
     }
     if (e.key === 'Tab') {
-      const input = e.target as HTMLInputElement
+      const input = e.currentTarget
       const row = input.closest('.row')
       const next =
         e.shiftKey && input.closest('.sets')
-          ? row?.previousElementSibling?.querySelector<HTMLInputElement>('.rest input')
+          ? (row?.querySelector<HTMLButtonElement>('.techBand') ??
+            row?.previousElementSibling?.querySelector<HTMLInputElement>('.rest input'))
           : !e.shiftKey && input.closest('.rest')
-            ? row?.nextElementSibling?.querySelector<HTMLInputElement>('.sets input')
+            ? row?.nextElementSibling?.querySelector<HTMLElement>('.techBand, .sets input')
             : null
       if (next) {
         e.preventDefault()

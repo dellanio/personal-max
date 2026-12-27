@@ -109,7 +109,9 @@ export function describeGroup(b: Block, t: Technique) {
     t.kind,
     rounds + (drop ? (rounds === 1 ? ' série' : ' séries') : rounds === 1 ? ' volta' : ' voltas'),
     t.transition ? t.transition + ' s de transição' : 'Sem pausa entre ' + (drop ? 'etapas' : 'exercícios'),
-    t.rest + ' s após ' + (drop ? 'a série' : 'a volta'),
+    rounds === 1 && b.rows.at(-1)?.id === t.rows.at(-1)
+      ? 'Fim do treino'
+      : t.rest + ' s após ' + (drop ? 'a série' : 'a volta'),
   ].join(' · ')
 }
 export function describeStep(s: SetLog) {

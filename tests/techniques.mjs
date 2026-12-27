@@ -66,6 +66,24 @@ try {
   assert.ok(await button(d, 'Aplicar técnica').isDisabled())
   await click(d, 'Fechar')
   await series.nth(1).fill('2')
+  // Identical timing outside a circuit must not make its end ambiguous on paper.
+  await series.last().press('Alt+d')
+  assert.equal(await series.count(), 4)
+  await open()
+  await click(d, 'Circuito')
+  await d.getByLabel('Começar pelo exercício').selectOption('1')
+  await d.getByLabel('Transição (s)').fill('60')
+  await apply()
+  const circuit = await pdfText()
+  await p.locator('.workout .rest input').first().press('Tab')
+  const reached = await p.locator('.techBand').evaluate((el) => el === document.activeElement)
+  await series.nth(1).press('Enter')
+  const checks = { limits: circuit.includes('Exercícios 2 a 3'), tab: reached, enter: await d.isVisible() }
+  assert.deepEqual(checks, { limits: true, tab: true, enter: true })
+  await p.keyboard.press('Escape')
+  await p.getByTitle('Desfazer', { exact: true }).click()
+  await p.getByTitle('Desfazer', { exact: true }).click()
+  assert.equal(await series.count(), 3)
   for (const kind of ['Tri-set', 'Circuito', 'Supersérie']) {
     await open()
     await click(d, kind)
@@ -244,6 +262,36 @@ try {
   assert.deepEqual(
     after.interruptions[0].sets.map((s) => s.stage),
     [1, 2],
+  )
+  // A 1.0 tab may have finished offline after 1.1 already created its own queue.
+  const ids = await m.evaluate(
+    ({ token, oldSession, sheet }) => {
+      const key = 'personalmax:v2:' + token,
+        latest = JSON.parse(localStorage.getItem(key))
+      const onlyOld = { ...oldSession, id: crypto.randomUUID() }
+      const both = { ...oldSession, id: crypto.randomUUID() }
+      const onlyNew = { ...latest.logs[0], id: crypto.randomUUID() }
+      localStorage.setItem(
+        'personalmax:' + token,
+        JSON.stringify({ sheet, logs: [onlyOld, both], queue: [onlyOld, both] }),
+      )
+      localStorage.setItem(key, JSON.stringify({ ...latest, queue: [both, onlyNew] }))
+      return [onlyOld.id, both.id, onlyNew.id]
+    },
+    { token, oldSession: training.logs[1], sheet },
+  )
+  await m.reload()
+  await m.waitForFunction((token) => {
+    const current = JSON.parse(localStorage.getItem('personalmax:v2:' + token))
+    return current.queue.length === 0 && !localStorage.getItem('personalmax:' + token)
+  }, token)
+  const merged = await call('workspace')
+  assert.deepEqual(
+    merged.logs
+      .filter((l) => ids.includes(l.id))
+      .map((l) => l.id)
+      .sort(),
+    ids.sort(),
   )
   assert.deepEqual(errors, [])
   console.log(
