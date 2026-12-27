@@ -160,6 +160,73 @@ try {
   await imageLoaded(student, '/media/f92.webp')
   await student.locator('.go').click()
   await playing(student)
+  await student.context().setOffline(false)
+
+  await p.setViewportSize({ width: 1440, height: 920 })
+  await click(p, 'Novo aluno')
+  await p.getByLabel('Nome do aluno').fill('Revisão da biblioteca')
+  await click(p, 'Cadastrar aluno')
+  await modal.waitFor({ state: 'hidden' })
+  const videos = library.getByRole('button', { name: 'Com vídeo' })
+  if ((await videos.getAttribute('aria-pressed')) === 'true') await videos.click()
+  await select('Categoria', 'Cardio')
+  const search = library.locator('#librarySearch')
+  await search.fill('subida alternada no banco')
+  await search.press('Enter')
+  await search.fill('marcha sentada')
+  await library.getByTitle('Ver Marcha sentada com elevação de braços', { exact: true }).click()
+  await click(modal, 'Posição 2')
+  await imageLoaded(p, '/media/pm015-v1-2.webp')
+  await click(modal, 'Adicionar ao treino')
+  await p.getByText('Alterações salvas').waitFor()
+  await click(p, 'Publicar treino')
+  await click(modal, 'Confirmar publicação')
+  const fresh = await p.locator('#shareUrl').inputValue()
+  for (const width of [320, 390, 1440]) {
+    const view = await browser.newPage({ viewport: { width, height: 840 }, locale: 'pt-BR' })
+    view.setDefaultTimeout(10000)
+    view.on('pageerror', (e) => errors.push(e.message))
+    const requests = []
+    view.on('request', (request) => requests.push(new URL(request.url()).pathname))
+    await view.goto(fresh)
+    await view.locator('.go').waitFor()
+    await waitForAsync(
+      view,
+      async () =>
+        navigator.serviceWorker.controller &&
+        !!(await caches.match('/media/pm015-v1-2.webp')) &&
+        !!(await caches.match('/media/pm001-v1.mp4')),
+    )
+    const media = await view.evaluate(async () => {
+      const c = await caches.open('pm-sheet-' + location.pathname.split('/').at(-1))
+      return (await c.keys())
+        .map((k) => new URL(k.url).pathname)
+        .filter((k) => k.startsWith('/media/'))
+        .sort()
+    })
+    assert.deepEqual(media, [
+      '/media/pm001-v1.mp4',
+      '/media/pm001-v1.webp',
+      '/media/pm015-v1-2.webp',
+      '/media/pm015-v1.webp',
+    ])
+    await view.context().setOffline(true)
+    await view.reload()
+    const exercises = view.locator('.playerRow > button')
+    await exercises.first().press('Enter')
+    await playing(view)
+    await exercises.last().press('Enter')
+    await click(view, 'Posição 2')
+    await imageLoaded(view, '/media/pm015-v1-2.webp')
+    await click(view, 'Posição 1')
+    await imageLoaded(view, '/media/pm015-v1.webp')
+    assert.ok(await view.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await view.context().setOffline(false)
+    await exercises.first().press('Enter')
+    await playing(view)
+    assert.ok(!requests.includes('/media/f148-v1.mp4'))
+    await view.close()
+  }
   assert.deepEqual(errors, [])
   console.log('OK · biblioteca, vídeos e pares de fotos na ficha offline')
 } finally {

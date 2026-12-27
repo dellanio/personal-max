@@ -86,6 +86,7 @@ pm001|Apoie todo o pé no centro de um banco baixo e firme. Suba, aproxime o out
 pm002|Marche no lugar elevando um joelho de cada vez. Avance o braço oposto e mantenha o tronco ereto.|Inclinar o tronco para trás ao elevar a coxa.
 pm003|Sente com os joelhos dobrados e os pés afastados. Deixe os dois joelhos girarem para o mesmo lado. Passe pelo centro e mude de lado sem forçar.|Pressionar os joelhos contra o chão ou perder o apoio dos quadris.
 pm004|Deite de costas e apoie o tornozelo sobre a coxa oposta, acima do joelho. Segure por trás da coxa e aproxime-a do peito sem tirar a cabeça do chão.|Empurrar a articulação do joelho ou puxar o pescoço.
+pm015|Sente na borda de um banco firme. Eleve um joelho e o braço do mesmo lado, retorne e alterne mantendo o tronco ereto.|Tombar o tronco para o lado ou perder o contato do outro pé com o solo.
 `
 const cues = new Map<string, { family: string; execution: string; mistake: string }>()
 for (const row of families.trim().split('\n')) {

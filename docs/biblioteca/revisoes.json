@@ -2552,6 +2552,16 @@
       "adaptation": "MP4 H.264, 640 × 480, 24 fps, 6 s, sem áudio e com miniatura WebP",
       "credit": "Liberação de panturrilha — PersonalMax, animação 3D (f97). Origem própria, LicenseRef-PersonalMax-Original.",
       "signature": "ab55ecfc4ebdd831d26c76d833ec852daf289871c18cbafbe76bf2f30f2e89be"
+    },
+    "pm015": {
+      "batch": 1,
+      "author": "PersonalMax",
+      "origin": "tools/studio/shots.json#pm015",
+      "license": "LicenseRef-PersonalMax-Original",
+      "licenseUrl": "docs/biblioteca/ORIGINAIS.md",
+      "adaptation": "Duas posições em WebP, 640 × 480",
+      "credit": "Marcha sentada com elevação de braços — PersonalMax, duas ilustrações 3D (pm015). Origem própria, LicenseRef-PersonalMax-Original.",
+      "signature": "3954521178c4341085b8dc6cfa89c194a40cb036c26cb4001cf38fd9e80cc342"
     }
   }
 }

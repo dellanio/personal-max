@@ -18,6 +18,22 @@ import { equipment, type Brief } from '../src/assist.ts'
 import { suggest } from '../server/assist.ts'
 import { similarities } from '../server/encoder.ts'
 
+test('Importa o movimento exato, mas uma colisão após normalizar exige escolha manual', () => {
+  const rows = [
+    ['Exercício', 'Séries'],
+    ['subida alternada no banco', '2'],
+    ['marcha sentada com elevacao de bracos', '3'],
+  ]
+  const parse = (entries: typeof catalog) =>
+    makeDrafts({ name: 'Cardio', rows }, 0, columns(rows[0]), entries)[0].rows
+  assert.deepEqual(
+    parse(catalog).map((r) => r.exercise),
+    ['pm001', 'pm015'],
+  )
+  const same = { ...catalog.find((e) => e.id === 'pm001')!, id: 'outro', name: 'Subida Alternada no Bânco' }
+  assert.equal(parse([...catalog, same])[0].exercise, '')
+})
+
 test('Modelo oficial traz dois treinos com cargas, notas e cadência', () => {
   const [t] = readWorkbook('arquivo.XLSX', readFileSync('public/modelo-treinos.xlsx'))
   const drafts = makeDrafts(t, guess(t), columns(t.rows[0]), catalog)
@@ -152,6 +168,7 @@ test('O assistente usa os novos tipos e respeita os materiais disponíveis', asy
   const entry = (id: string) => catalog.find((e) => e.id === id)!
   const cardio = await suggest(brief)
   assert.ok(cardio?.block.rows.length)
+  assert.ok(!cardio.alternatives.includes('pm001') && !cardio.alternatives.includes('pm015'))
   assert.ok(cardio.block.rows.every((r) => r.reps.endsWith(' s')))
   assert.ok(
     cardio.alternatives.every(

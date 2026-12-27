@@ -77,6 +77,7 @@ function Demo({ e }: { e: Exercise }) {
   const [missing, setMissing] = useState('')
   const pair = e.secondImage && !missing
   const photo = second ? e.secondImage : e.image
+  const frame = e.illustrated ? 'Posição' : 'Foto'
   if (missing && missing === photo) return <small>Imagem indisponível.</small>
   return e.video && !broken ? (
     <video
@@ -84,6 +85,7 @@ function Demo({ e }: { e: Exercise }) {
       key={e.video}
       src={e.video}
       poster={e.image}
+      aria-label={e.name + (e.illustrated ? ' · Animação 3D' : ' · Vídeo')}
       muted
       playsInline
       loop
@@ -96,27 +98,39 @@ function Demo({ e }: { e: Exercise }) {
       <img
         className="media"
         src={photo}
-        alt={pair ? e.name + (second ? ' • Foto 2 de 2' : ' • Foto 1 de 2') : e.name}
+        alt={
+          e.name +
+          (e.illustrated ? ' · Ilustração 3D' : '') +
+          (pair ? ' · ' + frame + (second ? ' 2 de 2' : ' 1 de 2') : '')
+        }
         onError={() => {
           setMissing(photo || '')
           if (pair) setSecond(!second)
         }}
       />
       {pair && (
-        <div className="photoSteps" role="group" aria-label="Fotos do exercício">
+        <div
+          className="photoSteps"
+          role="group"
+          aria-label={e.illustrated ? 'Posições do exercício em 3D' : 'Fotos do exercício'}
+        >
           <button type="button" aria-pressed={!second} onClick={() => setSecond(false)}>
-            Foto 1
+            {frame} 1
           </button>
           <button type="button" aria-pressed={second} onClick={() => setSecond(true)}>
-            Foto 2
+            {frame} 2
           </button>
         </div>
       )}
       {missing && (
         <small>
-          {second
-            ? 'Primeira foto indisponível. Exibindo a segunda.'
-            : 'Segunda foto indisponível. Exibindo a primeira.'}
+          {e.illustrated
+            ? second
+              ? 'Primeira posição indisponível. Exibindo a segunda.'
+              : 'Segunda posição indisponível. Exibindo a primeira.'
+            : second
+              ? 'Primeira foto indisponível. Exibindo a segunda.'
+              : 'Segunda foto indisponível. Exibindo a primeira.'}
         </small>
       )}
       {broken && <small>Vídeo indisponível. Exibindo a foto.</small>}

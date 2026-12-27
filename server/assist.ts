@@ -63,6 +63,7 @@ const supports: Record<string, Brief['available']> = {
   f126: ['Banco'],
   f137: ['Banco'],
   f138: ['Banco'],
+  pm015: ['Banco'],
 }
 export async function suggest(q: Brief): Promise<Suggestion | undefined> {
   // Handle common explicit restrictions separately from semantic similarity.

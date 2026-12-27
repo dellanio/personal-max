@@ -273,7 +273,8 @@ w64498930-20|Remada com kettlebell a partir do solo|Costas|Kettlebell|dead row k
 pm001|Subida alternada no banco|Quadríceps|Banco|subir degrau alternado step up cardio|Cardio|video
 pm002|Marcha estacionária com balanço de braços|Corpo inteiro|Peso corporal|marcha no lugar caminhar parado|Cardio|video
 pm003|Troca de quadril 90/90 sentada|Glúteos|Peso corporal|rotação quadril sentado noventa noventa 90 90|Mobilidade|video
-pm004|Alongamento de glúteo em quatro deitado|Glúteos|Peso corporal|figura quatro piriforme glúteo deitado|Alongamento|video`
+pm004|Alongamento de glúteo em quatro deitado|Glúteos|Peso corporal|figura quatro piriforme glúteo deitado|Alongamento|video
+pm015|Marcha sentada com elevação de braços|Corpo inteiro|Peso corporal|marcha na cadeira braços alternados sentado|Cardio|fotos`
 export const catalog: Exercise[] = source
   .trim()
   .split('\n')

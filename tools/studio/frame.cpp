@@ -7,6 +7,8 @@ struct Scene {
  void at(F az,F el=10,F reps=2){cam.view(az,el);cycle(reps);}
  void move(string id,F time);
 };
+#include "gym.h"
+#include "pilot.h"
 #include "moves.h"
 int main(int argc,char**argv){
  if(argc<5)return 1;
