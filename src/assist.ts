@@ -8,11 +8,13 @@ export const goals = [
   'Core',
   'Mobilidade',
   'Alongamento',
+  'Liberação',
 ] as const
 export const levels = ['Iniciante', 'Intermediário', 'Avançado'] as const
 export const equipment = [
   'Barra',
   'Barra fixa',
+  'Barra fixa baixa',
   'Paralelas',
   'Halteres',
   'Máquina',
@@ -36,6 +38,7 @@ export const equipment = [
   'Cinto de tração',
   'Cones',
   'Base para barra',
+  'Suporte de segurança',
   'Barra hexagonal',
   'Blocos',
 ] as const

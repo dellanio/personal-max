@@ -323,7 +323,6 @@ test('A montagem reconhece equipamentos, apoios e trabalho em dupla no terceiro 
     ['pm294', 'Força', 'Blocos'],
     ['pm296', 'Força', 'Banco'],
     ['pm297', 'Força', 'Caixa'],
-    ['pm301', 'Força', 'Banco'],
     ['pm303', 'Força', 'Base para barra'],
     ['pm305', 'Força', 'Banco'],
     ['pm322', 'Força', 'Banco'],
@@ -369,4 +368,97 @@ test('A tração do trenó depende dos acessórios e a barra fixa não é substi
   assert.deepEqual(new Set(fixed?.alternatives), new Set(hanging))
   const novice = await suggest({ ...q, goal: 'Cardio', level: 'Iniciante' })
   assert.ok(novice && !novice.alternatives.includes('pm225'))
+})
+
+test('A assistência confere os apoios e o tipo de barra tanto nas escolhas como nas alternativas', async () => {
+  const q: Brief = {
+    goal: 'Força',
+    level: 'Avançado',
+    minutes: 60,
+    prompt: 'Corpo inteiro',
+    available: [...equipment],
+    exclude: [],
+    variation: 0,
+  }
+  const all = await suggest(q)
+  for (const [support, ids] of [
+    ['Banco', ['82', '211', '1138', '1513', '1660', '1690', '1922', '1928', 'f95', 'f135', 'f64']],
+    ['Base para barra', ['1304', 'pm303']],
+    ['Barra fixa baixa', ['f141']],
+    ['Suporte de segurança', ['615', 'pm295', 'pm297', 'pm298', 'pm300', 'pm302']],
+  ] as const) {
+    const without = await suggest({ ...q, available: equipment.filter((t) => t !== support) })
+    for (const id of ids) {
+      assert.ok(all?.alternatives.includes(id), id)
+      assert.ok(!without?.alternatives.includes(id), id + ' exige ' + support)
+      assert.ok(!without?.block.rows.some((row) => row.exercise === id), id)
+    }
+  }
+  for (const [prompt, available, excluded] of [
+    ['Peito somente com polia', ['Polia'], ['1660', '1690', '1922']],
+    ['Treino apenas com elástico', ['Elástico'], ['f95']],
+    ['Treino só com barra', ['Barra'], ['f141', '1304', 'pm298']],
+    ['Treino apenas com barra fixa', [...equipment], ['f141']],
+  ] as const) {
+    const match = await suggest({ ...q, prompt, available: [...available] })
+    assert.ok(match?.alternatives.length, prompt)
+    for (const id of excluded) assert.ok(!match.alternatives.includes(id), prompt + ' / ' + id)
+  }
+})
+
+test('Exercícios que pedem uma segunda pessoa só podem ser acrescentados manualmente', async () => {
+  const plan = await suggest({
+    goal: 'Condicionamento',
+    prompt: 'Corpo inteiro',
+    level: 'Avançado',
+    minutes: 60,
+    available: [...equipment],
+    exclude: [],
+    variation: 0,
+  })
+  assert.ok(plan)
+  for (const id of ['f51', 'pm198', 'pm200', 'pm259', 'pm285', 'pm301']) {
+    assert.ok(!plan.alternatives.includes(id), id)
+    assert.ok(!plan.block.rows.some((row) => row.exercise === id), id)
+  }
+})
+
+test('Liberação com bola de massagem gera só opções desse equipamento e usa duração em segundos', async () => {
+  const { brief } = await import('../server/schema.ts')
+  const q: Brief = {
+    goal: 'Liberação',
+    level: 'Intermediário',
+    prompt: 'Corpo inteiro apenas com bola de massagem',
+    minutes: 15,
+    available: ['Bola de massagem'],
+    exclude: [],
+    variation: 0,
+  }
+  assert.ok(brief.safeParse(q).success)
+  for (const available of [q.available, [...equipment]]) {
+    const plan = await suggest({ ...q, available })
+    assert.ok(plan)
+    assert.deepEqual(new Set(plan.alternatives), new Set(['pm290', 'pm291', 'pm292']))
+    assert.equal(plan.block.rows.length, 3)
+    for (const row of plan.block.rows) assert.deepEqual([row.sets, row.reps, row.rest], ['1', '30 s', '15'])
+  }
+})
+
+test('O editor de IA só exibe equipamento utilizável na biblioteca carregada', async () => {
+  const { equipmentFor, requiredSupports } = await import('../src/assistEquipment.ts')
+  const published = catalog.filter((e) => !e.id.startsWith('pm')).map(({ illustrated: _, ...e }) => e)
+  const classic = equipmentFor(published)
+  for (const item of [
+    'Bola de massagem',
+    'Corda naval',
+    'Bastão',
+    'Cones',
+    'Cinto de tração',
+    'Barra hexagonal',
+  ] as const)
+    assert.ok(!classic.includes(item), item)
+  assert.ok(classic.includes('Barra fixa baixa') && classic.includes('Base para barra'))
+  assert.deepEqual(equipmentFor(catalog), [...equipment])
+  assert.deepEqual(requiredSupports(published.find((e) => e.id === 'f12')!), ['Elástico'])
+  assert.deepEqual(requiredSupports(catalog.find((e) => e.id === 'f12')!), [])
 })

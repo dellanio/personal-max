@@ -1,0 +1,111 @@
+import { equipment, type Brief } from './assist.ts'
+import type { Exercise } from './model.ts'
+
+// Secondary equipment visible in the demo must also be available.
+const supports: Record<string, Brief['available']> = {
+  '46': ['Suporte de segurança'],
+  '73': ['Banco', 'Suporte de segurança'],
+  '75': ['Banco'],
+  '81': ['Banco'],
+  '82': ['Banco'],
+  '161': ['Banco'],
+  '211': ['Banco'],
+  '238': ['Banco'],
+  '245': ['Banco'],
+  '246': ['Banco'],
+  '257': ['Suporte de segurança'],
+  '294': ['Banco'],
+  '465': ['Banco'],
+  '537': ['Banco'],
+  '538': ['Banco', 'Suporte de segurança'],
+  '566': ['Banco', 'Suporte de segurança'],
+  '567': ['Banco'],
+  '615': ['Suporte de segurança'],
+  '655': ['Banco'],
+  '802': ['Suporte de segurança'],
+  '1138': ['Banco'],
+  '1304': ['Base para barra'],
+  '1480': ['Banco'],
+  '1513': ['Banco'],
+  '1660': ['Banco'],
+  '1690': ['Banco'],
+  '1706': ['Banco'],
+  '1922': ['Banco'],
+  '1928': ['Banco'],
+  f15: ['Banco'],
+  f64: ['Banco'],
+  f73: ['Bola suíça'],
+  f91: ['Barra', 'Suporte de segurança'],
+  f93: ['Barra', 'Banco', 'Suporte de segurança'],
+  f95: ['Banco'],
+  f123: ['Banco'],
+  f126: ['Banco'],
+  f131: ['Banco'],
+  f132: ['Banco'],
+  f135: ['Banco'],
+  f136: ['Banco'],
+  f137: ['Banco'],
+  f138: ['Banco'],
+  f140: ['Banco', 'Suporte de segurança'],
+  pm015: ['Banco'],
+  pm017: ['Banco'],
+  pm141: ['Alças de tração'],
+  pm142: ['Corda de tração'],
+  pm143: ['Alças de tração'],
+  pm169: ['Banco'],
+  pm188: ['Banco'],
+  pm189: ['Banco'],
+  pm194: ['Caixa'],
+  pm197: ['Banco'],
+  pm198: ['Banco'],
+  pm199: ['Banco'],
+  pm200: ['Banco'],
+  pm202: ['Banco'],
+  pm203: ['Banco'],
+  pm208: ['Banco'],
+  pm209: ['Banco'],
+  pm213: ['Banco'],
+  pm224: ['Cones'],
+  pm247: ['Base para barra'],
+  pm248: ['Base para barra'],
+  pm249: ['Base para barra'],
+  pm250: ['Base para barra'],
+  pm251: ['Base para barra'],
+  pm256: ['Banco'],
+  pm264: ['Cinto de tração'],
+  pm294: ['Blocos'],
+  pm296: ['Banco'],
+  pm295: ['Suporte de segurança'],
+  pm297: ['Caixa', 'Suporte de segurança'],
+  pm298: ['Suporte de segurança'],
+  pm300: ['Suporte de segurança'],
+  pm301: ['Banco', 'Suporte de segurança'],
+  pm302: ['Suporte de segurança'],
+  pm303: ['Base para barra'],
+  pm305: ['Banco'],
+  pm322: ['Banco'],
+}
+// Some catalogue groups describe a family of implements, not interchangeable hardware.
+const hardware: Record<string, Brief['available'][number]> = {
+  '194': 'Paralelas',
+  '475': 'Barra fixa',
+  w162440159: 'Barra fixa',
+  w162440157: 'Barra fixa',
+  f141: 'Barra fixa baixa',
+  f142: 'Barra fixa',
+  f143: 'Barra fixa',
+  pm281: 'Barra fixa',
+  pm293: 'Barra hexagonal',
+}
+export function mainEquipment(ex: Exercise) {
+  return hardware[ex.id] ?? ex.equipment
+}
+export function requiredSupports(ex: Exercise): Brief['available'] {
+  if (!ex.illustrated && (ex.id === 'f12' || ex.id === 'f117')) return ['Elástico']
+  return supports[ex.id] || []
+}
+
+export function equipmentFor(entries: Exercise[]) {
+  const used = new Set(entries.flatMap((e) => [mainEquipment(e), ...requiredSupports(e)]))
+  return equipment.filter((t) => used.has(t))
+}

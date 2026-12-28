@@ -1,4 +1,5 @@
 import { catalog } from '../src/catalog.ts'
+import { mainEquipment, requiredSupports } from '../src/assistEquipment.ts'
 import { newRow, exerciseRow, block, stats } from '../src/model.ts'
 import type { Brief, Suggestion } from '../src/assist.ts'
 import { similarities } from './encoder.ts'
@@ -34,7 +35,7 @@ function prescription(e: (typeof catalog)[number], q: Brief) {
   const novice = q.level === 'Iniciante',
     heavy = q.goal === 'Força' && compound.test(e.name) && !novice
   if (novice && e.kind === 'Cardio') return newRow(e.id, '1', '30 s', '', '30')
-  if (['Alongamento', 'Mobilidade', 'Cardio'].includes(e.kind)) return exerciseRow(e)
+  if (['Alongamento', 'Mobilidade', 'Cardio', 'Liberação'].includes(e.kind)) return exerciseRow(e)
   const sets = novice ? '2' : q.level === 'Avançado' && compound.test(e.name) ? '4' : '3'
   const reps = /Prancha/.test(e.name)
     ? novice
@@ -53,83 +54,8 @@ function prescription(e: (typeof catalog)[number], q: Brief) {
     heavy ? '120' : q.goal === 'Condicionamento' ? '45' : compound.test(e.name) ? '75' : '60',
   )
 }
-// Secondary equipment visible in the demo must also be available.
-const supports: Record<string, Brief['available']> = {
-  '73': ['Banco'],
-  '75': ['Banco'],
-  '81': ['Banco'],
-  '161': ['Banco'],
-  '238': ['Banco'],
-  '245': ['Banco'],
-  '246': ['Banco'],
-  '294': ['Banco'],
-  '465': ['Banco'],
-  '537': ['Banco'],
-  '538': ['Banco'],
-  '566': ['Banco'],
-  '567': ['Banco'],
-  '655': ['Banco'],
-  '1480': ['Banco'],
-  '1706': ['Banco'],
-  f73: ['Bola suíça'],
-  f91: ['Barra'],
-  f93: ['Barra', 'Banco'],
-  f123: ['Banco'],
-  f126: ['Banco'],
-  f131: ['Banco'],
-  f132: ['Banco'],
-  f136: ['Banco'],
-  f137: ['Banco'],
-  f138: ['Banco'],
-  f140: ['Banco'],
-  pm015: ['Banco'],
-  pm017: ['Banco'],
-  pm141: ['Alças de tração'],
-  pm142: ['Corda de tração'],
-  pm143: ['Alças de tração'],
-  pm169: ['Banco'],
-  pm188: ['Banco'],
-  pm189: ['Banco'],
-  pm194: ['Caixa'],
-  pm197: ['Banco'],
-  pm198: ['Banco'],
-  pm199: ['Banco'],
-  pm200: ['Banco'],
-  pm202: ['Banco'],
-  pm203: ['Banco'],
-  pm208: ['Banco'],
-  pm209: ['Banco'],
-  pm213: ['Banco'],
-  pm224: ['Cones'],
-  pm247: ['Base para barra'],
-  pm248: ['Base para barra'],
-  pm249: ['Base para barra'],
-  pm250: ['Base para barra'],
-  pm251: ['Base para barra'],
-  pm256: ['Banco'],
-  pm264: ['Cinto de tração'],
-  pm294: ['Blocos'],
-  pm296: ['Banco'],
-  pm297: ['Caixa'],
-  pm301: ['Banco'],
-  pm303: ['Base para barra'],
-  pm305: ['Banco'],
-  pm322: ['Banco'],
-}
-// Some catalogue groups describe a family of implements, not interchangeable hardware.
-const hardware: Record<string, Brief['available'][number]> = {
-  '194': 'Paralelas',
-  '475': 'Barra fixa',
-  w162440159: 'Barra fixa',
-  w162440157: 'Barra fixa',
-  f142: 'Barra fixa',
-  f143: 'Barra fixa',
-  pm281: 'Barra fixa',
-  pm293: 'Barra hexagonal',
-}
-function mainEquipment(ex: (typeof catalog)[number]) {
-  return hardware[ex.id] ?? ex.equipment
-}
+// A trainer must explicitly select work with a partner or a spotter.
+const assisted = new Set(['f50', 'f51', 'f112', 'f116', 'pm198', 'pm200', 'pm259', 'pm285', 'pm301'])
 // Coordination, single-leg balance or a loaded overhead transition.
 const advanced = new Set([
   'pm049',
@@ -150,8 +76,6 @@ const advanced = new Set([
   'pm184',
   'pm186',
   'pm192',
-  'pm198',
-  'pm200',
   'pm217',
   'pm225',
   'pm236',
@@ -169,10 +93,8 @@ const advanced = new Set([
   'pm281',
   'pm282',
   'pm284',
-  'pm285',
   'pm288',
   'pm298',
-  'pm301',
   'pm303',
   'pm304',
 ])
@@ -191,7 +113,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     omitted.some((t) => /^(?:equipamento|materia(?:l|is)|aparelho|peso|carga)/.test(t)) ||
     /\b(?:so|somente|apenas) (?:com )?(?:o )?peso (?:do corpo|corporal)/.test(prompt)
   const only = prompt.match(
-    /\b(?:so|somente|apenas) (?:com )?(?:a |o |as |os )?(halter(?:es)?|barras?(?: hexagona(?:l|is)| fixas?)?|paralelas?|polias?|maquinas?|elasticos?|kettlebells?|bancos?|bolas? (?:medicinais|medicinal|suicas?|de massagem)|caixas?|cordas?(?: de pular| nava(?:l|is)| de tracao)?|bast(?:ao|oes)|fitas? de suspensao|rolos?|trenos?)\b/,
+    /\b(?:so|somente|apenas) (?:com )?(?:a |o |as |os )?(halter(?:es)?|barras?(?: hexagona(?:l|is)| fixas?(?: baixas?)?)?|paralelas?|polias?|maquinas?|elasticos?|kettlebells?|bancos?|bolas? (?:medicinais|medicinal|suicas?|de massagem)|caixas?|cordas?(?: de pular| nava(?:l|is)| de tracao)?|bast(?:ao|oes)|fitas? de suspensao|rolos?|trenos?)\b/,
   )?.[1]
   const root = (t: string) =>
     t
@@ -199,6 +121,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
       .trim()
       .replace(/^bastoes$/, 'bastao')
       .replace(/^barras? fixas?$/, 'barra fixa')
+      .replace(/^barras? fixas? baixas?$/, 'barra fixa baixa')
       .replace(/^(corda|cinto|alca)s? de tracao$/, '$1 de tracao')
       .replace(/^barras? hexagona(?:l|is)$/, 'barra hexagonal')
       .replace(/^cordas? nava(?:l|is)$/, 'corda naval')
@@ -209,7 +132,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
       .replace(/haltere$/, 'halter')
   function allowed(ex: (typeof catalog)[number]) {
     if (bodyOnly && mainEquipment(ex) !== 'Peso corporal') return false
-    const required = supports[ex.id] || []
+    const required = requiredSupports(ex)
     if (required.length && (bodyOnly || only || required.some((t) => !q.available.includes(t))))
       return false
     if (only && root(only) !== root(plain(mainEquipment(ex)))) return false
@@ -249,7 +172,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
         allowed(ex) &&
         q.available.some((t) => mainEquipment(ex) === t) &&
         !q.exclude.includes(ex.id) &&
-        !['f51', 'f112', 'f116', 'pm259'].includes(ex.id) && // Partner work is added manually.
+        !assisted.has(ex.id) &&
         (full || !focus.length || focus.includes(ex.muscle)) &&
         !(q.level === 'Iniciante' && (advanced.has(ex.id) || hard.test(ex.name))),
     )
@@ -305,7 +228,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     q.goal,
     q.level,
     'Meta de até ' + minutes + ' min',
-    ...new Set(chosen.flatMap((e) => [mainEquipment(e), ...(supports[e.id] || [])])),
+    ...new Set(chosen.flatMap((e) => [mainEquipment(e), ...requiredSupports(e)])),
   ].join(' · ')
   return {
     block: draft,

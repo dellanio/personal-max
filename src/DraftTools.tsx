@@ -16,7 +16,8 @@ import {
 import { type Block, type Student, type Exercise, stats } from './model'
 import { catalog } from './catalog'
 import { Modal, api, errorMessage, Thumb } from './common'
-import { goals, levels, equipment, type Brief, type Suggestion } from './assist'
+import { goals, levels, type Brief, type Suggestion } from './assist'
+import { equipmentFor, mainEquipment, requiredSupports } from './assistEquipment'
 import {
   fields,
   headers,
@@ -32,6 +33,8 @@ import {
 } from './importPlan'
 import Dictation from './Dictation'
 import type { Table } from './readWorkbook'
+
+const equipment = equipmentFor(catalog)
 
 type Props = {
   ai: boolean
@@ -106,7 +109,7 @@ const RowReview = memo(function RowReview({
             </select>
             {r.source === undefined && chosen && (
               <small>
-                {chosen.muscle} · {chosen.equipment}
+                {chosen.muscle} · {[mainEquipment(chosen), ...requiredSupports(chosen)].join(' + ')}
               </small>
             )}
           </div>
