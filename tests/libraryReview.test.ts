@@ -7,6 +7,10 @@ import { reviewQueue, applyReviews } from '../scripts/libraryReview.ts'
 import { parseReport, mergeReviews, type Opinion } from '../tools/review/decisions.ts'
 
 const inventory: Inventory = JSON.parse(readFileSync('docs/biblioteca/revisoes.json', 'utf8'))
+// Keep local test opinions independent of the actual reviewers and decisions.
+delete inventory.changes.f148.coach
+delete inventory.changes.f148.rights
+delete inventory.changes.f148.returned
 const queue = reviewQueue(catalog, inventory)
 const sample = (role: Opinion['role']): Opinion => ({
   role,
@@ -60,8 +64,6 @@ test('Importar pareceres exige confirmação por papel e nunca copia observaçõ
   const rights = sample('rights'),
     coach = sample('coach')
   const original = structuredClone(inventory)
-  delete original.changes.f148.coach
-  delete original.changes.f148.rights
   const once = applyReviews(original, report(rights))
   assert.ok(!original.changes.f148.rights)
   assert.ok(!once.changes.f148.coach)
@@ -120,6 +122,10 @@ test('Um pedido de ajuste bloqueia a mesma versão até que o conteúdo mude', (
   assert.ok(!JSON.stringify(open).includes(opinion.note))
   assert.deepEqual(applyReviews(open, report(opinion)), open)
   assert.throws(() => applyReviews(open, report(sample('coach'))), /ajuste/)
+  const updatedQueue = reviewQueue(catalog, open)
+  assert.throws(() => parseReport(report(sample('coach')), updatedQueue), /ajuste/)
+  assert.deepEqual(parseReport(report(opinion), updatedQueue), [opinion])
+  assert.deepEqual(parseReport(report(sample('rights')), updatedQueue), [sample('rights')])
   assert.throws(() => applyReviews(open, report({ ...sample('coach'), date: '2026-02-10' })), /ajuste/)
   const changed = structuredClone(open)
   changed.changes.f148.signature = 'c'.repeat(64)
@@ -129,4 +135,30 @@ test('Um pedido de ajuste bloqueia a mesma versão até que o conteúdo mude', (
   )
   assert.ok(revised.changes.f148.coach)
   assert.ok(!revised.changes.f148.returned)
+})
+
+test('A aprovação cobre também os nomes, equipamentos e IDs das alternativas exibidas no painel', async () => {
+  const { signature } = await import('../scripts/libraryAudit.ts')
+  const { technique } = await import('../src/technique.ts')
+  const e = catalog.find((e) => e.id === 'pm326')!
+  const source = inventory.changes[e.id]
+  const sign = (entries: typeof catalog) => signature(e, technique(e.id), source, 'public', entries)
+  assert.equal(sign(catalog), source.signature)
+  assert.notEqual(sign(catalog.filter((e) => e.id !== 'f85')), source.signature)
+  assert.notEqual(
+    sign(catalog.map((a) => (a.id === 'f85' ? { ...a, name: 'Rotação interna' } : a))),
+    source.signature,
+  )
+  assert.notEqual(
+    sign(catalog.map((a) => (a.id === 'f85' ? { ...a, equipment: 'Máquina' } : a))),
+    source.signature,
+  )
+  assert.equal(sign(catalog.filter((a) => a.id !== 'pm001')), source.signature)
+})
+
+test('As contagens de revisão concordam com um item, vários ou nenhum', async () => {
+  const { quantity } = await import('../tools/review/decisions.ts')
+  assert.equal(quantity(0, 'pedido', 'pedidos'), '0 pedidos')
+  assert.equal(quantity(1, 'pedido', 'pedidos'), '1 pedido')
+  assert.equal(quantity(2, 'parecer', 'pareceres'), '2 pareceres')
 })

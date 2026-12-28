@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { catalog } from '../src/catalog.ts'
+import { catalog } from './libraryCandidates.ts'
 import { auditLibrary } from './libraryAudit.ts'
 
 export { auditLibrary }

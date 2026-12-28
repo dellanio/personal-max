@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { promisify } from 'node:util'
 import sharp from 'sharp'
 import { validDate, validReviewer } from '../tools/review/decisions.ts'
-import { technique } from '../src/technique.ts'
+import { alternatives, catalog, technique } from './libraryCandidates.ts'
 import type { Exercise } from '../src/model.ts'
 
 const exec = promisify(execFile)
@@ -39,11 +39,16 @@ const media = (dir: string, p: string) => {
   return file
 }
 const hashFile = (dir: string, p: string) => digest(readFileSync(media(dir, p)))
+// Exactly the substitutions presented for human review are in the signed scope.
+export function reviewAlternatives(e: Exercise, entries: Exercise[]) {
+  return alternatives(e, entries).map(({ id, name, equipment }) => ({ id, name, equipment }))
+}
 export function signature(
   e: Exercise,
   cue: ReturnType<typeof technique>,
   source: Source | string,
   dir: string,
+  entries: Exercise[] = catalog,
 ) {
   const scope =
     typeof source === 'string'
@@ -57,6 +62,7 @@ export function signature(
           source.adaptation,
           source.credit,
           source.segment || '',
+          reviewAlternatives(e, entries),
         ]
   return digest(
     JSON.stringify([
@@ -266,7 +272,7 @@ export async function auditLibrary(
           issue('licença, autoria, origem ou lote ausente')
         if (!credits.has(review.credit) || !review.credit?.startsWith(e.name + ' — '))
           issue('crédito ausente')
-        const signed = signature(e, cue, review, publicDir)
+        const signed = signature(e, cue, review, publicDir, entries)
         if (review.signature !== signed) issue('assinatura de conteúdo divergente')
         if (!isApproved(review, signed)) {
           pending.push(id)

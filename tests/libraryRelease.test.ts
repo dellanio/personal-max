@@ -124,12 +124,40 @@ test('A API de produção exige o manifesto e lê só as instruções e alternat
     assert.equal(result.status, 0, result.stderr)
     const loaded = JSON.parse(result.stdout)
     assert.deepEqual(loaded.catalog, projection.catalog)
-    assert.deepEqual(
-      loaded.options,
-      projection.catalog.map((e) => [
-        technique(e.id)?.execution,
-        alternatives(e, projection.catalog).map((a) => a.id),
-      ]),
+    // The original release used only family and a different primary implement.
+    const options = projection.catalog.map((e) => {
+      const cue = technique(e.id)!
+      const items = n
+        ? alternatives(e, projection.catalog)
+        : projection.catalog.filter(
+            (a) => a.equipment !== e.equipment && technique(a.id)?.family === cue.family,
+          )
+      return [cue.execution, items.map((a) => a.id)]
+    })
+    assert.equal(
+      loaded.options.filter(([, ids]: [string, string[]]) => ids.length).length,
+      [169, 187, 274, 347][n],
+      'alternativas do marco ' + n,
     )
+    assert.deepEqual(loaded.options, options)
   }
+})
+
+test('As ferramentas editoriais sempre leem os 600 candidatos, mesmo em ambiente de produção sem dist', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'pm-editorial-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const code = `
+    import ${JSON.stringify(import.meta.resolve('../scripts/audit-library.mjs'))}
+    import ${JSON.stringify(import.meta.resolve('../scripts/review-library.mjs'))}
+    import { releaseSelection } from ${JSON.stringify(import.meta.resolve('../scripts/libraryRelease.ts'))}
+    import { catalog, technique } from ${JSON.stringify(new URL('../scripts/libraryCandidates.ts', import.meta.url).href)}
+    console.log(catalog.length, !!technique('pm330'), typeof releaseSelection, process.env.NODE_ENV)
+  `
+  const result = spawnSync(process.execPath, ['--input-type=module', '-e', code], {
+    cwd: dir,
+    env: { ...process.env, NODE_ENV: 'production' },
+    encoding: 'utf8',
+  })
+  assert.equal(result.status, 0, result.stderr)
+  assert.equal(result.stdout.trim(), '600 true function production')
 })

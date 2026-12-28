@@ -34,6 +34,7 @@ import {
   keyOf,
   mergeReviews,
   parseReport,
+  quantity,
   reviewFormat,
   titleKey,
   today,
@@ -304,7 +305,7 @@ function App() {
   const saved = new Map(opinions.map((op) => [keyOf(op), op]))
   const key = item ? titleKey(item.id, role) : ''
   const prior = saved.get(key)
-  const returned = item?.returned?.[role]
+  const returned = prior?.decision === 'changes' ? prior : item?.returned?.[role]
   const blocked = !!returned && returned.signature === item.signature
   const note = drafts[key] ?? prior?.note ?? ''
   const current = opinions.filter((op) => op.role === role)
@@ -334,6 +335,10 @@ function App() {
   }
   function decide(decision: Opinion['decision']) {
     clear()
+    if (blocked && decision === 'approved') {
+      setError('Aguarde a versão corrigida para aprovar.')
+      return
+    }
     const by = codes[role].trim()
     if (!validReviewer(by)) {
       setError(
@@ -345,7 +350,8 @@ function App() {
       setError('Descreva o ajuste na observação antes de continuar.')
       return
     }
-    if (prior && prior.by !== by) {
+    const recorded = prior ?? item[role] ?? item.returned?.[role]
+    if (recorded?.signature === item.signature && recorded.by !== by) {
       setError('Há um parecer de outro responsável. Exporte os registros e confira com a equipe.')
       return
     }
@@ -375,7 +381,11 @@ function App() {
     link.download = 'personalmax-pareceres-' + today() + '.json'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
-    setMessage('Arquivo preparado com ' + opinions.length + ' pareceres registrados.')
+    setMessage(
+      'Arquivo preparado com ' +
+        quantity(opinions.length, 'parecer registrado', 'pareceres registrados') +
+        '.',
+    )
   }
   async function load(file?: File) {
     if (!file) return
@@ -384,9 +394,7 @@ function App() {
       if (file.size > 6 * 1024 * 1024) throw Error('Selecione um JSON de até 6 MB.')
       const incoming = parseReport(JSON.parse(await file.text()), queue)
       persist(mergeReviews(opinions, incoming))
-      setMessage(
-        incoming.length === 1 ? '1 parecer carregado.' : incoming.length + ' pareceres carregados.',
-      )
+      setMessage(quantity(incoming.length, 'parecer carregado', 'pareceres carregados') + '.')
     } catch (reason) {
       setMessage(
         reason instanceof Error && !(reason instanceof SyntaxError)
@@ -458,7 +466,7 @@ function App() {
           onClick={() => setOpened(!opened)}
         >
           <ListFilter />
-          {opened ? 'Fechar fila' : 'Abrir fila'} <span>{results.length} itens</span>
+          {opened ? 'Fechar fila' : 'Abrir fila'} <span>{quantity(results.length, 'item', 'itens')}</span>
         </button>
         <aside
           id="queue"
@@ -726,7 +734,8 @@ function App() {
                 </div>
                 <progress value={current.length} max={queue.length} aria-label={'Pareceres de ' + label} />
                 <p>
-                  {progress} aprovações · {current.length - progress} pedidos de ajuste
+                  {quantity(progress, 'aprovação', 'aprovações')} ·{' '}
+                  {quantity(current.length - progress, 'pedido de ajuste', 'pedidos de ajuste')}
                 </p>
               </div>
               <p className="notice">

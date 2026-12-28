@@ -18,8 +18,10 @@ import type { Exercise } from '../src/model.ts'
 
 test('A auditoria de mídia roda fora do aplicativo e encontra o acervo completo', async () => {
   assert.ok(existsSync('scripts/audit-library.mjs'), 'falta a auditoria de mídia')
-  const { auditLibrary } = await import('../scripts/libraryAudit.ts')
-  const reviews = JSON.parse(readFileSync('docs/biblioteca/revisoes.json', 'utf8'))
+  const { auditLibrary, isApproved } = await import('../scripts/libraryAudit.ts')
+  const reviews: import('../scripts/libraryAudit.ts').Inventory = JSON.parse(
+    readFileSync('docs/biblioteca/revisoes.json', 'utf8'),
+  )
   const report = await auditLibrary(catalog, reviews, 'public', { candidate: true })
   assert.deepEqual(report.issues, [])
   assert.equal(report.missing, 0)
@@ -27,10 +29,7 @@ test('A auditoria de mídia roda fora do aplicativo e encontra o acervo completo
   assert.equal(report.videos + report.pairs, report.exercises)
   assert.ok(report.exercises >= 600 && report.videos >= 400)
   assert.equal(Object.keys(reviews.base).length, 270)
-  assert.equal(
-    report.pending.length,
-    Object.values(reviews.changes).filter((e: any) => !e.rights || !e.coach).length,
-  )
+  assert.equal(report.pending.length, Object.values(reviews.changes).filter((e) => !isApproved(e)).length)
 })
 
 test('Recusa nome repetido, MP4 repetido, fotos iguais, arquivo ausente e histórico substituído', async (t) => {
@@ -111,7 +110,7 @@ test('Uma aprovação vale só para a licença, mídia, texto e orientação rev
       .split('\n')
       .find((x) => x.startsWith(e.name + ' — '))!,
   }
-  const entry = { ...source, signature: signature(e, technique(e.id), source, 'public') }
+  const entry = { ...source, signature: signature(e, technique(e.id), source, 'public', [e]) }
   const run = (change: typeof entry, exercise = e) =>
     auditLibrary([exercise], { base: {}, changes: { [e.id]: change } }, 'public')
   const missing = await run({ ...entry, license: '' })
@@ -178,8 +177,10 @@ test('Um vídeo com revisão não libera um crédito ausente nem um link antigo 
   mkdirSync(tmp + '/media')
   const e = catalog.find((x) => x.id === 'f148')!
   const { base, changes } = JSON.parse(readFileSync('docs/biblioteca/revisoes.json', 'utf8'))
-  const proof = { by: 'Equipe de teste', signature: changes.f148.signature, date: '2025-03-21' }
-  const entry = { ...changes.f148, rights: proof, coach: proof }
+  const { signature } = await import('../scripts/libraryAudit.ts')
+  const version = signature(e, technique(e.id), changes.f148, 'public', [e])
+  const proof = { by: 'Equipe de teste', signature: version, date: '2025-03-21' }
+  const entry = { ...changes.f148, signature: version, rights: proof, coach: proof }
   const inv = { base: { f148: base.f148 }, changes: { f148: entry } }
   const credits = tmp + '/creditos.txt'
   const run = () => auditLibrary([e], inv, tmp)

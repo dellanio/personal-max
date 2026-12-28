@@ -1,9 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, renameSync, unlinkSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { zipSync } from 'fflate'
-import { catalog } from '../src/catalog.ts'
+import { catalog } from './libraryCandidates.ts'
 import { auditLibrary } from './libraryAudit.ts'
 import { applyReviews, reviewQueue } from './libraryReview.ts'
+import { quantity } from '../tools/review/decisions.ts'
 
 const inventoryPath = 'docs/biblioteca/revisoes.json'
 const readInventory = () => readFileSync(inventoryPath, 'utf8')
@@ -109,12 +110,19 @@ async function main([command, ...args]) {
     const data = JSON.parse(readFileSync(paths[0], 'utf8'))
     const updated = applyReviews(inventory, data)
     const changes = data.opinions.filter((row) => row.decision === 'changes')
-    console.log(data.opinions.length + ' pareceres. ' + changes.length + ' pedidos de ajuste.')
+    console.log(
+      quantity(data.opinions.length, 'parecer', 'pareceres') +
+        '. ' +
+        quantity(changes.length, 'pedido de ajuste', 'pedidos de ajuste') +
+        '.',
+    )
     for (const row of changes)
       console.log('Ajustar ' + row.id + ' · ' + (row.role === 'rights' ? 'direitos' : 'execução'))
     const report = await auditLibrary(catalog, updated, 'public', { candidate: true })
     if (report.issues.length) throw Error(report.issues.join('\n'))
-    console.log(report.pending.length + ' itens ainda precisam de revisão.')
+    console.log(
+      quantity(report.pending.length, 'item ainda precisa', 'itens ainda precisam') + ' de revisão.',
+    )
     if (!apply) {
       console.log('Simulação concluída. Confira a origem dos pareceres e use --apply para gravar.')
       return

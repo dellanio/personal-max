@@ -1,7 +1,7 @@
 import type { Exercise } from '../src/model.ts'
-import { technique, alternatives } from '../src/technique.ts'
+import { technique } from './libraryCandidates.ts'
 import { parseReport } from '../tools/review/decisions.ts'
-import type { Inventory } from './libraryAudit.ts'
+import { reviewAlternatives, type Inventory } from './libraryAudit.ts'
 
 // A stable split of each editorial batch: 2 × (10 + 3) and 8 × (9 + 4).
 export function reviewQueue(entries: Exercise[], inventory: Inventory) {
@@ -18,7 +18,7 @@ export function reviewQueue(entries: Exercise[], inventory: Inventory) {
       ...change,
       execution: cue.execution,
       mistake: cue.mistake,
-      options: alternatives(item, entries).map(({ id, name, equipment }) => ({ id, name, equipment })),
+      options: reviewAlternatives(item, entries),
       existing: !!inventory.base[id],
       line: index + 6,
       pilot: index < 12,
@@ -45,14 +45,16 @@ export type ReviewItem = ReturnType<typeof reviewQueue>[number]
 export function applyReviews(inventory: Inventory, report: unknown) {
   const incoming = parseReport(
     report,
-    Object.entries(inventory.changes).map(([id, entry]) => ({ id, signature: entry.signature })),
+    Object.entries(inventory.changes).map(([id, entry]) => ({
+      id,
+      signature: entry.signature,
+      returned: entry.returned,
+    })),
   )
   const result = structuredClone(inventory)
   for (const { id, role, signature, decision, by, date } of incoming) {
     const row = result.changes[id]
     const returned = row.returned?.[role]
-    if (decision === 'approved' && returned?.signature === signature)
-      throw Error('Há um pedido de ajuste para esta versão de ' + id + '. Reavalie o conteúdo corrigido.')
     const prior = row[role] ?? returned
     if (prior && prior.signature === signature && (prior.by !== by || date < prior.date))
       throw Error('Parecer existente de outro responsável ou mais recente em ' + id + '.')

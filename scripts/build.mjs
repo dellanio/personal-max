@@ -3,14 +3,9 @@ import { join, resolve } from 'node:path'
 import { build } from 'vite'
 
 async function buildRelease() {
-  // The build must inspect the full source, even when NODE_ENV is set on the host.
-  // The production runtime itself reads only the resulting snapshot.
-  const env = process.env.NODE_ENV
-  delete process.env.NODE_ENV
-  const { catalog } = await import('../src/catalog.ts')
+  const { catalog } = await import('./libraryCandidates.ts')
   const { auditLibrary } = await import('./libraryAudit.ts')
   const { releaseSelection } = await import('./libraryRelease.ts')
-  if (env !== undefined) process.env.NODE_ENV = env
 
   const reviews = JSON.parse(readFileSync('docs/biblioteca/revisoes.json', 'utf8'))
   const report = await auditLibrary(catalog, reviews, 'public', { candidate: true })

@@ -2,7 +2,7 @@
 import { strict as assert } from 'node:assert'
 import { readFileSync, readdirSync } from 'node:fs'
 import { chromium } from 'playwright'
-import { catalog } from '../src/catalog.ts'
+import { catalog } from '../scripts/libraryCandidates.ts'
 import { releaseSelection } from '../scripts/libraryRelease.ts'
 import { newRow } from '../src/model.ts'
 import { client, launch } from './fixture.ts'

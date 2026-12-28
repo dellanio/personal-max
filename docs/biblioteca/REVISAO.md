@@ -24,7 +24,7 @@ O segundo comando confere as mídias, gera o painel e grava `test-results/revisa
 
 ## Conferir e registrar os pareceres
 
-A equipe deve verificar a identidade, a qualificação e a autorização dos revisores. O código informado é público no inventário. A assinatura de conteúdo vincula o parecer à versão da mídia, à ficha de exercício e aos dados de origem. Identidade e autoria do parecer dependem da conferência do operador.
+A equipe deve verificar a identidade, a qualificação e a autorização dos revisores. O código informado é público no inventário. A assinatura de conteúdo vincula o parecer à versão da mídia, à ficha de exercício, às alternativas exibidas no painel e aos dados de origem. Identidade e autoria do parecer dependem da conferência do operador.
 
 Primeiro simule. Confira cada retorno e combine os pedidos de ajuste com a equipe.
 
@@ -41,5 +41,5 @@ npm run library:audit
 ```
 
 - O inventário armazena o papel, o código do responsável, a data em UTC e a assinatura. As observações continuam no JSON privado.
-- Um pedido de ajuste invalida a aprovação daquele papel e bloqueia novas aprovações para essa versão. Corrija o conteúdo, recalcule a assinatura com `signature` de `scripts/libraryAudit.ts` e distribua um kit atualizado. Ambas as revisões precisam corresponder ao conteúdo corrigido. Pareceres repetidos idênticos podem ser reimportados.
+- Um pedido de ajuste invalida a aprovação daquele papel e bloqueia novas aprovações para essa versão. Corrija o conteúdo, recalcule a assinatura com `signature` de `scripts/libraryAudit.ts` e distribua um kit atualizado. Uma alteração de nome, equipamento ou grupo pode mudar também as alternativas de outros exercícios. Confira todos os IDs apontados pela auditoria. Ambas as revisões precisam corresponder ao conteúdo corrigido. Pareceres repetidos idênticos podem ser reimportados.
 - A auditoria completa retorna código 1 enquanto houver pendências. A opção `--candidate` permite testar o conjunto em revisão. Mantenha a planilha alinhada com os pareceres, com a auditoria e, após a publicação efetiva, com o commit correspondente.

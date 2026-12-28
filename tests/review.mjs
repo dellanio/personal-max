@@ -12,7 +12,13 @@ const file = pathToFileURL(join(temp, 'index.html')).href
 const log = []
 let browser, server
 try {
-  const files = await buildReviewKit()
+  const inventory = JSON.parse(readFileSync('docs/biblioteca/revisoes.json', 'utf8'))
+  for (const change of Object.values(inventory.changes)) {
+    delete change.coach
+    delete change.rights
+    delete change.returned
+  }
+  const files = await buildReviewKit(inventory)
   assert.equal(Object.keys(files).filter((f) => f.startsWith('media/')).length, 780)
   assert.equal(Object.keys(files).filter((f) => f.endsWith('.mp4')).length, 276)
   for (const [path, bytes] of Object.entries(files)) {
@@ -134,7 +140,9 @@ try {
         .waitFor()
       await p.getByLabel('Observação').fill('Rever o início do movimento.')
       await btn('Pedir ajuste').click()
+      assert.ok(await btn('Aprovar').isDisabled(), 'um ajuste local bloqueia a versão')
       await btn('Direitos').click()
+      assert.ok(await btn('Aprovar').isEnabled(), 'outro papel tem parecer independente')
       await p.getByLabel('Código do responsável').fill('Teste autoral')
       await btn('Aprovar').click()
       await p.reload()
@@ -160,7 +168,11 @@ try {
         .setInputFiles({ name: 'transferencia.json', mimeType: 'application/json', buffer: exported })
       await p.getByText(/2 pareceres carregados/).waitFor()
     }
+    assert.ok(await btn('Aprovar').isDisabled(), 'o ajuste persiste após recarregar ou importar')
+    await p.getByText(/Ajuste solicitado por Teste técnico/).waitFor()
+    await p.getByText('0 aprovações · 1 pedido de ajuste', { exact: true }).waitFor()
     await entry('pm321')
+    assert.ok(await btn('Aprovar').isEnabled(), 'outro item permanece disponível')
     await p.waitForFunction(
       () =>
         Array.from(document.querySelectorAll('main figure img')).filter((i) => i.naturalWidth > 0)

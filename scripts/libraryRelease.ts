@@ -1,6 +1,6 @@
 import { libraryData as candidates, type LibraryData } from '../src/libraryData.ts'
 import { isApproved, signature, type Inventory } from './libraryAudit.ts'
-import { technique } from '../src/technique.ts'
+import { technique } from './libraryCandidates.ts'
 import type { Exercise } from '../src/model.ts'
 
 // Run only after the complete candidate catalog has passed auditLibrary.
@@ -75,7 +75,9 @@ export function releaseSelection(entries: Exercise[], inventory: Inventory, cred
     source,
     families,
     variations: candidates.variations.map(members).filter((group) => group.includes(' ')),
-    specificGroups: candidates.specificGroups.map(members).filter(Boolean),
+    // Movement-specific filters are part of the expansion. Preserve every
+    // substitution in 1.1 until the first batch has actually been released.
+    specificGroups: batches ? candidates.specificGroups.map(members).filter(Boolean) : [],
   }
   const lines = new Set(credits.split(/\r?\n/))
   for (const id of approved) if (!lines.has(changes[id].credit)) throw Error(id + ': crédito ausente')

@@ -10,7 +10,14 @@ export type Opinion = {
   date: string
   note: string
 }
-type Source = { id: string; signature: string }
+type Source = {
+  id: string
+  signature: string
+  returned?: Partial<Record<Role, { signature: string }>>
+}
+
+export const quantity = (n: number, singular: string, plural: string) =>
+  n + ' ' + (n === 1 ? singular : plural)
 
 export const today = () => new Date().toISOString().slice(0, 10)
 
@@ -51,7 +58,7 @@ export function parseReport(data: unknown, source: Source[]): Opinion[] {
   ) {
     throw Error('Escolha um arquivo JSON de pareceres desta biblioteca.')
   }
-  const versions = new Map(source.map((item) => [item.id, item.signature]))
+  const versions = new Map(source.map((item) => [item.id, item]))
   const seen = new Set<string>()
   return data.opinions.map((input: unknown, index: number) => {
     if (
@@ -68,12 +75,11 @@ export function parseReport(data: unknown, source: Source[]): Opinion[] {
       throw Error('Confira os dados do parecer ' + (index + 1) + '.')
     }
     const { id, role, by, date, signature, decision, note } = input
-    if (
-      typeof signature !== 'string' ||
-      !/^[a-f0-9]{64}$/.test(signature) ||
-      versions.get(id) !== signature
-    )
+    const item = versions.get(id)
+    if (typeof signature !== 'string' || !/^[a-f0-9]{64}$/.test(signature) || item?.signature !== signature)
       throw Error('Exercício ausente ou versão desatualizada em ' + id.slice(0, 32) + '.')
+    if (decision === 'approved' && item.returned?.[role]?.signature === signature)
+      throw Error('Há um pedido de ajuste para esta versão de ' + id + '. Reavalie o conteúdo corrigido.')
     const key = titleKey(id, role)
     if (seen.has(key)) throw Error('Parecer repetido para ' + id + '.')
     seen.add(key)
