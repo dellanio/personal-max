@@ -60,6 +60,17 @@ void hooks(F z, F height = 2.118, F w = .317) {
   rod({-w, height, z}, {w, height, z}, .028, blue);
   for (int s : both) rod({s * .128, height, z}, {s * .128, height - .057, z}, .016, teal);
 }
+void footLoop(Pose& p, int s) {
+  B b = p.leg(s).shoe;
+  V sole = p.ankle(s) + b * V(0, -.08, .104);
+  for (int side : both) {
+    V edge = sole + b.x * (side * .055);
+    V guide = edge + b.y * .096;
+    band(edge, guide, .01);
+    band(guide, p.hand(s) + b.x * (side * .013), .01);
+  }
+  band(sole - b.x * .055, sole + b.x * .055, .01);
+}
 void harness(Pose& p, F z, F height = 2.118) {
   hooks(z, height);
   for (int s : both) strap({s * .128, height - .05, z}, p.hand(s));
@@ -73,7 +84,8 @@ void suspensionAssist(Pose& p, F dip, F hook = .896, F length = .911) {
   harness(p, hook);
 }
 void rackHold(Pose& p, int s, bool dumbbell = true, F lifted = 0, bool upsideDown = false) {
-  V pos = p.shoulder(s) + p.trunk * V(s * (.041 - .034 * lifted), .077 + .558 * lifted, .145 - .093 * lifted);
+  V pos =
+      p.shoulder(s) + p.trunk * V(s * (.041 - .034 * lifted), .077 + .558 * lifted, .145 - .093 * lifted);
   p.reach(s, pos, p.trunk * V(s * .69, -1, .25));
   if (dumbbell)
     dumb(p.hand(s), p.trunk.z);

@@ -36,13 +36,16 @@ bool legacyThree(Scene& sc, int id) {
     sc.at(43, 19, 1);
     assistedChest(p, hold(t));
   } else if (id == -117) {
-    sc.at(22, 22, 1);
+    sc.at(33, 47, 1);
     F k = hold(t);
-    p.body(.134, 16 + 41 * k);
-    for (int s : both) {
-      p.plant(s, {s * .69, .089, .536}, Y, I.yaw(s * 46).pitch(-81));
-      palm(p, s, {s * .133, .042, .278 + .514 * k}, V(s * .307, .033, -.72));
-    }
+    supine(p);
+    p.stride(-1, 1, -6, 4, 6, 4);
+    palm(p, -1, {-.539, .042, -.11}, V(-.126, -.02, -.712));
+    B leg = I.yaw(9 + 51 * k).pitch(-147 + 46 * k);
+    V knee = p.hip(1) - leg.y * .441;
+    p.leg(1) = {knee, knee - leg.pitch(5).y * .439, leg.pitch(5)};
+    p.reach(1, {.394 + .317 * k, .409 - .302 * k, -.086 - .19 * k}, {1, -.57, -.52});
+    footLoop(p, 1);
   } else if (id == -44) {
     sc.at(47, 17);
     F dip = pulse(t, .031, .299, .334, .502) + pulse(t, .625, .724, .757, .976) * .596;
@@ -68,7 +71,8 @@ bool legacyThree(Scene& sc, int id) {
     sc.at(59, 18);
     crunchPose(p, 31 * a);
     for (int s : both)
-      p.reach(s, p.clavicle() + p.trunk * V(s * .154, .18, -.016), p.trunk * V(s * .831, -.227, .793), true);
+      p.reach(s, p.clavicle() + p.trunk * V(s * .154, .18, -.016), p.trunk * V(s * .831, -.227, .793),
+              true);
   } else if (id == -25) {
     sc.at(23, 19, 1);
     F rot = sn(720 * t);

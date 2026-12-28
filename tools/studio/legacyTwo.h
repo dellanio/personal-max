@@ -40,15 +40,25 @@ bool legacyTwo(Scene& sc, int id) {
     loopBand(mix(p.ankle(-1), p.knee(-1), .282), mix(p.ankle(1), p.knee(1), .282), .053);
     handsChest(p);
   } else if (id == -58) {
-    sc.at(70, 13);
-    split(p, a);
-    suspensionAssist(p, a);
+    sc.at(64, 14);
+    // The rear foot stays in the sling as the front knee bends.
+    p.body(.939 - .437 * a, 3 + 13 * a, -.215 * a);
+    p.foot(1, {.11, ankleY, .076}, 0, 3);
+    F back = -.464 - .342 * a;
+    F h = 1.893 - sqrtf(1.397 * 1.397 - (back + .623) * (back + .623));
+    p.plant(-1, {-.126, h, back}, {.016, -1, .49}, I.pitch(143 + 27 * a));
+    p.rest();
+    V foot = p.ankle(-1) + p.leg(-1).shoe * V(0, -.025, .059);
+    hooks(-.623, 1.963, .207);
+    strap({-.128, 1.913, -.623}, foot);
+    tube(
+        28, [&](F v) { return foot + p.leg(-1).shoe * V(.064 * sn(v * 360), .075 * cs(v * 360), 0); }, .012,
+        navy);
   } else if (id == -122) {
     sc.at(36, 11);
     F bend = pulse(t, 0, .235, .268, .506), press = pulse(t, .32, .57, .69, .942);
     squat(p, bend);
-    rackHold(p, 1, false, press);
-    p.swing(-1, 13, 21, 21);
+    for (int s : both) rackHold(p, s, false, press);
   } else if (id == -13) {
     sc.at(146, 13, 1);
     p.stand();
@@ -74,17 +84,8 @@ bool legacyTwo(Scene& sc, int id) {
     takeoff(p, t, crouch, rise((t - .369) / .158));
     handsChest(p);
   } else if (id == -50) {
-    sc.at(108, 14);
-    F press = pulse(t, .192, .362, .695, .852);
-    F out = sat((t - .344) / .162) - sat((t - .506) / .181);
-    F d = 1.26 * out;
-    p.body(.886, 4 + 12 * press, .078 * press);
-    p.foot(1, {.149, .087, .325});
-    p.foot(-1, {-.145, .115, -.235}, 13);
-    V c = p.clavicle() + V(0, -.083, .274 + .347 * press);
-    wall(2.236, 1.896, 1.031);
-    med(c + V(0, .192 * rise(out) - .027 * out, d));
-    for (int s : both) p.reach(s, c + V(s * (.117 + .063 * out), 0, 0), {s * 1., -.268, -1}, out > .05);
+    sc.at(64, 13, 1);
+    twinPass(p, t, false);
   } else if (id == -60) {
     sc.at(47, 24);
     F angle = sn(360 * t);

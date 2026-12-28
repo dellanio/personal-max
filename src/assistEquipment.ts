@@ -101,7 +101,7 @@ export function mainEquipment(ex: Exercise) {
   return hardware[ex.id] ?? ex.equipment
 }
 export function requiredSupports(ex: Exercise): Brief['available'] {
-  if (!ex.illustrated && (ex.id === 'f12' || ex.id === 'f117')) return ['Elástico']
+  if (ex.id === 'f16' || ex.id === 'f117' || (ex.id === 'f12' && !ex.illustrated)) return ['Elástico']
   return supports[ex.id] || []
 }
 

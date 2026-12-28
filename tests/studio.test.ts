@@ -46,3 +46,13 @@ test('O código-fonte do estúdio compila e desenha posições distintas para ca
     )
   }
 })
+
+test('Os novos vídeos preservam posições, apoios e lateralidade das fichas da 1.1', (t) => {
+  if (spawnSync('g++', ['--version']).error) return t.skip('Requer G++ com C++17.')
+  const dir = mkdtempSync(join(tmpdir(), 'pm-poses-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const program = join(dir, 'poses')
+  execFileSync('g++', ['-std=c++17', 'tests/libraryPoses.cpp', '-o', program])
+  execFileSync(program, [], { cwd: dir })
+  assert.match(catalog.find((e) => e.id === 'pm270')!.name, /em pé com apoio/)
+})

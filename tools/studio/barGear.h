@@ -99,15 +99,16 @@ void landmine(Pose& p, int id, F t, F a) {
               V(s * (clean ? .34 : .714), -.982, clean ? .353 : -.541));
   }
 }
-void twinPass(Pose& p, F t) {
+void twinPass(Pose& p, F t, bool stepping = true) {
   Pose q;
   q.tee = teal;
   q.seam = blue;
   q.hair = 0x663b2c;
   F r = frac(t * 2);
   int dir = t < .5 ? 1 : -1;
-  F step = sm(r, .015, .308), close = sm(r, .222, .491), k = (step + close) * .5;
-  F offset = dir * (k - .5) * .621;
+  F step = stepping ? sm(r, .015, .308) : 0, close = stepping ? sm(r, .222, .491) : 0,
+    k = (step + close) * .5;
+  F offset = stepping ? dir * (k - .5) * .621 : 0;
   F flight = pulse(t, .288, .462, .788, .962);
   F press = pulse(r, .381, .574, .934, 1.132) + 1 - sm(r, -.066, .132);
   V targets[2];
@@ -115,9 +116,13 @@ void twinPass(Pose& p, F t) {
     Pose& actor = facing == 1 ? p : q;
     actor.body(.868 + .032 * wave(2 * r), 11, -1.238 * facing, offset, facing > 0 ? 0 : 180);
     for (int s : both) {
+      if (!stepping) {
+        actor.foot(s, {.206 * facing * s, ankleY, (-1.238 + s * .124) * facing});
+        continue;
+      }
       F weight = facing * s == dir ? step : close;
-      actor.foot(
-          s, {.172 * facing * s + dir * (weight - .5) * .621, ankleY + .102 * wave(weight), -1.238 * facing});
+      actor.foot(s, {.172 * facing * s + dir * (weight - .5) * .621, ankleY + .102 * wave(weight),
+                     -1.238 * facing});
     }
     auto c = actor.clavicle() + V(0, -.109, (.279 + .345 * press) * facing);
     targets[facing > 0] = c;

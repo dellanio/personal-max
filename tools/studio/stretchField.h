@@ -50,16 +50,6 @@ bool stretchField(Scene& sc, int id) {
     for (int s : both) p.plant(s, {s * .79, .086, .504}, Y, I.yaw(55 * s).pitch(-81));
     p.aim(1, mix(p.knee(1), p.ankle(1), .042 + .644 * a) + Y * .079, true);
     p.side(-1, 33 + 126 * a, 7);
-  } else if (id == 270) {
-    sc.at(-41, 52);
-    sideLie(p, .171, 0, 1);
-    p.stride(-1, 48, -17, 17);
-    p.stride(1, 0, -34 - 111 * a, 34 + 111 * a);
-    V ankle = p.ankle(1);
-    if (a > .5)
-      p.reach(1, ankle + Y * .039 + Z * .031, V(-.57, .504, -.58));
-    else
-      p.aim(1, p.hip(1) + Y * .09, true);
   } else if (id == 271) {
     sc.at(23, 17);
     p.body(.136);

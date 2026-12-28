@@ -46,8 +46,18 @@ bool basics(Scene& sc, int id) {
     rod(fly + Y * .09, fly + V(0, .435, .013), .016, blue);
     board(fly + Y * .441, I.pitch(15), .144, .105, .03, black);
     board(fly + Y * .446 - Z * .016, I.pitch(15), .122, .062, .009, teal);
-  } else if (id == -7 || id == -106 || id == -16) {
-    sc.at(id == -7 ? 41 : 62, 11, id == -16 ? 1 : 2);
+  } else if (id == -16) {
+    // Side-lying, with the top foot in a loop pulled up behind the shoulder.
+    sc.at(-56, 44, 1);
+    F k = hold(t);
+    sideLie(p, .184, 0, 8);
+    p.stride(-1, 5, 2, 12);
+    p.stride(1, 1, -101 - 41 * k, 94 + 28 * k, 1);
+    p.swing(-1, 172, 180, 0);
+    p.reach(1, {-.202, .355, .593 + .245 * k}, {.13, .39, 1});
+    footLoop(p, 1);
+  } else if (id == -7 || id == -106 || id == 270) {
+    sc.at(id == -7 ? 41 : 62, 11, id == 270 ? 1 : 2);
     p.stand(.116);
     support(p);
     if (id == -7) {
@@ -58,9 +68,12 @@ bool basics(Scene& sc, int id) {
       p.stride(1, angle, angle - 11, 2 - .59 * angle, 4);
     } else {
       F k = hold(t);
-      p.stride(1, -2, -81 - 59 * k, 73 + 34 * k, 2);
-      p.shift[1] = {0, -.054 * k, -.054 * k};
-      p.reach(1, p.ankle(1) + V(.03, .018, .021), {1, -.52, -.79});
+      if (k > 0) {
+        p.stride(1, -2, -6 - 134 * k, 6 + 101 * k, 2);
+        p.shift[1] = {0, -.054 * k, -.054 * k};
+        V hand = mix(p.hand(1), p.ankle(1) + V(.03, .018, .021), sm(k, .3, 1));
+        p.reach(1, hand, {1, -.52, -.79}, k < .92);
+      }
     }
   } else if (id == -9) {
     sc.at(76, 10);
