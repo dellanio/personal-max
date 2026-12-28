@@ -35,6 +35,8 @@ if (import.meta.main) {
       'ausências,',
       report.pending.length,
       'aguardando revisão,',
+      report.suspended.length,
+      'suspensões,',
       report.issues.length,
       'problemas.',
     )

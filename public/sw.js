@@ -1,6 +1,14 @@
 // The trainer and API are network only. Only the public app shell and workout assets are cached.
 const version = 'pm-__BUILD__',
   shell = version + '-shell'
+// The build lists only filenames. Media bytes still come solely from the sheet.
+const published = '__RELEASED_MEDIA__'
+const currentMedia = new Set(published.split(' '))
+const withdrawn = (path) =>
+  !published.startsWith('_') &&
+  /^\/media\/[\w-]+-v\d+(-2)?\.(webp|mp4)$/.test(path) &&
+  !currentMedia.has(path.slice(7))
+
 self.addEventListener('install', (event) =>
   event.waitUntil(
     (async () => {
@@ -21,8 +29,14 @@ self.addEventListener('install', (event) =>
 self.addEventListener('activate', (event) =>
   event.waitUntil(
     (async () => {
-      for (const k of await caches.keys())
+      for (const k of await caches.keys()) {
         if (k.startsWith('pm-') && k.endsWith('-shell') && k !== shell) await caches.delete(k)
+        if (k.startsWith('pm-sheet-')) {
+          const cache = await caches.open(k)
+          for (const request of await cache.keys())
+            if (withdrawn(new URL(request.url).pathname)) await cache.delete(request)
+        }
+      }
       await self.clients.claim()
     })(),
   ),
@@ -42,7 +56,9 @@ self.addEventListener('message', (event) => {
       try {
         await c.add(manifest)
       } catch {}
-      const safe = assets.filter((path) => /^\/(media|people|uploads)\/[\w-]+\.(webp|jpg|mp4)$/.test(path))
+      const safe = assets.filter(
+        (path) => /^\/(media|people|uploads)\/[\w-]+\.(webp|jpg|mp4)$/.test(path) && !withdrawn(path),
+      )
       for (const old of await c.keys())
         if (!old.url.endsWith('manifest.webmanifest') && !safe.includes(new URL(old.url).pathname))
           await c.delete(old)
@@ -90,6 +106,10 @@ self.addEventListener('fetch', (event) => {
         }
       })(),
     )
+    return
+  }
+  if (withdrawn(url.pathname)) {
+    event.respondWith(new Response(null, { status: 404 }))
     return
   }
   if (!/^\/(assets|media|uploads|people)\//.test(url.pathname)) return

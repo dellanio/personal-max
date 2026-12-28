@@ -9,7 +9,9 @@ import { execFile } from 'node:child_process'
 import { resolve, sep } from 'node:path'
 import { mkdirSync, unlinkSync, readFileSync, rmSync } from 'node:fs'
 import { ZodError } from 'zod'
-import { catalog } from '../src/catalog.ts'
+import { archived, catalog } from '../src/catalog.ts'
+import { applyMediaChanges, mediaChanges } from '../src/libraryChanges.ts'
+import { protectLibrary } from './libraryHistory.ts'
 import { snapshot, id, validRow, type Workspace, type Sheet, type Log } from '../src/model.ts'
 import { seed } from './seed.ts'
 import { openVault } from './vault.ts'
@@ -50,6 +52,9 @@ CREATE TABLE IF NOT EXISTS assessments(
 CREATE INDEX IF NOT EXISTS events_idx ON events(owner,student,block);
 CREATE INDEX IF NOT EXISTS logs_idx ON logs(owner,student);
 `)
+const libraryWithHistory = [...catalog, ...archived]
+const mediaUpdates = mediaChanges(libraryWithHistory)
+if (production) protectLibrary(db, libraryWithHistory)
 const vault = openVault(db, dir, process.env.ASSESSMENT_KEY_FILE)
 const media = mediaStore(db, dir)
 const token = () => randomBytes(24).toString('base64url')
@@ -286,7 +291,7 @@ app.put('/api/workspace', (req, res) => {
   if (workspaceId !== user.id || revision !== user.revision)
     fail(409, 'Dados alterados em outra aba ou pela equipe. Recarregue a página para continuar.')
   if (!media.canUse(user.id, data)) fail(400, 'Mídia indisponível nesta conta. Envie o arquivo novamente.')
-  const known = new Set([...catalog, ...data.custom].map((e) => e.id))
+  const known = new Set([...libraryWithHistory, ...data.custom].map((e) => e.id))
   const containsUnknown = data.students.some((s) =>
     s.weeks.some((w) => w.blocks.some((b) => b.rows.some((r) => !known.has(r.exercise)))),
   )
@@ -587,11 +592,14 @@ function publish(
   if (previous !== (current?.version ?? 0))
     fail(409, 'A publicação mudou. Atualize o histórico antes de continuar.')
   let sheet =
-    snapshot(data, student, block, [...catalog, ...data.custom], 0) ?? fail(404, 'Ficha não encontrada.')
+    snapshot(data, student, block, [...libraryWithHistory, ...data.custom], 0) ??
+    fail(404, 'Ficha não encontrada.')
   const link = current?.token || token(),
     created = new Date().toISOString()
   let kind = 'Publicação'
   if (action === 'publish') {
+    if (sheet.library.some((e) => e.suspended))
+      fail(409, 'A ficha inclui um exercício suspenso. Substitua o movimento antes de publicar.')
     if (!sheet.block.rows.length || !sheet.block.rows.every(validRow))
       fail(400, 'Complete os campos da ficha antes de publicar.')
   } else if (current && (action === 'revoke' || action === 'undo')) {
@@ -668,7 +676,8 @@ app.get('/api/t/:key', (req, res) => {
       const { student, privateFeedback, ...log } = JSON.parse(String(x.data))
       return log
     })
-  res.json({ sheet, logs })
+  if (mediaUpdates.length) sheet.library = applyMediaChanges(sheet.library, mediaUpdates)
+  res.json({ sheet, logs, ...(mediaUpdates.length ? { mediaUpdates } : {}) })
 })
 app.post('/api/t/:key', (req, res) => {
   const log: Log = schema.log.parse(req.body)

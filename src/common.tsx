@@ -69,7 +69,7 @@ export function Thumb({ e }: { e: Exercise }) {
   )
 }
 export function Media({ e }: { e: Exercise }) {
-  return <Demo key={e.id} e={e} />
+  return <Demo key={e.id + '/' + e.image} e={e} />
 }
 function Demo({ e }: { e: Exercise }) {
   const [broken, setBroken] = useState(false)
@@ -78,6 +78,8 @@ function Demo({ e }: { e: Exercise }) {
   const pair = e.secondImage && !missing
   const photo = second ? e.secondImage : e.image
   const frame = e.illustrated ? 'Posição' : 'Foto'
+  if (e.suspended && !e.image)
+    return <small>Demonstração suspensa. Confira o exercício com seu personal.</small>
   if (missing && missing === photo) return <small>Imagem indisponível.</small>
   return e.video && !broken ? (
     <video

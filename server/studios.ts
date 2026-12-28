@@ -4,7 +4,7 @@ import type { Express, Request } from 'express'
 import { z } from 'zod'
 import { id, type Workspace, type Student, type Week } from '../src/model.ts'
 import { roles, type Grant, type Role } from '../src/studios.ts'
-import { catalog } from '../src/catalog.ts'
+import { archived, catalog } from '../src/catalog.ts'
 import { account, workspace } from './schema.ts'
 
 const student = workspace.shape.students.element.shape
@@ -235,7 +235,7 @@ export function studios(
       const a = access(req)
       if (a.role === 'view') fail(403, forbidden)
       check(a, base)
-      const known = new Set([...catalog, ...shared(a).custom].map((e) => e.id))
+      const known = new Set([...catalog, ...archived, ...shared(a).custom].map((e) => e.id))
       if ([...exercises(weeks)].some((e) => !known.has(e))) fail(400, 'Exercício desconhecido.')
       const unique = (items: { id: string }[]) => new Set(items.map((i) => i.id)).size === items.length
       const blocks = weeks.flatMap((w) => w.blocks)

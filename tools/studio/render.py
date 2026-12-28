@@ -13,8 +13,11 @@ parser = argparse.ArgumentParser()
 parser.add_argument("ids", nargs="*")
 parser.add_argument("--dest", type=Path, required=True)
 parser.add_argument("--jobs", type=int, default=2)
+parser.add_argument("--version", type=int, default=1, help="Version of the output filenames")
 parser.add_argument("--use", type=Path, help="Reuse a compiled frame renderer")
 options = parser.parse_args()
+if not 1 <= options.version <= 999999:
+    parser.error("Version must be between 1 and 999999")
 options.dest.mkdir(exist_ok=True, parents=True)
 shots = json.loads((HERE / "shots.json").read_text())
 queue = options.ids or list(shots)
@@ -29,7 +32,7 @@ if not font.is_file():
 def encode(item):
     cues = shots[item]
     stream = len(cues) == 1
-    prefix = str(options.dest / (item + "-v1"))
+    prefix = str(options.dest / f"{item}-v{options.version}")
     base = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-threads", "1", "-filter_threads", "1"]
     filt = f"scale=640:480:flags=lanczos,drawtext=fontfile={font}:fontsize=16:text=3D:x=19:y=16:box=1:boxcolor=0x253853@0.86:boxborderw=6:fontcolor=white"
     raw = ["-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x960", "-r", "24", "-i", "-"]

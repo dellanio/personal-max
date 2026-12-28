@@ -91,7 +91,7 @@ export default function Editor(props: Props) {
     dropOver(-1)
     const exerciseId = e.dataTransfer.getData('exercise')
     const exercise = library.find((i) => i.id === exerciseId)
-    if (!full && exercise) {
+    if (!full && exercise && !exercise.suspended) {
       const rows = b.rows.slice()
       rows.splice(index, 0, exerciseRow(exercise))
       commit({ ...b, rows })
@@ -334,7 +334,9 @@ export default function Editor(props: Props) {
                       {(r.note || r.tempo) && <MessageSquareText size={13} />}
                     </strong>
                     <small>
-                      {ex.muscle} · {ex.equipment}
+                      {ex.suspended
+                        ? 'Suspenso · substitua antes de publicar'
+                        : ex.muscle + ' · ' + ex.equipment}
                     </small>
                   </button>
                 </div>

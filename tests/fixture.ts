@@ -2,11 +2,13 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync, mkdirSync } from 'node:fs'
 import { once } from 'node:events'
-export async function launch(port: number, environment: Record<string, string> = {}) {
+import { resolve } from 'node:path'
+export async function launch(port: number, environment: Record<string, string> = {}, cwd = process.cwd()) {
   mkdirSync('test-results', { recursive: true })
   const folder = mkdtempSync('test-results/isolated-')
   const create = () =>
-    spawn(process.execPath, ['server/app.ts'], {
+    spawn(process.execPath, [resolve('server/app.ts')], {
+      cwd,
       env: {
         ...process.env,
         NODE_ENV: 'test',
@@ -17,9 +19,9 @@ export async function launch(port: number, environment: Record<string, string> =
         SMTP_USER: '',
         SMTP_PASSWORD: '',
         ...environment,
-        ASSESSMENT_KEY_FILE: folder + '/assessments.key',
+        ASSESSMENT_KEY_FILE: resolve(folder, 'assessments.key'),
         PORT: String(port),
-        DATA_DIR: folder,
+        DATA_DIR: resolve(folder),
       },
       stdio: ['ignore', 'pipe', 'inherit'],
     })
@@ -32,7 +34,12 @@ export async function launch(port: number, environment: Record<string, string> =
       }),
     ])
   }
-  await ready()
+  try {
+    await ready()
+  } catch (error) {
+    rmSync(folder, { recursive: true, force: true })
+    throw error
+  }
   const url = 'http://localhost:' + port
   async function halt() {
     if (server.exitCode === null) {

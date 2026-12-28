@@ -28,6 +28,7 @@ type Review = Source & {
   returned?: { rights?: Approval; coach?: Approval }
 }
 export type Inventory = {
+  suspended?: string[]
   base: Record<string, { name: string; files: Record<string, string>; signature: string; credit: string }>
   changes: Record<string, Review>
 }
@@ -172,6 +173,14 @@ export async function auditLibrary(
     ids = new Set<string>(),
     hashes = new Map<string, string>()
   const active = new Set(entries.map((e) => e.id))
+  const hold = reviews.suspended ?? []
+  const suspended = new Set(Array.isArray(hold) ? hold : [])
+  if (
+    !Array.isArray(hold) ||
+    suspended.size !== hold.length ||
+    hold.some((id) => !active.has(id) || !reviews.changes[id])
+  )
+    issues.push('Biblioteca: suspensão inválida. Use IDs únicos da expansão.')
   const byCategory: Record<string, number[]> = Object.create(null)
   const byEquipment: Record<string, number[]> = Object.create(null)
   const missing = new Set<string>()
@@ -287,6 +296,10 @@ export async function auditLibrary(
         missing.add(id)
       } else issue('falha de decodificação ou caminho inválido')
     }
+    if (suspended.has(id)) {
+      ready = false
+      if (!candidate) issue('demonstração suspensa para publicação')
+    }
     if (issues.length !== start || damagedHistory.has(id)) continue
     if (ready) approved++
     if (e.video) videos++
@@ -307,6 +320,7 @@ export async function auditLibrary(
     missing: missing.size,
     issues,
     pending,
+    suspended: [...suspended],
     approved,
     byCategory,
     byEquipment,

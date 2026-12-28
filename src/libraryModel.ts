@@ -1,15 +1,23 @@
 import type { Exercise } from './model.ts'
 import type { LibraryData } from './libraryData.ts'
 
-export function readCatalog({ source }: LibraryData) {
-  const catalog: Exercise[] = source
+export function readCatalog({ source, suspended = [] }: LibraryData) {
+  const held = new Set(suspended)
+  const entries: Exercise[] = source
     .trim()
     .split('\n')
     .map((line) => {
-      const [id, name, muscle, equipment, aliases, kind = 'Força', format] = line.split('|')
+      const [id, name, muscle, equipment, aliases, kind = 'Força', format, revision = 'v1'] =
+        line.split('|')
+      if ((format && format !== 'video' && format !== 'fotos') || !/^v[1-9]\d{0,5}$/.test(revision))
+        throw Error('Formato ou versão de mídia inválida em ' + id)
+      // For upgrades on hold, the release builder restores the six original
+      // fields. New IDs have no older media to fall back to.
+      if (held.has(id) && format)
+        return { id, name, muscle, equipment, aliases, kind, suspended: true, image: '', video: '' }
       // Only the legacy library inferred media from the ID. Never replace assets used in snapshots.
       const pair = format ? format === 'fotos' : id.startsWith('f')
-      const path = '/media/' + id + (format ? '-v1' : '')
+      const path = '/media/' + id + (format ? '-' + revision : '')
       return {
         id,
         name,
@@ -19,11 +27,14 @@ export function readCatalog({ source }: LibraryData) {
         kind,
         image: path + '.webp',
         ...(format ? { illustrated: true } : {}),
+        ...(held.has(id) ? { suspended: true } : {}),
         ...(pair ? { video: '', secondImage: path + '-2.webp' } : { video: path + '.mp4' }),
       }
     })
+  const catalog = entries.filter((e) => !e.suspended)
+  const archived = entries.filter((e) => e.suspended)
   const categories = [...new Set(catalog.map((e) => e.kind))]
-  return { catalog, categories }
+  return { catalog, categories, archived }
 }
 
 export function readTechniques({ families, variations, specificGroups }: LibraryData) {
@@ -54,6 +65,7 @@ export function readTechniques({ families, variations, specificGroups }: Library
     if (!family) return []
     return library.filter(
       (e) =>
+        !e.suspended &&
         e.id !== exercise.id &&
         e.equipment !== exercise.equipment &&
         specific.get(e.id) === specific.get(exercise.id) &&

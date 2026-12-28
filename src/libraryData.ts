@@ -1157,5 +1157,6 @@ export type LibraryData = {
   families: string
   variations: string[]
   specificGroups: string[]
+  suspended?: string[]
 }
 export const libraryData: LibraryData = { source, families, variations, specificGroups }

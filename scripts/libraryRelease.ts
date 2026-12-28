@@ -6,7 +6,7 @@ import type { Exercise } from '../src/model.ts'
 // Run only after the complete candidate catalog has passed auditLibrary.
 // Only contiguous, complete batches may extend the original catalog.
 export function releaseSelection(entries: Exercise[], inventory: Inventory, credits: string) {
-  const { base, changes } = inventory
+  const { base, changes, suspended = [] } = inventory
   let batches = 0
   for (const batch of [1, 2, 3]) {
     const rows = Object.values(changes).filter((e) => e.batch === batch)
@@ -47,6 +47,20 @@ export function releaseSelection(entries: Exercise[], inventory: Inventory, cred
   )
     throw Error('Catálogo de produção incompleto.')
 
+  const held = new Set(suspended)
+  if (
+    !Array.isArray(suspended) ||
+    held.size !== suspended.length ||
+    suspended.some((id) => !approved.has(id))
+  )
+    throw Error('Suspensão inválida. Use IDs únicos de uma versão aprovada.')
+  for (const e of catalog) {
+    if (!held.has(e.id)) continue
+    // Suppress only the affected upgrade, never the 1.1 files or unrelated batches.
+    media.delete(e.image)
+    media.delete(e.video || e.secondImage!)
+    approved.delete(e.id)
+  }
   const ids = new Set(catalog.map((e) => e.id))
   const members = (row: string) =>
     row
@@ -59,7 +73,8 @@ export function releaseSelection(entries: Exercise[], inventory: Inventory, cred
     .flatMap((row) => {
       const fields = row.split('|')
       if (!ids.has(fields[0])) return []
-      return [approved.has(fields[0]) ? row : fields.slice(0, 6).join('|')]
+      const original = base[fields[0]] && !approved.has(fields[0])
+      return [original ? fields.slice(0, 6).join('|') : row]
     })
     .join('\n')
   const families = candidates.families
@@ -74,6 +89,7 @@ export function releaseSelection(entries: Exercise[], inventory: Inventory, cred
   const libraryData: LibraryData = {
     source,
     families,
+    ...(held.size ? { suspended } : {}),
     variations: candidates.variations.map(members).filter((group) => group.includes(' ')),
     // Movement-specific filters are part of the expansion. Preserve every
     // substitution in 1.1 until the first batch has actually been released.
@@ -92,7 +108,7 @@ export function releaseSelection(entries: Exercise[], inventory: Inventory, cred
   ].join('\n')
   return {
     batches,
-    catalog,
+    catalog: catalog.filter((e) => !held.has(e.id)),
     libraryData,
     media,
     credits: batches ? baseCredits + '\n' + expanded + '\n' : baseCredits,

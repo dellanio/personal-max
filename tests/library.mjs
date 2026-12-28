@@ -7,6 +7,9 @@ import { launch } from './fixture.ts'
 const { url, stop } = await launch(3933)
 let browser
 const errors = []
+const step = catalog.find((e) => e.id === 'pm001')
+const seated = catalog.find((e) => e.id === 'pm015')
+const rope = catalog.find((e) => e.id === 'f148')
 const click = (root, name) => root.getByRole('button', { name, exact: true }).click()
 const playing = async (page) =>
   page.waitForFunction(() => {
@@ -180,17 +183,17 @@ try {
   assert.ok(await still.evaluate((v) => v.paused && !v.autoplay && v.controls))
   await click(modal, 'Fechar')
   await p.emulateMedia({ reducedMotion: 'no-preference' })
-  await p.route('**/media/pm001-v1.mp4', (route) => route.abort())
+  await p.route('**' + step.video, (route) => route.abort())
   await library.getByTitle('Ver Subida alternada no banco', { exact: true }).click()
   await modal.getByText(/Exibindo a ilustração 3D/).waitFor()
-  await imageLoaded(p, '/media/pm001-v1.webp')
+  await imageLoaded(p, step.image)
   await click(modal, 'Fechar')
-  await p.unroute('**/media/pm001-v1.mp4')
+  await p.unroute('**' + step.video)
   await search.press('Enter')
   await search.fill('marcha sentada')
   await library.getByTitle('Ver Marcha sentada com elevação de braços', { exact: true }).click()
   await click(modal, 'Posição 2')
-  await imageLoaded(p, '/media/pm015-v1-2.webp')
+  await imageLoaded(p, seated.secondImage)
   await click(modal, 'Adicionar ao treino')
   await p.getByText('Alterações salvas').waitFor()
   await click(p, 'Publicar treino')
@@ -202,15 +205,33 @@ try {
     view.on('pageerror', (e) => errors.push(e.message))
     const requests = []
     view.on('request', (request) => requests.push(new URL(request.url()).pathname))
+    if (width === 320) {
+      // An unrelated, older link must lose withdrawn clips on activation too.
+      await view.goto(url + '/mark.svg')
+      await view.evaluate(async () => {
+        const prior = await caches.open('pm-sheet-' + 'm'.repeat(32))
+        await prior.put('/media/pm990-v1.mp4', new Response('retirado'))
+        await prior.put('/media/f148.webp', new Response('original'))
+      })
+    }
     await view.goto(fresh)
     await view.locator('.go').waitFor()
     await waitForAsync(
       view,
-      async () =>
+      async ([image, video]) =>
         navigator.serviceWorker.controller &&
-        !!(await caches.match('/media/pm015-v1-2.webp')) &&
-        !!(await caches.match('/media/pm001-v1.mp4')),
+        !!(await caches.match(image)) &&
+        !!(await caches.match(video)),
+      10000,
+      [seated.secondImage, step.video],
     )
+    if (width === 320) {
+      const previous = await view.evaluate(async () => {
+        const prior = await caches.open('pm-sheet-' + 'm'.repeat(32))
+        return (await prior.keys()).map((r) => new URL(r.url).pathname)
+      })
+      assert.deepEqual(previous, ['/media/f148.webp'])
+    }
     const media = await view.evaluate(async () => {
       const c = await caches.open('pm-sheet-' + location.pathname.split('/').at(-1))
       return (await c.keys())
@@ -218,12 +239,7 @@ try {
         .filter((k) => k.startsWith('/media/'))
         .sort()
     })
-    assert.deepEqual(media, [
-      '/media/pm001-v1.mp4',
-      '/media/pm001-v1.webp',
-      '/media/pm015-v1-2.webp',
-      '/media/pm015-v1.webp',
-    ])
+    assert.deepEqual(media, [step.video, step.image, seated.secondImage, seated.image])
     await view.context().setOffline(true)
     await view.reload()
     const exercises = view.locator('.playerRow > button')
@@ -231,14 +247,14 @@ try {
     await playing(view)
     await exercises.last().press('Enter')
     await click(view, 'Posição 2')
-    await imageLoaded(view, '/media/pm015-v1-2.webp')
+    await imageLoaded(view, seated.secondImage)
     await click(view, 'Posição 1')
-    await imageLoaded(view, '/media/pm015-v1.webp')
+    await imageLoaded(view, seated.image)
     assert.ok(await view.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await view.context().setOffline(false)
     await exercises.first().press('Enter')
     await playing(view)
-    assert.ok(!requests.includes('/media/f148-v1.mp4'))
+    assert.ok(!requests.includes(rope.video))
     await view.close()
   }
   assert.deepEqual(errors, [])

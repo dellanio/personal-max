@@ -58,7 +58,7 @@ import {
   type Student,
   type Row,
 } from './model'
-import { catalog } from './catalog'
+import { archived, catalog } from './catalog'
 import { Library, Students, statusOf } from './Panels'
 import { useWorkspace } from './useWorkspace'
 import { FirstSteps } from './FirstSteps'
@@ -136,7 +136,8 @@ export default function Trainer({ initial }: { initial: Home }) {
       sessionStorage.setItem('block', String(index))
     }
   }, [student?.id, weekIndex, index])
-  const library = useMemo(() => [...custom, ...catalog], [custom])
+  const available = useMemo(() => [...custom, ...catalog], [custom])
+  const library = useMemo(() => [...available, ...archived], [available])
   const sheet = student ? snapshot(data, student.id, b.id, library, 0) : undefined
   const link = home.links.find((l) => l.student === student?.id && l.block === b?.id)
   const records = home.logs
@@ -244,6 +245,7 @@ export default function Trainer({ initial }: { initial: Home }) {
     open('exercise')
   }
   function add(e: Exercise) {
+    if (e.suspended) return
     if (!student) {
       open('newStudent')
       return
@@ -739,7 +741,7 @@ export default function Trainer({ initial }: { initial: Home }) {
             </div>
           </main>
           <Library
-            library={library}
+            library={available}
             custom={custom}
             favorites={favorites}
             show={show}
@@ -762,6 +764,12 @@ export default function Trainer({ initial }: { initial: Home }) {
           logs={[...(home.interruptions || []).filter((log) => log.student === student.id), ...records]}
           close={close}
           apply={(generated) => {
+            if (
+              archived.some((e) =>
+                w.blocks.some((block) => block.rows.some((row) => row.exercise === e.id)),
+              )
+            )
+              return 'Substitua o exercício suspenso antes de criar o ciclo.'
             const updated = { ...student, weeks: [...weeks, ...generated] }
             const next = {
               ...data,
@@ -799,7 +807,7 @@ export default function Trainer({ initial }: { initial: Home }) {
           ai={modal === 'assist'}
           student={student}
           week={weekIndex + 1}
-          library={library}
+          library={available}
           close={close}
           apply={(blocks, created) => {
             const next = { ...w, blocks: [...w.blocks, ...blocks] }
@@ -1047,11 +1055,11 @@ export default function Trainer({ initial }: { initial: Home }) {
                 <Star color="var(--accent)" fill={favorites.includes(ex.id) ? 'var(--accent)' : 'none'} />
               </button>
             </div>
-            <button className="primary" onClick={() => add(ex)}>
+            <button className="primary" disabled={ex.suspended} onClick={() => add(ex)}>
               <Plus />
               Adicionar ao treino
             </button>
-            <Alternatives e={ex} key={'alt' + ex.id} library={library} show={show} />
+            <Alternatives e={ex} key={'alt' + ex.id} library={available} show={show} />
           </div>
         </Modal>
       )}

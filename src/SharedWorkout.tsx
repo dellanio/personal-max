@@ -18,7 +18,7 @@ import { Modal, api, HttpError, Media, SearchBox, errorMessage, clean, Thumb } f
 import { CopyCode } from './Account'
 import { Field, Form, val } from './Forms'
 import Editor from './Editor'
-import { catalog } from './catalog'
+import { archived, catalog } from './catalog'
 
 type Panel =
   'discard' | 'add' | 'publish' | 'delete' | { url: string } | { row: Row } | { exercise: Exercise }
@@ -110,7 +110,8 @@ export function SharedWorkout({
   const weeks = draft || plan.weeks,
     w = weeks[wi] || weeks[0],
     b = w.blocks[bi] || w.blocks[0]
-  const library = [...plan.custom, ...catalog]
+  const available = [...plan.custom, ...catalog]
+  const library = [...available, ...archived]
   const editable = plan.role !== 'view'
   const previous = plan.links.find((l) => l.block === b.id)?.version || 0
   function leave() {
@@ -166,7 +167,7 @@ export function SharedWorkout({
       lock(false)
     }
   }
-  const filtered = library.filter((e) =>
+  const filtered = available.filter((e) =>
     clean([e.name, e.muscle, e.equipment, e.kind, e.aliases].join(' ')).includes(clean(q)),
   )
   return (

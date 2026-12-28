@@ -4,6 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'nod
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { once } from 'node:events'
+import { catalog } from '../scripts/libraryCandidates.ts'
 import { buildReviewKit } from '../scripts/review-library.mjs'
 
 mkdirSync('test-results', { recursive: true })
@@ -36,9 +37,10 @@ try {
   assert.equal((await fetch(origin + 'local.mjs')).status, 404)
   assert.equal((await fetch(origin + 'revisoes.json')).status, 404)
   assert.equal((await fetch(origin + 'creditos.txt', { method: 'POST' })).status, 405)
-  const part = await fetch(origin + 'media/f148-v1.mp4', { headers: { range: 'bytes=1-22' } })
+  const rope = catalog.find((e) => e.id === 'f148').video.slice(1)
+  const part = await fetch(origin + rope, { headers: { range: 'bytes=1-22' } })
   assert.equal(part.status, 206)
-  assert.deepEqual(Buffer.from(await part.arrayBuffer()), files['media/f148-v1.mp4'].subarray(1, 23))
+  assert.deepEqual(Buffer.from(await part.arrayBuffer()), files[rope].subarray(1, 23))
   const local = await browser.newPage()
   await local.goto(origin)
   await local.getByRole('heading', { level: 1, name: 'Pular corda' }).waitFor()
@@ -186,7 +188,10 @@ try {
       .waitFor()
     await fits()
     await entry('pm303')
-    await p.waitForFunction(() => document.querySelector('video')?.src.endsWith('pm303-v1.mp4'))
+    await p.waitForFunction(
+      (path) => document.querySelector('video')?.src.endsWith(path),
+      catalog.find((e) => e.id === 'pm303').video,
+    )
     await fits()
     await btn('Como revisar').click()
     await p.getByRole('dialog').waitFor()

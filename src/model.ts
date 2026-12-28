@@ -11,6 +11,7 @@ export type Exercise = {
   secondImage?: string
   video: string
   illustrated?: boolean
+  suspended?: boolean
 }
 export type Row = {
   id: string

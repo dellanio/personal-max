@@ -121,6 +121,20 @@ test('Uma aprovação vale só para a licença, mídia, texto e orientação rev
   const approval = { by: 'Revisor de teste', date: '2026-12-27', signature: entry.signature }
   const approved = { ...entry, coach: approval, rights: approval }
   assert.equal((await run(approved)).approved, 1)
+  const hold = { base: {}, changes: { [e.id]: approved }, suspended: [e.id] }
+  const strict = await auditLibrary([e], hold, 'public')
+  assert.equal(strict.approved, 0)
+  assert.equal(strict.videos, 0)
+  assert.match(strict.issues.join('\n'), /suspensa/)
+  const draft = await auditLibrary([e], hold, 'public', { candidate: true })
+  assert.deepEqual(draft.suspended, [e.id])
+  assert.deepEqual(draft.issues, [])
+  assert.equal(draft.approved, 0)
+  assert.equal(draft.videos, 1)
+  for (const suspended of [['x'], [e.id, e.id]]) {
+    const invalid = await auditLibrary([e], { ...hold, suspended }, 'public', { candidate: true })
+    assert.match(invalid.issues.join('\n'), /suspensão inválida/)
+  }
   const changed = await run(approved, { ...e, aliases: 'outro nome' })
   assert.equal(changed.approved, 0)
   assert.match(changed.issues.join('\n'), /assinatura/)
@@ -152,7 +166,9 @@ test('Os três lotes separam as inclusões das novas mídias de exercícios exis
     assert.ok(added.filter((e) => e.video).length >= 72)
     for (const e of entries) {
       assert.ok(e.illustrated && changes[e.id].credit.includes('3D'))
-      assert.equal(e.image, '/media/' + e.id + '-v1.webp')
+      assert.match(e.image, new RegExp('^/media/' + e.id + '-v[1-9]\\d{0,5}\\.webp$'))
+      const prefix = e.image.slice(0, -5)
+      assert.equal(e.video || e.secondImage, prefix + (e.video ? '.mp4' : '-2.webp'))
       assert.ok(!e.video || !e.secondImage)
     }
   }
@@ -162,10 +178,11 @@ test('Os três lotes separam as inclusões das novas mídias de exercícios exis
   }
   for (const [one, other] of [
     ['pm180', 'f59'],
+    ['pm270', 'f16'],
     ['pm321', '1775'],
   ]) {
     const novel = catalog.find((e) => e.id === one)!
-    assert.match(novel.name, /oblíquo|unilateral/)
+    assert.match(novel.name, /oblíquo|em pé com apoio|unilateral/)
     assert.notEqual(novel.name, catalog.find((e) => e.id === other)?.name)
   }
 })

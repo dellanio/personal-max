@@ -40,6 +40,7 @@ import {
 } from './model'
 import { Avatar, Media, api, HttpError, Modal, Brand, Thumb } from './common'
 import { themeColor } from './brand'
+import { applyMediaChanges, type MediaChange } from './libraryChanges'
 import { pdf } from './pdf'
 import { Evolution } from './Evolution'
 import './student.css'
@@ -193,13 +194,26 @@ export default function Student({
         await api(path, entry)
         write({ ...current.current, queue: current.current.queue.filter((l) => l.id !== entry.id) })
       }
-      const response = await api<{ sheet: Sheet; logs: RecordLog[] }>(path)
+      const response = await api<{ sheet: Sheet; logs: RecordLog[]; mediaUpdates?: MediaChange[] }>(path)
       const pending = current.current.queue
       const logs = [
         ...pending.filter((l) => !l.interrupted).map(publicHistory),
         ...response.logs.filter((l) => !pending.some((p) => p.id === l.id)),
       ]
-      write({ ...current.current, logs, sheet: response.sheet })
+      const progress = current.current.progress
+      // Keep the original prescription, set progress and unsent logs. Only
+      // replace media whose use has been withdrawn, even during an older session.
+      const nextProgress =
+        progress && response.mediaUpdates?.length
+          ? {
+              ...progress,
+              sheet: {
+                ...progress.sheet,
+                library: applyMediaChanges(progress.sheet.library, response.mediaUpdates),
+              },
+            }
+          : progress
+      write({ ...current.current, logs, sheet: response.sheet, progress: nextProgress })
       setOffline(false)
       setError('')
       warm(response.sheet, token, current.current.progress?.sheet)

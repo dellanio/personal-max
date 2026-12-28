@@ -4,6 +4,7 @@ import { build } from 'vite'
 
 async function buildRelease() {
   const { catalog } = await import('./libraryCandidates.ts')
+  const { quantity } = await import('../tools/review/decisions.ts')
   const { auditLibrary } = await import('./libraryAudit.ts')
   const { releaseSelection } = await import('./libraryRelease.ts')
 
@@ -34,14 +35,16 @@ async function buildRelease() {
     copyFileSync(source, 'dist/.vite/library.json')
     console.log(
       'Produção · ' +
-        batches +
-        ' lotes aprovados, ' +
+        quantity(batches, 'lote aprovado', 'lotes aprovados') +
+        ', ' +
         release.catalog.length +
         ' exercícios e ' +
         release.catalog.filter((e) => e.video).length +
         ' vídeos. ' +
-        report.pending.length +
-        ' demonstrações aguardam revisão.',
+        quantity(report.pending.length, 'demonstração aguarda', 'demonstrações aguardam') +
+        ' revisão. ' +
+        quantity(report.suspended.length, 'suspensão', 'suspensões') +
+        '.',
     )
   } finally {
     rmSync(temp, { recursive: true, force: true })

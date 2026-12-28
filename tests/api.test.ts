@@ -45,8 +45,9 @@ test('Uma nova ficha de corda tem vídeo e conserva as fotos e o ID da versão 1
     after.library.map((e) => e.id),
     ['f148'],
   )
-  assert.equal(after.library[0].video, '/media/f148-v1.mp4')
-  assert.equal(after.library[0].image, '/media/f148-v1.webp')
+  assert.match(after.library[0].video, /^\/media\/f148-v[1-9]\d*\.mp4$/)
+  assert.equal(after.library[0].video, current.video)
+  assert.equal(after.library[0].image, current.image)
   assert.equal(after.library[0].secondImage, undefined)
   const before = JSON.parse(previous)
   assert.equal(before.block.rows[0].exercise, after.block.rows[0].exercise)

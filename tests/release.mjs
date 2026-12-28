@@ -2,6 +2,7 @@
 import { strict as assert } from 'node:assert'
 import { readFileSync, readdirSync } from 'node:fs'
 import { chromium } from 'playwright'
+import { quantity } from '../tools/review/decisions.ts'
 import { catalog } from '../scripts/libraryCandidates.ts'
 import { releaseSelection } from '../scripts/libraryRelease.ts'
 import { newRow } from '../src/model.ts'
@@ -15,6 +16,10 @@ const expected = releaseSelection(
 )
 const videos = expected.catalog.filter((e) => e.video).length
 const active = new Set(expected.catalog.map((e) => e.id))
+const suspended = new Set(expected.libraryData.suspended ?? [])
+const unapproved = (e) => !active.has(e.id) && !suspended.has(e.id)
+const probe = expected.catalog.find((e) => e.id === 'f148') ?? expected.catalog.find((e) => e.id === '615')
+assert.ok(probe)
 assert.deepEqual(JSON.parse(read('dist/.vite/library.json')).libraryData, expected.libraryData)
 assert.deepEqual(new Set(readdirSync('dist/media').map((name) => '/media/' + name)), expected.media)
 assert.equal(read('dist/creditos.txt'), expected.credits)
@@ -23,7 +28,7 @@ const bundled = readdirSync('dist/assets')
   .map((name) => read('dist/assets/' + name))
   .join('\n')
 for (const exercise of catalog) {
-  if (!active.has(exercise.id)) assert.ok(!bundled.includes(exercise.name + '|'), exercise.id)
+  if (unapproved(exercise)) assert.ok(!bundled.includes(exercise.name + '|'), exercise.id)
 }
 const publicOrigin = 'https://personalmax.example'
 const { url, stop } = await launch(3974, { NODE_ENV: 'production', PUBLIC_ORIGIN: publicOrigin })
@@ -33,13 +38,17 @@ try {
   await api('demo', {})
   const { data, revision, workspaceId } = await api('workspace')
   const block = data.students[0].weeks[0].blocks[0]
-  const held = catalog.find((e) => !active.has(e.id))
+  const held = catalog.find(unapproved)
   if (held) {
     block.rows = [newRow(held.id)]
     await api('workspace', { data, revision, workspaceId }, 400, 'PUT')
     assert.equal((await fetch(url + held.image)).status, 404)
   }
-  block.rows = [newRow('f148')]
+  for (const e of catalog.filter((e) => suspended.has(e.id))) {
+    assert.equal((await fetch(url + e.image)).status, 404)
+    assert.equal((await fetch(url + (e.video || e.secondImage))).status, 404)
+  }
+  block.rows = [newRow(probe.id)]
   const updated = await api('workspace', { data, revision, workspaceId }, 200, 'PUT')
   const link = await api('publication/publish', {
     block: block.id,
@@ -49,10 +58,12 @@ try {
     previous: 0,
   })
   const published = await api('t/' + link.token)
-  const rope = expected.catalog.find((e) => e.id === 'f148')
-  assert.equal(published.sheet.library[0].image, rope.image)
+  assert.equal(published.sheet.library[0].image, probe.image)
   assert.equal((await fetch(url + '/media/f148-2.webp')).status, 200)
-  assert.equal((await fetch(url + '/media/f148-v1.mp4')).status, rope.video ? 200 : 404)
+  assert.equal(
+    (await fetch(url + '/media/f148-v1.mp4')).status,
+    expected.media.has('/media/f148-v1.mp4') ? 200 : 404,
+  )
   assert.equal((await fetch(url + '/.vite/library.json')).status, 404)
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
   const page = await browser.newPage({
@@ -75,18 +86,18 @@ try {
   await library.getByRole('button', { name: 'Com vídeo', exact: true }).click()
   assert.equal(await library.locator('.exercise').count(), videos)
   await library.getByRole('button', { name: 'Com vídeo', exact: true }).click()
-  await library.locator('#librarySearch').fill('pular corda')
-  await library.getByTitle('Ver Pular corda', { exact: true }).click()
-  await page.locator(rope.video ? 'video.media' : 'img.media').waitFor()
+  await library.locator('#librarySearch').fill(probe.name)
+  await library.getByTitle('Ver ' + probe.name, { exact: true }).click()
+  await page.locator(probe.video ? 'video.media' : 'img.media').waitFor()
   assert.ok(
-    (await page.locator(rope.video ? 'video.media' : 'img.media').getAttribute('src')).endsWith(
-      rope.video || rope.image,
+    (await page.locator(probe.video ? 'video.media' : 'img.media').getAttribute('src')).endsWith(
+      probe.video || probe.image,
     ),
   )
   console.log(
     'OK · produção com ' +
-      expected.batches +
-      ' lotes aprovados, ' +
+      quantity(expected.batches, 'lote aprovado', 'lotes aprovados') +
+      ', ' +
       active.size +
       ' exercícios, ' +
       videos +
