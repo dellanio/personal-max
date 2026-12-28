@@ -14,6 +14,7 @@
     "memory": "node scripts/memory.mjs",
     "opening": "node tests/opening.mjs",
     "library:review": "node scripts/review-library.mjs export",
+    "library:refresh": "node scripts/review-library.mjs refresh",
     "library:import": "node scripts/review-library.mjs import",
     "library:audit": "node scripts/audit-library.mjs"
   },

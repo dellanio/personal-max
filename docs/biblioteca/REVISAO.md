@@ -41,5 +41,27 @@ npm run library:audit
 ```
 
 - O inventário armazena o papel, o código do responsável, a data em UTC e a assinatura. As observações continuam no JSON privado.
-- Um pedido de ajuste invalida a aprovação daquele papel e bloqueia novas aprovações para essa versão. Corrija o conteúdo, recalcule a assinatura com `signature` de `scripts/libraryAudit.ts` e distribua um kit atualizado. Uma alteração de nome, equipamento ou grupo pode mudar também as alternativas de outros exercícios. Confira todos os IDs apontados pela auditoria. Ambas as revisões precisam corresponder ao conteúdo corrigido. Pareceres repetidos idênticos podem ser reimportados.
+- Um pedido de ajuste invalida a aprovação daquele papel e bloqueia novas aprovações para essa versão. Corrija o conteúdo, confira os IDs afetados e distribua um kit atualizado. Uma alteração de nome, equipamento ou grupo pode mudar também as alternativas de outros exercícios. Confira todos os IDs apontados pela auditoria. Ambas as revisões precisam corresponder ao conteúdo corrigido. Pareceres repetidos idênticos podem ser reimportados.
 - A auditoria completa retorna código 1 enquanto houver pendências. A opção `--candidate` permite testar o conjunto em revisão. Mantenha a planilha alinhada com os pareceres, com a auditoria e, após a publicação efetiva, com o commit correspondente.
+
+## Corrigir um movimento
+
+Trabalhe em uma cópia separada do pacote que atende os alunos. Confira o pedido de ajuste no JSON privado. Atualize os dados, o [estúdio e os arquivos da demonstração](ORIGINAIS.md), o crédito, a origem e a linha correspondente da planilha conforme necessário. Mantenha os documentos confidenciais fora do repositório.
+
+Execute `npm run library:refresh` para listar os IDs cujo conteúdo mudou. A simulação também considera mudanças nas alternativas. Confira o resultado antes de gravar. Se apenas `pm001` mudou, use o exemplo abaixo.
+
+```sh
+npm run library:refresh -- --apply pm001
+git diff -- docs/biblioteca/revisoes.json
+npm run library:review
+```
+
+Informe todos os IDs listados, separados por espaços. A gravação exige a lista exata e uma auditoria técnica sem erros. Ela invalida os pareceres anteriores desses itens e preserva os demais. Uma rejeição continua vinculada à versão recusada. A equipe deve recolher os dois pareceres da versão corrigida antes da publicação.
+
+## Suspender uma demonstração já liberada
+
+Se houver problema com o conteúdo ou os direitos de uma demonstração da expansão, parta da **última versão aprovada em produção**. Preserve os registros dos pareceres daquela versão. Em `docs/biblioteca/revisoes.json`, acrescente o campo `suspended` na raiz, ao lado de `base` e `changes`. Por exemplo, use `"suspended": ["pm001", "f148"]` somente se os dois IDs já tiverem sido liberados. Execute `npm run check:release` e siga o [procedimento de atualização](../OPERACAO.md). A auditoria completa sinaliza suspensões até que a equipe as resolva.
+
+A compilação retira as mídias e os créditos específicos e preserva os demais exercícios. As fichas antigas continuam editáveis. O personal deve substituir os exercícios suspensos para publicar uma nova versão. Nos links atuais, uma atualização de mídia da 1.1 volta a mostrar o par de fotos original. Um exercício sem acervo anterior exibe um aviso.
+
+Para corrigir uma mídia publicada, mantenha o ID e avance a versão no oitavo campo da linha do catálogo. Por exemplo, troque o final `|Cardio|video` por `|Cardio|video|v2` e use `pm001-v2.mp4` e `pm001-v2.webp`. Em pares, use `|fotos|v2` e os sufixos `-v2.webp` e `-v2-2.webp`. Repita a revisão na cópia separada e retire o ID de `suspended` somente após as aprovações. Verifique a seleção de produção antes de atualizar o serviço. Nunca sobrescreva uma mídia publicada na mesma URL.

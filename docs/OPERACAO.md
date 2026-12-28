@@ -30,6 +30,12 @@ A compilação valida a integridade dos arquivos e inclui os lotes completos em 
 
 Use dados e diretórios separados para testar o catálogo de candidatos. O comando `npm run check` refaz o build de teste em `dist/` quando `NODE_ENV` está ausente. Gere o build de produção por último, antes do envio.
 
+### Disponibilidade das mídias
+
+Em produção, a tabela SQLite `library_history` registra o ID, a versão e a soma de verificação das mídias já servidas. A inicialização recusa um pacote menor que remova IDs, volte a uma versão anterior de mídia ou altere um arquivo mantendo a mesma URL. Preserve a tabela nos backups e confira a versão do pacote se o serviço recusar a atualização.
+
+Para retirar um movimento da expansão, siga as [instruções de suspensão e correção](biblioteca/REVISAO.md) na última versão aprovada. Confira as URLs removidas, os links anteriores e a abertura de pelo menos uma ficha de teste. Invalide cópias externas de arquivos retirados no proxy ou CDN, se houver. O aplicativo remove os arquivos retirados do cache de fichas quando o novo serviço de cache é ativado no aparelho. Um dispositivo desconectado pode continuar com uma cópia até a próxima conexão e atualização.
+
 ## Configuração
 
 | Variável | Valor esperado |

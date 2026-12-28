@@ -1,7 +1,7 @@
 import type { Exercise } from '../src/model.ts'
 import { technique } from './libraryCandidates.ts'
 import { parseReport } from '../tools/review/decisions.ts'
-import { reviewAlternatives, type Inventory } from './libraryAudit.ts'
+import { reviewAlternatives, signature, type Inventory } from './libraryAudit.ts'
 
 // A stable split of each editorial batch: 2 × (10 + 3) and 8 × (9 + 4).
 export function reviewQueue(entries: Exercise[], inventory: Inventory) {
@@ -41,6 +41,25 @@ export function reviewQueue(entries: Exercise[], inventory: Inventory) {
   return queue
 }
 export type ReviewItem = ReturnType<typeof reviewQueue>[number]
+
+// Re-evaluate ALL candidates because editing another exercise can change
+// a substitution shown to the reviewer. Never refresh the 1.1 baseline.
+export function refreshSignatures(entries: Exercise[], input: Inventory, dir: string) {
+  const inventory = structuredClone(input)
+  const ids: string[] = []
+  for (const e of entries) {
+    const row = inventory.changes[e.id]
+    if (!row) continue
+    const signed = signature(e, technique(e.id), row, dir, entries)
+    if (signed === row.signature) continue
+    ids.push(e.id)
+    row.signature = signed
+    delete row.coach
+    delete row.rights
+    // Preserve a rejection in case the exact same bytes are submitted again.
+  }
+  return { inventory, ids }
+}
 
 export function applyReviews(inventory: Inventory, report: unknown) {
   const incoming = parseReport(

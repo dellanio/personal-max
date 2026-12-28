@@ -50,13 +50,15 @@ Os pares novos mostram duas posições do movimento em ilustrações 3D. Use **P
 
 O [plano de expansão](superpowers/plans/2026-12-27-biblioteca-600.md) prevê 600 exercícios e pelo menos 400 vídeos em três lotes. A [planilha de acompanhamento](superpowers/plans/2026-12-27-biblioteca-600.xlsx) separa as propostas das demonstrações já publicadas.
 
-O filtro de equipamento indica o material principal. Alguns movimentos exigem um banco, barra, apoio ou parceiro adicional. A busca aceita nomes alternativos como “dead bug”, “box jump” e “jumping jacks”. A importação da planilha usa os nomes do mesmo catálogo. A [montagem assistida](PRODUTIVIDADE.md) oferece objetivos para cardio, funcional e core. Pliometria e liberação ficam disponíveis para seleção manual.
+O filtro de equipamento indica o material principal. Alguns movimentos exigem um banco, barra, apoio ou parceiro adicional. A busca aceita nomes alternativos como “dead bug”, “box jump” e “jumping jacks”. A importação da planilha usa os nomes do mesmo catálogo. A [montagem assistida](PRODUTIVIDADE.md) oferece objetivos para cardio, funcional, core e liberação. Selecione os movimentos de pliometria manualmente.
 
 ## Na ficha do aluno
 
 Toque em um exercício para abrir a demonstração antes do treino ou veja a mídia durante a série. Os vídeos duram até oito segundos, repetem em silêncio e permitem pausa. Para comparar posições ou ângulos, use **Foto 1** e **Foto 2** nas fotos ou **Posição 1** e **Posição 2** nas ilustrações 3D.
 
 Abra a ficha com internet primeiro e aguarde o carregamento. Em HTTPS ou localhost, com espaço no aparelho, o navegador guarda as mídias daquela ficha para a próxima abertura sem rede. Cada publicação conserva a lista de exercícios e as referências de mídia da versão publicada. Para incluir uma nova demonstração em um link antigo, confira o rascunho e publique a atualização no mesmo link.
+
+Quando uma demonstração é suspensa, o aplicativo preserva o registro dos treinos e mostra as fotos originais ou um aviso. O personal pode editar a ficha e deve substituir o movimento antes de republicá-la. O aparelho recebe as correções de mídia na reconexão.
 
 ## Origem das demonstrações
 

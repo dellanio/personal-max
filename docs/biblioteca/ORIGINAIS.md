@@ -20,6 +20,8 @@ Na raiz, indique um destino separado dos arquivos publicados e os IDs que deseja
 python3 tools/studio/render.py --dest test-results/estudio --jobs 2 f148 pm001 pm015 pm321
 ```
 
+Para preparar uma correção após a primeira publicação, acrescente `--version 2` ao comando e indique os IDs que precisam mudar. A opção define o número da versão nos nomes de saída. Confira a [orientação sobre suspensão e substituição](REVISAO.md) antes de atualizar o catálogo.
+
 Sem IDs o comando renderiza as 390 demonstrações. Cada vídeo tem 144 quadros, com uma miniatura extraída no instante registrado em `shots.json`. A posição de cada par é renderizada diretamente. Variações de processador, compilador e codificador podem mudar os bytes finais. Compare os arquivos com o inventário e repita a [revisão](REVISAO.md) quando houver alteração.
 
 As poses e a mecânica dos equipamentos são aproximações para ilustração. A validação da postura, da trajetória, dos apoios e da adequação das instruções cabe ao profissional responsável.

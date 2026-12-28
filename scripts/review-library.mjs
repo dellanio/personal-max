@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { zipSync } from 'fflate'
 import { catalog } from './libraryCandidates.ts'
 import { auditLibrary } from './libraryAudit.ts'
-import { applyReviews, reviewQueue } from './libraryReview.ts'
+import { applyReviews, refreshSignatures, reviewQueue } from './libraryReview.ts'
 import { quantity } from '../tools/review/decisions.ts'
 
 const inventoryPath = 'docs/biblioteca/revisoes.json'
@@ -106,9 +106,21 @@ async function main([command, ...args]) {
   const inventory = JSON.parse(raw)
   const apply = args.includes('--apply')
   const paths = args.filter((path) => path !== '--apply')
-  if (command === 'import' && paths.length === 1) {
+  let updated
+  if (command === 'refresh') {
+    const { inventory: revised, ids } = refreshSignatures(catalog, inventory, 'public')
+    if (ids.length) console.log('Revisar de novo · ' + ids.join(' '))
+    if (apply && (!ids.length || ids.length !== paths.length || ids.some((id) => !paths.includes(id))))
+      throw Error('Informe exatamente os IDs alterados após --apply. Nenhuma alteração gravada.')
+    if (!apply && paths.length) throw Error('Simule com npm run library:refresh sem parâmetros.')
+    if (!ids.length) {
+      console.log('As assinaturas de conteúdo estão atualizadas.')
+      return
+    }
+    updated = revised
+  } else if (command === 'import' && paths.length === 1) {
     const data = JSON.parse(readFileSync(paths[0], 'utf8'))
-    const updated = applyReviews(inventory, data)
+    updated = applyReviews(inventory, data)
     const changes = data.opinions.filter((row) => row.decision === 'changes')
     console.log(
       quantity(data.opinions.length, 'parecer', 'pareceres') +
@@ -118,13 +130,19 @@ async function main([command, ...args]) {
     )
     for (const row of changes)
       console.log('Ajustar ' + row.id + ' · ' + (row.role === 'rights' ? 'direitos' : 'execução'))
+  }
+  if (updated) {
     const report = await auditLibrary(catalog, updated, 'public', { candidate: true })
     if (report.issues.length) throw Error(report.issues.join('\n'))
     console.log(
       quantity(report.pending.length, 'item ainda precisa', 'itens ainda precisam') + ' de revisão.',
     )
     if (!apply) {
-      console.log('Simulação concluída. Confira a origem dos pareceres e use --apply para gravar.')
+      console.log(
+        command === 'refresh'
+          ? 'Simulação concluída. Confira as correções. Para invalidar os pareceres anteriores, use --apply com a lista exata de IDs.'
+          : 'Simulação concluída. Confira a origem dos pareceres e use --apply para gravar.',
+      )
       return
     }
     // Do not overwrite an edit made while the media was being verified.
@@ -137,11 +155,17 @@ async function main([command, ...args]) {
       unlinkSync(temp)
       throw err
     }
-    console.log('Inventário atualizado. Observações privadas ficam no JSON exportado.')
+    console.log(
+      command === 'refresh'
+        ? 'Assinaturas atualizadas. Gere outro kit e obtenha os dois novos pareceres de cada alteração.'
+        : 'Inventário atualizado. Observações privadas ficam no JSON exportado.',
+    )
     return
   }
   if (command !== 'export' || args.length)
-    throw Error('Use npm run library:review ou npm run library:import -- arquivo.json [--apply].')
+    throw Error(
+      'Use npm run library:review, npm run library:refresh ou npm run library:import -- arquivo.json [--apply].',
+    )
   const report = await auditLibrary(catalog, inventory, 'public', { candidate: true })
   if (report.issues.length) throw Error(report.issues.join('\n'))
   const files = await buildReviewKit(inventory)
