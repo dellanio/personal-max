@@ -12,6 +12,8 @@ export const goals = [
 export const levels = ['Iniciante', 'Intermediário', 'Avançado'] as const
 export const equipment = [
   'Barra',
+  'Barra fixa',
+  'Paralelas',
   'Halteres',
   'Máquina',
   'Polia',
@@ -29,6 +31,9 @@ export const equipment = [
   'Kettlebell',
   'Rolo',
   'Trenó',
+  'Alças de tração',
+  'Corda de tração',
+  'Cinto de tração',
   'Cones',
   'Base para barra',
   'Barra hexagonal',

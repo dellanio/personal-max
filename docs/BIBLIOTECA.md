@@ -54,9 +54,9 @@ O filtro de equipamento indica o material principal. Alguns movimentos exigem um
 
 ## Na ficha do aluno
 
-Toque em um exercício para abrir a demonstração antes do treino ou veja a mídia durante a série. Os vídeos duram até oito segundos, repetem em silêncio e permitem pausa. Quando há duas imagens, use **Foto 1** e **Foto 2** para comparar posições ou ângulos.
+Toque em um exercício para abrir a demonstração antes do treino ou veja a mídia durante a série. Os vídeos duram até oito segundos, repetem em silêncio e permitem pausa. Para comparar posições ou ângulos, use **Foto 1** e **Foto 2** nas fotos ou **Posição 1** e **Posição 2** nas ilustrações 3D.
 
-Abra a ficha com internet primeiro e aguarde o carregamento. Em HTTPS ou localhost, com espaço no aparelho, o navegador guarda as mídias daquela ficha para a próxima abertura sem rede. Cada publicação conserva a lista de exercícios e as referências de mídia da versão publicada. Para incluir as novas fotos em um link antigo, confira o rascunho e publique a atualização no mesmo link.
+Abra a ficha com internet primeiro e aguarde o carregamento. Em HTTPS ou localhost, com espaço no aparelho, o navegador guarda as mídias daquela ficha para a próxima abertura sem rede. Cada publicação conserva a lista de exercícios e as referências de mídia da versão publicada. Para incluir uma nova demonstração em um link antigo, confira o rascunho e publique a atualização no mesmo link.
 
 ## Origem das demonstrações
 

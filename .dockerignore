@@ -6,6 +6,10 @@
 !server/
 !tests/
 !scripts/
+!tools/review/decisions.ts
+!tools/studio/shots.json
+!docs/biblioteca/ORIGINAIS.md
+!docs/biblioteca/revisoes.json
 !index.html
 !tsconfig.json
 !vite.config.ts

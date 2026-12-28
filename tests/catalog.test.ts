@@ -161,7 +161,10 @@ test('Os três lotes separam as inclusões das novas mídias de exercícios exis
     const id = 'pm' + String(n).padStart(3, '0')
     assert.equal(changes[id]?.batch, Math.ceil(n / 110), id)
   }
-  for (const [one, other] of [['pm180', 'f59'], ['pm321', '1775']]) {
+  for (const [one, other] of [
+    ['pm180', 'f59'],
+    ['pm321', '1775'],
+  ]) {
     const novel = catalog.find((e) => e.id === one)!
     assert.match(novel.name, /oblíquo|unilateral/)
     assert.notEqual(novel.name, catalog.find((e) => e.id === other)?.name)

@@ -84,11 +84,13 @@ Conferir especialmente cinco riscos que atravessam as entregas.
 ## F05 · Lotes da biblioteca
 
 - [x] Inventariar a versão 1.1 e preparar o [plano de expansão](2026-12-27-biblioteca-600.md) e a [fila editorial](2026-12-27-biblioteca-600.xlsx) com 330 propostas de exercícios e 60 atualizações de mídia.
-- [ ] Ampliar `tests/api.test.ts` e `tests/evolution.test.ts` com o piso de cada lote e verificações de identidade, autoria, arquivos e orientação.
-- [ ] Para cada lote, registrar a fonte autorizada e a licença em `public/creditos.txt`, converter a mídia para `public/media/`, revisar o movimento, cadastrar em `src/catalog.ts` e mapear família em `src/technique.ts`. Rejeitar arquivo sem evidência de licença ou duplicado.
-- [ ] Verificar o lote 1 com 380 exercícios e pelo menos 216 vídeos.
-- [ ] Verificar o lote 2 com 490 exercícios e pelo menos 308 vídeos.
-- [ ] Verificar o lote 3 com 600 exercícios e pelo menos 400 vídeos, mantendo cobertura visual de 100%. Publicar as contagens verificadas em `docs/BIBLIOTECA.md` a cada entrega.
+- [x] Ampliar `tests/api.test.ts` e `tests/evolution.test.ts` com o piso de cada lote e verificações de identidade, autoria, arquivos e orientação.
+- [x] Registrar a origem e a licença dos candidatos em `public/creditos.txt` e `docs/biblioteca/revisoes.json`, converter a mídia para `public/media/`, cadastrar em `src/libraryData.ts` e mapear as famílias em `src/technique.ts`. Rejeitar arquivo sem origem ou duplicado.
+- [x] Preparar o [kit de revisão interna](../../biblioteca/REVISAO.md) e separar os candidatos do catálogo de produção.
+- [x] Verificar em teste o lote 1 com 380 exercícios e pelo menos 216 vídeos.
+- [x] Verificar em teste o lote 2 com 490 exercícios e pelo menos 308 vídeos.
+- [x] Verificar em teste o lote 3 com 600 exercícios e pelo menos 400 vídeos, mantendo cobertura visual de 100%. Registrar as contagens verificadas em `docs/BIBLIOTECA.md` a cada entrega.
+- [ ] Obter as aprovações humanas de execução e direitos, publicar os lotes e confirmar a meta em produção.
 
 ## F06 · Restrições
 

@@ -20,7 +20,15 @@ curl --fail http://127.0.0.1:3000/api/health
 
 A imagem usa Node 24, FFmpeg estático e o usuário sem privilégios `node`. O Compose mantém o sistema de arquivos raiz em modo de leitura, com volumes separados para `/data` e `/keys`. A origem declarada deve coincidir com o domínio usado no navegador. O modo de produção exige HTTPS, emite cookies Secure e aplica HSTS. Uma instalação direta pode usar o fluxo do [README](../README.md) com as mesmas variáveis, um supervisor de processos e proxy. Para múltiplas réplicas, revise primeiro a arquitetura do banco, sessões e limites de tentativas.
 
-Ao atualizar para 0.8, rode `npm run build` antes de iniciar a API ou refaça a imagem Docker. O build gera `dist/student.html` com os arquivos essenciais da tela do aluno e versões compactadas de JS e CSS. Se o proxy tiver cache de arquivos estáticos, respeite o cabeçalho `Vary: Accept-Encoding`. Mantenha as rotas de ficha e API fora do cache compartilhado. A nova tabela de resultados começa vazia.
+Nas instalações de produção, execute `npm run build:release` antes de iniciar a API ou refaça a imagem Docker. O build gera `dist/student.html` com os arquivos essenciais da tela do aluno e versões compactadas de JS e CSS. Se o proxy tiver cache de arquivos estáticos, respeite o cabeçalho `Vary: Accept-Encoding`. Mantenha as rotas de ficha e API fora do cache compartilhado. A nova tabela de resultados começa vazia.
+
+## Catálogo de produção
+
+O processo de produção usa o mesmo catálogo compilado que a interface. Preserve o diretório `dist/.vite/` ao copiar o build. Se faltar o arquivo de seleção da biblioteca, a inicialização com `NODE_ENV=production` é interrompida. Refaça o build na raiz com as dependências de desenvolvimento, FFmpeg e FFprobe disponíveis.
+
+A compilação valida a integridade dos arquivos e inclui os lotes completos em ordem de aprovação. O histórico da 1.1 fica disponível para as fichas antigas. O [procedimento de revisão](biblioteca/REVISAO.md) descreve como tratar mudanças de conteúdo e autorizações. Execute `npm run check:release` para verificar a seleção, as URLs, os créditos e a API em uma base temporária. Essa verificação requer Chromium.
+
+Use dados e diretórios separados para testar o catálogo de candidatos. O comando `npm run check` refaz o build de teste em `dist/` quando `NODE_ENV` está ausente. Gere o build de produção por último, antes do envio.
 
 ## Configuração
 

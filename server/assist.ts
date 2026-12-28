@@ -71,8 +71,6 @@ const supports: Record<string, Brief['available']> = {
   '655': ['Banco'],
   '1480': ['Banco'],
   '1706': ['Banco'],
-  '475': ['Barra'],
-  '194': ['Barra'],
   f73: ['Bola suíça'],
   f91: ['Barra'],
   f93: ['Barra', 'Banco'],
@@ -86,6 +84,9 @@ const supports: Record<string, Brief['available']> = {
   f140: ['Banco'],
   pm015: ['Banco'],
   pm017: ['Banco'],
+  pm141: ['Alças de tração'],
+  pm142: ['Corda de tração'],
+  pm143: ['Alças de tração'],
   pm169: ['Banco'],
   pm188: ['Banco'],
   pm189: ['Banco'],
@@ -106,6 +107,7 @@ const supports: Record<string, Brief['available']> = {
   pm250: ['Base para barra'],
   pm251: ['Base para barra'],
   pm256: ['Banco'],
+  pm264: ['Cinto de tração'],
   pm294: ['Blocos'],
   pm296: ['Banco'],
   pm297: ['Caixa'],
@@ -115,8 +117,18 @@ const supports: Record<string, Brief['available']> = {
   pm322: ['Banco'],
 }
 // Some catalogue groups describe a family of implements, not interchangeable hardware.
+const hardware: Record<string, Brief['available'][number]> = {
+  '194': 'Paralelas',
+  '475': 'Barra fixa',
+  w162440159: 'Barra fixa',
+  w162440157: 'Barra fixa',
+  f142: 'Barra fixa',
+  f143: 'Barra fixa',
+  pm281: 'Barra fixa',
+  pm293: 'Barra hexagonal',
+}
 function mainEquipment(ex: (typeof catalog)[number]) {
-  return ex.id === 'pm293' ? 'Barra hexagonal' : ex.equipment
+  return hardware[ex.id] ?? ex.equipment
 }
 // Coordination, single-leg balance or a loaded overhead transition.
 const advanced = new Set([
@@ -179,13 +191,15 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     omitted.some((t) => /^(?:equipamento|materia(?:l|is)|aparelho|peso|carga)/.test(t)) ||
     /\b(?:so|somente|apenas) (?:com )?(?:o )?peso (?:do corpo|corporal)/.test(prompt)
   const only = prompt.match(
-    /\b(?:so|somente|apenas) (?:com )?(?:a |o |as |os )?(halter(?:es)?|barras?(?: hexagona(?:l|is))?|polias?|maquinas?|elasticos?|kettlebells?|bancos?|bolas? (?:medicinais|medicinal|suicas?|de massagem)|caixas?|cordas?(?: de pular| nava(?:l|is))?|bast(?:ao|oes)|fitas? de suspensao|rolos?|trenos?)\b/,
+    /\b(?:so|somente|apenas) (?:com )?(?:a |o |as |os )?(halter(?:es)?|barras?(?: hexagona(?:l|is)| fixas?)?|paralelas?|polias?|maquinas?|elasticos?|kettlebells?|bancos?|bolas? (?:medicinais|medicinal|suicas?|de massagem)|caixas?|cordas?(?: de pular| nava(?:l|is)| de tracao)?|bast(?:ao|oes)|fitas? de suspensao|rolos?|trenos?)\b/,
   )?.[1]
   const root = (t: string) =>
     t
       .replace(/^(?:a |o |as |os )/, '')
       .trim()
       .replace(/^bastoes$/, 'bastao')
+      .replace(/^barras? fixas?$/, 'barra fixa')
+      .replace(/^(corda|cinto|alca)s? de tracao$/, '$1 de tracao')
       .replace(/^barras? hexagona(?:l|is)$/, 'barra hexagonal')
       .replace(/^cordas? nava(?:l|is)$/, 'corda naval')
       .replace(/^cordas? de pular$/, 'corda')
@@ -194,7 +208,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
       .replace(/s$/, '')
       .replace(/haltere$/, 'halter')
   function allowed(ex: (typeof catalog)[number]) {
-    if (bodyOnly && ex.equipment !== 'Peso corporal') return false
+    if (bodyOnly && mainEquipment(ex) !== 'Peso corporal') return false
     const required = supports[ex.id] || []
     if (required.length && (bodyOnly || only || required.some((t) => !q.available.includes(t))))
       return false
@@ -202,9 +216,10 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     return !omitted.some((term) => {
       const key = root(term)
       if (!key || /^(equipamento|materia(?:l|i)|aparelho|peso|carga)$/.test(key)) return false
-      if (key === 'corda' || key === 'corda naval') return root(plain(ex.equipment)) === key
+      if (['corda', 'corda naval', 'corda de tracao', 'alca de tracao', 'cinto de tracao'].includes(key))
+        return [mainEquipment(ex), ...required].some((t) => root(plain(t)) === key)
       return (
-        plain([ex.name, ex.equipment, ex.muscle, ex.kind, ...required].join(' ')).includes(key) ||
+        plain([ex.name, mainEquipment(ex), ex.muscle, ex.kind, ...required].join(' ')).includes(key) ||
         (/^(perna|inferiore)$/.test(key) && lower.includes(ex.muscle)) ||
         (key === 'superiore' && upper.includes(ex.muscle)) ||
         (key === 'braco' && ['Bíceps', 'Tríceps'].includes(ex.muscle)) ||

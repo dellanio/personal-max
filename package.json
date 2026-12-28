@@ -5,7 +5,9 @@
   "scripts": {
     "test": "node --test tests/*.test.ts",
     "start": "node server/app.ts",
-    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "build:release": "tsc --noEmit && node scripts/build.mjs --release",
+    "check:release": "npm run build:release && node tests/release.mjs",
     "dev": "vite",
     "e2e": "node tests/browser.mjs && node tests/management.mjs && node tests/productivity.mjs && node tests/advanced.mjs && node tests/studios.mjs && node tests/privacy.mjs && node tests/pilot.mjs && node tests/field.mjs && node tests/library.mjs && node tests/evolution.mjs && node tests/periodization.mjs && node tests/techniques.mjs && node tests/review.mjs",
     "check": "npm run build && npm test && npm run e2e",
@@ -60,6 +62,12 @@
   "overrides": {
     "@huggingface/transformers": {
       "onnxruntime-node": "1.31.1"
+    }
+  },
+  "imports": {
+    "#library": {
+      "node": "./server/library.ts",
+      "default": "./src/libraryData.ts"
     }
   }
 }

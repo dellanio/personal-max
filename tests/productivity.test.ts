@@ -191,7 +191,9 @@ test('O assistente usa os novos tipos e respeita os materiais disponíveis', asy
     prompt: 'Fortalecer o abdômen somente com elásticos',
     available: ['Elástico'],
   })
-  assert.ok(abdominal && abdominal.alternatives.includes('pm182') && abdominal.alternatives.includes('pm183'))
+  assert.ok(
+    abdominal && abdominal.alternatives.includes('pm182') && abdominal.alternatives.includes('pm183'),
+  )
   assert.ok(abdominal.alternatives.every((id) => entry(id).muscle === 'Abdômen'))
   for (const [goal, prompt, item] of [
     ['Funcional', 'Treino apenas com kettlebells', 'Kettlebell'],
@@ -332,4 +334,39 @@ test('A montagem reconhece equipamentos, apoios e trabalho em dupla no terceiro 
   }
   const body = await suggest({ ...q, goal: 'Cardio', prompt: 'Sem materiais' })
   assert.ok(body && !body.alternatives.includes('pm224'))
+})
+
+test('A tração do trenó depende dos acessórios e a barra fixa não é substituída por uma barra solta', async () => {
+  const q: Brief = {
+    goal: 'Funcional',
+    level: 'Avançado',
+    minutes: 45,
+    prompt: 'Corpo inteiro',
+    available: [...equipment],
+    exclude: [],
+    variation: 0,
+  }
+  const sled = await suggest({ ...q, available: ['Trenó'] })
+  assert.deepEqual(sled?.alternatives, ['f38'])
+  const kit = await suggest(q)
+  for (const [id, accessory] of [
+    ['pm141', 'Alças de tração'],
+    ['pm142', 'Corda de tração'],
+    ['pm143', 'Alças de tração'],
+    ['pm264', 'Cinto de tração'],
+  ] as const) {
+    assert.ok(kit?.alternatives.includes(id), id)
+    const missing = await suggest({ ...q, available: equipment.filter((x) => x !== accessory) })
+    assert.ok(!missing?.alternatives.includes(id), accessory)
+  }
+  const withoutRope = await suggest({ ...q, prompt: 'Treino de corpo inteiro sem corda de tração' })
+  assert.ok(withoutRope && !withoutRope.alternatives.includes('pm142'))
+  const hanging = ['pm281', 'w162440159', 'w162440157']
+  const free = await suggest({ ...q, goal: 'Core', available: ['Barra'] })
+  assert.ok(free && free.alternatives.includes('pm280'))
+  for (const id of hanging) assert.ok(!free.alternatives.includes(id), id)
+  const fixed = await suggest({ ...q, goal: 'Core', prompt: 'Apenas barra fixa' })
+  assert.deepEqual(new Set(fixed?.alternatives), new Set(hanging))
+  const novice = await suggest({ ...q, goal: 'Cardio', level: 'Iniciante' })
+  assert.ok(novice && !novice.alternatives.includes('pm225'))
 })

@@ -89,7 +89,8 @@ function Demo({ e }: { e: Exercise }) {
       muted
       playsInline
       loop
-      autoPlay
+      autoPlay={!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches}
+      preload="metadata"
       controls
       onError={() => setBroken(true)}
     />
@@ -133,7 +134,13 @@ function Demo({ e }: { e: Exercise }) {
               : 'Segunda foto indisponível. Exibindo a primeira.'}
         </small>
       )}
-      {broken && <small>Vídeo indisponível. Exibindo a foto.</small>}
+      {broken && (
+        <small>
+          {e.illustrated
+            ? 'Vídeo indisponível. Exibindo a ilustração 3D.'
+            : 'Vídeo indisponível. Exibindo a foto.'}
+        </small>
+      )}
     </>
   ) : null
 }

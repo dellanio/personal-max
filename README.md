@@ -8,7 +8,7 @@ Aplicação web em português do Brasil para montar, entregar e acompanhar trein
 
 O catálogo em revisão reúne **600 exercícios, 400 vídeos e 200 pares de imagens**. 330 exercícios são novos e 60 já existentes ganharam vídeo. As 276 animações e os 114 pares de ilustrações originais têm selo **3D**.
 
-Consulte o [guia da biblioteca](docs/BIBLIOTECA.md) e a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado da versão 1.1 continua com 270 exercícios e 124 vídeos.
+Consulte o [guia da biblioteca](docs/BIBLIOTECA.md), a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx) e as [instruções para revisar o piloto e os lotes](docs/biblioteca/REVISAO.md). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado da versão 1.1 continua com 270 exercícios e 124 vídeos.
 
 ## Novidades da versão 1.1
 
@@ -96,13 +96,17 @@ Os três arquivos ONNX ocupam aproximadamente 195 MB. As listas de integridade e
 
 ## Executar
 
-Use Node.js 24 atualizado, npm e FFmpeg com H.264 e WebP disponível no PATH. O FFmpeg é usado no envio de vídeos e fotos e no teste de conversão. O catálogo, o modelo de recomendação e o modelo de ditado em português já vêm no pacote. Mantenha `models/minilm/` e `models/whisper-base/` no servidor. A instalação abaixo usa os binários de CPU incluídos no ONNX Runtime e dispensa o download do CUDA. Não é necessário configurar chaves de API ou serviços externos.
+Use Node.js 24 atualizado, npm, FFmpeg com H.264 e WebP e FFprobe disponíveis no PATH. A conversão de mídia usa FFmpeg. A auditoria e o build de produção conferem todos os vídeos com FFprobe e FFmpeg. O catálogo, o modelo de recomendação e o modelo de ditado em português já vêm no pacote. Mantenha `models/minilm/` e `models/whisper-base/` no servidor. A instalação abaixo usa os binários de CPU incluídos no ONNX Runtime e dispensa o download do CUDA. Não é necessário configurar chaves de API ou serviços externos.
 
 ```sh
 ONNXRUNTIME_NODE_INSTALL=skip npm ci
 npm run build
 npm start
 ```
+
+Esse fluxo local, sem `NODE_ENV=production`, inclui as demonstrações em revisão. Use dados de teste. Para gerar o painel offline, execute `npm run library:review`.
+
+Para servir alunos, execute `npm run build:release`, defina `NODE_ENV=production` e configure `PUBLIC_ORIGIN` conforme o [guia de operação](docs/OPERACAO.md). O Dockerfile já usa esse build. Apenas os lotes completos aprovados são incluídos. O comando `npm run check:release` recompila e testa a mesma seleção no navegador e na API.
 
 No PowerShell, defina `$env:ONNXRUNTIME_NODE_INSTALL = "skip"` antes de executar `npm ci`.
 

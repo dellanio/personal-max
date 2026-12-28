@@ -1,6 +1,6 @@
 # Memória do PersonalMax
 
-Comece pelo [contexto do projeto](contexto/personal-max.md). As páginas podem ser lidas diretamente no GitHub, sem instalar o AI Memory.
+Comece pelo [contexto do projeto](contexto/personal-max.md) e consulte o [procedimento de revisão da biblioteca](procedures/revisao-biblioteca.md). As páginas podem ser lidas diretamente no GitHub, sem instalar o AI Memory.
 
 A pasta `.memory/` reúne as páginas compartilhadas do projeto `dellanio-personal-max` no workspace `default`. Use `contexto/` para o estado do produto, `decisions/` para decisões e seus motivos, `procedures/` para procedimentos, `concepts/` para conceitos e `gotchas/` para problemas conhecidos.
 
