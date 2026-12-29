@@ -13,7 +13,14 @@ import {
 } from './restrictions'
 import { technique } from './technique'
 import { techniqueFor } from './techniques'
+import { restrictionList } from './restrictionSchema'
 import './restrictions.css'
+
+function readList(value: unknown) {
+  const result = restrictionList.safeParse(value)
+  if (!result.success) throw new Error('Não foi possível ler as restrições. Tente novamente.')
+  return result.data
+}
 
 const names = { exercise: 'Exercício', equipment: 'Equipamento', movement: 'Família de movimento' }
 const fields = {
@@ -84,7 +91,7 @@ export function Restrictions({ student, workspace, library, close, flush, refres
     reset()
     try {
       await flush()
-      const updated = await api<RestrictionList>(path)
+      const updated = readList(await api(path))
       await refresh()
       setList(updated)
       conflict(false)
@@ -109,7 +116,7 @@ export function Restrictions({ student, workspace, library, close, flush, refres
     notify('')
     let saved = false
     try {
-      const updated = await api<RestrictionList>(path, { revision: list.revision, rules }, 'PUT')
+      const updated = readList(await api(path, { revision: list.revision, rules }, 'PUT'))
       saved = true
       setList(updated)
       reset()

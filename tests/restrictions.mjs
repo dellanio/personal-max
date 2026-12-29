@@ -96,8 +96,22 @@ try {
       ([k, v]) => k.startsWith('personalmax:v') && JSON.parse(v).progress?.sets.length === 1,
     ),
   )
-  await opener.press('Enter')
   const d = p.getByRole('dialog', { name: 'Restrições do aluno' })
+  // Uma resposta 200 truncada ou inválida não é uma lista de exclusões vazia.
+  for (const body of ['{"rules":', '{"revision":0,"suspended":0,"rules":[null]}']) {
+    await p.route(
+      '**/api/restrictions/**',
+      (route) => route.fulfill({ status: 200, contentType: 'application/json', body }),
+      { times: 1 },
+    )
+    if (await d.isVisible()) await press(d, 'Recarregar restrições')
+    else await opener.press('Enter')
+    await Promise.race([button(d, 'Recarregar restrições').waitFor(), p.waitForEvent('pageerror')])
+    assert.deepEqual(errors, [], 'Uma resposta inválida não deve derrubar o diálogo')
+    assert.ok(await d.getByRole('alert').isVisible())
+    assert.ok(!(await button(d, 'Salvar exclusão').isVisible()))
+  }
+  await press(d, 'Recarregar restrições')
   await d.getByText(/nenhuma exclusão/i).waitFor()
   const save = button(d, 'Salvar exclusão')
   assert.ok(await save.isDisabled())
@@ -107,7 +121,28 @@ try {
   await d.getByLabel('Validade').fill('2099-12-31')
   assert.ok((await save.boundingBox()).height >= 48)
   await widths(p, d, 'restricoes-titular')
+  // O foco inicia um GET anterior à suspensão, mas a resposta chega só depois do GET pós-gravação.
+  const delayed = Promise.withResolvers()
+  const release = Promise.withResolvers()
+  await p.route(
+    '**/api/workspace',
+    async (route) => {
+      const response = await route.fetch()
+      delayed.resolve(response)
+      await release.promise
+      await route.fulfill({ response })
+    },
+    { times: 1 },
+  )
+  await p.evaluate(() => window.dispatchEvent(new Event('focus')))
+  const oldRead = await delayed.promise
+  assert.equal(oldRead.status(), 200)
+  assert.ok(!(await oldRead.json()).links[0].suspended)
+  const currentRead = p.waitForResponse('**/api/workspace')
   await save.press('Enter')
+  const refreshed = await currentRead
+  assert.equal(refreshed.status(), 200)
+  assert.ok((await refreshed.json()).links[0].suspended)
   await d
     .getByText(/avise.*diretamente/i)
     .first()
@@ -117,6 +152,18 @@ try {
   await d.waitFor({ state: 'hidden' })
   assert.ok(await opener.evaluate((el) => el === document.activeElement))
   await p.getByText('Link suspenso', { exact: true }).waitFor()
+  const oldResponse = p.waitForResponse('**/api/workspace')
+  release.resolve()
+  await (await oldResponse).finished()
+  await p.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  )
+  assert.ok(
+    await p.getByText('Link suspenso', { exact: true }).isVisible(),
+    'Um GET anterior à exclusão não pode reabrir a ficha',
+  )
+  await button(p, 'Baixar PDF').click()
+  await p.getByText(/Revise as incompatibilidades antes de baixar/).waitFor()
   await other.context().setOffline(false)
   await button(other, 'Enviar registro parcial').waitFor()
   assert.ok(await other.getByText('Não enviar este registro', { exact: true }).isVisible())

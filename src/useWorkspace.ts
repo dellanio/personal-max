@@ -18,6 +18,7 @@ export function useWorkspace(initial: Home) {
   const back = useRef<HistoryEntry[]>([]),
     forward = useRef<HistoryEntry[]>([])
   const last = useRef({ key: '', time: 0 })
+  const reads = useRef({ started: 0, applied: 0 })
   function change(next: Workspace, key = '', selection?: Selection) {
     if (!key || key !== last.current.key || Date.now() - last.current.time > 800)
       back.current = [...back.current.slice(-39), { data: latest.current, selection }]
@@ -90,12 +91,20 @@ export function useWorkspace(initial: Home) {
       removeEventListener('online', resume)
     }
   }, [])
-  async function loadWorkspace(requireCurrent: boolean) {
+  async function loadWorkspace(requireCurrent: boolean): Promise<void> {
     function stale(message: string) {
       setError(message)
       if (requireCurrent) throw new WorkspaceChanged(message)
     }
+    const request = ++reads.current.started
     const updated = await api<Home | null>('workspace')
+    // Links and exclusions change independently of the editor revision. Never roll back a
+    // newer read. A dialog requiring confirmation must still check for workspace conflicts.
+    if (request < reads.current.applied) {
+      if (requireCurrent) await loadWorkspace(true)
+      return
+    }
+    reads.current.applied = request
     if (updated?.workspaceId === initial.workspaceId) {
       if (updated.revision > revision.current) {
         if (

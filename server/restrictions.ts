@@ -1,7 +1,7 @@
 import type { Express, Request } from 'express'
 import type { DatabaseSync } from 'node:sqlite'
 import { isDeepStrictEqual } from 'node:util'
-import { z } from 'zod'
+import { restrictionUpdate } from '../src/restrictionSchema.ts'
 import { archived, catalog } from '../src/catalog.ts'
 import type { Exercise, Sheet, Workspace } from '../src/model.ts'
 import {
@@ -17,24 +17,6 @@ import type { openVault } from './vault.ts'
 type Vault = ReturnType<typeof openVault>
 type User = { id: string; data: string }
 type Failure = (code: number, message: string) => never
-const rule = z.strictObject({
-  kind: z.enum(['exercise', 'equipment', 'movement']),
-  target: z.string().trim().min(1).max(90),
-  until: z.union([z.literal(''), z.iso.date()]),
-  timeZone: z
-    .string()
-    .max(80)
-    .refine((timeZone) => {
-      try {
-        new Intl.DateTimeFormat('sv-SE', { timeZone })
-        return !/^[+-]/.test(timeZone)
-      } catch {
-        return false
-      }
-    }),
-  reason: z.string().trim().max(600),
-})
-const update = z.strictObject({ revision: z.int().nonnegative(), rules: z.array(rule).max(120) })
 const library = [...catalog, ...archived]
 const identity = (owner: string, student: string, revision: number) => ({
   owner,
@@ -148,7 +130,7 @@ export function restrictions(
     db.exec('BEGIN IMMEDIATE')
     try {
       const { owner, student, workspace } = access(req)
-      const { revision: base, rules } = update.parse(req.body)
+      const { revision: base, rules } = restrictionUpdate.parse(req.body)
       const before = read(owner, student)
       if (before.revision !== base) fail(409, 'Restrições alteradas em outra aba. Recarregue para revisar.')
       const entries = [...library, ...workspace.custom]

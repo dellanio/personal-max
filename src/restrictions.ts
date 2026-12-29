@@ -1,15 +1,8 @@
 import { mainEquipment, requiredSupports } from './assistEquipment.ts'
 import { rowExercises, type Block, type Exercise } from './model.ts'
 import { alternatives, technique } from './technique.ts'
-
-export type Restriction = {
-  kind: 'exercise' | 'equipment' | 'movement'
-  target: string
-  until: string
-  timeZone: string
-  reason: string
-}
-export type RestrictionList = { revision: number; rules: Restriction[]; suspended: number }
+import type { Restriction } from './restrictionSchema.ts'
+export type { Restriction, RestrictionList } from './restrictionSchema.ts'
 
 // The civil date belongs to the zone used when the trainer chose it, even after a move or DST change.
 export function activeRule(rule: Restriction, now = new Date()) {
