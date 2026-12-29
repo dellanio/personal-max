@@ -47,6 +47,7 @@ try {
   await button('Iniciar configuração').press('Enter')
   await card.getByText('Aguardando comprovação').waitFor()
   await card.getByText('_personal-max.' + domain).waitFor()
+  await page.waitForFunction(() => document.activeElement?.classList.contains('domainHost'))
   await widths(card)
   // Simulate the certificate authority on the isolated fixture. No DNS or public TLS requests.
   await page.route(
@@ -63,6 +64,7 @@ try {
   )
   await button('Verificar DNS e TLS').click()
   await card.getByText('Ativo', { exact: true }).waitFor()
+  await page.waitForFunction(() => document.activeElement?.classList.contains('domainHost'))
   await button('Treinos').click()
   await button('Publicar treino').click()
   await button('Confirmar publicação').click()
@@ -82,7 +84,25 @@ try {
   await button('Revogar domínio').click()
   await button('Confirmar revogação').click()
   await field.waitFor()
+  await page.waitForFunction(
+    () => document.activeElement?.getAttribute('placeholder') === 'treino.seuestudio.com.br',
+  )
   assert.equal((await page.request.get(original)).status(), 200)
+  const student = await browser.newPage({ locale: 'pt-BR', viewport: { width: 390, height: 840 } })
+  student.setDefaultTimeout(9000)
+  await student.goto(original)
+  const file = student.waitForEvent('download')
+  await student.getByRole('button', { name: 'PDF', exact: true }).click()
+  assert.equal(await (await file).failure(), null)
+  await student.waitForFunction(
+    async () =>
+      navigator.serviceWorker.controller && (await caches.keys()).some((k) => k.startsWith('pm-sheet-')),
+  )
+  await student.context().setOffline(true)
+  await student.reload({ waitUntil: 'domcontentloaded' })
+  await student.getByRole('button', { name: 'Iniciar treino', exact: true }).waitFor()
+  await student.context().setOffline(false)
+  await student.close()
   assert.deepEqual(errors, [])
   console.log(
     'OK · DNS/TLS simulados, domínio próprio, compartilhamento, revogação e link oficial de 320 a 1440 px',

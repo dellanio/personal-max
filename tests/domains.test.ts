@@ -298,3 +298,48 @@ test('Vencimento ou encerramento da sessão no meio da confirmação não ativa 
   await assert.rejects(second, { status: 410 })
   assert.equal(r.current('a'), null)
 })
+
+test('Renovar o TLS diretamente invalida o atalho antigo, mesmo sem abrir o painel', async (t) => {
+  const { db, registry: r, env, advance } = lab()
+  t.after(() => db.close())
+  const d = r.register('a', host)
+  const key = 'a'.repeat(32)
+  env.txt = [d.challenge]
+  env.expires = advance(0) + 1000
+  await r.verify('a', d.id)
+  const path = new URL(r.alias('a', key)).pathname
+  advance(1001)
+  assert.equal(r.resolve(host, path), null)
+  env.expires = advance(0) + day
+  await r.verify('a', d.id)
+  assert.equal(r.resolve(host, path), null)
+  const next = new URL(r.alias('a', key)).pathname
+  assert.notEqual(path, next)
+  const check = r.verify('a', d.id)
+  advance(3600001)
+  await assert.rejects(check, { status: 409 })
+  assert.equal(r.resolve(host, next), null)
+  advance(7 * day + 1)
+  await assert.rejects(r.verify('a', d.id), (e) => [404, 410].includes((e as { status: number }).status))
+  assert.equal(r.register('b', host).status, 'pending')
+})
+test('O monitor sinaliza falha na persistência e bloqueia uma entrega sem TXT', async (t) => {
+  const { db, registry: r, env } = lab()
+  t.after(() => db.close())
+  const d = r.register('a', host),
+    key = 'a'.repeat(32)
+  env.txt = [d.challenge]
+  await r.verify('a', d.id)
+  const path = new URL(r.alias('a', key)).pathname
+  db.exec(`CREATE TRIGGER block_suspend BEFORE UPDATE ON delivery_domains WHEN NEW.status='suspended'
+ BEGIN SELECT RAISE(ABORT,'falha no banco'); END;`)
+  env.txt = []
+  await assert.rejects(r.monitor(), /falha no banco/)
+  assert.equal(r.resolve(host, path), null)
+  assert.throws(() => r.alias('a', key))
+  db.exec('DROP TRIGGER block_suspend')
+  env.txt = [d.challenge]
+  await r.verify('a', d.id)
+  assert.equal(r.resolve(host, path), null)
+  assert.notEqual(new URL(r.alias('a', key)).pathname, path)
+})

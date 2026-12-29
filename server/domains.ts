@@ -55,6 +55,16 @@ export function domainRegistry(
  CREATE TRIGGER IF NOT EXISTS discard_link_aliases AFTER DELETE ON links BEGIN
    DELETE FROM delivery_aliases WHERE token=OLD.token;
  END;`)
+  // If SQLite refuses a safety transition, fail closed in this process.
+  // On restart every active registration needs a fresh check before delivery.
+  const waiting = new Set(
+    db
+      .prepare("SELECT id FROM delivery_domains WHERE status='active'")
+      .all()
+      .map((row) => String(row.id)),
+  )
+  const failed = new Set<string>()
+  const blocked = (id: string) => waiting.has(id) || failed.has(id)
   function purge() {
     const time = now()
     db.prepare(
@@ -63,7 +73,7 @@ export function domainRegistry(
     ).run(target, time, time - grace)
     db.prepare(
       `UPDATE delivery_domains SET status='revoked',challenge='',reason='',checked=?,revision=revision+1
-  WHERE ${registered} AND ((activated=0 AND expires<=?) OR (status='suspended' AND activated>0 AND checked<?))`,
+  WHERE ${registered} AND ((activated=0 AND expires<=?) OR (status='suspended' AND activated>0 AND checked<=?))`,
     ).run(time, time, time - 7 * day)
     db.prepare("DELETE FROM delivery_domains WHERE status='revoked' AND checked<?").run(time - 30 * day)
   }
@@ -73,6 +83,12 @@ export function domainRegistry(
   function current(owner: string) {
     purge()
     const d = get(owner)
+    if (d && blocked(d.id))
+      return {
+        ...view(d),
+        status: 'suspended' as const,
+        reason: 'Confirme o DNS e o certificado antes de usar os atalhos.',
+      }
     return d ? view(d) : null
   }
   function register(owner: string, value: string) {
@@ -116,14 +132,25 @@ export function domainRegistry(
     return view(row ?? fail(404, 'Domínio indisponível.'))
   }
   async function verify(owner: string, id: string, authorize?: () => void) {
+    purge()
     const domain = get(owner)
-    if (!domain || domain.id !== id) fail(404, 'Domínio indisponível.')
+    if (!domain || domain.id !== id) {
+      if (
+        db
+          .prepare(
+            "SELECT 1 FROM delivery_domains WHERE owner=? AND id=? AND status='revoked' AND expires<=?",
+          )
+          .get(owner, id, now())
+      )
+        fail(410, 'Desafio expirado. Faça uma nova solicitação.')
+      fail(404, 'Domínio indisponível.')
+    }
     const { host, challenge, revision, activated } = domain
     function check() {
       authorize?.()
+      if (!activated && domain!.expires <= now()) fail(410, 'Desafio expirado. Faça uma nova solicitação.')
       const snapshot = get(owner)
       if (snapshot?.id !== id || snapshot.revision !== revision) fail(409, stale)
-      if (!activated && domain!.expires <= now()) fail(410, 'Desafio expirado. Faça uma nova solicitação.')
     }
     check()
     let status: DomainState = activated ? 'suspended' : 'pending'
@@ -147,25 +174,42 @@ export function domainRegistry(
     } catch {
       // The failed step has already selected the actionable state and message.
     }
-    check()
     const instant = now()
-    const row = db
-      .prepare(
-        `UPDATE delivery_domains SET status=?,checked=?,target=?,validUntil=?,reason=?,
+    try {
+      purge()
+      check()
+      if (failed.has(id)) db.prepare('DELETE FROM delivery_aliases WHERE domain=?').run(id)
+      const row = db
+        .prepare(
+          `UPDATE delivery_domains SET status=?,checked=?,target=?,validUntil=?,reason=?,
     activated=?,revision=revision+1 WHERE id=? AND owner=? AND revision=? AND ${registered} RETURNING *`,
-      )
-      .get(
-        status,
-        instant,
-        target,
-        validUntil,
-        reason,
-        activated || (status === 'active' ? instant : 0),
-        id,
-        owner,
-        revision,
-      ) as Row | undefined
-    return view(row ?? fail(409, stale))
+        )
+        .get(
+          status,
+          instant,
+          target,
+          validUntil,
+          reason,
+          activated || (status === 'active' ? instant : 0),
+          id,
+          owner,
+          revision,
+        ) as Row | undefined
+      const saved = view(row ?? fail(409, stale))
+      waiting.delete(id)
+      failed.delete(id)
+      return saved
+    } catch (error) {
+      if (unexpected(error)) failed.add(id)
+      throw error
+    }
+  }
+  function unexpected(error: unknown) {
+    return !(
+      error instanceof Error &&
+      'status' in error &&
+      [401, 403, 404, 409, 410].includes(Number(error.status))
+    )
   }
   async function monitor() {
     purge()
@@ -175,8 +219,8 @@ export function domainRegistry(
       .all()) {
       try {
         await verify(String(row.owner), String(row.id))
-      } catch {
-        /* a simultaneous change takes precedence */
+      } catch (error) {
+        if (unexpected(error)) throw error
       }
     }
   }
@@ -196,7 +240,10 @@ export function domainRegistry(
   const active = db.prepare(
     `SELECT owner,id FROM delivery_domains WHERE host=? AND target=? AND status='active' AND checked>? AND validUntil>?`,
   )
-  const find = (host: string) => (target ? active.get(host, target, now() - grace, now()) : undefined)
+  const find = (host: string) => {
+    const row = target ? active.get(host, target, now() - grace, now()) : undefined
+    return row && !blocked(String(row.id)) ? row : undefined
+  }
   function resolve(host: string, path: string) {
     const d = find(host)
     const key = /^\/t\/([\w-]{32})$/.exec(path)?.[1]
@@ -234,10 +281,9 @@ export function domains(
       running = false
     }
   }
-  setInterval(
-    () => void review().catch(() => console.error('Falha na revisão de domínios.')),
-    10 * 60000,
-  ).unref()
+  const recheck = () => void review().catch(() => console.error('Falha na revisão de domínios.'))
+  if (target) recheck()
+  setInterval(recheck, 10 * 60000).unref()
   const route = '/api/domains/:workspace'
   const authorize = (req: Request) => {
     const actor = requireOwner(req)
