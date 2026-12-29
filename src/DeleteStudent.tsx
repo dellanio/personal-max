@@ -119,7 +119,11 @@ export function DeleteStudent({
           <>
             <p>
               Excluir este aluno apaga permanentemente suas fichas, restrições, avaliações, cobranças,
-              agenda e histórico de treinos. O acesso ao portal também será removido.
+              agenda e histórico de treinos.
+            </p>
+            <p>
+              O acesso ao portal e os dados privados desse vínculo também serão removidos, incluindo
+              lembretes, planos alimentares e atividades do relógio, se houver.
             </p>
             {check.confirmation && (
               <>

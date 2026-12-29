@@ -131,6 +131,7 @@ export async function billingDeletion({ page, url, stripe, call, button, workspa
     await button('Excluir aluno').press('Enter')
     await dialog.waitFor()
     await dialog.getByText(/podem continuar/i).waitFor()
+    assert.match(await dialog.innerText(), /lembretes, planos alimentares e atividades do relógio/i)
     assert.equal(await consent.isChecked(), false)
     assert.equal(await erase.isDisabled(), true)
   }
