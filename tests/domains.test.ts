@@ -18,8 +18,9 @@ function lab(allowed = [host]) {
   db.exec(`PRAGMA foreign_keys=ON;
  CREATE TABLE owners(id TEXT PRIMARY KEY);
  INSERT INTO owners VALUES('a'),('b');
- CREATE TABLE links(token TEXT UNIQUE,owner TEXT,student TEXT);
- INSERT INTO links VALUES('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','a','aluno1'),('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb','b','aluno2');`)
+ CREATE TABLE links(token TEXT UNIQUE,owner TEXT,student TEXT,version INTEGER);
+ CREATE TABLE suspended_versions(version INTEGER PRIMARY KEY);
+ INSERT INTO links VALUES('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','a','aluno1',1),('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb','b','aluno2',2);`)
   let now = Date.UTC(2026, 11, 29)
   const env = {
     txt: ['incorreto'],
@@ -214,6 +215,33 @@ test('Host de entrega só resolve o atalho do titular. Link canônico sobrevive 
   assert.equal((await hit(url, 'fake.estudio.example', '/')).status, 421)
   assert.equal((await hit(url, '127.0.0.1:4016', '/api/health')).status, 200)
   assert.equal((await hit(url, '127.0.0.1:4016', '/api/workspace')).status, 421)
+  // The alternate host cannot serve APIs or point to a suspended prescription.
+  for (const name of ['events', 'connect-events']) {
+    assert.equal((await hit(url, host, '/api/billing/' + name, 'POST')).status, 404)
+  }
+  const choices = 'restrictions/' + workspaceId + '/' + student.id
+  const targetExercise = student.weeks[0].blocks[0].rows[0].exercise
+  const rules = [
+    { target: targetExercise, kind: 'exercise', reason: '', timeZone: 'America/Sao_Paulo', until: '' },
+  ]
+  const suspension = await a(choices, { revision: 0, rules }, 200, 'PUT')
+  assert.equal(suspension.suspended, 1)
+  await a('t/' + link.token, undefined, 423)
+  const blocked = await hit(url, host, short)
+  assert.equal(blocked.status, 404)
+  assert.equal(blocked.headers.location, undefined)
+  await a(route + '/alias', { token: link.token }, 404)
+  await a(choices, { revision: 1, rules: [] }, 200, 'PUT')
+  assert.equal((await hit(url, host, short)).status, 404, 'Retirar a exclusão não republica a ficha.')
+  const published = await a('publication/publish', {
+    workspaceId,
+    revision: next.revision,
+    student: student.id,
+    block: student.weeks[0].blocks[0].id,
+    previous: link.version,
+  })
+  assert.equal(published.token, link.token)
+  assert.equal((await hit(url, host, short)).headers.location, origin + '/t/' + link.token)
   const password = 'senha de teste longa',
     email = 'trainer@example.org'
   const headers = { 'Content-Type': 'application/json', 'X-Personal-Max': '1' }
@@ -268,7 +296,7 @@ test('Atalhos deixam de funcionar após perder o link, a confirmação recente o
   const old = new URL(r.alias('a', key)).pathname
   db.prepare('DELETE FROM links WHERE token=?').run(key)
   assert.equal(r.resolve(host, old), null)
-  db.prepare("INSERT INTO links VALUES(?,'a','aluno1')").run(key)
+  db.prepare("INSERT INTO links VALUES(?,'a','aluno1',3)").run(key)
   const fresh = new URL(r.alias('a', key)).pathname
   assert.notEqual(old, fresh)
   advance(3600000)

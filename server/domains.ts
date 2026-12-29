@@ -234,10 +234,16 @@ export function domainRegistry(
     }
     if (failure) throw failure
   }
+  // A restriction suspends this version even if the official token still
+  // exists for an interrupted session or a later compatible publication.
+  const deliverable = 'NOT EXISTS (SELECT 1 FROM suspended_versions s WHERE s.version=l.version)'
   function alias(owner: string, key: string) {
     const d = current(owner)
     if (!d || d.status !== 'active') fail(409, 'Ative o domínio antes de criar o endereço.')
-    if (!token.test(key) || !db.prepare('SELECT 1 FROM links WHERE owner=? AND token=?').get(owner, key))
+    if (
+      !token.test(key) ||
+      !db.prepare('SELECT 1 FROM links l WHERE l.owner=? AND l.token=? AND ' + deliverable).get(owner, key)
+    )
       fail(404, 'Ficha indisponível.')
     db.prepare('INSERT OR IGNORE INTO delivery_aliases(alias,domain,token) VALUES (?,?,?)').run(
       randomBytes(24).toString('base64url'),
@@ -261,7 +267,7 @@ export function domainRegistry(
     const link = db
       .prepare(
         `SELECT l.token FROM delivery_aliases a JOIN links l ON a.token=l.token
-  WHERE a.alias=? AND a.domain=? AND l.owner=?`,
+  WHERE a.alias=? AND a.domain=? AND l.owner=? AND ${deliverable}`,
       )
       .get(key, d.id, d.owner)
     return link ? origin + '/t/' + link.token : null

@@ -35,6 +35,13 @@ export function DomainPanel({ workspace }: { workspace: string }) {
   const input = useRef<HTMLInputElement>(null)
   const [message, announce] = useState('')
   const d = config?.domain
+  const restoreFocus = useRef(false)
+  useEffect(() => {
+    if (!restoreFocus.current || busy) return
+    restoreFocus.current = false
+    if (d) status.current?.focus()
+    else input.current?.focus()
+  }, [config, busy, d])
   async function save(action: '' | '/revoke' | '/verify') {
     if (!config || busy) return
     lock(true)
@@ -48,16 +55,13 @@ export function DomainPanel({ workspace }: { workspace: string }) {
       if (!next?.id || !next?.status || !Object.hasOwn(domainStates, next.status))
         throw Error('Atualize para confirmar o resultado da operação.')
       const removed = next.status === 'revoked'
+      restoreFocus.current = true
       replace({ ...config, domain: removed ? null : next })
       if (removed) {
         setHost('')
         announce('Domínio revogado. Os links oficiais continuam disponíveis.')
       }
       ask(false)
-      requestAnimationFrame(() => {
-        if (removed) input.current?.focus()
-        else status.current?.focus()
-      })
     } catch (e) {
       fail(errorMessage(e))
     } finally {
