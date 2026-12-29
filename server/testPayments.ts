@@ -131,14 +131,39 @@ export function testPayments(fail: Failure) {
     if (!o.plan) expect(intent.metadata?.order === o.id)
     if (intent.status === 'canceled') return 'cancelled'
     if (intent.status === 'requires_payment_method') {
-      // A completed, unpaid checkout cannot be reopened. Never release a
-      // processing payment or a captured amount for a second attempt.
+      // A failed read is not final. Only an acknowledged cancellation can
+      // release this invoice. A provider refusal must keep the old link reconcilable.
       if (
         closeFailure &&
         intent.amount_received === 0 &&
         (!intent.latest_charge || (typeof intent.latest_charge === 'object' && !intent.latest_charge.paid))
-      )
+      ) {
+        const cancellation = await sdk.paymentIntents
+          .cancel(
+            id,
+            { cancellation_reason: 'abandoned' },
+            {
+              ...settings(o),
+              idempotencyKey: 'pm-close-' + o.id,
+            },
+          )
+          .catch(() =>
+            fail(
+              409,
+              'O provedor não confirmou o encerramento. Confira o recebimento antes de tentar de novo.',
+            ),
+          )
+        expect(
+          cancellation.id === intent.id &&
+            !cancellation.livemode &&
+            cancellation.metadata?.order === o.id &&
+            cancellation.amount === o.amount &&
+            cancellation.currency === 'brl' &&
+            cancellation.amount_received === 0 &&
+            cancellation.status === 'canceled',
+        )
         return 'cancelled'
+      }
       return 'failed'
     }
     if (intent.status !== 'succeeded') return 'pending'

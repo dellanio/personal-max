@@ -142,6 +142,7 @@ export async function stripeFixture(port: number) {
         v.stripeAccount === account &&
         (path.includes(v.id) ||
           path.endsWith('/' + v.intent) ||
+          path.endsWith('/' + v.intent + '/cancel') ||
           path.endsWith('/' + v.sub) ||
           path.endsWith('/' + v.invoice) ||
           (path === '/invoice_payments' &&
@@ -206,12 +207,17 @@ export async function stripeFixture(port: number) {
           },
         ],
       })
-    if (path === '/payment_intents/' + s.intent)
+    if (path === '/payment_intents/' + s.intent + '/cancel' && method === 'POST') {
+      if (s.state !== 'failed')
+        return reply({ error: { type: 'invalid_request_error', message: 'Pagamento foi atualizado' } }, 400)
+      s.state = 'cancelled'
+    }
+    if (path === '/payment_intents/' + s.intent || path === '/payment_intents/' + s.intent + '/cancel')
       return reply({
         id: s.intent,
         object: 'payment_intent',
         livemode: false,
-        status: paid ? 'succeeded' : 'requires_payment_method',
+        status: s.state === 'cancelled' ? 'canceled' : paid ? 'succeeded' : 'requires_payment_method',
         amount: s.amount,
         amount_received: paid ? s.amount : 0,
         currency: s.currency,

@@ -523,3 +523,25 @@ test('Encerrar uma tentativa recusada exige nova leitura e conserva o pagamento 
   )
   assert.equal(stripe.sessions.size, 1)
 })
+
+test('Pagamento durante o encerramento recusado continua conciliável e impede um segundo link', async (t) => {
+  const { stripe, a, route, input, session, checkout } = await directTest(t)
+  session.state = 'failed'
+  await stripe.send(stripe.event(session, 'checkout.session.async_payment_failed'), true)
+  const wait = stripe.hold('/payment_intents/' + session.intent)
+  const request = a(route + '/cancel', { id: checkout.id }, 409)
+  try {
+    await wait.reached
+    session.state = 'paid'
+  } finally {
+    wait.resume()
+  }
+  await request
+  await a(route + '/receipt', input, 409)
+  await stripe.send(stripe.event(session, 'payment_intent.succeeded'), true)
+  assert.equal((await a(route)).receipts[0].status, 'paid')
+  const state = await a('workspace')
+  assert.ok(state.data.students[0].invoices[0].paid)
+  await a(route + '/receipt', { ...input, revision: state.revision }, 409)
+  assert.equal(stripe.sessions.size, 1)
+})
