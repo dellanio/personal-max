@@ -403,6 +403,18 @@ export function Privacy({ workspaceId, students, flush, close, open }: Props) {
                   <li>
                     {counts.members} professores ou convites e {counts.joined} vínculos externos
                   </li>
+                  {counts.portalAccess > 0 && (
+                    <li>
+                      Acessos e convites do portal ({counts.portalAccess}). Os planos alimentares e dados do
+                      relógio vinculados também serão apagados, se houver.
+                    </li>
+                  )}
+                  {(counts.authorizations > 0 || counts.documents > 0) && (
+                    <li>
+                      Autorizações de alimentação em seu nome ({counts.authorizations}) e PDFs de sua
+                      autoria ({counts.documents}). Os alunos perderão o acesso a esses documentos.
+                    </li>
+                  )}
                   {(counts.payments > 0 || counts.paymentProfiles > 0) && (
                     <li>
                       Pedidos de teste ({counts.payments}) e cadastros para recebimento (

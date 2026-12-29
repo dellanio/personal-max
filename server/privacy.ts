@@ -76,6 +76,12 @@ export function privacy(app: Express, db: DatabaseSync, services: Services) {
       members: count('members WHERE owner=?'),
       joined: count('members WHERE teacher=?'),
       uploads: count('media_owners WHERE owner=?'),
+      portalAccess: count('portal_access WHERE owner=?'),
+      // Count a professional's own work, never the private choices of a trainer's students.
+      authorizations: count('nutrition_grants WHERE author=? AND ended IS NULL'),
+      documents: count(
+        'nutrition_versions v JOIN nutrition_grants g ON g.id=v.grant_id WHERE g.author=? AND v.content IS NOT NULL',
+      ),
       payments: count('billing_orders WHERE owner=?'),
       paymentProfiles: count('billing_profiles WHERE owner=?'),
       domains: count('delivery_domains WHERE owner=?'),

@@ -501,3 +501,43 @@ test('A expiração apaga o PDF durante a pausa sem revogar autorização ainda 
   await f.pupil.request(f.portal + '/document', { grant, previous: 1 }, 410)
   await f.author.request(f.desk + '/document', upload(grant, 1))
 })
+test('Exclusão da conta reconfere novos acessos do portal e planos do autor sem revelar autorizações ao personal', async (t) => {
+  const f = await scenario(t)
+  const { owner, workspaceId, author, authorId, desk, data, coach } = f
+  const main = 'privacy/' + workspaceId
+  const own = 'privacy/' + authorId
+  const before = await owner.request(main)
+  const initial = await author.request(own)
+  const grant = await f.grant()
+  const afterGrant = await author.request(own)
+  await author.request(desk + '/document', upload(grant, 0))
+  const updated = await author.request(own)
+  // Only an author can see the totals of their own nutrition area.
+  assert.equal((await owner.request(main)).confirmation, before.confirmation)
+  assert.equal(before.impact.portalAccess, 1)
+  assert.equal(before.impact.authorizations, 0)
+  assert.equal(before.impact.documents, 0)
+  assert.notEqual(afterGrant.confirmation, initial.confirmation)
+  assert.equal(afterGrant.impact.authorizations, 1)
+  assert.notEqual(updated.confirmation, afterGrant.confirmation)
+  assert.equal(updated.impact.documents, 1)
+  await author.request(
+    own,
+    {
+      email: 'profissional@example.org',
+      current: password,
+      confirmation: afterGrant.confirmation,
+      confirm: true,
+    },
+    409,
+    'DELETE',
+  )
+  await f.bind(session(f.url), data.students[1].id)
+  assert.equal((await owner.request(main)).impact.portalAccess, 2)
+  await owner.request(
+    main,
+    { email: coach, current: password, confirmation: before.confirmation, confirm: true },
+    409,
+    'DELETE',
+  )
+})

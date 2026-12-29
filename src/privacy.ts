@@ -10,6 +10,9 @@ export type Impact = {
   members: number
   joined: number
   uploads: number
+  portalAccess: number
+  authorizations: number
+  documents: number
   payments: number
   paymentProfiles: number
   domains: number

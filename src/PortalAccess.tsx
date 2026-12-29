@@ -126,6 +126,11 @@ export function PortalAccess({ home, student, flush, close }: Props) {
                     </>
                   )}
                 </p>
+                <p>
+                  Essa ação apaga os lembretes, planos alimentares e atividades do relógio que estiverem
+                  ligados ao acesso anterior. O aluno pode exportar os dados privados antes da troca ou
+                  revogação.
+                </p>
                 <button
                   autoFocus
                   disabled={busy}

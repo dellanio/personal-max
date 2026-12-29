@@ -106,6 +106,7 @@ try {
   await modal.getByText('Aguardando confirmação', { exact: true }).waitFor()
   assert.equal(await address.inputValue(), email)
   await click(modal, 'Gerar novo convite')
+  assert.match(await modal.innerText(), /planos alimentares.+relógio/i)
   await click(modal, 'Confirmar novo convite')
   await modal.getByLabel('Link de convite', { exact: true }).waitFor()
   const link = await modal.getByLabel('Link de convite', { exact: true }).inputValue()
@@ -258,6 +259,7 @@ try {
   await aluno.getByText('Peito e tríceps', { exact: true }).waitFor({ state: 'detached' })
   await click(p, 'Portal do aluno')
   await click(modal, 'Revogar acesso')
+  assert.match(await modal.innerText(), /planos alimentares.+relógio/i)
   await click(modal, 'Confirmar revogação')
   await modal.getByText('Acesso revogado.', { exact: true }).waitFor()
   // Hold a real 401 past the next poll. A second poll must not discard it.
