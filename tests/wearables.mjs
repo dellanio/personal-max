@@ -1,19 +1,21 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
 import { client, launch } from './fixture.ts'
 import { mailbox } from './mailbox.mjs'
 import { seed } from '../server/seed.ts'
 import { block, id, newRow } from '../src/model.ts'
 const mail = await mailbox()
-const { url, stop } = await launch(4041, {
+const { url, stop, folder, restart } = await launch(4041, {
   ...mail.env,
   WEARABLES_SIMULATOR: '1',
   NUTRITION_ENABLED: '1',
   NUTRITION_AUTHORS: '[]',
 })
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
-const p = await browser.newPage({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' })
+const context = await browser.newContext({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' })
+const p = await context.newPage()
 const button = (name, root = p) => root.getByRole('button', { name, exact: true })
 const enter = (name, root) => button(name, root).press('Enter')
 const api = async (path, data) => {
@@ -174,7 +176,8 @@ try {
   await region.getByText('Nenhuma atividade nova.').waitFor()
   assert.equal(await region.getByRole('article').count(), 2)
   const download = p.waitForEvent('download')
-  await region.getByRole('link', { name: 'Exportar dados do relógio' }).press('Enter')
+  const exportWatch = region.getByText('Exportar dados do relógio', { exact: true })
+  await exportWatch.press('Enter')
   const file = await download
   assert.equal(file.suggestedFilename(), 'personal-max-relogio.json')
   const contents = readFileSync(await file.path(), 'utf8')
@@ -235,14 +238,130 @@ try {
   await region.getByRole('alert').waitFor()
   await enter('Atualizar relógio')
   await sync.waitFor()
+  await sync.click()
+  await run.waitFor()
+  const unexpected = []
+  p.on('download', (file) => unexpected.push(file.suggestedFilename()))
+  const sibling = await context.newPage()
+  sibling.setDefaultTimeout(7000)
+  await sibling.goto(p.url())
+  await enter('Relógio', sibling)
+  await button('Desvincular relógio', sibling).waitFor()
+  // The server has already prepared a 200. Change only the grant, not the portal binding.
+  await p.route(
+    '**/wearables/*/export',
+    async (route) => {
+      const response = await route.fetch()
+      assert.equal(response.status(), 200)
+      assert.equal((await response.json()).activities.length, 2)
+      await enter('Desvincular relógio', sibling)
+      await enter('Desvincular e apagar', sibling.getByRole('dialog'))
+      await sibling.getByRole('checkbox', { name: /autorizo/i }).check()
+      await enter('Autorizar simulador', sibling)
+      await sibling.getByText('Permissão de leitura concedida por 30 dias.').waitFor()
+      await route.fulfill({ response })
+    },
+    { times: 1 },
+  )
+  const outcome = Promise.race([
+    p.waitForEvent('download').then(() => 'download'),
+    region
+      .getByRole('alert')
+      .waitFor()
+      .then(() => 'blocked'),
+  ])
+  await exportWatch.press('Enter')
+  assert.equal(await outcome, 'blocked', 'não entregar o JSON de uma autorização substituída')
+  await sibling.getByText('Permissão de leitura concedida por 30 dias.').waitFor()
+  await sibling.close()
+  await enter('Atualizar relógio')
+  await sync.waitFor()
+  assert.equal(await region.getByRole('article').count(), 0)
+  await p.route(
+    '**/wearables/*/export',
+    async (route) => {
+      const response = await route.fetch()
+      await route.fulfill({ response, json: { ...(await response.json()), activities: [{}] } })
+    },
+    { times: 1 },
+  )
+  await exportWatch.press('Enter')
+  await region.getByRole('alert').waitFor()
+  await enter('Atualizar relógio')
+  await sync.waitFor()
+  const blocked = p.waitForEvent('requestfailed', (r) => r.url().endsWith('/export'))
+  const hold = Promise.withResolvers()
+  await p.route(
+    '**/wearables/*/export',
+    async (route) => {
+      const response = await route.fetch()
+      assert.equal(response.status(), 200)
+      hold.resolve()
+      await blocked
+      await route.fulfill({ response })
+    },
+    { times: 1 },
+  )
+  await exportWatch.press('Enter')
+  await Promise.race([hold.promise, blocked])
+  await enter('Fichas')
+  await blocked
+  await enter('Relógio')
+  await sync.waitFor()
+  assert.deepEqual(unexpected, [])
   await owner(access, { previous: invite.id }, 200, 'DELETE')
   await sync.click()
   await region.waitFor({ state: 'hidden' })
   await p.getByLabel('Seu e-mail', { exact: true }).waitFor()
+  const reissued = await owner(access, { email, previous: null })
+  const retry = { email, invite: reissued.invite }
+  await api('portal/code', retry)
+  await api('portal/confirm', { ...retry, code: await mail.code(1, email) })
+  await p.goto(url + '/portal#vinculo=' + reissued.id)
+  await enter('Relógio')
+  await consent.check()
+  await enter('Autorizar simulador')
+  await sync.click()
+  await run.waitFor()
+  const db = new DatabaseSync(folder + '/personal.sqlite')
+  db.prepare('UPDATE watch_consents SET expires=? WHERE binding=?').run(Date.now() - 1, reissued.id)
+  db.close()
+  await restart({ WEARABLES_SIMULATOR: '' })
+  await enter('Atualizar portal')
+  await region.getByText('Permissão encerrada', { exact: true }).waitFor()
+  await region.getByText(/simulador está desligado/).waitFor()
+  const retained = p.waitForEvent('download')
+  await exportWatch.press('Enter')
+  assert.equal(JSON.parse(readFileSync(await (await retained).path(), 'utf8')).activities.length, 2)
+  // Replace the session cookie with a different student's real portal session during delivery.
+  const another = await owner('student-access/' + workspaceId + '/' + data.students[1].id, {
+    email: 'outra@example.org',
+    previous: null,
+  })
+  const other = { email: another.email, invite: another.invite }
+  await api('portal/code', other)
+  const code = await mail.code(2, other.email)
+  await p.route(
+    '**/wearables/*/export',
+    async (route) => {
+      const response = await route.fetch()
+      assert.equal(response.status(), 200)
+      await api('portal/confirm', { ...other, code })
+      await route.fulfill({ response })
+    },
+    { times: 1 },
+  )
+  const denied = p.waitForResponse(
+    (r) => r.url().endsWith('/wearables/' + reissued.id) && r.status() === 401,
+  )
+  await exportWatch.press('Enter')
+  await denied
+  await p.getByLabel('Seu e-mail', { exact: true }).waitFor()
+  assert.deepEqual(unexpected, ['personal-max-relogio.json'])
   assert.deepEqual(external, [])
   assert.deepEqual(errors, [])
   console.log(
-    'OK · relógio simulado, autorização, UTC, revisão, exportação, exclusão, perda de acesso, foco e 320 a 1440 px',
+    'OK · relógio simulado, UTC, revisão, exportação cancelável, duas abas, troca de aluno, vencimento, exclusão, foco e 320 a 1440 px',
   )
 } finally {
   await browser.close()

@@ -19,6 +19,7 @@ export type WatchActivity = {
   dismissed: boolean
 }
 export type WatchPage = {
+  binding: string
   enabled: boolean
   grant: null | {
     id: string

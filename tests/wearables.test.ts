@@ -103,6 +103,7 @@ test('Relógio exige vínculo do aluno, origem, consentimento e fuso. Exportaç�
   await owner(root, undefined, 401)
   await user('portal/wearables/' + id(), undefined, 401)
   const initial = await user(root)
+  assert.equal(initial.binding, access.id)
   assert.equal(initial.enabled, true)
   assert.equal(initial.grant, null)
   for (const bad of [
@@ -118,6 +119,7 @@ test('Relógio exige vínculo do aluno, origem, consentimento e fuso. Exportaç�
   await guest(root + '/sync', key, 401)
   await user(root + '/sync', { grant: id() }, 409)
   const synced = await user(root + '/sync', key)
+  assert.equal(synced.binding, access.id)
   assert.equal(synced.activities.length, 2)
   assert.equal(synced.grant.zone, consent.zone)
   const row = db.prepare('SELECT secret FROM watch_consents').get()
@@ -132,6 +134,7 @@ test('Relógio exige vínculo do aluno, origem, consentimento e fuso. Exportaç�
   assert.equal(exported.activities.length, 2)
   assert.ok(exported.activities[0].external)
   assert.equal(exported.source, 'simulator')
+  assert.ok(!JSON.stringify(exported).includes(access.id))
   assert.doesNotMatch(JSON.stringify(exported), /secret|token|grantId|cursor|credential|feedback/i)
   await owner(root + '/export', undefined, 401)
   await user(root + '/disconnect', { grant: id() }, 409)

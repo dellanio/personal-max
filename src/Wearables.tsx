@@ -31,10 +31,12 @@ function validZone(zone: unknown) {
     return false
   }
 }
-function checked(info: WatchPage) {
+const incomplete = 'A resposta do relógio chegou incompleta. Atualize os dados.'
+function checked(info: WatchPage, binding: string) {
   const g = info?.grant
   if (
     !info ||
+    info.binding !== binding ||
     typeof info.enabled !== 'boolean' ||
     (g !== null &&
       (!isBinding(g?.id) ||
@@ -58,8 +60,56 @@ function checked(info: WatchPage) {
         ),
     )
   )
-    throw Error('A resposta do relógio chegou incompleta. Atualize os dados.')
+    throw Error(incomplete)
   return info
+}
+
+async function readExport(endpoint: string, signal: AbortSignal) {
+  const response = await fetch('/api/' + endpoint + '/export', {
+    cache: 'no-store',
+    redirect: 'error',
+    signal,
+    headers: { 'X-Personal-Max': '1' },
+  }).catch(() => {
+    throw new HttpError(0, 'Não foi possível baixar os dados do relógio. Tente novamente.')
+  })
+  if (response.status !== 200)
+    throw new HttpError(response.status, 'Não foi possível exportar os dados. Atualize o relógio.')
+  if (response.headers.get('content-type')?.split(';')[0] !== 'application/json') throw Error(incomplete)
+  const data = await response.json().catch(() => null)
+  if (
+    data?.source !== 'simulator' ||
+    !validZone(data.zone) ||
+    !Number.isSafeInteger(data.authorized) ||
+    !Number.isSafeInteger(data.expires) ||
+    !(data.lastSync === null || Number.isSafeInteger(data.lastSync)) ||
+    !Array.isArray(data.activities) ||
+    data.activities.some(
+      (a: Record<string, unknown>) =>
+        typeof a?.external !== 'string' ||
+        !a.external ||
+        !validZone(a.zone) ||
+        typeof a.kind !== 'string' ||
+        !Object.hasOwn(activityTypes, a.kind) ||
+        typeof a.started !== 'string' ||
+        !Number.isFinite(Date.parse(a.started)) ||
+        !Number.isSafeInteger(a.duration) ||
+        typeof a.localDate !== 'string' ||
+        typeof a.dismissed !== 'boolean' ||
+        !(a.association === null || typeof a.association === 'string'),
+    )
+  )
+    throw Error(incomplete)
+  return new Blob([JSON.stringify(data)], { type: 'application/json' })
+}
+
+function saveExport(file: Blob) {
+  const link = document.createElement('a')
+  const url = URL.createObjectURL(file)
+  link.href = url
+  link.download = 'personal-max-relogio.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 0)
 }
 type Review = (item: WatchActivity, session: string | null) => void
 function Entry({ item, review, busy }: { item: WatchActivity; review: Review; busy: boolean }) {
@@ -121,7 +171,7 @@ function Entry({ item, review, busy }: { item: WatchActivity; review: Review; bu
     </article>
   )
 }
-type Action = 'authorize' | 'review' | 'sync' | 'disconnect'
+type Action = 'authorize' | 'review' | 'sync' | 'disconnect' | 'export'
 export function Wearables({ page, expired }: { page: PortalPage; expired: () => void }) {
   const endpoint = 'portal/wearables/' + page.id
   const [info, setInfo] = useState<WatchPage>()
@@ -139,7 +189,7 @@ export function Wearables({ page, expired }: { page: PortalPage; expired: () => 
   const rollBack = useRef(expired)
   rollBack.current = expired
   const run = useCallback(
-    async (action?: Action, input?: object) => {
+    async (action?: Action, input?: Record<string, unknown>) => {
       if (request.current && !action) return
       request.current?.abort()
       const controller = new AbortController()
@@ -149,16 +199,26 @@ export function Wearables({ page, expired }: { page: PortalPage; expired: () => 
       warn('')
       if (action) say('')
       try {
+        const file = action === 'export' ? await readExport(endpoint, controller.signal) : undefined
+        const write = action && action !== 'export'
         const result = checked(
           await api<WatchPage>(
-            endpoint + (action ? '/' + action : ''),
-            input,
-            action ? 'POST' : 'GET',
+            endpoint + (write ? '/' + action : ''),
+            write ? input : undefined,
+            write ? 'POST' : 'GET',
             controller.signal,
           ),
+          page.id,
         )
         if (request.current !== controller) return
         if (controller.signal.aborted) throw Error('A consulta expirou. Atualize o relógio.')
+        if (file) {
+          // The same binding and grant must still exist, even when import is disabled or expired.
+          if (!result.grant || result.grant.id !== input?.grant)
+            throw Error('A autorização mudou. Atualize o relógio antes de exportar.')
+          saveExport(file)
+          say('Exportação do relógio concluída.')
+        }
         setInfo(result)
         if (action) {
           agree(false)
@@ -197,7 +257,7 @@ export function Wearables({ page, expired }: { page: PortalPage; expired: () => 
         }
       }
     },
-    [endpoint],
+    [endpoint, page.id],
   )
   useEffect(() => {
     return () => {
@@ -339,11 +399,15 @@ export function Wearables({ page, expired }: { page: PortalPage; expired: () => 
             </>
           )}
           <div className="watchActions">
-            <a className="btn" href={'/api/' + endpoint + '/export'} download>
+            <button className="btn" disabled={busy} onClick={() => run('export', { grant: grant.id })}>
               <Download size={17} />
               Exportar dados do relógio
-            </a>
-            <button className="btn" disabled={busy && pending !== 'sync'} onClick={() => ask(grant.id)}>
+            </button>
+            <button
+              className="btn"
+              disabled={busy && pending !== 'sync' && pending !== 'export'}
+              onClick={() => ask(grant.id)}
+            >
               <Unlink size={17} />
               Desvincular relógio
             </button>

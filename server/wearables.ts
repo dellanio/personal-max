@@ -337,8 +337,9 @@ export function watchStore(
   function view(verify: Verify): WatchPage {
     const user = verify()
     const auth = read(user.id)
-    if (!auth) return { enabled: !!source, grant: null, activities: [] }
+    if (!auth) return { binding: user.id, enabled: !!source, grant: null, activities: [] }
     return {
+      binding: user.id,
       enabled: !!source,
       grant: {
         id: auth.grant_id,
