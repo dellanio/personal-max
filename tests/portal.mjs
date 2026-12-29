@@ -7,7 +7,7 @@ import { launch } from './fixture.ts'
 import { today } from '../src/model.ts'
 import { compileSteps } from '../src/techniques.ts'
 const smtp = await mailbox()
-const { url, stop } = await launch(3982, smtp.env)
+const { url, stop } = await launch(3982, { ...smtp.env, PORTAL_PROXY_IP: '' })
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
 const p = await browser.newPage({ viewport: { width: 1440, height: 920 }, locale: 'pt-BR' })
 const errors = []
@@ -36,6 +36,12 @@ const narrow = async (page, width) => {
 }
 const shot = (page, name) =>
   page.screenshot({ path: 'test-results/portal-' + name + '.png', animations: 'disabled' })
+// Let the real request commit and keep its headers, then cut the response body.
+const truncate = async (route) => {
+  const response = await route.fetch()
+  assert.equal(response.status(), 200)
+  await route.fulfill({ response, body: '{"id":' })
+}
 try {
   p.setDefaultTimeout(4500)
   p.on('pageerror', (e) => errors.push(e.message))
@@ -81,7 +87,26 @@ try {
   await p.keyboard.press('Tab')
   assert.ok(await address.evaluate((el) => el === document.activeElement))
   await p.keyboard.type(email)
-  await p.keyboard.press('Enter')
+  const accessPath = 'student-access/' + workspaceId + '/' + student.id
+  await p.route('**/api/' + accessPath, truncate, { times: 1 })
+  await address.press('Enter')
+  await modal.getByRole('alert').waitFor()
+  assert.equal(await modal.getByText(/Convite criado/).count(), 0)
+  assert.equal(await modal.getByLabel('Link de convite', { exact: true }).count(), 0)
+  const lost = await api(accessPath, undefined, 'GET')
+  assert.equal(lost.status, 'pending')
+  await p.route('**/api/' + accessPath, truncate, { times: 1 })
+  await click(modal, 'Consultar acesso novamente')
+  await modal
+    .getByRole('alert')
+    .filter({ hasText: /consulta do acesso/ })
+    .waitFor()
+  assert.equal(await address.count(), 0)
+  await click(modal, 'Consultar acesso novamente')
+  await modal.getByText('Aguardando confirmação', { exact: true }).waitFor()
+  assert.equal(await address.inputValue(), email)
+  await click(modal, 'Gerar novo convite')
+  await click(modal, 'Confirmar novo convite')
   await modal.getByLabel('Link de convite', { exact: true }).waitFor()
   const link = await modal.getByLabel('Link de convite', { exact: true }).inputValue()
   assert.match(link, /portal#convite=/)
@@ -108,8 +133,19 @@ try {
   assert.ok(await input.evaluate((el) => el === document.activeElement))
   await aluno.keyboard.type(await smtp.code(0, email))
   await shot(aluno, 'confirmacao')
+  const expected = (await api(accessPath, undefined, 'GET')).id
+  assert.notEqual(lost.id, expected)
+  const recoveries = []
+  aluno.on('request', (request) => {
+    const endpoint = new URL(request.url())
+    if (endpoint.pathname === '/api/portal/home') recoveries.push(endpoint.searchParams.get('binding'))
+  })
+  await aluno.route('**/api/portal/confirm', truncate, { times: 1 })
   await aluno.keyboard.press('Enter')
+  await aluno.waitForURL(/#vinculo=/)
+  assert.equal(aluno.url(), url + '/portal#vinculo=' + expected)
   await aluno.getByText('Peito e tríceps', { exact: true }).waitFor()
+  assert.deepEqual(recoveries, [expected])
   assert.ok(!aluno.url().includes('convite'))
   assert.equal(await aluno.locator('a[href^="/t/"]').count(), 3)
   assert.equal(await aluno.evaluate(() => localStorage.length), 0)
@@ -190,6 +226,33 @@ try {
   await aluno.getByLabel('Código de 8 dígitos').fill(await smtp.code(1, email))
   await click(aluno, 'Entrar no portal')
   await aluno.getByText('Peito e tríceps', { exact: true }).waitFor()
+  // A second invitation uses the same email. The confirmation commits elsewhere,
+  // leaving this tab with the first student's cookie and only a partial body.
+  const other = await api('student-access/' + workspaceId + '/' + data.students[1].id, {
+    email,
+    previous: null,
+  })
+  const tab = await context.newPage()
+  tab.setDefaultTimeout(5500)
+  tab.on('pageerror', (e) => errors.push(e.message))
+  await tab.goto(url + '/portal#convite=' + other.invite)
+  await tab.getByLabel('Seu e-mail').fill(email)
+  await click(tab, 'Receber código')
+  await tab.getByLabel('Código de 8 dígitos').fill(await smtp.code(2, email))
+  await tab.route('**/api/portal/confirm', async (route) => {
+    const session = await api('portal/confirm', route.request().postDataJSON())
+    assert.equal(session.id, other.id)
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{"id":' })
+  })
+  const scoped = tab.waitForResponse((r) => r.url().includes('/api/portal/home'))
+  await click(tab, 'Entrar no portal')
+  const denied = await scoped
+  assert.equal(new URL(denied.url()).searchParams.get('binding'), other.id)
+  assert.equal(denied.status(), 401)
+  await tab.getByLabel('Seu e-mail').waitFor()
+  assert.equal(tab.url(), url + '/portal#vinculo=' + other.id)
+  assert.equal(await tab.getByText('Peito e tríceps', { exact: true }).count(), 0)
+  await tab.close()
   await publish(student.weeks[0].blocks[0], links[0].version)
   await click(aluno, 'Atualizar portal')
   await aluno.getByText('Peito e tríceps', { exact: true }).waitFor({ state: 'detached' })

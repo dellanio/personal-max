@@ -15,12 +15,22 @@ docker compose ps
 curl --fail http://127.0.0.1:3000/api/health
 ```
 
-4. Configure o proxy no mesmo servidor. Encaminhe o domínio na raiz para `127.0.0.1:3000`, preserve a origem da requisição, redirecione HTTP para HTTPS e não armazene respostas privadas em cache. Limite tentativas de autenticação e volumes de requisições no proxy. Para uploads, permita o corpo multipart de 30 MB mais o cabeçalho. Evite registrar caminhos completos de links de treino, cookies, senhas, códigos, corpo das solicitações e dados clínicos.
+4. Configure o proxy no mesmo servidor. Encaminhe o domínio na raiz para `127.0.0.1:3000`, preserve a origem da requisição, redirecione HTTP para HTTPS e não armazene respostas privadas em cache. Limite tentativas de autenticação e volumes de requisições no proxy. [Configure o IP do proxy para o portal](#códigos-do-portal-atrás-do-proxy). Para uploads, permita o corpo multipart de 30 MB mais o cabeçalho. Evite registrar caminhos completos de links de treino, cookies, senhas, códigos, corpo das solicitações e dados clínicos.
 5. Teste com contas fictícias de responsável e professor. Valide o domínio no celular, publicação, entrega de e-mail, revogação, reabertura sem rede e restauração de uma cópia. A resposta `{"ok":true}` de `/api/health` verifica a API e uma leitura do SQLite. Ela não mede entregabilidade de e-mail, espaço em disco nem disponibilidade do proxy.
 
 A imagem usa Node 24, FFmpeg estático e o usuário sem privilégios `node`. O Compose mantém o sistema de arquivos raiz em modo de leitura, com volumes separados para `/data` e `/keys`. A origem declarada deve coincidir com o domínio usado no navegador. O modo de produção exige HTTPS, emite cookies Secure e aplica HSTS. Uma instalação direta pode usar o fluxo do [README](../README.md) com as mesmas variáveis, um supervisor de processos e proxy. Para múltiplas réplicas, revise primeiro a arquitetura do banco, sessões e limites de tentativas.
 
 Nas instalações de produção, execute `npm run build:release` antes de iniciar a API ou refaça a imagem Docker. O build gera `dist/student.html` com os arquivos essenciais da tela do aluno e versões compactadas de JS e CSS. Se o proxy tiver cache de arquivos estáticos, respeite o cabeçalho `Vary: Accept-Encoding`. Mantenha as rotas de ficha e API fora do cache compartilhado. A nova tabela de resultados começa vazia.
+
+### Códigos do portal atrás do proxy
+
+O servidor limita `POST /api/portal/code` a dez pedidos por minuto por e-mail e por IP. Em produção, limite também essa rota na entrada por IP de origem e mantenha a porta do Node inacessível ao público.
+
+1. No proxy HTTPS que recebe a conexão do cliente, **substitua** qualquer `X-Real-IP` recebido pelo IP da conexão, em formato canônico e sem porta. No Nginx, use `proxy_set_header X-Real-IP $remote_addr;` na configuração de encaminhamento. Nunca copie nem acrescente valores enviados pelo cliente. A aplicação ignora `X-Forwarded-For`.
+2. Defina `PORTAL_PROXY_IP` com o IP exato da conexão do proxy imediato **como visto pelo Node**. No Compose, pode ser o endereço da ponte Docker. Verifique a rede da instalação e restrinja o acesso para que somente esse proxy possa usar a origem configurada. Recrie o serviço após alterar a variável. Revalide o IP se a rede mudar.
+3. Teste com dados fictícios. O 11º pedido do mesmo IP em um minuto deve retornar 429 mesmo mudando o e-mail. Outro cliente, com outro e-mail e IP, deve conseguir solicitar o código. O limite por e-mail vale entre redes.
+
+Sem a variável, ou quando a conexão vem de outro IP, vale o endereço da conexão direta. Atrás de um proxy sem configuração isso compartilha a cota entre todos os clientes. Se o proxy configurado não enviar um único IP válido, a solicitação retorna 503.
 
 ## Catálogo de produção
 
@@ -42,6 +52,7 @@ Para retirar um movimento da expansão, siga as [instruções de suspensão e co
 | --- | --- |
 | `NODE_ENV` | `production` na imagem. Na execução local de desenvolvimento, pode ficar ausente |
 | `PUBLIC_ORIGIN` | Origem HTTPS obrigatória no modo de produção |
+| `PORTAL_PROXY_IP` | IP exato do proxy imediato que substitui `X-Real-IP`. Deixe vazio em acesso direto |
 | `DATA_DIR` | Banco SQLite e diretório `uploads`. O padrão local é `data` |
 | `ASSESSMENT_KEY_FILE` | Arquivo de 32 bytes que protege avaliações e fotos. O padrão local é `data/assessments.key` |
 | `PILOT_ADMIN_IDS` | UUIDs administrativos separados por vírgula. Vazio desativa a administração e os pedidos de renovação do [piloto](PILOTO.md) |

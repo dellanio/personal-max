@@ -1,14 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 import { Copy, Link2, ShieldCheck, ShieldOff } from 'lucide-react'
 import type { Home, Student } from './model'
-import type { Access } from './portalModel'
+import { isBinding, type Access } from './portalModel'
 import { api, errorMessage, Modal } from './common'
 import './portalAccess.css'
 
 type Props = { home: Home; student: Student; flush: () => Promise<number>; close: () => void }
+function validAccess(access: Access | null): access is Access {
+  return (
+    !!access &&
+    isBinding(access.id) &&
+    typeof access.email === 'string' &&
+    !!access.email &&
+    Number.isSafeInteger(access.expires) &&
+    ['pending', 'expired', 'active'].includes(access.status)
+  )
+}
 export function PortalAccess({ home, student, flush, close }: Props) {
   const path = 'student-access/' + home.workspaceId + '/' + student.id
   const [access, setAccess] = useState<Access | null>()
+  const [refresh, setRefresh] = useState(0)
   const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
@@ -18,12 +29,16 @@ export function PortalAccess({ home, student, flush, close }: Props) {
   const sync = useRef(flush)
   useEffect(() => {
     let live = true
+    setError('')
+    setAccess(undefined)
     if (home.email)
       sync
         .current()
         .then(() => api<Access | null>(path))
         .then((result) => {
           if (live) {
+            if (result !== null && (!validAccess(result) || result.invite !== undefined))
+              throw new Error('A consulta do acesso chegou incompleta.')
             setAccess(result)
             setEmail(result?.email || '')
           }
@@ -34,7 +49,7 @@ export function PortalAccess({ home, student, flush, close }: Props) {
     return () => {
       live = false
     }
-  }, [path, home.email])
+  }, [path, home.email, refresh])
   const url = access?.invite
     ? location.origin + '/portal#convite=' + access.invite
     : access?.status === 'active'
@@ -49,20 +64,30 @@ export function PortalAccess({ home, student, flush, close }: Props) {
     try {
       const previous = access?.id ?? null
       if (revoke) {
-        await api(path, { previous }, 'DELETE')
+        const result = await api<{ revoked: boolean }>(path, { previous }, 'DELETE')
+        if (result?.revoked !== true) throw new Error('Não foi possível confirmar a revogação.')
         setAccess(null)
         setEmail('')
         setNotice('Acesso revogado.')
       } else {
         const next = await api<Access>(path, { email, previous })
+        if (
+          !validAccess(next) ||
+          next.status !== 'pending' ||
+          next.email !== email.toLowerCase() ||
+          typeof next.invite !== 'string' ||
+          !/^[\w-]{43}$/.test(next.invite)
+        )
+          throw new Error('O link não chegou completo. Consulte o acesso e gere outro convite.')
         setEmail(next.email)
         setAccess(next)
         setNotice('Convite criado. Copie o link antes de fechar esta janela.')
       }
-      ask(undefined)
     } catch (e) {
+      setAccess(undefined)
       setError(errorMessage(e))
     } finally {
+      ask(undefined)
       setBusy(false)
     }
   }
@@ -232,6 +257,11 @@ export function PortalAccess({ home, student, flush, close }: Props) {
               )
             )}
             {error && <p role="alert">{error}</p>}
+            {error && access === undefined && (
+              <button className="btn" onClick={() => setRefresh((n) => n + 1)}>
+                Consultar acesso novamente
+              </button>
+            )}
             {notice && <p role="status">{notice}</p>}
             <small>
               Revogar o portal mantém os links individuais. Para retirar uma ficha, revogue seu link. Cópias

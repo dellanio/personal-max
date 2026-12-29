@@ -1,4 +1,7 @@
 import type { RecordLog } from './model.ts'
+export const isBinding = (id: unknown): id is string =>
+  typeof id === 'string' && /^[a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i.test(id)
+
 export type Access = {
   id: string
   email: string

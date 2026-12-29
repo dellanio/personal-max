@@ -1,6 +1,7 @@
 import type { Express, Request, Response } from 'express'
 import type { DatabaseSync } from 'node:sqlite'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
+import { isIP } from 'node:net'
 import { z } from 'zod'
 import type { RecordLog, Workspace, Sheet } from '../src/model.ts'
 import type { Access, PortalPage } from '../src/portalModel.ts'
@@ -48,6 +49,8 @@ const disabled = 'O envio de códigos por e-mail está indisponível. Fale com s
 export function studentPortal(app: Express, db: DatabaseSync, services: Services) {
   const { requireOwner, mail, limit, production } = services
   const fail: Failure = services.fail
+  const proxy = process.env.PORTAL_PROXY_IP
+  if (proxy && !isIP(proxy)) throw Error('Configure PORTAL_PROXY_IP com o IP do proxy imediato.')
   db.exec(`
   CREATE TABLE IF NOT EXISTS portal_access(
     id TEXT PRIMARY KEY,owner TEXT NOT NULL REFERENCES owners(id) ON DELETE CASCADE,
@@ -170,10 +173,17 @@ export function studentPortal(app: Express, db: DatabaseSync, services: Services
   app.post('/api/portal/code', (req, res) => {
     if (!mail.enabled) fail(503, disabled)
     const input = recipient.parse(req.body)
+    // Only this peer is configured to overwrite X-Real-IP with the client address.
+    let ip = req.socket.remoteAddress
+    if (proxy && ip === proxy) {
+      ip = req.get('X-Real-IP')
+      if (!ip || !isIP(ip)) fail(503, 'O proxy do portal não informou o IP do cliente.')
+    }
     limit('portal-request:' + input.email)
-    limit('portal-ip:' + req.ip)
+    limit('portal-ip:' + ip)
     const binding = identify(input)
-    res.json({ ok: true })
+    // Pin recovery to the validated invitation. Email alone never reveals a match.
+    res.json(input.invite ? { ok: true, id: binding } : { ok: true })
     if (binding)
       void mail.sendPortal(binding, input.email).catch(() => {
         console.warn('PersonalMax: falha na solicitação do código do portal.')

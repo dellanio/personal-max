@@ -11,7 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { api, Brand, errorMessage, HttpError } from './common'
-import type { PortalPage } from './portalModel'
+import { isBinding, type PortalPage } from './portalModel'
 import { Evolution } from './Evolution'
 import './portal.css'
 
@@ -33,6 +33,7 @@ function Login({ message, enter }: { message: string; enter: (id: string) => voi
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
   const [sent, setSent] = useState(false)
+  const [invited, setInvited] = useState<string>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [cooldown, setCooldown] = useState(0)
@@ -51,9 +52,20 @@ function Login({ message, enter }: { message: string; enter: (id: string) => voi
       const address = { email, invite, binding }
       if (confirm) {
         const session = await api<{ id: string }>('portal/confirm', { ...address, code })
-        enter(session.id)
+        // A 200 can set the cookie and consume the invite before the JSON is cut.
+        // Keep the expected binding, even if another tab has changed the cookie.
+        const id = invite ? invited : (binding ?? session?.id)
+        if (!isBinding(id)) {
+          setSent(false)
+          setCode('')
+          throw new Error('A resposta chegou incompleta. Peça outro código ou use o link do seu personal.')
+        }
+        enter(id)
       } else {
-        await api('portal/code', address)
+        const result = await api<{ ok: boolean; id?: string }>('portal/code', address)
+        if (result?.ok !== true || (invite && !isBinding(result.id)))
+          throw new Error('O pedido chegou incompleto. Solicite o código novamente.')
+        setInvited(invite ? result.id : undefined)
         setSent(true)
         setCode('')
         setCooldown(60)
@@ -259,7 +271,7 @@ export default function Portal() {
       if (active !== request.current) return
       if (
         active.signal.aborted ||
-        !result?.id ||
+        !isBinding(result?.id) ||
         (binding && result.id !== binding) ||
         !Array.isArray(result.links) ||
         !Array.isArray(result.logs) ||
