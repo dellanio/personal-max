@@ -106,6 +106,6 @@ export function requiredSupports(ex: Exercise): Brief['available'] {
 }
 
 export function equipmentFor(entries: Exercise[]) {
-  const used = new Set(entries.flatMap((e) => [mainEquipment(e), ...requiredSupports(e)]))
+  const used = new Set(entries.flatMap((e) => (e.motion ? [] : [mainEquipment(e), ...requiredSupports(e)])))
   return equipment.filter((t) => used.has(t))
 }

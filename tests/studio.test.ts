@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
-import { catalog } from '../src/catalog.ts'
+import { catalog } from '../scripts/libraryCandidates.ts'
 
 const shots: Record<string, number[]> = JSON.parse(readFileSync('tools/studio/shots.json', 'utf8'))
 

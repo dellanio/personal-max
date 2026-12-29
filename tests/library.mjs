@@ -211,6 +211,8 @@ try {
       await view.evaluate(async () => {
         const prior = await caches.open('pm-sheet-' + 'm'.repeat(32))
         await prior.put('/media/pm990-v1.mp4', new Response('retirado'))
+        await prior.put('/motion/v1/ttf999.zip', new Response('retirado'))
+        await prior.put('/assets/player-previous.js', new Response('3D antigo'))
         await prior.put('/media/f148.webp', new Response('original'))
       })
     }
@@ -240,6 +242,21 @@ try {
         .sort()
     })
     assert.deepEqual(media, [step.video, step.image, seated.secondImage, seated.image])
+    assert.ok(!requests.some((path) => /^\/(motion\/|assets\/(player|motion-core)-)/.test(path)))
+    assert.ok(
+      await view.evaluate(async () => {
+        for (const key of await caches.keys()) {
+          const c = await caches.open(key)
+          if (
+            (await c.keys()).some((r) =>
+              /^\/(motion\/|assets\/(player|motion-core)-)/.test(new URL(r.url).pathname),
+            )
+          )
+            return false
+        }
+        return true
+      }),
+    )
     await view.context().setOffline(true)
     await view.reload()
     const exercises = view.locator('.playerRow > button')

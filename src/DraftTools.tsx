@@ -14,7 +14,7 @@ import {
   ChevronsUpDown,
 } from 'lucide-react'
 import { type Block, type Student, type Exercise, stats } from './model'
-import { catalog } from './catalog'
+import { suggestionCatalog as catalog } from './catalog'
 import { Modal, api, errorMessage, Thumb } from './common'
 import { goals, levels, type Brief, type Suggestion } from './assist'
 import { equipmentFor, mainEquipment, requiredSupports } from './assistEquipment'

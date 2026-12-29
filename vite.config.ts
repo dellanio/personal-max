@@ -1,7 +1,17 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 export default defineConfig({
-  build: { manifest: true },
+  build: {
+    manifest: true,
+    // Reuse the math and geometry library across viewer edits. Both chunks stay lazy.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'motion-core', test: /\/three\/build\/three\.core\.js$/ }],
+        },
+      },
+    },
+  },
   plugins: [react()],
   server: {
     fs: {

@@ -1,0 +1,211 @@
+.motion {
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  color: var(--ink);
+}
+.modal:has(.motion) .modalHeader h2 {
+  text-wrap: balance;
+}
+.motionTitle,
+.motionTitle span,
+.motionPlayback,
+.motionOrbit,
+.motionWarning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.motionTitle {
+  justify-content: space-between;
+  margin: 0 0 9px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.motionTitle svg {
+  color: var(--deep);
+}
+.motionTitle small {
+  font-size: 11px;
+  font-weight: 600;
+  background: #fff1ce;
+  color: #80440e;
+  padding: 4px 9px;
+  border-radius: 8px;
+}
+.motion .media,
+.motionStage {
+  background: #f1f4f7;
+}
+.motionStage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.motionStage canvas {
+  display: block;
+  width: 100%;
+  height: clamp(205px, 32svh, 335px);
+  cursor: grab;
+}
+.motionStage canvas:active {
+  cursor: grabbing;
+}
+.motionStage.caution {
+  outline: 2px solid #b73727;
+}
+.motionStage .motionAlert,
+.motionStage .motionLoading {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #fff;
+  background: #aa3020;
+}
+.motionStage .motionLoading {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #1c2029;
+  background: #f1f4f7e6;
+  font-weight: 600;
+}
+.motion .motionOrbit {
+  justify-content: center;
+  background: #f1f4f7;
+  padding: 0 0 8px;
+}
+.motionOrbit button,
+.motionPlayback button {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #1c2029;
+  border: 1px solid #dfe3e8;
+}
+.player .motionOrbit button,
+.player .motionPlayback button {
+  width: 48px;
+  height: 48px;
+}
+.motionPlayback button,
+.motion button.motionOpen {
+  background: var(--ink);
+  color: var(--white);
+}
+.motionControls {
+  padding: 0;
+  margin: 10px 0 0;
+  min-width: 0;
+  border: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.motionPlayback input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+  padding: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+.motionOptions {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 10px;
+}
+.motionControls label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.motionControls select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  appearance: auto;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--white);
+  text-overflow: ellipsis;
+}
+.motionPlayback select {
+  width: 74px;
+}
+.motion .motionOpen,
+.motion .motionBack {
+  width: 100%;
+  min-height: 42px;
+  margin: 9px 0 0;
+  gap: 7px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.motion .motionBack {
+  background: var(--soft);
+}
+.motion .motionWarning {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border: 1px solid #edc3bc;
+  border-radius: 10px;
+  color: #8c2719;
+  background: #fff3f0;
+  font-size: 12px;
+}
+.motionWarning button {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  min-height: 32px;
+}
+.motion .motionSource {
+  margin: 7px 0 0;
+  color: var(--sub);
+  font-size: 12px;
+}
+.motionSource summary {
+  cursor: pointer;
+  padding: 5px 0;
+}
+.motion .motionSource p,
+.motion > p[role='status'] {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 7px 0;
+}
+.motionSource a {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 5px 0;
+  color: var(--ink);
+  text-decoration: underline;
+}
+.motion button:focus-visible,
+.motion select:focus-visible,
+.motion input:focus-visible,
+.motion summary:focus-visible {
+  outline: 2px solid #a6410e;
+  outline-offset: 2px;
+}
+.thumb i.cube {
+  width: 23px;
+  border-radius: 5px;
+  font:
+    700 10px/1 'Inter Variable',
+    sans-serif;
+}

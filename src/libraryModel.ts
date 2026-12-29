@@ -1,7 +1,7 @@
 import type { Exercise } from './model.ts'
 import type { LibraryData } from './libraryData.ts'
 
-export function readCatalog({ source, suspended = [] }: LibraryData) {
+export function readCatalog({ source, suspended = [], interactive = [] }: LibraryData) {
   const held = new Set(suspended)
   const entries: Exercise[] = source
     .trim()
@@ -31,6 +31,7 @@ export function readCatalog({ source, suspended = [] }: LibraryData) {
         ...(pair ? { video: '', secondImage: path + '-2.webp' } : { video: path + '.mp4' }),
       }
     })
+  entries.push(...interactive)
   const catalog = entries.filter((e) => !e.suspended)
   const archived = entries.filter((e) => e.suspended)
   const categories = [...new Set(catalog.map((e) => e.kind))]

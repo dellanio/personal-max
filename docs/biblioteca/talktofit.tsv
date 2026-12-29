@@ -1,0 +1,683 @@
+Origem	Exercício TalkToFit	ID PersonalMax	Referência próxima	Observação
+bodyweight-squat	Bodyweight Squat	f4		Movimento já cadastrado.
+barbell-squat	Barbell Squat	615		Movimento já cadastrado.
+pause-squat	Pause Squat	ttf003	615	Inclui uma pausa deliberada no ponto mais baixo antes da subida.
+front-squat	Front Squat	257		Movimento já cadastrado.
+barbell-banded-back-squat	Barbell Banded Back Squat	f91		Movimento já cadastrado.
+barbell-box-squats	Barbell Box Squats	pm297		Movimento já cadastrado.
+bodyweight-box-squat	Bodyweight Box Squat	ttf007	pm297	Usa a caixa como limite de profundidade e apenas o peso corporal.
+barbell-hack-squat	Barbell Hack Squat	ttf008	1414	A barra livre sobe atrás das pernas. O hack de referência usa um trilho.
+barbell-thruster	Barbell Thruster	ttf009	pm153	Conecta o agachamento e o desenvolvimento com uma barra apoiada à frente.
+belt-squat	Belt Squat	pm316		Movimento já cadastrado.
+bodyweight-squat-to-stand	Bodyweight Squat to Stand	pm233		O exercício local alterna cócoras e extensão dos joelhos com as mãos junto aos pés.
+dumbbell-squat	Dumbbell Squat	f124		Movimento já cadastrado.
+dumbbell-sumo-squat	Dumbbell Sumo Squat	f127		Movimento já cadastrado.
+dumbbell-front-squat	Dumbbell Front Squat	ttf014	f124	Os dois halteres ficam à frente dos ombros. Em f124 ficam ao lado das pernas.
+dumbbell-front-squat-tempo	Dumbbell Front Squat (Tempo)	ttf015	f124	Mantém a carga nos ombros e prolonga a fase de descida.
+heel-elevated-dumbbell-front-squat	Heel Elevated Dumbbell Front Squat	ttf016	f124	Combina a carga nos ombros com apoio elevado sob os calcanhares.
+dumbbell-goblet-squat	Dumbbell Goblet Squat	ttf017	w63807725	Segura um halter na vertical junto ao peito. A referência usa um kettlebell.
+kettlebell-goblet-squat	Kettlebell Goblet Squat	w63807725		Movimento já cadastrado.
+goblet-squat-prying-hold	Goblet Squat Prying Hold	ttf019	w63807725	Sustenta a posição baixa enquanto transfere o peso entre os pés.
+prying-goblet-squat	Prying Goblet Squat	ttf020	w63807725	Inclui deslocamento lateral do quadril embaixo e uma subida a cada repetição.
+dumbbell-overhead-squat	Dumbbell Overhead Squat	ttf021	pm299	Dois pesos independentes exigem estabilização de cada braço acima da cabeça.
+kettlebell-thruster	Kettlebell Thruster	f122		Movimento já cadastrado.
+dumbbell-thruster	Dumbbell Thruster	pm153		Movimento já cadastrado.
+band-squat	Band Squat	ttf024	pm093	A faixa passa sob os pés e resiste à subida. Em pm093 a faixa envolve os joelhos.
+zercher-squat	Zercher Squat	pm298		Movimento já cadastrado.
+smith-machine-squat	Smith Machine Squat	1747		Movimento já cadastrado.
+smith-machine-front-squat	Smith Machine Front Squat	ttf027	1747	A barra guiada fica à frente dos ombros, mudando o apoio da carga.
+squat-to-calf-raise	Squat to Calf Raise	ttf028	f4	Termina cada agachamento com uma elevação dos calcanhares.
+wall-sit	Wall Sit	ttf029	w60642958-69	Mantém a flexão de joelhos na parede. O vídeo local mostra descidas e subidas.
+alternating-barbell-forward-lunges	Alternating Barbell Forward Lunges	ttf030	46	Com a barra nas costas, volta à base e alterna o pé que avança.
+forward-lunge	Forward Lunge	ttf031	f56	Volta ao mesmo ponto entre passos alternados. Em f56 há deslocamento para a frente.
+dumbbell-alternating-forward-lunge	Dumbbell Alternating Forward Lunge	ttf032	205	Segura um halter em cada mão, volta à base e alterna o lado a cada avanço.
+dumbbell-goblet-forward-lunge	Dumbbell Goblet Forward Lunge	ttf033	205	Um único halter junto ao peito centraliza a carga durante o avanço.
+plate-forward-lunge	Plate Forward Lunge	ttf034	205	Segura uma anilha diante do tronco durante o passo à frente.
+barbell-reverse-lunge	Barbell Reverse Lunge	pm300		Movimento já cadastrado.
+bodyweight-reverse-lunge	Bodyweight Reverse Lunge	ttf036	pm038	Recua uma perna de cada vez sem o apoio das mãos no banco.
+bodyweight-alternating-reverse-lunges	Bodyweight Alternating Reverse Lunges	ttf037	pm038	Alterna a perna que recua a cada repetição, com as mãos livres.
+dumbbell-reverse-lunge	Dumbbell Reverse Lunge	f125		Movimento já cadastrado.
+dumbbell-goblet-reverse-lunge	Dumbbell Goblet Reverse Lunge	ttf039	f125	Segura um halter ao peito durante o recuo. A referência mantém pesos laterais.
+bodyweight-deficit-reverse-lunge	Bodyweight Deficit Reverse Lunge	ttf040	pm038	Começa sobre um apoio elevado para ampliar a descida da perna que recua.
+dumbbell-goblet-alternating-curtsy-lunge	Dumbbell Goblet Alternating Curtsy Lunge	ttf041	pm099	Alterna o cruzamento para trás com um halter junto ao peito.
+kettlebell-alternating-curtsy-lunge	Kettlebell Alternating Curtsy Lunge	ttf042	pm099	Alterna o recuo cruzado com a carga de um kettlebell.
+walking-lunge	Walking Lunge	f56		Movimento já cadastrado.
+barbell-walking-lunge	Barbell Walking Lunge	802		Movimento já cadastrado.
+dumbbell-walking-lunges	Dumbbell Walking Lunges	206		Movimento já cadastrado.
+kettlebell-walking-lunges	Kettlebell Walking Lunges	ttf046	w111464050	Avança a cada repetição com um kettlebell de cada lado do corpo.
+walking-lunge-with-twist	Walking Lunge with Twist	ttf047	pm146	Gira o tronco com a bola e continua caminhando ao trocar a perna da frente.
+barbell-split-squat	Barbell Split Squat	46		O vídeo local mostra o afundo com os pés fixos.
+dumbbell-goblet-split-squat	Dumbbell Goblet Split Squat	ttf049	205	Mantém a base afastada e um único halter ao peito durante a série.
+split-squat-isometric-hold	Split Squat Isometric Hold	ttf050	pm100	Sustenta a posição do afundo por tempo, com os dois pés fixos.
+front-foot-elevated-split-squat	Front-Foot-Elevated Split Squat	pm194		O modelo usa dois halteres e plataforma sob o pé da frente.
+barbell-bulgarian-split-squat	Barbell Bulgarian Split Squat	ttf052	1706	O pé de trás fica elevado e a barra distribui a carga sobre os ombros.
+bulgarian-split-squat	Bulgarian Split Squat	ttf053	1706	Usa apenas o peso corporal com o pé de trás elevado. O vídeo local usa halteres.
+dumbbell-bulgarian-split-squat	Dumbbell Bulgarian Split Squat	1706		Movimento já cadastrado.
+dumbbell-goblet-bulgarian-split-squat	Dumbbell Goblet Bulgarian Split Squat	ttf055	1706	A carga fica concentrada em um halter junto ao peito.
+kettlebell-assisted-bulgarian-split-squat	Kettlebell Assisted Bulgarian Split Squat	ttf056	1706	Uma mão segura o kettlebell e a outra usa um apoio fixo para equilíbrio.
+smith-machine-bulgarian-split-squat	Smith Machine Bulgarian Split Squat	ttf057	1706	O pé de trás fica elevado e a barra segue os trilhos do Smith.
+bodyweight-step-up	Bodyweight Step-Up	pm001		Movimento já cadastrado.
+dumbbell-step-up-low	Dumbbell Step-Up (Low)	f126		A referência local mostra subida em plataforma baixa com pesos laterais.
+dumbbell-step-up-high	Dumbbell Step-Up High	ttf060	f126	A caixa alta amplia a flexão inicial de quadril e joelho na subida com halteres.
+step-up-with-knee-drive	Step-Up with Knee Drive	f53		Movimento já cadastrado.
+barbell-step-up-knee-drive	Barbell Step Up Knee Drive	ttf062	f53	Acrescenta uma barra nas costas à subida com elevação do joelho livre.
+barbell-front-rack-step-up-knee-drive	Barbell Front Rack Step Up Knee Drive	ttf063	f53	Acrescenta uma barra à frente dos ombros durante a elevação do joelho livre.
+pistol-squat	Pistol Squat	ttf064	pm095	Desce sobre uma perna com a outra estendida à frente, sem banco para sentar.
+assisted-pistol-squat	Assisted Pistol Squat	ttf065	pm262	Usa um suporte rígido para as mãos. A referência usa uma fita de suspensão.
+single-leg-barbell-squat-low-box	Single-Leg Barbell Squat (Low Box)	ttf066	pm095	Combina barra nas costas, apoio em uma perna e caixa baixa como alvo.
+single-leg-step-down	Single-Leg Step-Down	ttf067	pm001	A perna no degrau controla a descida do pé livre em direção ao solo.
+bodyweight-alternating-lateral-lunge	Bodyweight Alternating Lateral Lunge	ttf068	pm098	Dá um passo lateral e volta ao centro a cada lado, alternando os apoios.
+dumbbell-lateral-lunge	Dumbbell Lateral Lunge	pm155		O modelo segura um halter junto ao peito.
+cossack-squat	Cossack Squat	pm101		Movimento já cadastrado.
+dumbbell-cossack-squat	Dumbbell Cossack Squat	ttf071	pm101	Acrescenta um halter ao deslocamento lateral profundo do cossaco.
+machine-leg-press	Machine Leg Press	371		A máquina no arquivo 3D é o leg press a 45°.
+machine-45-degree-single-leg-press	Machine 45 Degree Single Leg Press	ttf073	pm312	A plataforma segue um plano inclinado a 45°. A referência unilateral é horizontal.
+machine-horizontal-leg-press	Machine Horizontal Leg Press	ttf074	pm312	As duas pernas empurram a plataforma horizontal ao mesmo tempo.
+single-leg-press	Single-Leg Press	pm312		O modelo usa o mesmo plano horizontal do leg press unilateral local.
+calf-press	Calf Press	f129		Movimento já cadastrado.
+machine-hack-squat	Machine Hack Squat	1414		Movimento já cadastrado.
+reverse-hack-squat	Reverse Hack Squat	ttf078	1414	O corpo fica de frente para o encosto do hack, com outro apoio do tronco.
+pendulum-squat-v-squat	Pendulum Squat / V-Squat	pm313		Movimento já cadastrado.
+sissy-squat	Sissy Squat	ttf080		O corpo inclina para trás enquanto os joelhos avançam e os calcanhares sobem.
+machine-goblet-sissy-squat	Machine Goblet Sissy Squat	ttf081	1414	Fixadores estabilizam as pernas e um halter junto ao peito fornece a carga.
+machine-leg-extension	Machine Leg Extension	f0		Movimento já cadastrado.
+machine-plate-loaded-leg-extension	Machine Plate Loaded Leg Extension	ttf083	f0	A cadeira extensora usa uma alavanca com anilhas e um rolo apoiado acima dos pés.
+seated-leg-curl	Seated Leg Curl	366		Movimento já cadastrado.
+lying-leg-curl	Lying Leg Curl	365		Movimento já cadastrado.
+hamstring-curl	Hamstring Curl	367		O modelo mostra a flexão unilateral em pé no aparelho.
+dumbbell-leg-curl	Dumbbell Leg Curl	ttf087	365	Prende o halter entre os pés durante a flexão dos dois joelhos de bruços.
+band-leg-curl	Band Leg Curl	ttf088	f95	Faz a flexão com a barriga apoiada e a faixa nos tornozelos. Em f95 a pessoa fica sentada.
+cable-single-leg-laying-leg-curl	Cable Single Leg Laying Leg Curl	ttf089	pm310	A polia atua em uma perna de cada vez, com o tronco apoiado de bruços.
+nordic-hamstring-curl	Nordic Hamstring Curl	ttf090	909	Com tornozelos presos, o tronco inclina para a frente. O reverso inclina para trás.
+eccentric-nordic-assisted	Eccentric Nordic Assisted	ttf091	909	A faixa sustenta parte do peso durante a descida lenta para a frente.
+towel-slide-leg-curl	Towel Slide Leg Curl	ttf092	f78	Os calcanhares deslizam sobre uma toalha no chão e o quadril permanece elevado.
+dumbbell-curl	Dumbbell Curl	92		Movimento já cadastrado.
+barbell-deadlift	Barbell Deadlift	184		Movimento já cadastrado.
+barbell-rack-pull	Barbell Rack Pull	pm294		O modelo eleva a barra em dois apoios e reduz o percurso.
+snatch-grip-deadlift	Snatch-Grip Deadlift	ttf096	184	A pegada ampla de arranco muda a posição das mãos e a amplitude do terra.
+deficit-deadlift	Deficit Deadlift	ttf097	184	Os pés começam sobre uma elevação e a barra parte abaixo do nível de apoio.
+sumo-deadlift	Sumo Deadlift	630		Movimento já cadastrado.
+barbell-romanian-deadlift	Barbell Romanian Deadlift	ttf099	507	Parte em pé e mantém leve flexão dos joelhos enquanto o quadril recua.
+barbell-stiff-leg-deadlifts	Barbell Stiff Leg Deadlifts	507		A demonstração local de stiff usa os joelhos quase estendidos.
+hip-hinge-speed-romanian-deadlift	Hip Hinge Speed Romanian Deadlift	ttf101	507	Usa barra leve e amplitude curta para enfatizar a velocidade de extensão do quadril.
+deficit-barbell-romanian-deadlift	Deficit Barbell Romanian Deadlift	ttf102	507	Apoia os pés acima do nível da barra para aumentar o percurso da descida.
+smith-machine-sumo-romanian-deadlift	Smith Machine Sumo Romanian Deadlift	ttf103	630	Combina base ampla, recuo do quadril e barra guiada nos trilhos do Smith.
+dumbbell-stiff-leg-deadlift	Dumbbell Stiff Leg Deadlift	ttf104	pm191	Os joelhos permanecem quase estendidos no stiff com dois halteres.
+deficit-dumbbell-romanian-deadlift	Deficit Dumbbell Romanian Deadlift	ttf105	pm191	Eleva os pés em uma base para ampliar o percurso dos halteres na descida.
+kettlebell-romanian-deadlift	Kettlebell Romanian Deadlift	ttf106	pm206	Usa dois kettlebells e começa a descida em pé, com o quadril recuando.
+dumbbell-deadlift	Dumbbell Deadlift	ttf107	184	Um halter em cada mão permite conduzir as cargas de forma independente.
+bodyweight-deadlift	Bodyweight Deadlift	ttf108	184	Ensina a sequência de levantar do chão usando apenas o peso do corpo.
+dumbbell-cross-body-romanian-deadlift	Dumbbell Cross Body Romanian Deadlift	ttf109	pm191	Leva o halter na diagonal em direção à perna oposta.
+kickstand-dumbbell-romanian-deadlift	Kickstand Dumbbell Romanian Deadlift	ttf110	pm191	Um pé recuado serve de apoio enquanto a perna da frente recebe a maior parte da carga.
+single-legged-romanian-deadlifts	Single Legged Romanian Deadlifts	ttf111	pm192	Equilibra o corpo sobre uma perna com os braços livres de carga.
+single-leg-dumbbell-romanian-deadlift	Single-Leg Dumbbell Romanian Deadlift	pm192		Movimento já cadastrado.
+single-leg-dumbbell-romanian-deadlift-deficit	Single-Leg Dumbbell Romanian Deadlift (Deficit)	ttf113	pm192	Eleva o pé de apoio em uma base para ampliar a descida unilateral com halteres.
+barbell-spinal-jefferson-curl	Barbell Spinal Jefferson Curl	ttf114		Enrola e desenrola a coluna de forma segmentar segurando uma barra.
+bodyweight-spinal-jefferson-curl	Bodyweight Spinal Jefferson Curl	ttf115		Explora a flexão segmentar da coluna em pé, sem carga externa.
+dumbbell-spinal-jefferson-curl	Dumbbell Spinal Jefferson Curl	ttf116		A flexão segmentar é feita com um halter em cada mão.
+kettlebell-spinal-jefferson-curl	Kettlebell Spinal Jefferson Curl	ttf117		Segura um kettlebell com as duas mãos ao flexionar a coluna por segmentos.
+good-mornings	Good Mornings	pm295		Movimento já cadastrado.
+dumbbell-good-morning	Dumbbell Good Morning	ttf119	pm295	Mantém o halter junto ao peito durante a inclinação do tronco pelo quadril.
+band-good-morning	Band Good Morning	f94		Movimento já cadastrado.
+band-romanian-deadlift	Band Romanian Deadlift	ttf121	pm191	Um elástico sob os pés oferece resistência variável na volta à posição em pé.
+hip-hinge-drill	Hip Hinge Drill	ttf122	pm295	Usa as mãos no quadril como referência para aprender o gesto sem barra.
+romanian-deadlift-hamstring-sweeps	Romanian Deadlift Hamstring Sweeps	ttf123		Apoia um calcanhar à frente e leva as mãos em direção à perna ao recuar o quadril.
+kettlebell-sumo-deadlift	Kettlebell Sumo Deadlift	ttf124	pm206	A base ampla e os pés voltados para fora deixam o kettlebell passar entre as pernas.
+kettlebell-swing	Kettlebell Swing	w63765020		Movimento já cadastrado.
+trap-bar-deadlift	Trap Bar Deadlift	pm293		Movimento já cadastrado.
+dumbbell-farmer-carry	Dumbbell Farmer Carry	ttf127	f52	A caminhada usa um halter em cada mão, com as cargas ao lado das coxas.
+kettlebell-farmers-carry	Kettlebell Farmers Carry	ttf128	f52	Transporta dois kettlebells pelas alças durante o deslocamento.
+trap-bar-carry	Trap Bar Carry	ttf129	f52	Segura as laterais de uma barra hexagonal que envolve o corpo durante a caminhada.
+dumbbell-suitcase-carry	Dumbbell Suitcase Carry	ttf130	pm053	Caminha para a frente com a carga de um só lado. Em pm053 a marcha fica no lugar.
+kettlebell-suitcase-carry	Kettlebell Suitcase Carry	w64498911		Movimento já cadastrado.
+cable-pull-through	Cable Pull Through	pm307		Movimento já cadastrado.
+band-pull-through	Band Pull Through	ttf133	pm307	O elástico ancorado atrás passa entre as pernas e oferece resistência à extensão do quadril.
+lever-romanian-deadlift-plate-loaded	Lever Romanian Deadlift Plate Loaded	ttf134	pm191	A máquina com anilhas guia as alavancas durante a flexão e a extensão do quadril.
+glute-bridge	Glute Bridge	f82		Movimento já cadastrado.
+barbell-glute-bridge	Barbell Glute Bridge	ttf136	294	Mantém as costas no chão e a barra sobre o quadril durante a ponte.
+band-glute-bridge	Band Glute Bridge	pm094		Movimento já cadastrado.
+frog-pump	Frog Pump	pm108		Movimento já cadastrado.
+single-leg-glute-bridge	Single Leg Glute Bridge	f81		Movimento já cadastrado.
+barbell-hip-thrust	Barbell Hip Thrust	294		Movimento já cadastrado.
+b-stance-hip-thrust	B-Stance Hip Thrust	ttf141	294	Desencontra os pés para concentrar o esforço em uma perna sob a barra.
+single-leg-hip-thrust	Single-Leg Hip Thrust	ttf142	pm296	Apoia as costas no banco e usa a força de uma perna sem peso adicional.
+dumbbell-single-leg-hip-thrust	Dumbbell Single Leg Hip Thrust	ttf143	pm296	Um halter sobre o quadril fornece a carga da elevação com uma perna.
+kettlebell-hip-thrust	Kettlebell Hip Thrust	pm215		Movimento já cadastrado.
+dumbbell-heels-elevated-hip-thrust	Dumbbell Heels Elevated Hip Thrust	ttf145	pm193	Eleva os dois calcanhares em suporte firme com as costas no banco e o halter sobre a pelve.
+dumbbell-figure-four-heels-elevated-hip-thrust	Dumbbell Figure Four Heels Elevated Hip Thrust	ttf146	pm193	Cruza um tornozelo sobre a coxa oposta e apoia o outro calcanhar em uma elevação.
+dumbbell-feet-elevated-glute-bridge	Dumbbell Feet Elevated Glute Bridge	ttf147	pm193	Os pés ficam elevados e as costas no piso, com o halter sobre o quadril.
+machine-hip-thrust	Machine Hip Thrust	pm314		Movimento já cadastrado.
+single-leg-slider-leg-curl	Single-Leg Slider Leg Curl	ttf149	pm097	Um calcanhar desliza no disco enquanto a outra perna permanece livre.
+stability-ball-leg-curl	Stability Ball Leg Curl	f78		Movimento já cadastrado.
+machine-45-degree-back-extension	Machine 45 Degree Back Extension	ttf151		O banco a 45° fixa as pernas e permite inclinar o tronco pelo quadril.
+back-extension	Back Extension	ttf152		O banco romano horizontal sustenta as coxas enquanto o tronco desce e sobe.
+b-stance-back-extension	B-stance Back Extension	ttf153		Distribui mais peso em um dos pés durante a extensão no banco inclinado.
+dumbbell-back-extension	Dumbbell Back Extension	ttf154		Segura um halter junto ao tronco durante a extensão no banco a 45°.
+machine-back-extension	Machine Back Extension	ttf155		A pessoa fica sentada e empurra o encosto da máquina ao estender o tronco.
+reverse-hyperextension	Reverse Hyperextension	ttf156	pm107	O banco alto sustenta o tronco e permite que as pernas desçam abaixo da linha do quadril.
+roman-chair-45-degree-side-bend	Roman Chair 45 Degree Side Bend	ttf157		O corpo fica de lado no banco a 45° para realizar inclinações laterais do tronco.
+supermans	Supermans	w60642751-37		Movimento já cadastrado.
+dumbbell-superman	Dumbbell Superman	ttf159	w60642751-37	Acrescenta pesos nas mãos à elevação simultânea de braços e pernas de bruços.
+banded-clamshell	Banded Clamshell	ttf160	pm103	Os joelhos ficam dobrados e a faixa resiste à abertura da perna de cima.
+bodyweight-hip-abduction	Bodyweight Hip Abduction	pm103		Movimento já cadastrado.
+band-hip-abduction	Band Hip Abduction	pm092		Movimento já cadastrado.
+cable-hip-abduction	Cable Hip Abduction	pm308		As duas variações do TalkToFit são abduções em pé na polia baixa. O apoio das mãos é opcional.
+standing-cable-hip-abduction	Standing Cable Hip Abduction	pm308		A posição com apoio das mãos já é descrita no cadastro.
+cable-kickback	Cable Kickback	f130		Movimento já cadastrado.
+cable-bench-straight-leg-kickback	Cable Bench Straight Leg Kickback	ttf166	f130	Estende o quadril com o joelho esticado e o tronco apoiado no banco.
+glute-kickback-machine	Glute Kickback Machine	ttf167	f130	O pé empurra o apoio da máquina para trás, com trajetória guiada.
+fire-hydrants	Fire Hydrants	ttf168	pm103	Abre a coxa de lado com o joelho flexionado e o corpo em quatro apoios.
+quadruped-bent-knee-hip-extension	Quadruped Bent Knee Hip Extension	f21		Movimento já cadastrado.
+hip-circles	Hip Circles	pm234		Movimento já cadastrado.
+machine-hip-abduction	Machine Hip Abduction	1748		Movimento já cadastrado.
+machine-hip-adduction	Machine Hip Adduction	12		Movimento já cadastrado.
+slider-adductor-slide	Slider Adductor Slide	ttf173	pm098	Um disco permite afastar o pé e puxá-lo de volta pela parte interna da coxa.
+banded-monster-walk	Banded Monster Walk	pm043		Movimento já cadastrado.
+kettlebell-calf-raise	Kettlebell Calf Raise	ttf175	622	A elevação em pé usa um kettlebell em cada mão como carga.
+single-leg-standing-calf-raise	Single-Leg Standing Calf Raise	pm104		Movimento já cadastrado.
+dumbbell-single-leg-calf-raise	Dumbbell Single Leg Calf Raise	pm196		Movimento já cadastrado.
+eccentric-calf-lowers	Eccentric Calf Lowers	ttf178	w60642712-42	Prolonga a fase de descida dos calcanhares abaixo do nível do degrau.
+standing-calf-raise-machine	Standing Calf Raise (Machine)	622		Movimento já cadastrado.
+standing-calf-raise-machine-shrug	Standing Calf Raise Machine Shrug	ttf180		Usa as almofadas da máquina de panturrilhas para elevar os ombros com os pés fixos.
+smith-machine-calf-raise	Smith Machine Calf Raise	ttf181	622	A barra guiada do Smith acompanha a elevação dos calcanhares em pé.
+bent-knee-soleus-raise	Bent Knee Soleus Raise	ttf182	w60642712-42	Mantém os joelhos flexionados durante a elevação dos calcanhares para enfatizar o sóleo.
+bodyweight-donkey-calf-raise	Bodyweight Donkey Calf Raise	ttf183	w60642712-10	O tronco permanece inclinado à frente e as mãos apoiadas enquanto os calcanhares sobem.
+machine-seated-calf-raise	Machine Seated Calf Raise	590		Movimento já cadastrado.
+seated-calf-raise	Seated Calf Raise	ttf185	590	Em posição sentada, os halteres sobre as coxas fazem o papel da alavanca da máquina.
+tibialis-raise	Tibialis Raise	pm109		Movimento já cadastrado.
+dumbbell-tibialis-raise	Dumbbell Tibialis Raise	ttf187	pm109	Eleva a ponta dos pés na posição sentada, com um halter entre eles.
+banded-eccentric-tibialis-raise	Banded Eccentric Tibialis Raise	ttf188	pm109	Controla a volta do pé contra a tração da faixa, sentado com as pernas estendidas.
+barbell-bench-press	Barbell Bench Press	73		Movimento já cadastrado.
+wide-grip-barbell-bench-press	Wide-Grip Barbell Bench Press	ttf190	73	O afastamento maior entre as mãos muda a trajetória dos cotovelos durante o supino.
+barbell-close-grip-bench-press	Barbell Close Grip Bench Press	f140		Movimento já cadastrado.
+reverse-grip-barbell-bench-press	Reverse-Grip Barbell Bench Press	ttf192	73	A pegada supinada orienta as palmas das mãos em direção à cabeça.
+barbell-incline-bench-press	Barbell Incline Bench Press	538		Movimento já cadastrado.
+barbell-high-incline-bench-press	Barbell High Incline Bench Press	ttf194	538	A inclinação mais acentuada do encosto altera o ângulo de pressão da barra.
+decline-barbell-bench-press	Decline Barbell Bench Press	pm301		Movimento já cadastrado.
+smith-machine-bench-press	Smith Machine Bench Press	ttf196	73	A barra segue a guia do Smith com o banco na horizontal.
+smith-machine-close-grip-bench-press	Smith Machine Close Grip Bench Press	ttf197	f140	Combina a trajetória guiada do Smith com a pegada estreita do supino fechado.
+smith-machine-incline-bench-press	Smith Machine Incline Bench Press	ttf198	538	Usa a barra guiada do Smith com a cabeceira do banco elevada.
+smith-machine-decline-bench-press	Smith Machine Decline Bench Press	ttf199	pm301	Usa a barra guiada do Smith com a cabeceira do banco rebaixada.
+jm-press	JM Press	ttf200	f140	A barra se aproxima da parte alta do peito com maior flexão dos cotovelos.
+barbell-floor-press	Barbell Floor Press	pm302		Movimento já cadastrado.
+dumbbell-bench-press	Dumbbell Bench Press	75		Movimento já cadastrado.
+dumbbell-incline-bench-press	Dumbbell Incline Bench Press	537		Movimento já cadastrado.
+dumbbell-decline-bench-press	Dumbbell Decline Bench Press	pm198		Movimento já cadastrado.
+neutral-grip-dumbbell-bench-press	Neutral-Grip Dumbbell Bench Press	pm197		Movimento já cadastrado.
+dumbbell-neutral-high-incline-bench-press	Dumbbell Neutral High Incline Bench Press	ttf206	pm197	Mantém as palmas frente a frente e o banco em inclinação alta.
+floor-press	Floor Press	f139		O arquivo usa dois halteres com o tronco apoiado no chão.
+dumbbell-single-arm-chest-press	Dumbbell Single Arm Chest Press	ttf208	75	Empurra apenas um halter por vez e mantém o tronco estável sobre o banco.
+kettlebell-bench-press	Kettlebell Bench Press	ttf209	75	Os kettlebells deslocam o centro de carga em relação à pegada no banco reto.
+kettlebell-incline-bench-press	Kettlebell Incline Bench Press	ttf210	537	Combina banco inclinado e dois kettlebells, com a carga apoiada além das mãos.
+kettlebell-floor-press	Kettlebell Floor Press	pm217		Movimento já cadastrado.
+dumbbell-chest-fly	Dumbbell Chest Fly	238		Movimento já cadastrado.
+dumbbell-incline-chest-fly	Dumbbell Incline Chest Fly	f138		Movimento já cadastrado.
+dumbbell-decline-chest-fly	Dumbbell Decline Chest Fly	pm200		Movimento já cadastrado.
+incline-dumbbell-fly-with-twist	Incline Dumbbell Fly with Twist	ttf215	f138	Inclui a rotação dos halteres durante o fechamento dos braços no banco inclinado.
+cable-bench-chest-fly	Cable Bench Chest Fly	ttf216	1690	Os cabos tracionam os braços em arco com o banco na horizontal.
+cable-bench-press	Cable Bench Press	ttf217	1660	Mantém o banco plano durante o movimento de empurrar as alças das polias.
+cable-incline-bench-press	Cable Incline Bench Press	1660		Movimento já cadastrado.
+cable-decline-bench-press	Cable Decline Bench Press	ttf219	1660	A cabeça fica abaixo do quadril durante a pressão contra os cabos.
+barbell-pullover	Barbell Pullover	ttf220	161	Uma barra segurada por duas mãos substitui o halter durante o arco sobre a cabeça.
+dumbbell-pullover	Dumbbell Pullover	161		Movimento já cadastrado.
+front-raise-and-pullover	Front Raise and Pullover	ttf222	161	O arco da barra começa junto às coxas, passa pela vertical e continua além da cabeça.
+band-pullover	Band Pullover	ttf223	pm322	Uma faixa elástica ancorada fornece a resistência ao arco dos braços na posição deitada.
+barbell-skullcrusher	Barbell Skullcrusher	ttf224	246	Usa barra reta para estender os cotovelos. O exercício 246 usa barra W.
+ez-bar-skullcrusher	EZ Bar Skullcrusher	246		O cadastro local especifica barra W.
+dumbbell-skullcrusher	Dumbbell Skullcrusher	245		Movimento já cadastrado.
+dumbbell-decline-skullcrusher	Dumbbell Decline Skullcrusher	ttf227	245	Rebaixa a cabeceira do banco na extensão dos cotovelos com dois halteres.
+tate-press	Tate Press	ttf228	245	Abre os cotovelos para aproximar as pontas dos halteres do peito na extensão Tate.
+push-up	Push Up	f2		Movimento já cadastrado.
+wide-push-up	Wide Push-Up	f29		Movimento já cadastrado.
+bodyweight-knee-push-ups	Bodyweight Knee Push Ups	w60642869-52		Movimento já cadastrado.
+diamond-push-ups	Diamond Push Ups	f146		Movimento já cadastrado.
+incline-push-up	Incline Push Up	f144		Movimento já cadastrado.
+bodyweight-elevated-push-up	Bodyweight Elevated Push Up	f144		A altura da superfície varia. As mãos continuam elevadas e o padrão é o da flexão inclinada local.
+close-grip-incline-push-up	Close Grip Incline Push-Up	pm096		Movimento já cadastrado.
+wide-incline-push-up	Wide Incline Push-Up	ttf236	f144	O apoio elevado das mãos é mais largo que os ombros.
+decline-push-up	Decline Push Up	f145		Movimento já cadastrado.
+stability-ball-feet-elevated-push-up	Stability Ball Feet Elevated Push-Up	f80		Movimento já cadastrado.
+dumbbell-close-grip-push-up	Dumbbell Close Grip Push-Up	ttf239	f146	As mãos ficam próximas e seguram os cabos dos halteres no chão.
+plyometric-kettlebell-push-up	Plyometric Kettlebell Push-Up	ttf240	w64498937	Acrescenta uma fase de impulsão rápida à flexão com as mãos nos kettlebells.
+reverse-grip-incline-push-up	Reverse Grip Incline Push-Up	ttf241	f144	As mãos ficam no apoio elevado com os dedos voltados para o corpo.
+archer-push-up	Archer Push-Up	ttf242	f29	Transfere o peso para um dos braços enquanto o outro se estende de lado.
+push-up-plus	Push-Up Plus	pm106		Movimento já cadastrado.
+plyometric-push-up-test	Plyometric Push-Up Test	f44		O teste usa a mesma flexão explosiva sem palmas.
+incline-push-up-depth-jump	Incline Push-Up Depth Jump	ttf245	f44	Combina apoio elevado para as mãos com impulsão rápida na saída.
+pike-push-up	Pike Push-Up	pm105		Movimento já cadastrado.
+parallel-bar-dips	Parallel Bar Dips	194		Movimento já cadastrado.
+parallel-bar-support-hold	Parallel Bar Support Hold	ttf248	194	Mantém o corpo suspenso com os cotovelos estendidos durante a sustentação.
+bench-dips	Bench Dips	f147		Movimento já cadastrado.
+machine-dips	Machine Dips	ttf250	pm318	Sentado, empurra as alavancas da máquina para baixo. Em pm318 o corpo se move com assistência.
+machine-chest-press	Machine Chest Press	ttf251	1694	Empurra as alavancas à frente em posição sentada. O vídeo 1694 mostra a posição deitada.
+incline-machine-chest-press	Incline Machine Chest Press	1773		Movimento já cadastrado.
+decline-machine-chest-press	Decline Machine Chest Press	pm317		Movimento já cadastrado.
+lever-incline-single-arm-chest-press	Lever Incline Single Arm Chest Press	ttf254	1773	Um braço por vez empurra a alavanca independente da máquina inclinada.
+lever-lying-chest-press-plate-loaded	Lever Lying Chest Press Plate Loaded	1694		A demonstração local mostra o supino deitado em máquina articulada com anilhas.
+machine-pec-fly	Machine Pec Fly	ttf256	1922	As alavancas da máquina guiam o arco dos braços. Em 1922 as mãos controlam cabos independentes.
+reverse-pec-deck	Reverse Pec Deck	1775		Movimento já cadastrado.
+cable-pec-fly	Cable Pec Fly	ttf258	1691	A posição média das polias direciona o fechamento dos braços na altura do peito.
+cable-high-to-low-fly	Cable High-to-Low Fly	1691		Movimento já cadastrado.
+cable-low-to-high-fly	Cable Low-to-High Fly	1270		Movimento já cadastrado.
+single-arm-cable-fly	Single-Arm Cable Fly	ttf261	1691	Fecha um braço por vez com o corpo em pé diante da polia.
+cable-chest-press	Cable Chest Press	ttf262	pm089	Empurra alças ligadas a cabos na posição em pé. Em pm089 a resistência vem da faixa.
+cable-standing-single-arm-chest-press	Cable Standing Single Arm Chest Press	ttf263	pm089	Trabalha uma alça por vez na polia, com o tronco em pé resistindo à rotação.
+barbell-overhead-press	Barbell Overhead Press	687		Movimento já cadastrado.
+seated-barbell-military-press	Seated Barbell Military Press	566		Movimento já cadastrado.
+z-press	Z Press	ttf266	566	Senta no chão com as pernas estendidas para desenvolver a barra sem encosto.
+smith-machine-seated-overhead-press	Smith Machine Seated Overhead Press	ttf267	566	A barra percorre os trilhos do Smith durante o desenvolvimento sentado.
+behind-the-neck-press	Behind-the-Neck Press	ttf268	687	A barra desce atrás da cabeça, mudando a posição inicial dos ombros.
+bradford-press	Bradford Press	ttf269	687	Alterna a passagem da barra à frente e atrás da cabeça em um movimento contínuo.
+standing-dumbbell-overhead-press	Standing Dumbbell Overhead Press	ttf270	567	Pressiona os dois halteres em pé. O vídeo 567 mostra a execução sentada.
+dumbbell-seated-overhead-press	Dumbbell Seated Overhead Press	567		O vídeo do desenvolvimento com halteres é sentado.
+standing-neutral-grip-dumbbell-overhead-press	Standing Neutral Grip Dumbbell Overhead Press	ttf272	567	Combina a posição em pé com as palmas das mãos voltadas uma para a outra.
+single-arm-dumbbell-overhead-press	Single-Arm Dumbbell Overhead Press	ttf273	pm210	Trabalha um braço de cada vez com um único halter em pé.
+dumbbell-single-arm-neutral-overhead-press	Dumbbell Single Arm Neutral Overhead Press	ttf274	pm210	Trabalha um lado por vez com a palma voltada para dentro.
+standing-alternating-dumbbell-overhead-press	Standing Alternating Dumbbell Overhead Press	pm210		Movimento já cadastrado.
+two-arm-kettlebell-military-press	Two Arm Kettlebell Military Press	ttf276	f123	Usa dois kettlebells em pé. Em f123 a pessoa está sentada e ergue apenas um.
+kettlebell-seated-overhead-press	Kettlebell Seated Overhead Press	ttf277	f123	Com as costas no banco, eleva dois kettlebells juntos. Em f123 o apoio é no chão.
+single-arm-kettlebell-military-press-to-side	Single Arm Kettlebell Military Press to Side	ttf278	pm207	Em pé, conduz um kettlebell ligeiramente para o lado durante a pressão.
+arnold-press	Arnold Press	ttf279	f132	Mantém o corpo em pé durante a rotação dos halteres. O Arnold de f132 é sentado.
+dumbbell-push-press	Dumbbell Push Press	ttf280	pm153	Um impulso curto de joelhos inicia a pressão dos halteres. O thruster inclui agachamento completo.
+kettlebell-push-press	Kettlebell Push Press	ttf281	f122	Um impulso curto das pernas ajuda a elevar os kettlebells a partir dos ombros.
+selectorized-overhead-press-machine	Selectorized Overhead Press Machine	543		Movimento já cadastrado.
+machine-plate-loaded-front-military-press	Machine Plate Loaded Front Military Press	ttf283	543	Empurra alavancas carregadas com anilhas a partir de manoplas à frente dos ombros.
+cable-overhead-press	Cable Overhead Press	ttf284	543	Os cabos saem das polias baixas e o desenvolvimento é feito em pé.
+band-overhead-press	Band Overhead Press	f90		Movimento já cadastrado.
+dumbbell-lateral-raise	Dumbbell Lateral Raise	348		Movimento já cadastrado.
+dumbbell-seated-lateral-raises	Dumbbell Seated Lateral Raises	ttf287	348	O banco estabiliza o quadril durante a elevação lateral dos dois halteres.
+dumbbell-seated-full-lateral-raise	Dumbbell Seated Full Lateral Raise	ttf288	348	Em posição sentada, amplia o arco lateral acima do nível dos ombros.
+band-lateral-raise	Band Lateral Raise	f92		Movimento já cadastrado.
+band-single-arm-lateral-raise	Band Single Arm Lateral Raise	ttf290	f92	Eleva um braço de cada vez contra o elástico. Em f92 os dois braços sobem juntos.
+cable-low-single-arm-lateral-raise	Cable Low Single Arm Lateral Raise	349		Movimento já cadastrado.
+leaning-single-arm-dumbbell-lateral-raise	Leaning Single Arm Dumbbell Lateral Raise	ttf292	348	Um braço segura o apoio e o corpo se inclina durante a elevação do outro halter.
+leaning-cable-lateral-raise	Leaning Cable Lateral Raise	ttf293	349	O corpo se inclina em relação à coluna da polia, mudando o ângulo de tração.
+machine-lateral-raise	Machine Lateral Raise	1744		Movimento já cadastrado.
+lying-single-arm-lateral-raise	Lying Single Arm Lateral Raise	pm214		Movimento já cadastrado.
+dumbbell-lying-single-arm-rear-lateral-raise	Dumbbell Lying Single Arm Rear Lateral Raise	ttf296	pm214	De lado, inicia com o braço à frente do peito e abre o ombro para trás.
+single-arm-incline-lateral-raise	Single Arm Incline Lateral Raise	ttf297	pm214	O encosto inclinado sustenta o tronco de lado durante a elevação de um braço.
+dumbbell-front-raise	Dumbbell Front Raise	256		Movimento já cadastrado.
+barbell-front-raise	Barbell Front Raise	ttf299	256	A barra une as duas mãos no arco de elevação à frente.
+kettlebell-front-raise	Kettlebell Front Raise	ttf300	256	As duas mãos seguram um kettlebell durante a elevação à frente.
+plate-front-raise	Plate Front Raise	ttf301	256	As mãos seguram os lados de uma anilha ao elevá-la à frente do corpo.
+lateral-raise-to-front-raise	Lateral Raise to Front Raise	ttf302	348	À elevação lateral segue um fechamento à frente do peito com os braços elevados.
+cable-front-raise	Cable Front Raise	1731		Movimento já cadastrado.
+dumbbell-incline-front-raise	Dumbbell Incline Front Raise	ttf304	256	O peito fica apoiado no encosto inclinado durante a elevação frontal.
+dumbbell-laying-reverse-fly	Dumbbell Laying Reverse Fly	pm213		O modelo tem apoio do peito em banco inclinado.
+dumbbell-rear-delt-fly	Dumbbell Rear Delt Fly	82		Movimento já cadastrado.
+dumbbell-seated-rear-delt-fly	Dumbbell Seated Rear Delt Fly	ttf307	82	A pessoa permanece sentada com o tronco inclinado. Em 82 a base é em pé.
+cable-crossover-rear-delt-fly	Cable Crossover Rear Delt Fly	ttf308	1775	Os cabos cruzados aplicam a resistência durante a abertura posterior dos braços.
+prone-y-t-raises	Prone Y T Raises	ttf309	pm202	Combina a elevação diagonal em Y com uma abertura lateral em T.
+anti-gravity-press	Anti Gravity Press	ttf310	566	Com o peito no banco inclinado, pressiona a barra na direção do prolongamento do tronco.
+barbell-upright-row	Barbell Upright Row	ttf311	693	Usa uma barra reta, mudando o apoio das mãos em relação à barra W.
+ez-bar-upright-row	EZ Bar Upright Row	693		Movimento já cadastrado.
+dumbbell-upright-row	Dumbbell Upright Row	pm201		Movimento já cadastrado.
+dumbbell-single-arm-upright-row	Dumbbell Single Arm Upright Row	ttf314	pm201	Puxa um halter de cada vez para cima e trabalha um ombro por série.
+cable-upright-row	Cable Upright Row	ttf315	pm324	O acessório reto fixa a distância entre as mãos durante a puxada na polia.
+cable-rope-upright-row	Cable Rope Upright Row	pm324		Movimento já cadastrado.
+cuban-press	Cuban Press	ttf317		Combina puxada alta, rotação externa dos ombros e pressão da barra acima da cabeça.
+barbell-shrug	Barbell Shrug	570		Movimento já cadastrado.
+dumbbell-shrug	Dumbbell Shrug	572		Movimento já cadastrado.
+kettlebell-shrug	Kettlebell Shrug	ttf320	572	As alças dos kettlebells sustentam as cargas durante a elevação dos ombros.
+trap-bar-shrug	Trap Bar Shrug	ttf321	570	A barra envolve o corpo e permite segurar a carga pelas laterais.
+smith-machine-standing-shrugs	Smith Machine Standing Shrugs	575		Movimento já cadastrado.
+dumbbell-seated-shrug	Dumbbell Seated Shrug	ttf323	572	Apoia o quadril no banco durante a elevação dos ombros com halteres.
+band-shrug	Band Shrug	ttf324	570	O elástico resiste à elevação dos ombros e aumenta a tensão ao se alongar.
+barbell-behind-the-back-30-degree-shrug	Barbell Behind The Back 30 Degree Shrug	ttf325	570	Inclina o tronco à frente e segura a barra atrás das coxas.
+cable-30-degree-shrug	Cable 30 Degree Shrug	ttf326	570	Combina a inclinação do tronco com a tração de dois cabos baixos.
+band-external-rotation	Band External Rotation	f85		Movimento já cadastrado.
+cable-external-rotation	Cable External Rotation	pm326		Movimento já cadastrado.
+band-internal-rotation-endurance-test	Band Internal Rotation Endurance Test	f86		O exercício usado para testar resistência é a mesma rotação interna com faixa.
+dumbbell-halo	Dumbbell Halo	ttf330	pm134	O halter circula a cabeça com o corpo em pé, apoiado sobre os dois pés.
+kettlebell-halo	Kettlebell Halo	ttf331	pm134	Executa o arco ao redor da cabeça em pé. A referência tem um joelho apoiado no chão.
+landmine-press	Landmine Press	ttf332	pm248	As duas mãos pressionam a extremidade livre da barra em diagonal com o tronco estável.
+single-arm-landmine-press	Single-Arm Landmine Press	ttf333	pm248	Um braço pressiona a extremidade livre na diagonal enquanto o tronco resiste à rotação.
+overhead-hold-with-load	Overhead Hold with Load	ttf334	687	Sustenta a barra acima da cabeça com os cotovelos estendidos por tempo.
+smith-machine-single-arm-shoulder-press-seated-side-on	Smith Machine Single Arm Shoulder Press Seated Side On	ttf335	543	A pessoa se senta de lado em relação ao Smith e empurra a barra com um braço.
+broomstick-pass-throughs	Broomstick Pass Throughs	ttf336	pm027	O bastão rígido mantém a distância entre as mãos durante a passagem sobre a cabeça.
+band-shoulder-dislocates	Band Shoulder Dislocates	pm027		Movimento já cadastrado.
+arm-circles-front-back	Arm Circles Front / Back	f5		Movimento já cadastrado.
+plate-pinch	Plate Pinch	ttf339		Mantém as anilhas suspensas pela pressão dos dedos contra os lados dos discos.
+barbell-curl	Barbell Curl	91		Movimento já cadastrado.
+close-grip-barbell-curl	Close-Grip Barbell Curl	ttf341	91	A distância menor entre as mãos diferencia a pegada da rosca direta convencional.
+wide-grip-barbell-curl	Wide-Grip Barbell Curl	ttf342	91	Afasta as mãos na barra além da largura habitual da rosca direta.
+reverse-grip-barbell-curl	Reverse Grip Barbell Curl	f134		Movimento já cadastrado.
+ez-bar-curl	EZ Bar Curl	ttf681	91	A barra W muda a posição das mãos em relação à rosca direta com barra reta.
+barbell-drag-curl	Barbell Drag Curl	pm306		Movimento já cadastrado.
+dumbbell-hammer-curl	Dumbbell Hammer Curl	ttf345	272	Os dois braços sobem juntos em pegada neutra. No vídeo 272 eles se alternam.
+seated-dumbbell-curl	Seated Dumbbell Curl	ttf346	92	Os dois halteres sobem simultaneamente com o quadril apoiado no banco.
+alternating-hammer-curl	Alternating Hammer Curl	272		O vídeo local mostra os braços alternados em pegada neutra.
+cross-body-hammer-curl	Cross-Body Hammer Curl	pm204		Movimento já cadastrado.
+dumbbell-standing-single-arm-curl	Dumbbell Standing Single Arm Curl	ttf349	1192	Executa as repetições em pé com um único halter antes de trocar de braço.
+dumbbell-standing-single-arm-hammer-curl	Dumbbell Standing Single Arm Hammer Curl	ttf350	272	Mantém a pegada neutra e trabalha um lado por vez durante a série.
+zottman-curl	Zottman Curl	f133		Movimento já cadastrado.
+kettlebell-curl	Kettlebell Curl	ttf352	92	As mãos seguram os kettlebells pelas alças ao flexionar os dois cotovelos.
+kettlebell-goblet-curl	Kettlebell Goblet Curl	ttf353	92	Segura um único kettlebell junto ao centro do corpo com as duas mãos.
+backpack-curls	Backpack Curls	ttf354	91	Usa uma mochila como carga para a flexão dos cotovelos.
+band-curl	Band Curl	pm090		Movimento já cadastrado.
+cable-bar-curl	Cable Bar Curl	95		Movimento já cadastrado.
+cable-bar-reverse-grip-curl	Cable Bar Reverse Grip Curl	ttf357	f134	A polia baixa traciona a barra da rosca inversa durante todo o percurso.
+cable-rope-hammer-curl	Cable Rope Hammer Curl	275		Movimento já cadastrado.
+bayesian-curl	Bayesian Curl	pm328		Movimento já cadastrado.
+dumbbell-incline-curl	Dumbbell Incline Curl	pm203		Movimento já cadastrado.
+dumbbell-incline-hammer-curl	Dumbbell Incline Hammer Curl	ttf361	pm203	A pegada permanece neutra, com as palmas voltadas para dentro no banco inclinado.
+spider-curl	Spider Curl	pm305		A animação da rosca aranha usa barra reta e apoio do peito em banco inclinado.
+dumbbell-concentration-curl	Dumbbell Concentration Curl	f131		Movimento já cadastrado.
+ez-bar-preacher-curl	EZ Bar Preacher Curl	465		Movimento já cadastrado.
+ez-bar-reverse-preacher-curl	EZ Bar Reverse Preacher Curl	ttf365	465	Combina a pegada pronada da rosca inversa com a barra W e o apoio Scott.
+dumbbell-preacher-curl	Dumbbell Preacher Curl	pm209		Movimento já cadastrado.
+dumbbell-hammer-preacher-curl	Dumbbell Hammer Preacher Curl	ttf367	pm209	Os braços ficam apoiados no Scott e as palmas das mãos permanecem frente a frente.
+machine-preacher-curl	Machine Preacher Curl	ttf368	584	As duas mãos puxam a alavanca da máquina Scott ao mesmo tempo.
+dumbbell-single-arm-incline-bench-preacher-curl	Dumbbell Single Arm Incline Bench Preacher Curl	ttf369	pm209	Usa o encosto inclinado para apoiar um braço por vez, em pé atrás do banco.
+towel-isometric-curls	Towel Isometric Curls	ttf370		O pé prende a toalha e os braços puxam as pontas mantendo o ângulo dos cotovelos.
+cable-bar-pushdown	Cable Bar Pushdown	660		Movimento já cadastrado.
+reverse-grip-tricep-pushdown	Reverse-Grip Tricep Pushdown	ttf372	660	A pegada com as palmas para cima muda o apoio das mãos durante a extensão.
+cable-rope-pushdown	Cable Rope Pushdown	1900		Movimento já cadastrado.
+machine-cable-v-bar-push-downs	Machine Cable V Bar Push Downs	ttf374	660	O acessório em V orienta as palmas na diagonal e mantém as mãos próximas.
+cable-single-arm-rope-pushdown	Cable Single Arm Rope Pushdown	ttf375	1969	Uma das pontas da corda serve de apoio para a extensão de um braço por vez.
+cross-body-cable-tricep-extension	Cross Body Cable Tricep Extension	ttf376	1969	O cabo cruza a frente do corpo durante a extensão unilateral do cotovelo.
+cable-rope-overhead-tricep-extension	Cable Rope Overhead Tricep Extension	659		Movimento já cadastrado.
+cable-overhead-straight-bar-extensions	Cable Overhead Straight Bar Extensions	ttf378	659	Uma barra reta mantém as mãos afastadas na extensão acima da cabeça.
+cable-overhead-tricep-press	Cable Overhead Tricep Press	ttf379	659	A corda vem da polia baixa e o tronco permanece mais vertical durante a extensão.
+single-arm-overhead-cable-extension	Single-Arm Overhead Cable Extension	803		Movimento já cadastrado.
+single-arm-tricep-extension	Single-Arm Tricep Extension	pm205		Movimento já cadastrado.
+dumbbell-seated-overhead-tricep-extension	Dumbbell Seated Overhead Tricep Extension	211		Movimento já cadastrado.
+dumbbell-tricep-kickback	Dumbbell Tricep Kickback	ttf383	655	Estende os dois cotovelos juntos com o tronco inclinado. O vídeo 655 mostra um braço por vez.
+band-tricep-kickbacks	Band Tricep Kickbacks	ttf384	655	A faixa elástica fornece a resistência ao estender o cotovelo para trás.
+cable-tricep-kickback	Cable Tricep Kickback	1509		Movimento já cadastrado.
+machine-tricep-extension	Machine Tricep Extension	pm319		Movimento já cadastrado.
+barbell-wrist-curl	Barbell Wrist Curl	ttf387	f135	Uma barra livre une as mãos durante a flexão dos punhos apoiados.
+dumbbell-wrist-curl	Dumbbell Wrist Curl	ttf388	f135	Cada punho movimenta um halter de forma independente com os antebraços apoiados.
+dumbbell-wrist-extension	Dumbbell Wrist Extension	f136		Movimento já cadastrado.
+loaded-wrist-flexor-eccentric	Loaded Wrist Flexor Eccentric	ttf390	f135	Enfatiza a descida lenta do halter a partir do punho flexionado, com a palma para cima.
+loaded-wrist-extensor-eccentric	Loaded Wrist Extensor Eccentric	ttf391	f136	Prolonga a descida do halter a partir do punho estendido, com a palma para baixo.
+cable-wrist-curl	Cable Wrist Curl	f135		Movimento já cadastrado.
+controlled-forearm-pronation-supination	Controlled Forearm Pronation Supination	pm139		Inclui a mesma rotação controlada com halter leve.
+wrist-roller	Wrist Roller	ttf394		Os punhos giram um enrolador para subir e baixar um peso suspenso por uma corda.
+barbell-bent-over-row	Barbell Bent Over Row	83		Movimento já cadastrado.
+barbell-bent-over-row-overhand	Barbell Bent Over Row - Overhand	83		A remada curvada de referência já é pronada.
+underhand-barbell-row	Underhand Barbell Row	pm304		Movimento já cadastrado.
+yates-row	Yates Row	ttf398	pm304	O tronco fica mais vertical que na remada supinada comum e a barra vai ao baixo abdômen.
+barbell-rear-delt-row	Barbell Rear Delt Row	ttf399	83	Abre a pegada e afasta os cotovelos do tronco ao puxar a barra para a parte alta do peito.
+smith-machine-bent-over-row	Smith Machine Bent-Over Row	ttf400	83	A barra da remada curvada se desloca nos trilhos do Smith.
+pendlay-row	Pendlay Row	448		Movimento já cadastrado.
+dumbbell-row-bilateral	Dumbbell Row Bilateral	2669		Movimento já cadastrado.
+kettlebell-row	Kettlebell Row	ttf403	2669	Puxa dois kettlebells simultaneamente. O exercício 2669 usa halteres e f119 usa um kettlebell.
+backpack-row	Backpack Row	ttf404	83	Segura uma mochila como carga ao remar com o tronco inclinado.
+band-row	Band Row	ttf405	pm087	Fica em pé sobre a faixa e inclina o tronco. A remada de pm087 é sentada.
+kettlebell-gorilla-row	Kettlebell Gorilla Row	ttf406	w64498930-20	Alterna as remadas entre dois kettlebells no chão e usa o peso parado como apoio da mão livre.
+dumbbell-single-arm-row	Dumbbell Single Arm Row	81		Movimento já cadastrado.
+kettlebell-single-arm-row	Kettlebell Single Arm Row	ttf408	f119	Uma mão fica no banco para estabilizar o tronco durante a remada com o kettlebell.
+dumbbell-row-unilateral	Dumbbell Row Unilateral	ttf409	81	Com um pé à frente, apoia a mão livre na coxa. O vídeo 81 usa um apoio externo.
+kettlebell-row-single	Kettlebell Row (Single)	f119		A demonstração local usa a mão livre apoiada na coxa.
+single-arm-landmine-row	Single-Arm Landmine Row	ttf411	1304	Segura a barra ancorada com a palma para dentro, em posição paralela à barra.
+meadows-row	Meadows Row	1304		Movimento já cadastrado.
+landmine-t-bar-rows	Landmine T Bar Rows	pm303		Movimento já cadastrado.
+chest-supported-dumbbell-row	Chest-Supported Dumbbell Row	f137		Movimento já cadastrado.
+dumbbell-incline-row-elbows-in	Dumbbell Incline Row (Elbows In)	ttf415	f137	Mantém os cotovelos junto às costelas e puxa em direção ao quadril com apoio no banco.
+chest-supported-t-bar-row	Chest-Supported T-Bar Row	ttf416	pm303	Um apoio para o peito mantém o tronco estável durante a remada cavalinho.
+machine-plate-loaded-t-bar-row	Machine Plate Loaded T Bar Row	ttf417	pm303	Usa a alavanca de uma máquina com anilhas para remar em pé.
+seal-row	Seal Row	ttf418	83	O corpo fica de bruços no banco alto e a barra sobe por baixo do banco.
+lying-cambered-barbell-row	Lying Cambered Barbell Row	ttf419	83	A curvatura central da barra permite aproximar as mãos do banco com o peito apoiado.
+inverted-row	Inverted Row	f141		Movimento já cadastrado.
+towel-doorframe-row	Towel Doorframe Row	ttf421	f141	Puxa o corpo inclinado pelas pontas de uma toalha presa a um suporte.
+kettlebell-renegade-rows	Kettlebell Renegade Rows	ttf422	pm154	Usa os kettlebells como apoio e carga para as remadas em prancha, sem a etapa de flexão.
+machine-seated-cable-row	Machine Seated Cable Row	1928		O acessório do modelo é um triângulo de pegada neutra.
+wide-grip-seated-cable-row	Wide-Grip Seated Cable Row	ttf424	1117	Afastar as mãos na barra muda a abertura dos cotovelos durante a remada sentada.
+straight-bar-bench-mid-row	Straight Bar Bench Mid Row	ttf425	1117	A barra reta fixa a posição das mãos durante a tração do cabo baixo.
+cable-supinating-row	Cable Supinating Row	ttf426	1117	As alças independentes permitem virar as palmas para cima no fim da puxada.
+cable-seated-single-arm-row	Cable Seated Single Arm Row	ttf427	1117	Usa uma alça por vez com o tronco na posição sentada.
+cable-single-arm-underhand-grip-row	Cable Single Arm Underhand Grip Row	ttf428	1117	Combina a remada de um braço por vez com a palma voltada para cima.
+cable-row-bar-standing-row	Cable Row Bar Standing Row	ttf429	1117	O corpo fica em pé ao puxar a barra ligada ao cabo em direção ao tronco.
+cable-single-arm-neutral-grip-row	Cable Single Arm Neutral Grip Row	ttf430	1117	Um braço rema em pé com a palma voltada para dentro e os pés no solo.
+cable-single-arm-rear-delt-row	Cable Single Arm Rear Delt Row	ttf431	222	Um só braço puxa a alça com o cotovelo aberto na altura do ombro.
+cable-single-arm-high-row-bench-supported	Cable Single Arm High Row Bench Supported	ttf432	pm325	A pessoa fica sentada e rema na diagonal a partir da polia alta. Em pm325 fica ajoelhada.
+hammer-strength-high-row	Hammer Strength High Row	ttf433	380	As manoplas partem de cima e os cotovelos descem em diagonal, com o peito apoiado.
+hammer-strength-single-arm-high-row	Hammer Strength Single Arm High Row	ttf434	380	Puxa uma alavanca alta por vez na direção das costelas.
+hammer-strength-iso-lateral-row	Hammer Strength Iso-Lateral Row	380		Este registro e Machine Neutral Row usam os mesmos arquivos de movimento.
+hammer-strength-single-arm-iso-lateral-row	Hammer Strength Single Arm Iso Lateral Row	ttf436	380	Usa uma alavanca de cada vez com a palma voltada para dentro.
+machine-neutral-row	Machine Neutral Row	380		O arquivo de movimento é idêntico ao de Hammer Strength Iso-Lateral Row nos dois modelos.
+machine-underhand-row	Machine Underhand Row	ttf438	380	A pegada com as palmas para cima muda o caminho dos cotovelos na máquina.
+cable-rope-face-pulls	Cable Rope Face Pulls	222		Movimento já cadastrado.
+cable-bar-face-pull	Cable Bar Face Pull	ttf440	222	Uma barra presa à polia determina a distância entre as mãos na puxada ao rosto.
+cable-rope-kneeling-face-pull	Cable Rope Kneeling Face Pull	ttf441	222	Apoia os joelhos no solo durante a puxada da corda ao rosto.
+cable-seated-rope-face-pull	Cable Seated Rope Face Pull	ttf442	222	Estabiliza o corpo na posição sentada durante a puxada da corda ao rosto.
+band-high-face-pull	Band High Face Pull	ttf443	222	Uma faixa com ancoragem alta oferece resistência variável à puxada ao rosto.
+pull-ups	Pull Ups	475		Movimento já cadastrado.
+wide-grip-pull-up	Wide-Grip Pull-Up	ttf445	475	Amplia o afastamento das mãos na barra além da pegada habitual.
+chin-ups	Chin Ups	f142		Movimento já cadastrado.
+neutral-grip-pull-up	Neutral-Grip Pull-Up	ttf447	475	As mãos ficam em apoios paralelos com as palmas voltadas uma para a outra.
+weighted-pull-ups	Weighted Pull Ups	ttf448	475	Acrescenta uma carga ao peso corporal durante a subida na barra.
+band-assisted-pull-up	Band Assisted Pull-Up	ttf449	477	Uma faixa elástica auxilia a subida. A referência usa a assistência da máquina.
+foot-assisted-pull-up	Foot Assisted Pull-Up	ttf450	477	O apoio dos pés em uma caixa permite ajudar a subida com as pernas.
+machine-assisted-pull-up	Machine Assisted Pull Up	477		Movimento já cadastrado.
+l-sit-pull-up	L-Sit Pull-Up	ttf452	475	As pernas estendidas à frente formam um L com o tronco durante a puxada.
+dead-hang	Dead Hang	ttf453	f143	Mantém a suspensão por tempo. Em f143 há retrações repetidas das escápulas.
+scapular-pull-up	Scapular Pull-Up	f143		Movimento já cadastrado.
+towel-hang	Towel Hang	ttf455	475	Mantém o corpo suspenso segurando as pontas de uma toalha sobre a barra.
+muscle-up	Muscle Up	ttf456	475	Continua a subida até passar o tronco sobre a barra e terminar apoiado nas mãos.
+lat-pulldown	Lat Pulldown	355		Movimento já cadastrado.
+wide-grip-lat-pulldown	Wide-Grip Lat Pulldown	ttf458	355	A pegada extra-aberta aumenta o afastamento entre as mãos na puxada frontal.
+narrow-pulldown	Narrow Pulldown	ttf459	355	Aproxima as mãos e volta as palmas para o rosto durante a puxada frontal.
+neutral-grip-lat-pulldown	Neutral-Grip Lat Pulldown	ttf460	355	O triângulo mantém as mãos próximas e em pegada neutra.
+single-arm-lat-pulldown	Single-Arm Lat Pulldown	ttf461	355	Uma alça individual permite puxar com um braço de cada vez.
+band-seated-pulldown	Band Seated Pulldown	ttf462	pm088	Executa a puxada sentado sob a ancoragem da faixa. Em pm088 o apoio é nos joelhos.
+band-kneeling-pulldown	Band Kneeling Pulldown	pm088		Movimento já cadastrado.
+machine-pulldown	Machine Pulldown	2623		Movimento já cadastrado.
+lever-lateral-wide-pulldown	Lever Lateral Wide Pulldown	ttf465	2623	Usa manoplas afastadas e conduz os cotovelos pelos lados na máquina com anilhas.
+machine-lat-pullover	Machine Lat Pullover	ttf466	161	O braço da máquina guia o arco do pullover e fornece a resistência.
+straight-arm-lat-pulldown	Straight-Arm Lat Pulldown	1726		Movimento já cadastrado.
+cable-rope-pullover	Cable Rope Pullover	ttf468	1726	A corda permite afastar as mãos ao fim da puxada com os braços estendidos.
+crunches	Crunches	f3		Movimento já cadastrado.
+sit-up	Sit-Up	ttf470	f3	Eleva o tronco até sentar. O abdominal de f3 tem amplitude curta.
+dumbbell-situp	Dumbbell Situp	ttf471	f3	Senta ao final da flexão do tronco mantendo um halter junto ao peito.
+press-sit-up	Press Sit-Up	ttf472	f3	Conclui a subida do tronco com a barra acima da cabeça e os braços estendidos.
+v-up	V-Up	f65		Movimento já cadastrado.
+hollow-body-hold	Hollow Body Hold	pm078		Movimento já cadastrado.
+lying-straight-leg-raise	Lying Straight Leg Raise	pm083		Movimento já cadastrado.
+reverse-crunch	Reverse Crunch	f66		Movimento já cadastrado.
+bicycle-crunches	Bicycle Crunches	f60		Movimento já cadastrado.
+dead-bug	Dead Bug	f62		Movimento já cadastrado.
+dead-bug-weighted	Dead Bug Weighted	ttf479	f62	Mantém um halter em cada mão durante a alternância entre braço e perna opostos.
+dumbbell-russian-twist	Dumbbell Russian Twist	ttf480	f25	Segura um halter com as duas mãos durante a rotação sentada do tronco.
+bodyweight-russian-twist	Bodyweight Russian Twist	f25		Movimento já cadastrado.
+decline-crunch	Decline Crunch	ttf482	f3	Eleva apenas a parte alta das costas em um banco com a cabeceira rebaixada.
+decline-sit-up	Decline Sit-Up	ttf483	f3	Eleva o tronco até a posição sentada a partir do banco declinado.
+dumbbell-decline-crunch-behind-head	Dumbbell Decline Crunch Behind Head	ttf484	f3	O banco fica declinado e o halter atrás da cabeça aumenta o braço de alavanca.
+bench-dragon-flag	Bench Dragon Flag	ttf485		Estabiliza os ombros no banco para elevar e baixar o corpo alinhado como uma unidade.
+kneeling-cable-crunch	Kneeling Cable Crunch	f72		Movimento já cadastrado.
+machine-crunch	Machine Crunch	f74		Movimento já cadastrado.
+selectorized-torso-rotation-machine	Selectorized Torso Rotation Machine	ttf488		O equipamento guia a rotação do tronco em posição sentada contra resistência.
+front-plank-on-elbows	Front Plank on Elbows	f1		Movimento já cadastrado.
+rkc-plank	RKC Plank	ttf490	f1	Cria tensão ativa tentando aproximar os pés dos cotovelos sem mover os apoios.
+body-saw	Body Saw	ttf491	pm283	Os pés deslizam em discos apoiados no piso. Em pm283 ficam suspensos nas fitas.
+hand-plank	Hand Plank	ttf492	f1	A prancha se sustenta nas mãos com os cotovelos estendidos.
+mountain-climber	Mountain Climber	f24		Movimento já cadastrado.
+bird-dog	Bird Dog	ttf494	w60642751-13	Estende membros opostos a partir de mãos e joelhos. A referência começa de bruços no chão.
+bear-crawl	Bear Crawl	pm039		Movimento já cadastrado.
+elbow-side-plank	Elbow Side Plank	f23		Movimento já cadastrado.
+dumbbell-side-plank	Dumbbell Side Plank	ttf497	f23	Sustenta um halter na vertical com o braço livre durante a prancha lateral.
+side-plank-lateral-raise	Side Plank Lateral Raise	ttf498	f23	Eleva e baixa o halter em arco com o braço livre enquanto o quadril permanece suspenso.
+copenhagen-plank	Copenhagen Plank	ttf499	pm282	Apoia o tornozelo no banco para elevar a pelve com alavanca longa. A versão curta apoia o joelho.
+hanging-knee-raises	Hanging Knee Raises	w162440157		Movimento já cadastrado.
+hanging-leg-raise	Hanging Leg Raise	w162440159		Movimento já cadastrado.
+toes-to-bar	Toes-to-Bar	ttf502	w162440159	Aumenta o arco de elevação das pernas até aproximar os pés da barra.
+dip-bar-knee-raise	Dip Bar Knee Raise	ttf503	w162440157	O corpo fica apoiado sobre as mãos nas paralelas ao elevar os joelhos. Na barra fica pendurado.
+weighted-parallel-bar-straight-leg-raise	Weighted Parallel Bar Straight Leg Raise	ttf504	w162440159	Apoia o corpo nas paralelas e mantém um halter entre os pés durante a elevação das pernas.
+l-sit-hold-parallel-bars	L-Sit Hold Parallel Bars	ttf505	194	Mantém as pernas estendidas na horizontal e os braços apoiados nas barras por tempo.
+captains-chair-knee-raise	Captain's Chair Knee Raise	ttf506	w162440157	Os antebraços e as costas ficam apoiados na cadeira durante a elevação dos joelhos.
+cable-wood-chopper	Cable Wood Chopper	ttf507	f71	A polia na altura média orienta o giro em um plano mais horizontal.
+standing-high-to-low-cable-chop	Standing High-to-Low Cable Chop	f71		A demonstração local parte da polia alta em direção ao quadril oposto.
+cable-standing-low-to-high-wood-chopper	Cable Standing Low To High Wood Chopper	pm185		Movimento já cadastrado.
+band-wood-chopper	Band Wood Chopper	ttf510	f71	Uma faixa ancorada no alto fornece resistência à rotação em diagonal para baixo.
+pallof-press	Pallof Press	ttf511	pm182	Faz a pressão antirrotação em pé. Em pm182 há apoio nos joelhos e em f70 a resistência vem da polia.
+cable-pallof-press	Cable Pallof Press	f70		Movimento já cadastrado.
+dumbbell-side-bend	Dumbbell Side Bend	pm187		Movimento já cadastrado.
+cable-side-bend	Cable Side Bend	ttf514	pm287	Executa a inclinação em pé com tração baixa. Em pm287 há apoio nos joelhos e tração alta.
+power-clean-no-overhead-press	Power Clean - no overhead press	ttf515		A barra parte do piso e chega aos ombros com recepção alta, sem elevação acima da cabeça.
+hang-power-clean	Hang Power Clean	ttf516		Inicia com a barra suspensa acima dos joelhos e recebe a carga nos ombros em posição alta.
+hang-clean	Hang Clean	ttf517		A barra começa perto das coxas e o praticante entra em agachamento para recebê-la.
+barbell-clean-and-press	Barbell Clean And Press	ttf518		Combina a chegada da barra aos ombros com o desenvolvimento acima da cabeça.
+barbell-clean-and-jerk	Barbell Clean and Jerk	ttf519		Une o encaixe da barra nos ombros e o arremesso acima da cabeça em duas fases.
+push-jerk	Push Jerk	ttf520		Parte dos ombros e recebe a barra acima da cabeça com os pés paralelos.
+split-jerk	Split Jerk	ttf521		Recebe a barra acima da cabeça com um pé à frente e o outro atrás.
+barbell-snatch	Barbell Snatch	ttf522		Leva a barra do chão até o alto em um gesto e a recebe em agachamento.
+barbell-power-snatch	Barbell Power Snatch	ttf523		O arranco termina com a recepção da barra em agachamento parcial.
+hang-snatch	Hang Snatch	ttf524		O arranco começa com a barra suspensa à altura das coxas.
+barbell-muscle-snatch	Barbell Muscle Snatch	ttf525		Após a extensão das pernas, continua a condução da barra ao alto sem novo agachamento.
+snatch-pull	Snatch Pull	ttf526		Treina a fase de tração do arranco até a extensão do quadril e a elevação dos ombros.
+snatch-grip-high-pull	Snatch-Grip High Pull	ttf527		Continua a trajetória da barra com os cotovelos altos e a pegada aberta de arranco.
+single-arm-dumbbell-snatch	Single Arm Dumbbell Snatch	pm257		O próprio cadastro inclui o nome em inglês e o arranco com um braço.
+dumbbell-single-arm-clean-and-press	Dumbbell Single Arm Clean And Press	ttf529		Um braço conduz o halter até o ombro e depois acima da cabeça.
+double-kettlebell-clean-and-press	Double Kettlebell Clean and Press	ttf530	pm151	Inclui o desenvolvimento acima da cabeça com dois kettlebells após o encaixe nos ombros.
+burpee	Burpee	w63884839		Movimento já cadastrado.
+squat-thrusts	Squat Thrusts	w63884842		O vídeo mostra passagem do agachamento para a prancha sem salto vertical.
+devil-press	Devil Press	ttf533	w63884839	Conecta a volta do burpee ao arranco de dois halteres para cima.
+man-maker	Man Maker	ttf534	pm154	Acrescenta a passagem para a posição em pé e a pressão dos halteres ao fim das remadas.
+dumbbell-turkish-get-up	Dumbbell Turkish Get-Up	ttf535	pm049	Mantém um halter elevado durante as transições entre deitado e em pé.
+kettlebell-turkish-get-up	Kettlebell Turkish Get-Up	pm049		Movimento já cadastrado.
+dumbbell-windmill	Dumbbell Windmill	ttf537	w63807743	O braço de cima estabiliza um halter durante a inclinação lateral pelo quadril.
+kettlebell-windmill	Kettlebell Windmill	w63807743		Movimento já cadastrado.
+wall-ball	Wall Ball	pm145		Movimento já cadastrado.
+medicine-ball-throw	Medicine Ball Throw	f50		O arremesso demonstrado é um passe de peito com bola medicinal.
+vertical-jump	Vertical Jump	pm069		Movimento já cadastrado.
+jump-squats	Jump Squats	f45		Movimento já cadastrado.
+pogo-hops	Pogo Hops	pm066		Movimento já cadastrado.
+tuck-jump	Tuck Jump	f42		Movimento já cadastrado.
+snap-down-landing	Snap Down Landing	ttf545	pm073	Parte na ponta dos pés e abaixa o corpo com rapidez para estabilizar no chão, sem caixa.
+jumping-jack	Jumping Jack	w204009003		Movimento já cadastrado.
+jump-rope	Jump Rope	f148		Movimento já cadastrado.
+box-jump	Box Jump	f40		Movimento já cadastrado.
+broad-jump	Broad Jump	f46		Movimento já cadastrado.
+single-leg-hop	Single Leg Hop	pm279		Movimento já cadastrado.
+timed-side-hop-test	Timed Side Hop Test	ttf551	pm067	Os saltos laterais se repetem no mesmo pé durante um intervalo de tempo.
+skater-bound	Skater Bound	f43		Movimento já cadastrado.
+2-to-1-landing	2-to-1 Landing	ttf553	pm070	Os dois pés saem de uma caixa e apenas um recebe o corpo no solo.
+suspension-row	Suspension Row	f57		Movimento já cadastrado.
+suspension-biceps-curl	Suspension Biceps Curl	pm218		Movimento já cadastrado.
+suspension-reverse-biceps-curl	Suspension Reverse Biceps Curl	ttf556	pm218	As palmas voltadas para baixo diferenciam a rosca inversa nas alças de suspensão.
+suspension-face-pull	Suspension Face Pull	ttf557	222	Os braços puxam o corpo inclinado em direção às alças na altura do rosto.
+suspension-y-raise	Suspension Y Raise	pm263		Movimento já cadastrado.
+suspension-t-fly	Suspension T Fly	ttf559	pm263	Os braços se abrem na linha dos ombros formando um T com o tronco.
+suspension-i-raise	Suspension I Raise	ttf560	pm263	Os braços sobem paralelos até formar uma linha com o corpo inclinado.
+suspension-w-fly	Suspension W Fly	ttf561	pm263	Os cotovelos dobrados e afastados formam um W ao abrir as alças.
+suspension-shoulder-scarecrow	Suspension Shoulder Scarecrow	ttf562	f85	Com os cotovelos na linha dos ombros, os antebraços giram para cima contra o peso corporal.
+suspension-single-arm-row	Suspension Single Arm Row	ttf563	f57	Uma única alça recebe a tração da remada enquanto o tronco resiste ao giro.
+suspension-single-arm-biceps-curl	Suspension Single Arm Biceps Curl	ttf564	pm218	Um braço por vez flexiona o cotovelo para aproximar o corpo da alça.
+suspension-power-pull	Suspension Power Pull	pm148		Movimento já cadastrado.
+suspension-inverted-row	Suspension Inverted Row	ttf566	f57	A posição quase horizontal do tronco aumenta a fração do peso sustentada pelas alças.
+suspension-inverted-biceps-curl	Suspension Inverted Biceps Curl	ttf567	pm218	O corpo permanece quase paralelo ao chão durante a flexão dos cotovelos nas alças.
+suspension-squat	Suspension Squat	pm046		Movimento já cadastrado.
+suspension-squat-row	Suspension Squat Row	ttf569	pm157	Combina o agachamento e a remada com fitas de comprimento fixo que sustentam o corpo.
+suspension-assisted-hip-hinge	Suspension Assisted Hip Hinge	ttf570	pm046	As alças dão apoio enquanto o quadril recua e o tronco se inclina com pouca flexão dos joelhos.
+suspension-assisted-jump-squat	Suspension Assisted Jump Squat	ttf571	f45	As mãos usam as alças de suspensão para auxiliar a impulsão e a aterrissagem.
+suspension-assisted-lateral-lunge	Suspension Assisted Lateral Lunge	pm149		Movimento já cadastrado.
+suspension-assisted-reverse-lunge	Suspension Assisted Reverse Lunge	pm047		Movimento já cadastrado.
+suspension-assisted-single-leg-squat	Suspension Assisted Single Leg Squat	pm262		Movimento já cadastrado.
+suspension-assisted-single-leg-hinge	Suspension Assisted Single Leg Hinge	ttf575	f120	As alças auxiliam o equilíbrio sobre uma perna enquanto a outra se estende para trás.
+suspension-crossing-balance-lunge	Suspension Crossing Balance Lunge	ttf576	pm099	Usa as alças para controlar a descida e a subida do afundo com passo cruzado.
+suspension-resisted-rotation	Suspension Resisted Rotation	pm131		Movimento já cadastrado.
+suspension-chest-press	Suspension Chest Press	pm048		Movimento já cadastrado.
+suspension-chest-fly	Suspension Chest Fly	ttf579	238	Os braços se abrem nas fitas e o corpo inclinado fornece a resistência do crucifixo.
+suspension-split-fly	Suspension Split Fly	ttf580	238	Os pés ficam desencontrados durante a abertura dos braços com as mãos nas alças.
+suspension-single-leg-chest-press	Suspension Single Leg Chest Press	ttf581	pm048	Um pé permanece fora do chão enquanto os braços pressionam as alças.
+suspension-clock-press	Suspension Clock Press	ttf582	pm048	Um cotovelo flexiona enquanto o outro braço se estende na diagonal como o ponteiro de um relógio.
+suspension-standing-triceps-extension	Suspension Standing Triceps Extension	pm219		Movimento já cadastrado.
+suspension-kneeling-triceps-extension	Suspension Kneeling Triceps Extension	ttf584	pm219	Apoia os joelhos no chão ao flexionar e estender os cotovelos com as mãos nas alças.
+suspension-kneeling-rollout	Suspension Kneeling Rollout	ttf585	pm178	De joelhos, estende os braços pelas fitas enquanto o tronco avança. A referência usa uma bola.
+suspension-single-arm-chest-press	Suspension Single Arm Chest Press	ttf586	pm048	Apenas uma mão pressiona a alça e o tronco precisa resistir à rotação.
+suspension-chest-stretch	Suspension Chest Stretch	pm164		Movimento já cadastrado.
+suspension-high-plank	Suspension High Plank	ttf588	f1	Combina braços estendidos e pés suspensos nas fitas durante a prancha.
+suspension-feet-elevated-push-up	Suspension Feet Elevated Push-Up	ttf589	f145	Os pés ficam em alças móveis durante a flexão declinada, mudando a estabilidade da base.
+suspension-knee-tuck	Suspension Knee Tuck	f59		Movimento já cadastrado.
+suspension-pike	Suspension Pike	pm181		Movimento já cadastrado.
+suspension-atomic-push-up	Suspension Atomic Push-Up	ttf592	f59	Intercala uma flexão dos braços e a aproximação dos joelhos do peito com os pés nas alças.
+suspension-mountain-climber	Suspension Mountain Climber	ttf593	f24	Alterna a aproximação dos joelhos ao peito mantendo os pés suspensos nas fitas.
+suspension-body-saw	Suspension Body Saw	pm283		Movimento já cadastrado.
+suspension-inverted-shoulder-press	Suspension Inverted Shoulder Press	ttf595	pm105	As alças sustentam os pés enquanto o quadril elevado orienta a flexão para os ombros.
+suspension-hamstring-curl	Suspension Hamstring Curl	pm220		Movimento já cadastrado.
+suspension-hip-press	Suspension Hip Press	ttf597	f82	A ponte usa o apoio móvel dos calcanhares nas fitas de suspensão.
+suspension-hamstring-stretch	Suspension Hamstring Stretch	ttf598		Uma alça sustenta o calcanhar para ajustar o alongamento da parte posterior da coxa.
+suspension-lunge	Suspension Lunge	f58		A demonstração local também mantém o pé de trás na alça.
+suspension-sprinter-start	Suspension Sprinter Start	ttf600	f58	O pé traseiro começa suspenso e o joelho avança para simular a saída de corrida.
+suspension-half-kneeling-hip-flexor-stretch	Suspension Half Kneeling Hip Flexor Stretch	ttf601		A fita mantém o pé de trás elevado durante o alongamento em meio-ajoelhado.
+suspension-side-plank	Suspension Side Plank	ttf602	f23	Mantém os pés suspensos nas alças durante a sustentação de lado sobre o antebraço.
+suspension-burpee	Suspension Burpee	ttf603	w63884839	Um pé permanece na alça na passagem para a prancha e na volta à posição em pé.
+90-90-hip-switches	90/90 Hip Switches	pm003		Movimento já cadastrado.
+pilates-mermaid	Pilates Mermaid	ttf605	pm269	As duas pernas ficam dobradas para o lado e o braço passa sobre a cabeça na inclinação.
+knee-flexion-extension-range-of-motion	Knee Flexion Extension Range of Motion	ttf606	pm241	Uma coxa se aproxima do tronco enquanto o joelho dobra e se estende em direção ao alto.
+supine-overhead-shoulder-flexion-test	Supine Overhead Shoulder Flexion Test	ttf607	pm136	Os braços se movem livres, sem a ligação do bastão durante a flexão dos ombros.
+abdominals-stretch-variation-four	Abdominals Stretch Variation Four	ttf608	pm166	O corpo se alonga de costas no piso com os braços e as pernas em direções opostas.
+thomas-test-hip-extension	Thomas Test Hip Extension	pm160		A posição de Thomas já está descrita no alongamento do flexor do quadril no banco.
+thoracic-extension-over-foam-roller	Thoracic Extension over Foam Roller	pm026		Movimento já cadastrado.
+open-book-rotation	Open Book Rotation	pm019		Movimento já cadastrado.
+cat-camel	Cat Camel	f9		Movimento já cadastrado.
+quadruped-thoracic-rotation	Quadruped Thoracic Rotation	ttf613	pm020	Mantém a mão na nuca para abrir o cotovelo e girar a região torácica em quatro apoios.
+frog-rock-backs	Frog Rock Backs	pm265		Movimento já cadastrado.
+prone-press-up-spinal-extension	Prone Press Up Spinal Extension	ttf615		A pressão das mãos eleva o tórax de bruços em repetições de extensão e retorno.
+abdominals-stretch-variation-one	Abdominals Stretch Variation One	ttf616		Sustenta a postura da cobra com apoio nas mãos para alongar a frente do abdômen.
+abdominals-stretch-variation-three	Abdominals Stretch Variation Three	ttf617		Na esfinge, os antebraços sustentam a elevação do peito com a pelve no chão.
+abdominals-stretch-variation-two	Abdominals Stretch Variation Two	ttf618		O alongamento da frente do tronco parte da posição ajoelhada com inclinação para trás.
+half-kneeling-hip-flexor-rock	Half Kneeling Hip Flexor Rock	f110		Movimento já cadastrado.
+banded-ankle-dorsiflexion-mobilization	Banded Ankle Dorsiflexion Mobilization	pm125		Movimento já cadastrado.
+knee-to-wall-ankle-dorsiflexion-test	Knee to Wall Ankle Dorsiflexion Test	pm021		Movimento já cadastrado.
+adductor-groin-stretch	Adductor Groin Stretch	pm058		Movimento já cadastrado.
+leg-swings-front-to-back	Leg Swings (Front to Back)	f106		Movimento já cadastrado.
+single-leg-balance	Single Leg Balance	ttf624		Mantém o equilíbrio parado sobre uma perna durante o tempo indicado.
+single-leg-balance-reach	Single Leg Balance Reach	ttf625		O pé livre alcança pontos à frente e nas diagonais sem perder o apoio na outra perna.
+walking-knee-hugs	Walking Knee Hugs	ttf626	f113	Caminha e abraça um joelho a cada passo, alternando os lados.
+standing-wall-shoulder-opening-stretch	Standing Wall Shoulder Opening Stretch	ttf627	pm056	Mantém o braço estendido na parede. Em pm056 o antebraço fica apoiado no batente.
+spiderman-stretch	Spiderman Stretch	ttf628	w74139627-358	Sai da prancha alta, leva o pé por fora da mão do mesmo lado e volta à prancha.
+worlds-greatest-stretch	World’s Greatest Stretch	ttf629	w74139627-415	Aproxima o cotovelo do solo antes de abrir o tronco em rotação no afundo profundo.
+seated-ankle-circles	Seated Ankle Circles	pm031		Movimento já cadastrado.
+seated-chin-tuck-neck-retraction	Seated Chin Tuck Neck Retraction	ttf631	pm245	Desliza o queixo para trás com o olhar à frente. A referência gira a cabeça para os lados.
+seated-lateral-neck-flexion-hold	Seated Lateral Neck Flexion Hold	pm062		Movimento já cadastrado.
+seated-pelvic-tilt-anterior-posterior	Seated Pelvic Tilt Anterior Posterior	ttf633	pm140	A inclinação da pelve ocorre sobre um assento firme. Em pm140 usa-se a bola suíça.
+seated-shoulder-rolls-scapular-retraction	Seated Shoulder Rolls Scapular Retraction	ttf634	f6	Combina círculos dos ombros na posição sentada com aproximação das escápulas.
+seated-thoracic-extension-chest-opener	Seated Thoracic Extension Chest Opener	ttf635	pm026	Usa a abertura dos cotovelos para estender a região torácica em posição sentada.
+seated-wrist-extensor-stretch	Seated Wrist Extensor Stretch	pm061		A posição do antebraço e a assistência da outra mão coincidem.
+seated-wrist-flexor-stretch	Seated Wrist Flexor Stretch	pm060		A posição do antebraço e a assistência da outra mão coincidem.
+seated-hip-rotation-range-test	Seated Hip Rotation Range Test	ttf638	pm132	Inclui as duas direções da rotação do quadril com os joelhos flexionados no banco.
+neck-curl	Neck Curl	ttf639	pm245	Executa a flexão do pescoço deitado de costas sobre o banco, com o tronco apoiado.
+neck-extension	Neck Extension	ttf640	pm245	Eleva a cabeça a partir da posição de bruços com o peito apoiado no banco inclinado.
+heel-and-toe-walks	Heel and Toe Walks	ttf641	pm242	Alterna trechos de caminhada sobre os calcanhares e sobre as pontas dos pés.
+treadmill-run	Treadmill Run	f33		Movimento já cadastrado.
+incline-treadmill-walk	Incline Treadmill Walk	ttf643	f32	A inclinação da esteira cria uma caminhada em subida.
+long-run	Long Run	ttf644	f33	Identifica a corrida contínua prolongada como protocolo de resistência.
+tempo-run	Tempo Run	ttf645	f33	Especifica a manutenção de um ritmo definido após o aquecimento.
+running-intervals	Running Intervals	ttf646	pm014	Alterna trechos rápidos e recuperação em pista, sem inversões a cada marca.
+running-cooldown	Running Cooldown	ttf647	f33	Identifica o trote leve de recuperação feito após o trecho de esforço.
+hill-climb-repeats	Hill Climb Repeats	ttf648	f33	Repete trechos de corrida em subida, com ajuste da passada à inclinação.
+trail-run	Trail Run	ttf649	f33	A corrida se adapta às irregularidades e mudanças de inclinação do terreno.
+high-knees-running	High Knees Running	f36		Movimento já cadastrado.
+bounds	Bounds	pm176		Movimento já cadastrado.
+hiking	Hiking	ttf652		Combina o deslocamento sobre terreno irregular com o transporte de carga em mochila.
+single-leg-bound	Single Leg Bound	ttf653	pm277	Aterrissa e impulsiona novamente com o mesmo pé em uma sequência de saltos à frente.
+lunge-sprint	Lunge Sprint	ttf654	pm014	Parte de uma posição de afundo para acelerar nos primeiros passos da corrida.
+indoor-cycling-spin-bike	Indoor Cycling (Spin Bike)	ttf655	f26	Usa bicicleta de spinning com inclinação do tronco em direção ao guidão.
+steady-state-ride	Steady State Ride	f26		A ficha local já cobre a pedalada contínua na bicicleta ergométrica.
+upright-stationary-bike	Upright Stationary Bike	f26		A bicicleta do cadastro local é vertical. A bicicleta reclinada tem outro ID, f34.
+cycling-warmup	Cycling Warmup	ttf657	f26	Identifica a fase de aquecimento com aumento gradual da cadência ao pedalar.
+cycling-cooldown	Cycling Cooldown	ttf658	f26	Identifica a fase final com redução gradual do esforço na bicicleta.
+cycling-intervals	Cycling Intervals	ttf659	f26	Alterna blocos de pedalada rápida com períodos de recuperação.
+cycling-sprint	Cycling Sprint	ttf660	f26	O sprint é executado fora do selim em uma bicicleta de spinning.
+assault-bike	Assault Bike	pm118		Movimento já cadastrado.
+elliptical	Elliptical	f30		Movimento já cadastrado.
+arc-trainer	Arc Trainer	ttf663	f30	Os pedais seguem a trajetória de um aparelho de arco, distinta do ciclo do elíptico.
+stair-climber	Stair Climber	f35		Movimento já cadastrado.
+versaclimber	VersaClimber	pm121		Movimento já cadastrado.
+steady-state-rowing-machine	Steady-State Rowing Machine	f31		Movimento já cadastrado.
+rowing-intervals	Rowing Intervals	ttf667	f31	Alterna blocos de remada intensa e de recuperação no ergômetro.
+rowing-sprint	Rowing Sprint	ttf668	f31	Destaca uma sequência curta de remadas de alta potência após o aquecimento.
+ski-erg	Ski Erg	pm117		Movimento já cadastrado.
+battle-ropes	Battle Ropes	pm114		As ondas do modelo alternam os braços.
+sled-push-pull	Sled Push/Pull	f38		O arquivo mostra a fase de empurrar o trenó. A tração está em Sled Pull.
+sled-pull	Sled Pull	pm141		Movimento já cadastrado.
+shadow-boxing	Shadow Boxing	ttf673	pm008	Alterna golpes e esquivas mantendo a base no lugar. Em pm008 há deslocamento frontal.
+freestyle-swim	Freestyle Swim	ttf674		Combina braçadas alternadas, pernada e respiração lateral na posição ventral.
+swim-sprint-intervals	Swim Sprint Intervals	ttf675		Divide o crawl em trechos de maior esforço com intervalos de recuperação.
+swim-pull-drill	Swim Pull Drill	ttf676		O flutuador entre as pernas sustenta a parte inferior do corpo para treinar as braçadas.
+swim-kick-drill	Swim Kick Drill	ttf677		A prancha apoia os braços enquanto o nadador pratica a pernada do crawl.
+backstroke-swim	Backstroke Swim	ttf678		As braçadas alternadas ocorrem de costas, com o rosto voltado para cima.
+breaststroke-swim	Breaststroke Swim	ttf679		Coordena a puxada simultânea dos braços, a pernada de peito e o deslize.
+butterfly-swim	Butterfly Swim	ttf680		Associa a recuperação simultânea dos braços à ondulação do corpo e à pernada de golfinho.

@@ -1,6 +1,7 @@
 *
 !package*.json
 !public/
+public/motion/
 !models/
 !src/
 !server/

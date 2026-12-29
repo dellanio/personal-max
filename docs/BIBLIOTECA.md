@@ -16,9 +16,15 @@ Abra **Execução e erros comuns** na demonstração para consultar as orientaç
 
 Para encontrar movimentos em casa, combine **Peso corporal** e **Com vídeo** em **Mobilidade** ou **Alongamento**. A versão 1.0 acrescenta sete vídeos nessas duas categorias e três demonstrações com kettlebell. Algumas demonstrações mantêm as legendas originais em outro idioma. As instruções do aplicativo estão em português.
 
-## Biblioteca em revisão
+## Exercícios interativos em revisão
 
-O catálogo em revisão reúne **600 exercícios, 400 vídeos e 200 pares de imagens**. 330 exercícios são novos e 60 já existentes ganharam vídeo. As 276 animações e os 114 pares de ilustrações originais têm selo **3D**. A tabela inclui os lotes implementados em ambiente de teste. As contagens de publicação dependem das revisões de execução e direitos.
+A biblioteca interna tem **1.014 exercícios**. Desses, **414** permitem girar a câmera. Selecione **3D**, busque pelo nome em português, pelo original em inglês ou pelo ID local da [tabela de comparação](biblioteca/talktofit.tsv) e abra a demonstração. Toque em **Abrir 3D** para alternar os modelos, pausar, mudar a velocidade e selecionar os músculos. **Ver posições** volta às imagens. O filtro **Com vídeo** continua restrito aos vídeos.
+
+O alerta vermelho **Erro simulado** indica uma postura a evitar. Use **Ver execução correta** para sair da comparação. Os modelos estão em avaliação interna, sem liberação para alunos. Consulte a [origem, os limites e a revisão do 3D](biblioteca/TALKTOFIT.md).
+
+## Lotes F05 em revisão
+
+Antes do lote interativo, o F05 reúne **600 exercícios, 400 vídeos e 200 pares de imagens**. 330 exercícios são novos e 60 já existentes ganharam vídeo. As 276 animações e os 114 pares de ilustrações originais têm selo **3D**. A tabela descreve apenas esse conjunto. As contagens de publicação dependem das revisões de execução e direitos.
 
 | Categoria | Exercícios | Vídeos | Pares | Com vídeo |
 | --- | ---: | ---: | ---: | ---: |

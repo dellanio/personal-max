@@ -12,7 +12,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { catalog } from '../src/catalog.ts'
+import { catalog } from '../scripts/libraryCandidates.ts'
 import { technique } from '../src/technique.ts'
 import type { Exercise } from '../src/model.ts'
 

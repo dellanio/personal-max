@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, type ReactNode } from 'react'
 import { ChevronDown, Check, Search, X, Dumbbell, Play } from 'lucide-react'
 import type { Person, Exercise } from './model'
+import { Interactive } from './motion/Interactive'
 export class HttpError extends Error {
   status: number
   constructor(status: number, message: string) {
@@ -60,6 +61,7 @@ export function Thumb({ e }: { e: Exercise }) {
       ) : (
         <Dumbbell />
       )}
+      {e.motion && <i className="cube">3D</i>}
       {e.video && (
         <i>
           <Play size={9} fill="currentColor" />
@@ -69,7 +71,14 @@ export function Thumb({ e }: { e: Exercise }) {
   )
 }
 export function Media({ e }: { e: Exercise }) {
-  return <Demo key={e.id + '/' + e.image} e={e} />
+  const demo = <Demo key={e.id + '/' + e.image} e={e} />
+  if (!import.meta.env.PM_RELEASE && e.motion && !e.suspended)
+    return (
+      <Interactive key={e.id} exercise={e}>
+        {demo}
+      </Interactive>
+    )
+  return demo
 }
 function Demo({ e }: { e: Exercise }) {
   const [broken, setBroken] = useState(false)

@@ -1,4 +1,4 @@
-import { catalog } from '../src/catalog.ts'
+import { suggestionCatalog as catalog } from '../src/catalog.ts'
 import { mainEquipment, requiredSupports } from '../src/assistEquipment.ts'
 import { newRow, exerciseRow, block, stats } from '../src/model.ts'
 import type { Brief, Suggestion } from '../src/assist.ts'

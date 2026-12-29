@@ -1,0 +1,2492 @@
+{
+  "origin": "https://github.com/cihataykas/talktofit-3d-exercises",
+  "commit": "61230a8e997d0199d31db7978fc77ba22f13c1dd",
+  "version": "/motion/v1",
+  "comparison": "f07c0805a710cfcc3de51e4c1113c7fbe6e0b129e84e5cab16428e8cb90aea37",
+  "rows": {
+    "ttf003": {
+      "source": "pause-squat",
+      "signature": "49ee63b2dd0a6c3b5b99ae7862f67cc7e78276e4a0464d37b62966c1f9b02158",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf007": {
+      "source": "bodyweight-box-squat",
+      "signature": "4f4d93090eb5ddc89af2e1059cecc85662af0192c20d9710a447252b71df9983",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf008": {
+      "source": "barbell-hack-squat",
+      "signature": "bb9a186f3546cc9b157db7316fc126d20613f3a1dd6fd88abec98d8c50a12773",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf009": {
+      "source": "barbell-thruster",
+      "signature": "b2ba8ab34c74274b4b0f9e366cdf37501571873289434b8d4aec89d1eca04902",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf014": {
+      "source": "dumbbell-front-squat",
+      "signature": "1ae943df6ebc1185de68d5e3710eb69f697535a7c5f8b2072c00de10f3175c81",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf015": {
+      "source": "dumbbell-front-squat-tempo",
+      "signature": "bfeeb96bf3a478d8145d1ca82c7aca0c4d58d2e3c207a8b56b37647c870c94b1",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf016": {
+      "source": "heel-elevated-dumbbell-front-squat",
+      "signature": "355bacc657a6c97ce316f20f16fb4c7aa173abc0661f0929de8b6d31c94395fc",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf017": {
+      "source": "dumbbell-goblet-squat",
+      "signature": "d745ec3399053c725a1f2664b6a7586162191ed1d08f8158ea5ea178d9072118",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf019": {
+      "source": "goblet-squat-prying-hold",
+      "signature": "160541c252edba0882b11cf7fa352fd610bd4e5f073b16951bb53806786f6caf",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf020": {
+      "source": "prying-goblet-squat",
+      "signature": "85de077e666558f92ea7f73e25851b888202e1134322b1b59213c3f171e398ab",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf021": {
+      "source": "dumbbell-overhead-squat",
+      "signature": "cc33329203a99e9f85836cdc8f3cd5c19e8d9346ee71cf93063ab513131e4edc",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf024": {
+      "source": "band-squat",
+      "signature": "50bd2efbc737c010a0d086ce6891f771088ff8df5f3757e73e6030bff2426bb2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf027": {
+      "source": "smith-machine-front-squat",
+      "signature": "fc2d8ce5f0450e187ca0c13d1fc95997487d09cc626b54b8b685825b46bab663",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf028": {
+      "source": "squat-to-calf-raise",
+      "signature": "7bcd885589b52c70f82281e1c385f30503d0095db1ceb979bce8969116e351ca",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf029": {
+      "source": "wall-sit",
+      "signature": "1958656464b636be9f288a17e97b727523bed7354cb8a483d4ee3d73e21becb1",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf030": {
+      "source": "alternating-barbell-forward-lunges",
+      "signature": "750dd0ef797c733500ad738732f53000dfe7ad1b1547925e36242f04d0f37dc2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf031": {
+      "source": "forward-lunge",
+      "signature": "bdddaf6174b322f95d0c3cccf55310c3d04c4d9e740d11efd232b82619982c74",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf032": {
+      "source": "dumbbell-alternating-forward-lunge",
+      "signature": "c2cc3ac00c8e9cdaad0a31073a2f9010ecab814d717ea74ec512713cc87b034d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf033": {
+      "source": "dumbbell-goblet-forward-lunge",
+      "signature": "0ed437654e66efbfb34bd333e3eaf8b7416703a8e612b39f95b7e900fb9dd23f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf034": {
+      "source": "plate-forward-lunge",
+      "signature": "d1dffbd409a2dc81fb3226074a706860ab789038c4fd6f79ba1d75cac907b30a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf036": {
+      "source": "bodyweight-reverse-lunge",
+      "signature": "b6c3a8574db805c9f68ea5d3e95ef56b36a9f2018cc19ffbfd24709cec61aa31",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf037": {
+      "source": "bodyweight-alternating-reverse-lunges",
+      "signature": "0c3e4648b17801a40522373b06754d665745604f7ae729f313062ac3430ce841",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf039": {
+      "source": "dumbbell-goblet-reverse-lunge",
+      "signature": "8f597821bf2b653729e37a4eeb047479167baff1ea62490beefef95dd78079d9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf040": {
+      "source": "bodyweight-deficit-reverse-lunge",
+      "signature": "79c3f668409eab1fa0c68403eb607771e29107cc6cef3f602a70809f3ee9fa58",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf041": {
+      "source": "dumbbell-goblet-alternating-curtsy-lunge",
+      "signature": "5d10be8213f35055e9b023ad9d1e19448d251dd88878292cc3ebcd70b9c64478",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf042": {
+      "source": "kettlebell-alternating-curtsy-lunge",
+      "signature": "23941ebfa5654aafc8448be6be657796e1866e0821b4c21b78cb208e9ca9da07",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf046": {
+      "source": "kettlebell-walking-lunges",
+      "signature": "2bf6ad1940aaa64e0a9d052a78e6d09dd82690c988d100fe5965cd9576647a5c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf047": {
+      "source": "walking-lunge-with-twist",
+      "signature": "aa28baab5f842d7931e6b6c6c2779210bbfbb276f745e917d8ee7005164286e3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf049": {
+      "source": "dumbbell-goblet-split-squat",
+      "signature": "ed603289ed3635a1c1ccccd4fb2b8a7d65ce080e53b2b01e2f877aedf2f5eaf4",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf050": {
+      "source": "split-squat-isometric-hold",
+      "signature": "1025a22e5988fe28615337568636d189c1d2b1106651efd5d929337ff5828f76",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf052": {
+      "source": "barbell-bulgarian-split-squat",
+      "signature": "aa9145c369266e7c47ef1f4a8b6d20c1021447661fe51a3efecabd9f6bf5d189",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf053": {
+      "source": "bulgarian-split-squat",
+      "signature": "cbdd5bd09b5fc0cff424f64c2afc25753feac250f719723b28c301eedbd17081",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf055": {
+      "source": "dumbbell-goblet-bulgarian-split-squat",
+      "signature": "7d63531ad57359fe0b42f0704488583255d7d9bc84688d63c4fbf3f5bafa1b7c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf056": {
+      "source": "kettlebell-assisted-bulgarian-split-squat",
+      "signature": "691816492e2b60497366a05b7540ff7ad7cbbc5e242378bec866834a1e6aaf32",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf057": {
+      "source": "smith-machine-bulgarian-split-squat",
+      "signature": "79534d15e2abdf46ca9296b2b948a17d14b9f00d5969cb48bf7c51429f2375a4",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf060": {
+      "source": "dumbbell-step-up-high",
+      "signature": "a348ebe63b54edff682af51c9172ad932ba90a2c1dc3e566617c31929cd85bd3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf062": {
+      "source": "barbell-step-up-knee-drive",
+      "signature": "f28e71367b913fe5e226fb23430551ca0b9aa7d2ed37c984ebe966317090591a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf063": {
+      "source": "barbell-front-rack-step-up-knee-drive",
+      "signature": "30e7a37499d0fc31cc315c6786acdbcf5bf76d3606c0017e84ae92fd83f0f03d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf064": {
+      "source": "pistol-squat",
+      "signature": "428f54381ef9793e852eb8a4501dcdac9281a74f807e606da16f09b65e2b1250",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf065": {
+      "source": "assisted-pistol-squat",
+      "signature": "40a9e5e2a0d11828854baacad2bce90c19c7733f369a11b6d431ddeb687b95ea",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf066": {
+      "source": "single-leg-barbell-squat-low-box",
+      "signature": "af0a7df2c014a7a1a530cd1e1ae6ff6d332de12ffb956d3fcf5e57708d64b35a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf067": {
+      "source": "single-leg-step-down",
+      "signature": "918bc83382a8707e660f4eac87ad9e57211ee914774dbd095ffc4367933b16d0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf068": {
+      "source": "bodyweight-alternating-lateral-lunge",
+      "signature": "de0d47f9ea4e0312056b1560390648a36fbf286a2de0181ab9227afce7f7c4cd",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf071": {
+      "source": "dumbbell-cossack-squat",
+      "signature": "ddf66e812d0331f88fc9700a8f78a07bdb501050c29a066c2ebfea0542f2f491",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf073": {
+      "source": "machine-45-degree-single-leg-press",
+      "signature": "1e4b56d2d77b3a1f45e0296a51144d60b40a6c78b2cf7e0e6aa692342c2d0a96",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf074": {
+      "source": "machine-horizontal-leg-press",
+      "signature": "df6e3ebfcb0153807fc3195770485eb04b5e987bc8d84ab44697677e684e77f0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf078": {
+      "source": "reverse-hack-squat",
+      "signature": "3cbc4cf6b3aacd2261c1f7da35bc169e77b10e2b30f614e0e8d47f023bc9816d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf080": {
+      "source": "sissy-squat",
+      "signature": "2d77b97d3d390350632411af29f941f82047d143cc7b3d82b00628e16e6b58c4",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf081": {
+      "source": "machine-goblet-sissy-squat",
+      "signature": "64f958141ccc10611f3c1b157430fbc32c5273cad5d2b53c9cbac720974a3382",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf083": {
+      "source": "machine-plate-loaded-leg-extension",
+      "signature": "9fe95b246f9b161273e99d2188da4049ea2e80570e7e1d8a4fc1389a8352a264",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf087": {
+      "source": "dumbbell-leg-curl",
+      "signature": "8f6bc8b019f7320205fb4df8a4746507d8b427c06f00b44960d8cc1356339a22",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf088": {
+      "source": "band-leg-curl",
+      "signature": "20aab031b09e92786ce102b4c518263a8c87083711b02cdac0b342e9b1a6cd13",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf089": {
+      "source": "cable-single-leg-laying-leg-curl",
+      "signature": "54406cea74272415008d87dea1955e8547607d5aa0e003b170b9964f87b09276",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf090": {
+      "source": "nordic-hamstring-curl",
+      "signature": "c2cb01d1f78435af9b92ea7817522567c6b8249654a00891a89427e3d613fdd7",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf091": {
+      "source": "eccentric-nordic-assisted",
+      "signature": "978b452adf3d89454b508c69b9f4ec31a472759756ea1ad34ea949119e880212",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf092": {
+      "source": "towel-slide-leg-curl",
+      "signature": "8091f84e8256bc5e60402cefb52cdbb34707533aaf801e64750df73466176079",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf096": {
+      "source": "snatch-grip-deadlift",
+      "signature": "b87c849287cbeff1f74a109eb205e43c3e2e27fd1be956b804f8b9c0b34716a6",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf097": {
+      "source": "deficit-deadlift",
+      "signature": "4b7f878864d574b7039066a18910e3c1e9c2ca432197e035af26d60f9cad2d71",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf099": {
+      "source": "barbell-romanian-deadlift",
+      "signature": "4832cf97dbcfe1206c7feb1a420875fd53cbbb5ac55d109a6c10dcf34f0dddc2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf101": {
+      "source": "hip-hinge-speed-romanian-deadlift",
+      "signature": "cfd96ca20afc9a2830469be61f669b826db39aea2b842febbec626f454e2ed33",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf102": {
+      "source": "deficit-barbell-romanian-deadlift",
+      "signature": "f170d1ba6d2be1d82aa3e2f03586f4033b076f6d13e7adadea11895f9ca2754b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf103": {
+      "source": "smith-machine-sumo-romanian-deadlift",
+      "signature": "40a017ffbbe5aafcf5dda7b0304af632dd51ddd6264e261ed763f1fe82c555bf",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf104": {
+      "source": "dumbbell-stiff-leg-deadlift",
+      "signature": "914af7a42a3bebf0942bf1e5195d3460492bcb0e20372837eaafea0c839d302a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf105": {
+      "source": "deficit-dumbbell-romanian-deadlift",
+      "signature": "1f8ffd1711abcb4be39ed631236429e687aef6997245376bff32db0205d286fc",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf106": {
+      "source": "kettlebell-romanian-deadlift",
+      "signature": "52b6b202009ddc74bb38fe753a88c3a04f1fe30825dea736538168a01fd9e6d9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf107": {
+      "source": "dumbbell-deadlift",
+      "signature": "f70cd9262d3419105cd7e78b5a6b98d13bbf7d86296c096d923d2522eb6e26e3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf108": {
+      "source": "bodyweight-deadlift",
+      "signature": "1a22eb1ac291f491348d11625a9bc198ead88fd6e36fddff4145b4c5d97259f4",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf109": {
+      "source": "dumbbell-cross-body-romanian-deadlift",
+      "signature": "faa9b58147889b81865f7f8070fefe681f2baf8e32b067c05ef1521f4618d775",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf110": {
+      "source": "kickstand-dumbbell-romanian-deadlift",
+      "signature": "7fc8f68286d724105279f5dc75a3d696b3f1fc9f9c2fc41d34dc7e0e95465e52",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf111": {
+      "source": "single-legged-romanian-deadlifts",
+      "signature": "e9ed7d7ce77d833d796f83fbde90f55ac00fd944a385cd3f36f497c7b5b48f1d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf113": {
+      "source": "single-leg-dumbbell-romanian-deadlift-deficit",
+      "signature": "b3cc17ba51c4291db30b64f6d7ac0bc50f5ec123d06ece65ade1cf6738150fdb",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf114": {
+      "source": "barbell-spinal-jefferson-curl",
+      "signature": "e5f72941cda482ec4afadea8d224987a0154c8efcb5d738867747b0068f79229",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf115": {
+      "source": "bodyweight-spinal-jefferson-curl",
+      "signature": "b57594da55d327f57c7b516fa4e049f5fe2343b921e236fddcf541b2a86de700",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf116": {
+      "source": "dumbbell-spinal-jefferson-curl",
+      "signature": "2e53df2ecd294882c96f25ad000d75b4f43c295703ff83140bb0d012cf4c7d3e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf117": {
+      "source": "kettlebell-spinal-jefferson-curl",
+      "signature": "4aef90c4644edb4c32f941655136c0f0585024b92cc1a026202730fa76f5c184",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf119": {
+      "source": "dumbbell-good-morning",
+      "signature": "8ec29ce9b754173f0b67de2b0cdeabe2a90bc1d630e8bc62863850e75e0f57ba",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf121": {
+      "source": "band-romanian-deadlift",
+      "signature": "7466a3099928b986c4db10961e75be7279e635cfed6fb6049ff4dacff4944214",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf122": {
+      "source": "hip-hinge-drill",
+      "signature": "d275351e51c24378c13ed055d0a01bdbe41ed8b293b596f8482fabde0e6d3283",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf123": {
+      "source": "romanian-deadlift-hamstring-sweeps",
+      "signature": "6ec7a31c8a16cb5a3f31aa6fe0afba6d469c613e58ac0385489b132853abf532",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf124": {
+      "source": "kettlebell-sumo-deadlift",
+      "signature": "a32cd246efb05e5cb5f05d4485940466f731f30c82f53fb90f06acb5bc45fb3b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf127": {
+      "source": "dumbbell-farmer-carry",
+      "signature": "bf634c4510f3531a0935a89d47db8c9f510419b3b71f66bd052889b9f62c3f07",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf128": {
+      "source": "kettlebell-farmers-carry",
+      "signature": "c80e4ce7f13208607274b79b78a70705fb016302a9019924158881cd0f715e91",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf129": {
+      "source": "trap-bar-carry",
+      "signature": "1b503fb3bdb9deb22286bdd6076a807ed909a752c1c51089a34ce33a37ec4cbd",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf130": {
+      "source": "dumbbell-suitcase-carry",
+      "signature": "fc6c62865eb93a80d4b76b4aba12e0bf3c2796be824c3085f1cb4b2bc6cc61b3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf133": {
+      "source": "band-pull-through",
+      "signature": "b42a269d956d988a715df4c15ccfc9bdd108ebcee9bc9940a6f748df146dd152",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf134": {
+      "source": "lever-romanian-deadlift-plate-loaded",
+      "signature": "0b9b13055efdca09141434b8c674ac77312ff4adade6bbaac5bf1980eb202e05",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf136": {
+      "source": "barbell-glute-bridge",
+      "signature": "3f9b086617e70c1551d10032db7a4d7b4fa86ea569f9203efcdbfb69655b535b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf141": {
+      "source": "b-stance-hip-thrust",
+      "signature": "8d45d3dfbf73c7865b26a91148d3a01686819948fa98bbda0d14220705388a00",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf142": {
+      "source": "single-leg-hip-thrust",
+      "signature": "6b1e932a45faeeddd5ea56dcfda1ed35590435b78c129a63c87e5cf3f8fe7602",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf143": {
+      "source": "dumbbell-single-leg-hip-thrust",
+      "signature": "99265c1b2ef20a47da66c9c115914a39eb1c6a3c65d799d55936d46423b14074",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf145": {
+      "source": "dumbbell-heels-elevated-hip-thrust",
+      "signature": "808aafd7191cd651a829b4d36028ce48d185397584c32db8b282f8ec6b1a3643",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf146": {
+      "source": "dumbbell-figure-four-heels-elevated-hip-thrust",
+      "signature": "2982d25b93dafeb39bab893cd59ccbce89d4a37464a3472f7588803f7b39022f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf147": {
+      "source": "dumbbell-feet-elevated-glute-bridge",
+      "signature": "2b1835cee26ea9ee27393f2a3395e239314fb0f153d79415e166cbce52590bfa",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf149": {
+      "source": "single-leg-slider-leg-curl",
+      "signature": "148653fdffe6d01ec5dfc5372da379695eeb67eb32509ba4ff147d5d5323c453",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf151": {
+      "source": "machine-45-degree-back-extension",
+      "signature": "a1e2d446164c284a8f70dd751e339a83053aeadbf9c658f9ef521f2e9d2f6976",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf152": {
+      "source": "back-extension",
+      "signature": "dc4ac37d2ae5eaa220273f63842120d3adfcc2ca4889eda4304b2fc7f6eff716",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf153": {
+      "source": "b-stance-back-extension",
+      "signature": "076d98cc4b6061694f935ab5a64a7e6b015258fa3c7ad3412fd615ec89a1e4bb",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf154": {
+      "source": "dumbbell-back-extension",
+      "signature": "59002154db256e58b07e80e967307a7057f435e5e88f79b50bf1899dcba19b8e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf155": {
+      "source": "machine-back-extension",
+      "signature": "8b57a1a596304c26fe8a98d76daf739385196c9e5f52f9b9fa8ad9a7ae0d9aa9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf156": {
+      "source": "reverse-hyperextension",
+      "signature": "7d75d1e8e29b3d9511c16afc410057e19960359ca9d77723e78eca6fd6a87f39",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf157": {
+      "source": "roman-chair-45-degree-side-bend",
+      "signature": "50549e6072445dbb0ca5f389e97236be9537d7415ac5d15cca8c441d36e9c86d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf159": {
+      "source": "dumbbell-superman",
+      "signature": "2f00abe3350ec97ef6ba5ea5a6f506ff7aec880d27e4eef24e1e8d4c78f30296",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf160": {
+      "source": "banded-clamshell",
+      "signature": "4577ec1fc68280c62f5d7ce2e96c3615a95921f3774d67eb4448a7ee443e5e0f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf166": {
+      "source": "cable-bench-straight-leg-kickback",
+      "signature": "445f058db724173f4535c102ba2d70f02ec10946269653384bae331864fb4e4a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf167": {
+      "source": "glute-kickback-machine",
+      "signature": "8d7b1a9a51fcb2d6bad2a9f2a2482cba20c9a9fb4c8581e772415ba9f1088dcd",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf168": {
+      "source": "fire-hydrants",
+      "signature": "e2c3238a0fe0f25f79cb84198ab8e9149e81470778eeb8aecb028d26c703fcc1",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf173": {
+      "source": "slider-adductor-slide",
+      "signature": "65098bf80d195d732496ae67cc2411abe8625055b7f1caadeb6617c437a6c46c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf175": {
+      "source": "kettlebell-calf-raise",
+      "signature": "fa7f73eff2960f006918bd0f66714a03b2c4c8250c57924f5ef8dda9a80b2f06",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf178": {
+      "source": "eccentric-calf-lowers",
+      "signature": "19f97e5301c891d459c5455eddc1e599152aa46e97602e95bd3f2c37e7e87ec9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf180": {
+      "source": "standing-calf-raise-machine-shrug",
+      "signature": "c98b292d9fe12232c8a353e4defdf73873757c2a0f7af3ffc3c98217ca161b26",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf181": {
+      "source": "smith-machine-calf-raise",
+      "signature": "479ed8d97df040be7c8971a1389bf03f56c661bad5ecfa2610b4a612d506c648",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf182": {
+      "source": "bent-knee-soleus-raise",
+      "signature": "6293f1729f5939686410275868730383fec5530c2144ec423ab6bbc49ef781e6",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf183": {
+      "source": "bodyweight-donkey-calf-raise",
+      "signature": "398d59045451b4f4f1549a13345b2654ac6affed0af8d6fee04599eb8fcf9fac",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf185": {
+      "source": "seated-calf-raise",
+      "signature": "47e433ebc26cb05de5346e9f1d513c372caeaaaf5a95ab37f127b7ffef595d25",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf187": {
+      "source": "dumbbell-tibialis-raise",
+      "signature": "613ef5c461aec53c89429d2914b677f591e70f35edf617d50905d0ff64a9892d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf188": {
+      "source": "banded-eccentric-tibialis-raise",
+      "signature": "40f293353c4e0e94a30580f55f4ec7ef43a1b8aa1b46086b504143629b705466",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf190": {
+      "source": "wide-grip-barbell-bench-press",
+      "signature": "1006dd464c41de8277f414170288c92edabb6c00c5399cefee938b78f73fd00a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf192": {
+      "source": "reverse-grip-barbell-bench-press",
+      "signature": "a0d96f4eba6bd6404a242fe503089885fafd9622c3f493a61b50510dd65ae993",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf194": {
+      "source": "barbell-high-incline-bench-press",
+      "signature": "b531fccafe90641560bf518f30dafbc34a0c3a64cdc961aaef03ad6d61e4a926",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf196": {
+      "source": "smith-machine-bench-press",
+      "signature": "b4cb7970b1589ff17093f7c3e8537fc01dd56680d980372247122ea0deb9d86e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf197": {
+      "source": "smith-machine-close-grip-bench-press",
+      "signature": "ee32c97acc1d21302a3bcfad3a8b5a150d3205605174659c8b57f65b4eb2fd59",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf198": {
+      "source": "smith-machine-incline-bench-press",
+      "signature": "4a45baf30e9848480ec91844cd83b666057750e03146228e42219379412e4f88",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf199": {
+      "source": "smith-machine-decline-bench-press",
+      "signature": "a81bc76bf308d4dc4bce600ebf336eac23f93c3d506fe67efa3b6c9d773b419d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf200": {
+      "source": "jm-press",
+      "signature": "32f4dfe9bf68f7bb1dec6a0e236d58751fa02ba4fcc0774c2d502c18340d9810",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf206": {
+      "source": "dumbbell-neutral-high-incline-bench-press",
+      "signature": "bca9a4896667c697061991b5f976905ae0bd7d03aa87c431a664461653093354",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf208": {
+      "source": "dumbbell-single-arm-chest-press",
+      "signature": "8bb7ab1d0871033fcc349fd72757a18b193d3c7565fb80dec6086c8b97962096",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf209": {
+      "source": "kettlebell-bench-press",
+      "signature": "123d7934e940c1b897e37b61b24a929b62d324d7e28846bf958492fa870aa255",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf210": {
+      "source": "kettlebell-incline-bench-press",
+      "signature": "eb262968fbc40cd53f6caddfa21ca415108027d29b6dfac7d1ab33f2e7762af5",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf215": {
+      "source": "incline-dumbbell-fly-with-twist",
+      "signature": "e241e476c934be9e8b2d29874964f6ddb39bfeec3e0c7d28fd58b8062f5d1c27",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf216": {
+      "source": "cable-bench-chest-fly",
+      "signature": "e3d438c67c016ff24ff56a5b9ea64aa18965701a0f9cbaadadc3407c01000c21",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf217": {
+      "source": "cable-bench-press",
+      "signature": "b870139e03b6c91d7e5d9cf4e39ba5e606106fdb8c0b193d93d5345415e8e103",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf219": {
+      "source": "cable-decline-bench-press",
+      "signature": "7bb9ea82a9bdc23d2a318061b0b1571093c2860c36fd5d4311d2d4304f02f1d9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf220": {
+      "source": "barbell-pullover",
+      "signature": "199530b362159fde6263682286c31a0ae8691e02a692bb1c79805c88e2530a31",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf222": {
+      "source": "front-raise-and-pullover",
+      "signature": "8b721bc59c1c57eb6fb2cde7ea04bde69c3a7bea6cde29581634ab9977681eb5",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf223": {
+      "source": "band-pullover",
+      "signature": "b02a1c0dd50a20cb328d761648c1d0411541ead5d3e735d9f58823ea434ea20b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf224": {
+      "source": "barbell-skullcrusher",
+      "signature": "062b0203ea506917aac092ec74ab228c12816407b125a104ec8da873eb055ae8",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf227": {
+      "source": "dumbbell-decline-skullcrusher",
+      "signature": "45dc13d650c2f86353b2ec6809af8300911d23af48725397773887873ed2201f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf228": {
+      "source": "tate-press",
+      "signature": "bb3dd42815dd9275e1850a24bb1fffee0c6cc1c1f4b7fe716e23ecd24dc685f9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf236": {
+      "source": "wide-incline-push-up",
+      "signature": "3ed695732a917fc11c3125cd3e966f08ef4c5ac895eda441da3b23540ed2ae48",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf239": {
+      "source": "dumbbell-close-grip-push-up",
+      "signature": "a450ce6575b673fc22bfc5f9705a6e652633032263345f0abbd3fae8fe6bc1d8",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf240": {
+      "source": "plyometric-kettlebell-push-up",
+      "signature": "2d5efa0f1606a918eab34bde0b9843a824aa33f786f0790cf5c6ad55c094f3c7",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf241": {
+      "source": "reverse-grip-incline-push-up",
+      "signature": "cbe89d4de7a457dafaffc68140b140a63d6aa2a030e13d26bd1262aaa5307fa3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf242": {
+      "source": "archer-push-up",
+      "signature": "f83bf5d37fcfb381eab54302599e46f6c3028dfb8b70c9dd882b9ed08d587933",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf245": {
+      "source": "incline-push-up-depth-jump",
+      "signature": "a0a463df2545a57d493f58344d3024aac8e8d2a2e61b566bd1033047fb8ca14c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf248": {
+      "source": "parallel-bar-support-hold",
+      "signature": "797514936d8c78fbf75a855a29d531f0128a17ba68684e23bd4fad7106badf9f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf250": {
+      "source": "machine-dips",
+      "signature": "1233cecc4a50f88dd0127f841ebf9a309ecb4cc71b401780441b963d30f82f54",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf251": {
+      "source": "machine-chest-press",
+      "signature": "e8ff26eeafe1284400d3a231a8aa13610129cfad08ca8b34f51672c1031c9b67",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf254": {
+      "source": "lever-incline-single-arm-chest-press",
+      "signature": "37629821bd6caf3013cf02fca4b0e0e2bf79bae0ca0b901325eefcc3eab3786e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf256": {
+      "source": "machine-pec-fly",
+      "signature": "a73aae5ec49aeb110a914c94072b143aea83b2d6a830fff36f5fa260886a9a3c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf258": {
+      "source": "cable-pec-fly",
+      "signature": "5844386e545bdd3c09446e1b527dcc922054f127c042fd5c02f967b51afeba04",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf261": {
+      "source": "single-arm-cable-fly",
+      "signature": "d31c0944466e78cedc7305031f72445a1f8279d56c3f2f0af7ccad9cfd0da9c8",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf262": {
+      "source": "cable-chest-press",
+      "signature": "b20e7348a3dfcc550928a18fc4620e669584bd74f34a5837fd7c2c66131d007c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf263": {
+      "source": "cable-standing-single-arm-chest-press",
+      "signature": "d62440d200f1383817c296f9848c2fe5a73f8405daef2e3ebf4800551b6019fd",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf266": {
+      "source": "z-press",
+      "signature": "5d03727632aefa26d182c3889dafbea475bffb125c8d1fe1946ea6ee5d05261d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf267": {
+      "source": "smith-machine-seated-overhead-press",
+      "signature": "88ace09a04136618bfb8aebca0f5257cc826126e3b4b0873a963b028b5abe0ff",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf268": {
+      "source": "behind-the-neck-press",
+      "signature": "d03c88b90c51e1990654f42dd0f2d8c0cfed373e12271776414f00d7feefc847",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf269": {
+      "source": "bradford-press",
+      "signature": "2a84206c8d58ef2a8f5d1a06ac027d694537aa12f51df4acf752eec40821b6e6",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf270": {
+      "source": "standing-dumbbell-overhead-press",
+      "signature": "32dee5419d664f969bdd1a02a8f73a55c21b23c82f059618351f08a9215174fc",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf272": {
+      "source": "standing-neutral-grip-dumbbell-overhead-press",
+      "signature": "a503ed4968c1c765bca68b14853dc960e3a2349ab9a242105839f55c266efa42",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf273": {
+      "source": "single-arm-dumbbell-overhead-press",
+      "signature": "c7bf323e250317d9e912fbb39714d3d38fecf9537d72a3c29c27268131e13a96",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf274": {
+      "source": "dumbbell-single-arm-neutral-overhead-press",
+      "signature": "1b675335b444a44497817a03737beb805b6affddcc10796e56f69e5d140b5f8d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf276": {
+      "source": "two-arm-kettlebell-military-press",
+      "signature": "2b7caa5416697c1da362e45db2c43f9af6a6405df0c470995eaa156dee55d36d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf277": {
+      "source": "kettlebell-seated-overhead-press",
+      "signature": "4254e029b9416c050b096b3d85a473c28faf62acf7997e79295d4d31c3dc7490",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf278": {
+      "source": "single-arm-kettlebell-military-press-to-side",
+      "signature": "76ec6e72dd072584978255613989b378a9851a4cb513be0ed1d8974dedad88dd",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf279": {
+      "source": "arnold-press",
+      "signature": "b4dd5e165a8158a56cc2160d87810194a47a812c712cf818dcad3b0e3c1b9aac",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf280": {
+      "source": "dumbbell-push-press",
+      "signature": "93624960ca058d22285720f68e351bdfaeb65ecb9259cbc98ed9e48615b46d4e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf281": {
+      "source": "kettlebell-push-press",
+      "signature": "8fc8169f740eb101b9e7de99872c9e36965b9ade33c761965f02c586a69dcc99",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf283": {
+      "source": "machine-plate-loaded-front-military-press",
+      "signature": "c4eea6ab3b94a62aad4f39dee055c7bab3d5596337c842ef4c46c21b0f15a562",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf284": {
+      "source": "cable-overhead-press",
+      "signature": "e12c9fcd6a0f581feba2b8dbc7f369ad574101d491ceaeb9c4e79e9a1a8184fd",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf287": {
+      "source": "dumbbell-seated-lateral-raises",
+      "signature": "35e7c6f7e9ddfb2f9954e56a64371db4ff73e13b1293c0fdb767e9bc8e1eaf0a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf288": {
+      "source": "dumbbell-seated-full-lateral-raise",
+      "signature": "f3d77685f124512bbcc9cfb15d2a1c3b27a7e57578cba62b1acf35811efeded0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf290": {
+      "source": "band-single-arm-lateral-raise",
+      "signature": "77cb9bc60f2c40ac23fd4a1f057634548ad0d01fc82aebd73dbbadd5ad0a2df2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf292": {
+      "source": "leaning-single-arm-dumbbell-lateral-raise",
+      "signature": "7bce906d47ce977f5835d9c95188b3928e7922adc802b88a6c1adbc1b69cc521",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf293": {
+      "source": "leaning-cable-lateral-raise",
+      "signature": "d8e8386b5a6311d3d69ec59f3236dfa67a5b05270fb42d6879c3c9f47e065e21",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf296": {
+      "source": "dumbbell-lying-single-arm-rear-lateral-raise",
+      "signature": "7aa787d8ad4f34cdd3fccff009d9d9105f8a589cd6fb0bdbbe2c05e3bc36755e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf297": {
+      "source": "single-arm-incline-lateral-raise",
+      "signature": "6b0b98b63b74dcbbcfbd63bd9b67b09a0cb24a674481d8cecb172c4dfd9d50e7",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf299": {
+      "source": "barbell-front-raise",
+      "signature": "3992848f370ada67108d18feccf407d57708144d8a94489a7325928c5892f8d9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf300": {
+      "source": "kettlebell-front-raise",
+      "signature": "991a02ff31e29a7d31c07a667d9837b027974409330a1e04896c61fb4a4ebc0a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf301": {
+      "source": "plate-front-raise",
+      "signature": "68976ac93ffd5449393b52bce097075aca722caa9a15fec80b6891e382c4b9cc",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf302": {
+      "source": "lateral-raise-to-front-raise",
+      "signature": "85d4db925255e101af7c7a530c97691dcde55ae69694c36fc09a2482972a7954",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf304": {
+      "source": "dumbbell-incline-front-raise",
+      "signature": "259273934998f463a4581ed23a7193f7f66dad121268b9b13ec43b6b50a4b229",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf307": {
+      "source": "dumbbell-seated-rear-delt-fly",
+      "signature": "ca7ebb03c1800c6d40c260c845157edd9cd1e80c6e3d8272a346f8b05345f5dd",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf308": {
+      "source": "cable-crossover-rear-delt-fly",
+      "signature": "77dfe7987afbf59d8b801c81d10125eb9fcf2f0a078c8210827090a09deef9a8",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf309": {
+      "source": "prone-y-t-raises",
+      "signature": "634a59820fb7ebd84efd40310ebc808d9a71702905c0807d83c27939d68dbf28",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf310": {
+      "source": "anti-gravity-press",
+      "signature": "b5e52e6e77c831fcb0446dc81376cb522e02b90cd86c687360339cb1aeb1a28b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf311": {
+      "source": "barbell-upright-row",
+      "signature": "b967f040ca7dfda3b047e3c7a89aeaaa5597c5f5f6cb77ae026745fe873bb27e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf314": {
+      "source": "dumbbell-single-arm-upright-row",
+      "signature": "2f7a91fbb6f54efa72b34a471b37416df2c51f6e42b174842dd331dc0726c437",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf315": {
+      "source": "cable-upright-row",
+      "signature": "4a212650c502f9f6412d3e4b3010cf1f1ee31c3eb91242ec006322a6015f2826",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf317": {
+      "source": "cuban-press",
+      "signature": "fca4e174bd4b2e10add3c3d754027041eb23988942405a087034dbf044025863",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf320": {
+      "source": "kettlebell-shrug",
+      "signature": "98be0e0ce470f56ba03c50c0b447c7ad572beb2377f27d305193c49a6497e345",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf321": {
+      "source": "trap-bar-shrug",
+      "signature": "fa096ba7bc481e4cd3676c339a240d18cdf3801491fa1df700ccb1acc77978b3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf323": {
+      "source": "dumbbell-seated-shrug",
+      "signature": "e9fdaf9ff0d914915012d89b012c8a40d75acfa7f0dafbdabc8a68f17375c5e0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf324": {
+      "source": "band-shrug",
+      "signature": "1e06021bca7877f020713c6f3219d5db9e79f7fe1cf70f822372a9a4cc28f581",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf325": {
+      "source": "barbell-behind-the-back-30-degree-shrug",
+      "signature": "eccc9d53e08e301c0e079459078f4707716cd947d0a44fd28f924079178f25be",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf326": {
+      "source": "cable-30-degree-shrug",
+      "signature": "8e04f624298e19b0da6f6eed68e16848b6487d26cb7559583a7c08fc4016953b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf330": {
+      "source": "dumbbell-halo",
+      "signature": "37b9cc8d0cb95273a8bcb099d509ad64dfc034d8ffb634a3fd3365e2752d7a1c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf331": {
+      "source": "kettlebell-halo",
+      "signature": "441ab48853199999981f0b78c94724d48618ac5de7b1581ffc47c580654ffd4f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf332": {
+      "source": "landmine-press",
+      "signature": "b709c2617b07e3d54303ab0f5f4182b175011a41104a51fe7fb0ab5140e2de1c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf333": {
+      "source": "single-arm-landmine-press",
+      "signature": "e8661d7c452f453f3079807fed60ed7b793da4401403b80b8c6c08fa3cb2ac7c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf334": {
+      "source": "overhead-hold-with-load",
+      "signature": "24e63d305b26f0434823ad0d2fd37f8b73de2fd4818d03b81f675746cb396c33",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf335": {
+      "source": "smith-machine-single-arm-shoulder-press-seated-side-on",
+      "signature": "75d17894b8e98f1044e570d44fc43707a629b5a7b394c43af727717bb0a092ba",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf336": {
+      "source": "broomstick-pass-throughs",
+      "signature": "0941b289eeeb8969dd553e1e6e5bef850cf5b1248f47a7ba76fa65c6e0cf4f7c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf339": {
+      "source": "plate-pinch",
+      "signature": "859828c4c4d4c9df9f7b25c379b91a242d7aff38d20e3fd71f1a409c00257bd9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf341": {
+      "source": "close-grip-barbell-curl",
+      "signature": "ef61e09d2171ad174a250759ac05e1b2e452df9bc7ff4327e95392358709cdcf",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf342": {
+      "source": "wide-grip-barbell-curl",
+      "signature": "c2026f70b8857e49315b1e98ae01aef161a40a929a0a9ee4c3d7ebadb25dc2c9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf681": {
+      "source": "ez-bar-curl",
+      "signature": "f6f0247037af07224f81d530f972b4d790a67aa9f3da3dfce845b6e98f4caa46",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf345": {
+      "source": "dumbbell-hammer-curl",
+      "signature": "8338aa7cbeccdeed93df8826bae47dced158926f2189342e51dddf34c54abc74",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf346": {
+      "source": "seated-dumbbell-curl",
+      "signature": "77ea4b3146f4a810be895f9166cc3957d14e971231df1fd806e77632578a0c54",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf349": {
+      "source": "dumbbell-standing-single-arm-curl",
+      "signature": "dca92673fb14922da183f1eab1ff10647fb434dc82cd7f501981df91d3eba3e6",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf350": {
+      "source": "dumbbell-standing-single-arm-hammer-curl",
+      "signature": "1bf7663b1a1e4eae587555bb05e839a3c1409fae43ba37ed257b03aa11f16e0a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf352": {
+      "source": "kettlebell-curl",
+      "signature": "c55ba6a2472a2082f80aa56031fc66c93f1b0d407a9044550069103c8a3d5abd",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf353": {
+      "source": "kettlebell-goblet-curl",
+      "signature": "224023f45040137de1c27e1983764967ba4170f1f341f162218fab83a3279505",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf354": {
+      "source": "backpack-curls",
+      "signature": "e59446a4b706d1f11d1cc4ebc214e60a7b44bd41866be1d6db57f3dba91a40f0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf357": {
+      "source": "cable-bar-reverse-grip-curl",
+      "signature": "3002dd8cf41814397e8b7c523c080b41f6b46546dd8e736522e7879650ece6ef",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf361": {
+      "source": "dumbbell-incline-hammer-curl",
+      "signature": "6762de832cfe65457f364bcc71f9805d21f49d7346ed077bdd7e8a75226ff10b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf365": {
+      "source": "ez-bar-reverse-preacher-curl",
+      "signature": "fa6442b1b07d592e3122052e62f6c19f3015c9e83020d14636465c7247af93da",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf367": {
+      "source": "dumbbell-hammer-preacher-curl",
+      "signature": "fbf49fbbeb02994969dc2e5868976564268de70f8979df2b0642c89d38477551",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf368": {
+      "source": "machine-preacher-curl",
+      "signature": "8d5ed4e94bf4904ed02225b3d2acd37f0a15409f8bed5f479e81a7e5d0a485d6",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf369": {
+      "source": "dumbbell-single-arm-incline-bench-preacher-curl",
+      "signature": "7a80b7f7eb711de091b20ab426dc64f30e9c99cdaecc9de76d6758fc59b540b2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf370": {
+      "source": "towel-isometric-curls",
+      "signature": "6ea57d251ee46e8b0794a6d322135bcb5df933734ef03f381ef978b0f050b0b9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf372": {
+      "source": "reverse-grip-tricep-pushdown",
+      "signature": "695cbf6db3ee6527a934721b495c15fad74f508290fad1f4443e9a504e52d3a2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf374": {
+      "source": "machine-cable-v-bar-push-downs",
+      "signature": "885e6f73c0ea505978b6e19f6225c4dfc3ce9d9b7934bcf06c0100611b74c28b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf375": {
+      "source": "cable-single-arm-rope-pushdown",
+      "signature": "0fbb4236b212dadeb72980f7d25dd1dbd211624e640541c0aeddf59641158baf",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf376": {
+      "source": "cross-body-cable-tricep-extension",
+      "signature": "8152f67f212f229711882a9de59677c927ae4ca78575bf36049b837c5cf40145",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf378": {
+      "source": "cable-overhead-straight-bar-extensions",
+      "signature": "6e4c1fc3e9f0086aa4888d2f6f7526b821cdc1894699a8689d83fc952639ba93",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf379": {
+      "source": "cable-overhead-tricep-press",
+      "signature": "750d1057b18db1e15084e82c9863319cf3a813de7fcf682009786f22265dab53",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf383": {
+      "source": "dumbbell-tricep-kickback",
+      "signature": "e335a77685baae8549616e1a665bbbac9f3a10cc000e9b0c13aaee26e5d8f32e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf384": {
+      "source": "band-tricep-kickbacks",
+      "signature": "18f8a575baa533f643519302f4641fb37c682ba702fc4277c8f7a8bfbc435957",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf387": {
+      "source": "barbell-wrist-curl",
+      "signature": "14b72027a185eee8b4cfe61e48d48ffef947f450e039dbcc5610b2352b9a93b6",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf388": {
+      "source": "dumbbell-wrist-curl",
+      "signature": "e52b56222b83b537db7492048ff5e95d4217305921d110ea4ab532507fe2ed4e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf390": {
+      "source": "loaded-wrist-flexor-eccentric",
+      "signature": "eb2fb6a9c3cb20764b4e3b701082a900964bb8e8bd6bf546a3edafec09dc0f69",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf391": {
+      "source": "loaded-wrist-extensor-eccentric",
+      "signature": "92a4d0efec3ab8d1a5249126b57c3fd09d68dece853826c24c34dac92f5b5b03",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf394": {
+      "source": "wrist-roller",
+      "signature": "6f5fa790fe1fe553085712e1cbb3f107b3f451973d3f92f758ebc99ace58211f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf398": {
+      "source": "yates-row",
+      "signature": "cac6a4aec559e84f6f2643100521705a1cc7008cba49ff91e648f6c7344a97f6",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf399": {
+      "source": "barbell-rear-delt-row",
+      "signature": "3011d250c91e67bf9bc270234e386edd729787009e58d7b12a07645d59f96e4e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf400": {
+      "source": "smith-machine-bent-over-row",
+      "signature": "e2d534ea5a08fd07eea25c177d9fb826fe6925aafa01760d115f848896065e05",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf403": {
+      "source": "kettlebell-row",
+      "signature": "a1e20298b451c4af285f6a61895e1c38d1cf94caee1c77bbd490312626889d5a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf404": {
+      "source": "backpack-row",
+      "signature": "d4f89f82a24931dc6cbea8433647850ca44454090001a10c86219185e333bdf1",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf405": {
+      "source": "band-row",
+      "signature": "62b05dd20785450fb0aefde6e3c4dbd1234cee47e2e730dc88e137afc9b5d0a3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf406": {
+      "source": "kettlebell-gorilla-row",
+      "signature": "eecf352ce8bc5e99869a3e781e18f4e46fcbf8c32c95286320abf2e26f66484a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf408": {
+      "source": "kettlebell-single-arm-row",
+      "signature": "34e60d2082cd1e5ad1d39174a347e723d2aee01ade267d77e8cee78694629819",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf409": {
+      "source": "dumbbell-row-unilateral",
+      "signature": "296ab18a98d4ffee38fef2bde472d7d896fa6051fedf8e5b54ef7d11b6e8c03a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf411": {
+      "source": "single-arm-landmine-row",
+      "signature": "1f47225e80165646c014fb06cc61147b056b36c68ed221ef5f271c2f963a701f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf415": {
+      "source": "dumbbell-incline-row-elbows-in",
+      "signature": "bdd795723a61bb8fdbd4b538669d0bd39a37260460d2dc20c50b924b386fe428",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf416": {
+      "source": "chest-supported-t-bar-row",
+      "signature": "d895ad936ac19daa3aed3adee9875be1cea71dd02f3304388db2ebb764613f86",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf417": {
+      "source": "machine-plate-loaded-t-bar-row",
+      "signature": "872cfbf66ae3a77335a1eca3c6226f8e086c6adc2b1db997da52976578b4ef72",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf418": {
+      "source": "seal-row",
+      "signature": "3cf3cf224cda6bd2f853e49e43ebd049203f549d60ae71cc2f8aaa686102b00a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf419": {
+      "source": "lying-cambered-barbell-row",
+      "signature": "4883fef84fe1e84fb6a2ac4259bcc476cb476e041fb382e105f7eb7cf9561fd0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf421": {
+      "source": "towel-doorframe-row",
+      "signature": "3c11053f3af0711fa74682241e05d84279d03eee1f2b403a9ce39fdee45561dc",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf422": {
+      "source": "kettlebell-renegade-rows",
+      "signature": "959187cd51a4af66d545f0d9ea29be2b801bdf66b6712a4ecac8efea673beefb",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf424": {
+      "source": "wide-grip-seated-cable-row",
+      "signature": "76ad9ae28e2b320529fbdfedffb04956eb5d2b126dc25372c01d15736418814c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf425": {
+      "source": "straight-bar-bench-mid-row",
+      "signature": "96186f2a52b4fa5e6769c749d098999b805b051cc2cbc102838bdcdbb0b5d610",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf426": {
+      "source": "cable-supinating-row",
+      "signature": "7a0b679999c5168ed73452c6ae726871d7bd30bfd68e3b81a930a2194316f8ef",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf427": {
+      "source": "cable-seated-single-arm-row",
+      "signature": "821d9f2e10d6ac720a9361d039010a653d34dcfa0e536cf45144db9c6626c5af",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf428": {
+      "source": "cable-single-arm-underhand-grip-row",
+      "signature": "f871cf492a3b1671394270c2582eb2536b6f646860f8d22bf1eb6158f06596fe",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf429": {
+      "source": "cable-row-bar-standing-row",
+      "signature": "68e5948aae4c435cc35f7840178fc3c0782b7436242d72fd87113d0928d82b78",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf430": {
+      "source": "cable-single-arm-neutral-grip-row",
+      "signature": "57e4e4a0433d02bd8fff6f2efae434a7686971bcec08bf6d6904dc6d836a3251",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf431": {
+      "source": "cable-single-arm-rear-delt-row",
+      "signature": "1815fae681d9a8f1872ae7e365aa2a02a5a7a11d3de3c4f2ee3a536f42076526",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf432": {
+      "source": "cable-single-arm-high-row-bench-supported",
+      "signature": "ac533a1bf25753b4195733401ded57bb766b6c3d5934ae9dde4373eb7603593b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf433": {
+      "source": "hammer-strength-high-row",
+      "signature": "add450063e3aea0d282c6d1a6a56f18ec0cec375511968cfa2017811e494aa4f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf434": {
+      "source": "hammer-strength-single-arm-high-row",
+      "signature": "9baf7876b0dddd24fa4d15a26fc1e2a4cd9f7be04e65fa2e48421d667f31fa48",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf436": {
+      "source": "hammer-strength-single-arm-iso-lateral-row",
+      "signature": "ebdcbc772842d677ed7e4334d7733d589eb1889b6da704d062d57fec34afbb8b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf438": {
+      "source": "machine-underhand-row",
+      "signature": "071440d8b10997e3717950a0d7df2eae672ba563a75dbc5d106ddbfd9e711d09",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf440": {
+      "source": "cable-bar-face-pull",
+      "signature": "c94e00cdce9dfe401bae619624f26e57e0c2d87f02804efe0c8e9ff29c086421",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf441": {
+      "source": "cable-rope-kneeling-face-pull",
+      "signature": "d21b3af592cbad3098403dc9fbc6ce4b8b0b3a09714ee7fce8fc27a47c45bb63",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf442": {
+      "source": "cable-seated-rope-face-pull",
+      "signature": "99e9d74d0d3f27e3660d8003a6e0fab6995720867f5c30350f439e31e189575d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf443": {
+      "source": "band-high-face-pull",
+      "signature": "07f8f3141a9eb8f157338fd2a8a47e615b4b2905e4c27cdff46b6e9401c72eb3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf445": {
+      "source": "wide-grip-pull-up",
+      "signature": "cc909bd30c691d043dfd41c50ed95338a820c5737477a7065da9fa1cefdf8732",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf447": {
+      "source": "neutral-grip-pull-up",
+      "signature": "fcb1af8d908a9e4628d37e6a98dad007d1fe606458f89744fc481760dceba582",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf448": {
+      "source": "weighted-pull-ups",
+      "signature": "438abdf4fd022e207b1e7f7c5e95db5e39fd40f2db5285197e368374e3a97f47",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf449": {
+      "source": "band-assisted-pull-up",
+      "signature": "f5520b43f0639880fdf5a4603ec9ae453c220ead04d444cad855cdcde91e1566",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf450": {
+      "source": "foot-assisted-pull-up",
+      "signature": "ce6a1e242cc05c952f1a37e7a98dbf893d798194657ab447748e644f78831f09",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf452": {
+      "source": "l-sit-pull-up",
+      "signature": "b1c75872d83d5cdfcef3e8a3fccd35b990f272fa0595097604de43cbded861b4",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf453": {
+      "source": "dead-hang",
+      "signature": "de4ca44cc9a6d54f7ec68daff4944091d1999318d72008765b66a7d82b23e7b0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf455": {
+      "source": "towel-hang",
+      "signature": "05c67cf5da8430217b24d9088dccbab2f8ea60e7b45455ec4af6deeffdde6ede",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf456": {
+      "source": "muscle-up",
+      "signature": "57fb504afb2bbd1ab4ee9a1b3953116ced5e94fc9672dc7e016ce23df6d505d5",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf458": {
+      "source": "wide-grip-lat-pulldown",
+      "signature": "51b81f1e709d5c5edfe7568bc0b6edf81804a56bcf12b29606cbeb74e2326a82",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf459": {
+      "source": "narrow-pulldown",
+      "signature": "217b8b12f940c4c3fba6ecfcafd5bb8b665767c3cf9a2b48d33ea0bcec1277bf",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf460": {
+      "source": "neutral-grip-lat-pulldown",
+      "signature": "2caa9e4e639f9a4ab344b32ba1541d5dba04e50508c3dc963590f11499e1b4c7",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf461": {
+      "source": "single-arm-lat-pulldown",
+      "signature": "f5882b5c0d9c969f4037cf27d250933bd451cf7face81945832a08656ca0257a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf462": {
+      "source": "band-seated-pulldown",
+      "signature": "e212190303212a0a04f2a332eaac8eb507cb36c80bb256cad0affe8a6d3c1f95",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf465": {
+      "source": "lever-lateral-wide-pulldown",
+      "signature": "77f2f3ca93e4709f069aa74562721db1077d9d9220777eb43a38598783bb25b2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf466": {
+      "source": "machine-lat-pullover",
+      "signature": "cbae11e2c1ea1f6febc59ddd0bc050f760ad80c5d9527def1b50c61e17166a5c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf468": {
+      "source": "cable-rope-pullover",
+      "signature": "d505e22f66436d4c143438505eac2d4d6bf4dcf1f530d1bc4eebfe098279614c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf470": {
+      "source": "sit-up",
+      "signature": "8f205b12f9388f20506c1001e0b9c1b286edc385aab40c64123d059c831137f3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf471": {
+      "source": "dumbbell-situp",
+      "signature": "8bf39d11ae3d49d2a45b43a46c575f32233076ce70a21a4d5999f6d154dca2a2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf472": {
+      "source": "press-sit-up",
+      "signature": "46c5d8271a93cbb37ce46dd0e57567de2e5430d0bf55ab43180940be45da0e7f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf479": {
+      "source": "dead-bug-weighted",
+      "signature": "3dcd28dc95ffaf00060f043f420f352d9ae314754c1018d64d913583c0b3126a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf480": {
+      "source": "dumbbell-russian-twist",
+      "signature": "634b5cf34c480ca7ab9ad8cfc3aef9d2017f0c082a40263ee41ec920717b5285",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf482": {
+      "source": "decline-crunch",
+      "signature": "02682b978c355d4a56fbdb573c840ded5d340e014cd5c00b62f9c1583f4a53b2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf483": {
+      "source": "decline-sit-up",
+      "signature": "c428220f1c99abe765a8e1e4e8fc5fc1bfca1dcfde766e689a6ce1665f29db4f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf484": {
+      "source": "dumbbell-decline-crunch-behind-head",
+      "signature": "281ffeef6734370ddc387d01986bbc0b9125df7d08418f3b5b2b170153c85104",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf485": {
+      "source": "bench-dragon-flag",
+      "signature": "612ceb841652ec0fb8286cd13b86be2584fbe5a7dfeafdf5e3f3c4e349323d42",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf488": {
+      "source": "selectorized-torso-rotation-machine",
+      "signature": "b738fabe284f81a6a09b71df871d38061e633b416347da84f4add12811202af8",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf490": {
+      "source": "rkc-plank",
+      "signature": "949f938af5e46396fa30f72bf4adda1932d4bbd7c6e5c7ee5bd2d95cc3f2ae30",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf491": {
+      "source": "body-saw",
+      "signature": "982b8fadaba1cb5a3a1f28e534ddc68e02e0765c36d19fb4f3d06b7c733651fa",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf492": {
+      "source": "hand-plank",
+      "signature": "55cac9d36bc9cfd72a419596bbf5f6335eca51c9e6d56270f97ca9fb2ae7cdbf",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf494": {
+      "source": "bird-dog",
+      "signature": "593f41552d6a73486f108dff86762a32c85993c59c9f2c05f7128c5f4f9445f1",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf497": {
+      "source": "dumbbell-side-plank",
+      "signature": "93c273a7dad4bd7d94429843568468c2249a18461a2ce83e83a6b916b3dc550a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf498": {
+      "source": "side-plank-lateral-raise",
+      "signature": "8d911a93843843de03b9a75681b07bf75c9388e4625da1c716f6bedaae9ac6f0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf499": {
+      "source": "copenhagen-plank",
+      "signature": "b0bc4f1e3579dc0830c04f30003bfd1288d683f1cf4adc0b531f7f3388581f1e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf502": {
+      "source": "toes-to-bar",
+      "signature": "ba346216d0661bd93c2ba25d985d3b854c5e31206ca4965134d0eb8f095b3752",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf503": {
+      "source": "dip-bar-knee-raise",
+      "signature": "1f22f98d18573372bcb771389667671d56b1010d82f76cb620e10e8ce2045b87",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf504": {
+      "source": "weighted-parallel-bar-straight-leg-raise",
+      "signature": "951b20822216e234a5381d03dc8cb087e2caf5542e10c83c79e98d9f64624c74",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf505": {
+      "source": "l-sit-hold-parallel-bars",
+      "signature": "25a35a18f8bdef0210e86e68c1bcfb8854feba66daa0969baabdbf37ad862ab6",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf506": {
+      "source": "captains-chair-knee-raise",
+      "signature": "3134097985e1dffd8a82656c3d626c681b3c8c67ed87e4de7df328ab1c77c4c5",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf507": {
+      "source": "cable-wood-chopper",
+      "signature": "9379ad4b24cb2d7527bbc85e147786cf7bc71d755afafc18010bbafb146bc5ad",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf510": {
+      "source": "band-wood-chopper",
+      "signature": "9f2402172b5433d04dd1298817681f143f33ac8b7ccb5247cff957b52ec5c56e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf511": {
+      "source": "pallof-press",
+      "signature": "927796297934fa9d40a0838828fd61532a4d2a9af3a4fba6de1824e646e4026f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf514": {
+      "source": "cable-side-bend",
+      "signature": "d400c5d94bd3eed3150bf2b98200c520934113e9c972b520aebe309f37b5db80",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf515": {
+      "source": "power-clean-no-overhead-press",
+      "signature": "cedd578b018ceecc5deb90d57e7861113d43e57dd5b6148e96578504b699f87b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf516": {
+      "source": "hang-power-clean",
+      "signature": "3cccdbf6a3ab74dbb695101422fd5e7103a6d6c66ddcceaa37029a91087df9b3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf517": {
+      "source": "hang-clean",
+      "signature": "49f48661b9dc51ac71c05a52cacf820c4f929ae79ebc6a056419ecf1cc9d5302",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf518": {
+      "source": "barbell-clean-and-press",
+      "signature": "bbc6c42265770b4300167cf9ae6d02edbe73ad09ef75e8d0403ee4ccb9d9b169",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf519": {
+      "source": "barbell-clean-and-jerk",
+      "signature": "6f18b34ca2399a9cb189d07e9ac411289aa236d27ac37744ce1e8e12157b686c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf520": {
+      "source": "push-jerk",
+      "signature": "b2252f06407957927e22273897aee1c40f5f966ce2ba6de05f29ad62255a710e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf521": {
+      "source": "split-jerk",
+      "signature": "cee7ae9a38824e6e084e8833f95033300415aa484c77f2962efe51b00109fb26",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf522": {
+      "source": "barbell-snatch",
+      "signature": "196f431e55956398d4ecd03c6a282b7dac04b4e1c5b6c04cf1abd12401b11cbf",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf523": {
+      "source": "barbell-power-snatch",
+      "signature": "74b4a79f10172c49e8c5ff84fe610e3aeaded9ad9d0d4792530866f489b309aa",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf524": {
+      "source": "hang-snatch",
+      "signature": "ff1728c3031d29d46a172b1abfc5bc0f326887de82b19252c091f8ed68fe0450",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf525": {
+      "source": "barbell-muscle-snatch",
+      "signature": "03e5441f590b16d06f49a6f4dc4c0d4f0aa227f5df6069cdfcd47b17b2cebde7",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf526": {
+      "source": "snatch-pull",
+      "signature": "fe4234342942cf30ae1c36ba02fbb6b110f0e9c45b6d43fff285fb16c975fe7d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf527": {
+      "source": "snatch-grip-high-pull",
+      "signature": "309af8b60bda030ac6f0b0295898036b1cd1f61f326e3309ceedf18206a34948",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf529": {
+      "source": "dumbbell-single-arm-clean-and-press",
+      "signature": "560682e4ca5850f0acd0c721d36ae1cdb66a12851acbc2e77fcb1cbf2154ed31",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf530": {
+      "source": "double-kettlebell-clean-and-press",
+      "signature": "aed1a136af5c5cbbef7269ccbb1195dcff68214cee29044441082f282b7912a5",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf533": {
+      "source": "devil-press",
+      "signature": "c183b2f128d079fdc14b9bcee201089266940afc4fef95552324211f035d15fb",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf534": {
+      "source": "man-maker",
+      "signature": "f58f20f87ec4b06316c6c1afda373c48469d4f5b6be71fdc3faf1010bd44ac7a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf535": {
+      "source": "dumbbell-turkish-get-up",
+      "signature": "7f9bc2ada9de46f868ff0c07f76ee490a7cac4d23e98ffbf47172c33a8c7d491",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf537": {
+      "source": "dumbbell-windmill",
+      "signature": "62989d35c96db57063e60da94cd7be576f4c975e1b594002f07c22070ed66dd9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf545": {
+      "source": "snap-down-landing",
+      "signature": "bc70eb5e7ffbe1241e1f3b8e8b4fc05084d308e1b57ee2490c1048641480135d",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf551": {
+      "source": "timed-side-hop-test",
+      "signature": "6ae041fa224504d1f33004dadf832ba20175455ce117742c76bf1e74482d1b5f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf553": {
+      "source": "2-to-1-landing",
+      "signature": "0ef55130639764778e15247a75bbcf77a116b6cbab1df289ca7847fec0bef694",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf556": {
+      "source": "suspension-reverse-biceps-curl",
+      "signature": "8442b3b3fee1eca17620f76c652fbaac63d99f45f09f290c1039a00b28f6ae81",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf557": {
+      "source": "suspension-face-pull",
+      "signature": "b30a73804d379c08f17af569cb70b1aff0490f1a63a5bbba0e4c35fe0b050a68",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf559": {
+      "source": "suspension-t-fly",
+      "signature": "40be593266540fcf78f53c62cde14fd6fe816bacab14876bf22cdf1faf738516",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf560": {
+      "source": "suspension-i-raise",
+      "signature": "4b05333e3f914e5f54d8f3e697c1a3499f8bf9407004056452b7b368f2a7a969",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf561": {
+      "source": "suspension-w-fly",
+      "signature": "7196ababb4d251376bc6bcb06cf00016700f1beb5e71f0a0a57ccede5263b448",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf562": {
+      "source": "suspension-shoulder-scarecrow",
+      "signature": "3f7e13ecb7378fa217c6960234edc0f5f3818c78c6decd564ad35270339a5008",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf563": {
+      "source": "suspension-single-arm-row",
+      "signature": "c2b6f1d3375ea80f95415884057b52007d41e9f4ce8aece940c35d4555ee4ec0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf564": {
+      "source": "suspension-single-arm-biceps-curl",
+      "signature": "30d5be1a4b5c6ab664af5d6270f56331a13d5a8185fc75fa2017f48adc03d292",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf566": {
+      "source": "suspension-inverted-row",
+      "signature": "5a2d96f5c0c6c38787b7d79388fcd9a53d9c2573d6a2710cc0bf5df7a465b025",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf567": {
+      "source": "suspension-inverted-biceps-curl",
+      "signature": "c4ab55f7c4b2c27874e6cc7026b0c7cf71fc8795e5259b238b6afab042b95fa5",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf569": {
+      "source": "suspension-squat-row",
+      "signature": "55a26ac3188a971bcbde003e9252db3fbe40804b818fc47c85ef76f44e5203e3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf570": {
+      "source": "suspension-assisted-hip-hinge",
+      "signature": "fe04dc07c4b939fed236947f82576c5fd21ac61a2902673d967f74cd48f355a9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf571": {
+      "source": "suspension-assisted-jump-squat",
+      "signature": "f18493bf552f6810373b235cab6494f9d7185a95cd52a5c6177810746f97e070",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf575": {
+      "source": "suspension-assisted-single-leg-hinge",
+      "signature": "e7664b7574a3b29611113c2425e5e0c18b7037e322e4069ee5837b2d16d65b52",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf576": {
+      "source": "suspension-crossing-balance-lunge",
+      "signature": "05769a172f2be2babb00c9b8ee077f48b797198f01c7dbbfbca298508c46aec5",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf579": {
+      "source": "suspension-chest-fly",
+      "signature": "769c6d0bd8c91c53fca57b9d2842f6805f7ed5bf7ebaa7a916bcae0cb1976192",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf580": {
+      "source": "suspension-split-fly",
+      "signature": "4d3a7c914946776feb80f66ad920904e75b1b377dc8bf4a9fc1feb33ce8c1127",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf581": {
+      "source": "suspension-single-leg-chest-press",
+      "signature": "e9d7c24e236a8833d46360a42acfc87a56f30899f9ed234845c5f37b42b2f150",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf582": {
+      "source": "suspension-clock-press",
+      "signature": "46b01bdeb1d1577a0e34701401eb0b1dd0bd97ae0371bd03f929c4d3133834d3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf584": {
+      "source": "suspension-kneeling-triceps-extension",
+      "signature": "06e5e6ef4f88d762a001f91b3a4b085b23174b80474e3bd522cb7b0e318c5264",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf585": {
+      "source": "suspension-kneeling-rollout",
+      "signature": "4824cb7d926474fa8d2709cf332f1cb6abecccf381c226ec75a3f19b7a826ad3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf586": {
+      "source": "suspension-single-arm-chest-press",
+      "signature": "91c57e6e0e02bd74425146a9ceaa9fa37c3d697ed18e33ed4501e5da41035ffa",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf588": {
+      "source": "suspension-high-plank",
+      "signature": "cb6227d85674bf81986f4dd1de7ee475b1a749984155c32d29cbd96c7a91dfef",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf589": {
+      "source": "suspension-feet-elevated-push-up",
+      "signature": "780a3ccbe8ffbcd19dc5feafcfc37857ba405c4428406ab4781d5eeeb72b9684",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf592": {
+      "source": "suspension-atomic-push-up",
+      "signature": "ef22dbd095ed4f6fbd5e9ff1498891d53448dff6e66d16664fdcb96211a05508",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf593": {
+      "source": "suspension-mountain-climber",
+      "signature": "4e64d0a8857b5683dacbe67693bfa56767e24bbaca9fec729c7f6e88cce03b19",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf595": {
+      "source": "suspension-inverted-shoulder-press",
+      "signature": "54482163f0945bad4dfea07cc972030cb1bf2cfd7a5eb4f12868f4fb60f761c8",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf597": {
+      "source": "suspension-hip-press",
+      "signature": "883bd4c1842bc6b55c2bf964d2effc2684ff26547d21d7b09a194e13bc2244d9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf598": {
+      "source": "suspension-hamstring-stretch",
+      "signature": "0d401e3632781d985ae16186b3f977c2708491c60f88d8b486c228d103afa6b2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf600": {
+      "source": "suspension-sprinter-start",
+      "signature": "8bfebfaed554dc5523f4e0c395263ee518855438c3dcb5d4755aefd05cce353c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf601": {
+      "source": "suspension-half-kneeling-hip-flexor-stretch",
+      "signature": "50f9ea6b1c8af8015f1f9d4e71286f660442c4bb742275ade6d24d0c805b8696",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf602": {
+      "source": "suspension-side-plank",
+      "signature": "26bff69a0161998e5940fc32af02d3f0934c5710446dcae02a1fa115c25d8b97",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf603": {
+      "source": "suspension-burpee",
+      "signature": "60c3e0b7ace14377086fadb9832032aed642997f32f4809ed5b150b890ce7d06",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf605": {
+      "source": "pilates-mermaid",
+      "signature": "7339ae347bcb4cc21069cee61776890ec4cd10309d72d0f06bbe9489d46fa450",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf606": {
+      "source": "knee-flexion-extension-range-of-motion",
+      "signature": "bd38bb961e8863bea02d35dbb8b60f1584b8a2bb22f0ab4d1697076b90ac6e35",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf607": {
+      "source": "supine-overhead-shoulder-flexion-test",
+      "signature": "4ac1f5ab7bd1d17d614566e446fba952860d657b15dd678023682d2fc1f133dc",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf608": {
+      "source": "abdominals-stretch-variation-four",
+      "signature": "1e7fbacaed38597cb6a76027d3efa802ff64b4d9bb2f49fa2e16df8a0e574c81",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf613": {
+      "source": "quadruped-thoracic-rotation",
+      "signature": "ada1e876ab6820f7d16b67fd0c593ad103bcc6c790eff6747c728ba88a00ec44",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf615": {
+      "source": "prone-press-up-spinal-extension",
+      "signature": "2c7866e5e76a852a9d8c23545d9cb35e95553954b565e5a0683f6e63190e7a6e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf616": {
+      "source": "abdominals-stretch-variation-one",
+      "signature": "c8ef8851a3fe14b9c4dcf20f834726faaaf0b94b9859e0f0b509eb7aa38f6f27",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf617": {
+      "source": "abdominals-stretch-variation-three",
+      "signature": "0c84f6c1793382f860d063744331f522bd510af89fb834f1d8d4317aa384f726",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf618": {
+      "source": "abdominals-stretch-variation-two",
+      "signature": "4fa75cc88fbb47ed5eadd3a6fca432a1425d9b547876fa7f22d6f83e415fc8b2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf624": {
+      "source": "single-leg-balance",
+      "signature": "c140043660d743878d867f8b272e588e18247bbca69e6c408012e511f9067f59",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf625": {
+      "source": "single-leg-balance-reach",
+      "signature": "3c0d322635cb431017e0fe0e10da78f6c412ecebe93257a29e76cbf48d0c447b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf626": {
+      "source": "walking-knee-hugs",
+      "signature": "8b6de9327fa959908e67b0375557e526617bfb3e183ca78727e10f1f9e0540cb",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf627": {
+      "source": "standing-wall-shoulder-opening-stretch",
+      "signature": "bdb1e0edd9309e1f171ba268db90d6cbe64ac7e8089b8078da47473b43aaff8e",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf628": {
+      "source": "spiderman-stretch",
+      "signature": "9d63fef87f22d1e8fffdd84c20c1bf39f33c25373517fec9cdb89ce1b40dedc3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf629": {
+      "source": "worlds-greatest-stretch",
+      "signature": "3295a1be63f8f8cf1d6fe2a79e3e24fd12eeb7ba5fc3c704ae662230ae1db982",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf631": {
+      "source": "seated-chin-tuck-neck-retraction",
+      "signature": "589b580ec82e8487618ffdfd9427e67bdbee6e6b6c8dd11aafb76186fccac0dd",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf633": {
+      "source": "seated-pelvic-tilt-anterior-posterior",
+      "signature": "6201f80128a2a456ad2113de192f74b1b530a15be707b26a9641bf70338891c9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf634": {
+      "source": "seated-shoulder-rolls-scapular-retraction",
+      "signature": "4e615f8d92dd26e1b81db6130c66fba3d81056e6afb4bbb3ae946bf2e5968c93",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf635": {
+      "source": "seated-thoracic-extension-chest-opener",
+      "signature": "76cfd65ea42b92dca628a90b2f5881780e6d71260a9a6533c570eff542002296",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf638": {
+      "source": "seated-hip-rotation-range-test",
+      "signature": "49b4bef7b8baf38b5b3dab103aab4e38f4a6b775cfd0eca30a766a1be32a52a0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf639": {
+      "source": "neck-curl",
+      "signature": "995a06c45839d1e89affe5b43960e07587cf08acd7c429b83f09cbce3298300c",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf640": {
+      "source": "neck-extension",
+      "signature": "2b21bad1a07d2bfb6e8129468423513f642c3ed1b4d9e1a60b7d257c02a79dd9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf641": {
+      "source": "heel-and-toe-walks",
+      "signature": "5f4b2b782bf44e4bf32a2d0bd8726999a4e3cca9e7e21e3e7004d01e6acc0e91",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf643": {
+      "source": "incline-treadmill-walk",
+      "signature": "5751e8a109ead4f221e425b91dc72c3a2c71f804c18786a660bdf520de91b4a9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf644": {
+      "source": "long-run",
+      "signature": "5aa394283ccf649b5bde7cab2058210f87e2d43e2f92c7c5566a135720affc87",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf645": {
+      "source": "tempo-run",
+      "signature": "a827c1cdfa5f7b01a75a405c203bbba58d427df7db4084a1ab2a17b90a7598a2",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf646": {
+      "source": "running-intervals",
+      "signature": "d55e0d133e0f560535f804e4a9fe559a62c4952040a5ecfac09e882ec4442b54",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf647": {
+      "source": "running-cooldown",
+      "signature": "98398271a77c873bee119249a4c3ce4c34da5d3ffe3e3d59b097b2a85e051608",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf648": {
+      "source": "hill-climb-repeats",
+      "signature": "ed715252e1605dcb361c879d833745d4e8347e761250c0c025053d3f258eb076",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf649": {
+      "source": "trail-run",
+      "signature": "eaa0b364d678034f6610be17f53d9a539cf1c3ec8e938b1af7d6571e285c9081",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf652": {
+      "source": "hiking",
+      "signature": "63170bbfad7f779baac7b248edcf3a3b8b4fb200dd438f038d9aa477195f6e11",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf653": {
+      "source": "single-leg-bound",
+      "signature": "43f5a0fafc6ede77cfc9056629c4dd9dd01accf7786f00c26c150bfae9e5c29a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf654": {
+      "source": "lunge-sprint",
+      "signature": "706078882492a70c729b3db0cae0ee295f4114a9aa728dc02c3f512afa4432b8",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf655": {
+      "source": "indoor-cycling-spin-bike",
+      "signature": "ba36f637c2e73b34f8a7d5f7acba9130fa44e2254ae8a75b4fb0c1cba7742167",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf657": {
+      "source": "cycling-warmup",
+      "signature": "80530d04883f01defa0f85b6b6dccd1bda6f0407682c2acbac3aabec18b27c5f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf658": {
+      "source": "cycling-cooldown",
+      "signature": "d53c13f1633fc6c2338090ed4505fe5493b6a27ddd237690a19f2fa6e6eaeeea",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf659": {
+      "source": "cycling-intervals",
+      "signature": "c96c1a201b79ce462e2b9ced42c64e02bac1bedaed2ce8d448a77298bb748996",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf660": {
+      "source": "cycling-sprint",
+      "signature": "9fdba92b66df87f06b8206ec08bb9c15627db19cfcb2f7b83f90da96727129f0",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf663": {
+      "source": "arc-trainer",
+      "signature": "6be8cdd297e72f0a2b6694b8922666312f7edca7b7dea6d4b1a54ebceeed06a9",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf667": {
+      "source": "rowing-intervals",
+      "signature": "f0681299ea89d83b33134c6a9b6e8cc8f55288c601060e25cd9e75185e83981b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf668": {
+      "source": "rowing-sprint",
+      "signature": "e2100b11216d82ae7f7103ac76ae7c15916a0d7cbd0b4ebb3245e7dfa1a8f9bb",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf673": {
+      "source": "shadow-boxing",
+      "signature": "edda4042829d9d93c537f4e45cd4283f0ddc7dfb7114116eafe616baa5d3bdf3",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf674": {
+      "source": "freestyle-swim",
+      "signature": "cd0481d63d1eccf3a44b5373b472e1c53716ce93b0587165897981248c0bdbd6",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf675": {
+      "source": "swim-sprint-intervals",
+      "signature": "f715427737c470bb980c999eba5b214bdeab57357f317a6781b4801fd738cacc",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf676": {
+      "source": "swim-pull-drill",
+      "signature": "cc3f5bc4a3ca691ee463c50b05728fce104fcf5a9455881bcdd97627b7bee48a",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf677": {
+      "source": "swim-kick-drill",
+      "signature": "c3dc27f4d0c1d3cdb753f22ad47a5dc28dabfbca4a0518a0632cce2c0549e92f",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf678": {
+      "source": "backstroke-swim",
+      "signature": "8f55aecd3020d6ef0dc87f46f87f4a974621a0f77a77208afe11c68ff545c232",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf679": {
+      "source": "breaststroke-swim",
+      "signature": "110f938b3162d3e475cfdae11e5c69544247e6201825535c3c08bd30a9e2007b",
+      "execution": "pending",
+      "rights": "pending"
+    },
+    "ttf680": {
+      "source": "butterfly-swim",
+      "signature": "3e73f8a0bd86a82e356b475c4b544d57de7ffe8bca4841a9b77dc03aebdf3fe5",
+      "execution": "pending",
+      "rights": "pending"
+    }
+  }
+}

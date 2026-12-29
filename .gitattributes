@@ -2,3 +2,6 @@ models/**/*.onnx filter=lfs diff=lfs merge=lfs -text
 
 # Preserve os bytes que o WikiSync compara entre clones.
 .memory/**/*.md -text
+
+# Assets and MIT notices are checked byte for byte by the motion audit.
+public/motion/** -text

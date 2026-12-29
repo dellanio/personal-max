@@ -669,3 +669,422 @@ Rotação interna de ombro na polia — PersonalMax, duas ilustrações 3D (pm32
 Rosca de bíceps de costas para a polia — PersonalMax, duas ilustrações 3D (pm328). Origem própria, LicenseRef-PersonalMax-Original.
 Extensão de punho na polia — PersonalMax, duas ilustrações 3D (pm329). Origem própria, LicenseRef-PersonalMax-Original.
 Rosca de bíceps em cruz na polia alta — PersonalMax, duas ilustrações 3D (pm330). Origem própria, LicenseRef-PersonalMax-Original.
+
+Interativos 3D · TalkToFit
+https://github.com/cihataykas/talktofit-3d-exercises/tree/61230a8e997d0199d31db7978fc77ba22f13c1dd
+Licenças completas em /motion/v1/.
+
+Agachamento com barra e pausa no fundo — TalkToFit, animação e ilustrações 3D (ttf003, pause-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento até a caixa sem carga — TalkToFit, animação e ilustrações 3D (ttf007, bodyweight-box-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento hack com barra atrás das pernas — TalkToFit, animação e ilustrações 3D (ttf008, barbell-hack-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Thruster com barra — TalkToFit, animação e ilustrações 3D (ttf009, barbell-thruster). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento frontal com dois halteres — TalkToFit, animação e ilustrações 3D (ttf014, dumbbell-front-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento frontal com halteres em descida lenta — TalkToFit, animação e ilustrações 3D (ttf015, dumbbell-front-squat-tempo). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento frontal com halteres e calcanhares elevados — TalkToFit, animação e ilustrações 3D (ttf016, heel-elevated-dumbbell-front-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento em taça com halter — TalkToFit, animação e ilustrações 3D (ttf017, dumbbell-goblet-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento em taça sustentado com balanço lateral — TalkToFit, animação e ilustrações 3D (ttf019, goblet-squat-prying-hold). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento em taça com abertura de quadril — TalkToFit, animação e ilustrações 3D (ttf020, prying-goblet-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento com halteres acima da cabeça — TalkToFit, animação e ilustrações 3D (ttf021, dumbbell-overhead-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento com elástico sob os pés — TalkToFit, animação e ilustrações 3D (ttf024, band-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento frontal no Smith — TalkToFit, animação e ilustrações 3D (ttf027, smith-machine-front-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento com elevação de panturrilhas — TalkToFit, animação e ilustrações 3D (ttf028, squat-to-calf-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento isométrico na parede — TalkToFit, animação e ilustrações 3D (ttf029, wall-sit). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Avanço alternado com barra — TalkToFit, animação e ilustrações 3D (ttf030, alternating-barbell-forward-lunges). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Avanço alternado sem carga — TalkToFit, animação e ilustrações 3D (ttf031, forward-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Avanço alternado com halteres — TalkToFit, animação e ilustrações 3D (ttf032, dumbbell-alternating-forward-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Avanço com halter em taça — TalkToFit, animação e ilustrações 3D (ttf033, dumbbell-goblet-forward-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Avanço com anilha ao peito — TalkToFit, animação e ilustrações 3D (ttf034, plate-forward-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Afundo reverso sem carga — TalkToFit, animação e ilustrações 3D (ttf036, bodyweight-reverse-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Afundo reverso alternado sem carga — TalkToFit, animação e ilustrações 3D (ttf037, bodyweight-alternating-reverse-lunges). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Afundo reverso com halter em taça — TalkToFit, animação e ilustrações 3D (ttf039, dumbbell-goblet-reverse-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Afundo reverso em déficit sem carga — TalkToFit, animação e ilustrações 3D (ttf040, bodyweight-deficit-reverse-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Afundo cruzado alternado com halter em taça — TalkToFit, animação e ilustrações 3D (ttf041, dumbbell-goblet-alternating-curtsy-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Afundo cruzado alternado com kettlebell — TalkToFit, animação e ilustrações 3D (ttf042, kettlebell-alternating-curtsy-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Passada caminhando com kettlebells — TalkToFit, animação e ilustrações 3D (ttf046, kettlebell-walking-lunges). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Passada caminhando com rotação e bola medicinal — TalkToFit, animação e ilustrações 3D (ttf047, walking-lunge-with-twist). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Afundo estático com halter em taça — TalkToFit, animação e ilustrações 3D (ttf049, dumbbell-goblet-split-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Afundo estático isométrico — TalkToFit, animação e ilustrações 3D (ttf050, split-squat-isometric-hold). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento búlgaro com barra — TalkToFit, animação e ilustrações 3D (ttf052, barbell-bulgarian-split-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento búlgaro sem carga — TalkToFit, animação e ilustrações 3D (ttf053, bulgarian-split-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento búlgaro com halter em taça — TalkToFit, animação e ilustrações 3D (ttf055, dumbbell-goblet-bulgarian-split-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento búlgaro assistido com kettlebell — TalkToFit, animação e ilustrações 3D (ttf056, kettlebell-assisted-bulgarian-split-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento búlgaro no Smith — TalkToFit, animação e ilustrações 3D (ttf057, smith-machine-bulgarian-split-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Subida em caixa alta com halteres — TalkToFit, animação e ilustrações 3D (ttf060, dumbbell-step-up-high). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Subida com barra nas costas e elevação do joelho — TalkToFit, animação e ilustrações 3D (ttf062, barbell-step-up-knee-drive). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Subida com barra frontal e elevação do joelho — TalkToFit, animação e ilustrações 3D (ttf063, barbell-front-rack-step-up-knee-drive). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento pistol livre — TalkToFit, animação e ilustrações 3D (ttf064, pistol-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento pistol com apoio fixo — TalkToFit, animação e ilustrações 3D (ttf065, assisted-pistol-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento unilateral com barra até a caixa baixa — TalkToFit, animação e ilustrações 3D (ttf066, single-leg-barbell-squat-low-box). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Descida unilateral do degrau — TalkToFit, animação e ilustrações 3D (ttf067, single-leg-step-down). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Avanço lateral alternado sem carga — TalkToFit, animação e ilustrações 3D (ttf068, bodyweight-alternating-lateral-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento cossaco com halter — TalkToFit, animação e ilustrações 3D (ttf071, dumbbell-cossack-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Leg press 45° unilateral — TalkToFit, animação e ilustrações 3D (ttf073, machine-45-degree-single-leg-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Leg press horizontal bilateral — TalkToFit, animação e ilustrações 3D (ttf074, machine-horizontal-leg-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento hack invertido — TalkToFit, animação e ilustrações 3D (ttf078, reverse-hack-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento sissy livre — TalkToFit, animação e ilustrações 3D (ttf080, sissy-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento sissy com halter na máquina — TalkToFit, animação e ilustrações 3D (ttf081, machine-goblet-sissy-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Cadeira extensora com anilhas — TalkToFit, animação e ilustrações 3D (ttf083, machine-plate-loaded-leg-extension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão de joelhos de bruços com halter — TalkToFit, animação e ilustrações 3D (ttf087, dumbbell-leg-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão de joelhos de bruços com elástico — TalkToFit, animação e ilustrações 3D (ttf088, band-leg-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão de joelho unilateral de bruços na polia — TalkToFit, animação e ilustrações 3D (ttf089, cable-single-leg-laying-leg-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão nórdica de joelhos — TalkToFit, animação e ilustrações 3D (ttf090, nordic-hamstring-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão nórdica excêntrica com elástico — TalkToFit, animação e ilustrações 3D (ttf091, eccentric-nordic-assisted). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão de joelhos deslizante com toalha — TalkToFit, animação e ilustrações 3D (ttf092, towel-slide-leg-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Levantamento terra com pegada de arranco — TalkToFit, animação e ilustrações 3D (ttf096, snatch-grip-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Levantamento terra em déficit — TalkToFit, animação e ilustrações 3D (ttf097, deficit-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Levantamento terra romeno com barra — TalkToFit, animação e ilustrações 3D (ttf099, barbell-romanian-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno veloz com barra leve — TalkToFit, animação e ilustrações 3D (ttf101, hip-hinge-speed-romanian-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno com barra em déficit — TalkToFit, animação e ilustrações 3D (ttf102, deficit-barbell-romanian-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno sumô no Smith — TalkToFit, animação e ilustrações 3D (ttf103, smith-machine-sumo-romanian-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Stiff com halteres e pernas quase estendidas — TalkToFit, animação e ilustrações 3D (ttf104, dumbbell-stiff-leg-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno com halteres em déficit — TalkToFit, animação e ilustrações 3D (ttf105, deficit-dumbbell-romanian-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno com dois kettlebells — TalkToFit, animação e ilustrações 3D (ttf106, kettlebell-romanian-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Levantamento terra com halteres — TalkToFit, animação e ilustrações 3D (ttf107, dumbbell-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Levantamento terra sem carga — TalkToFit, animação e ilustrações 3D (ttf108, bodyweight-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno cruzado com halter — TalkToFit, animação e ilustrações 3D (ttf109, dumbbell-cross-body-romanian-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno com halteres e apoio assimétrico — TalkToFit, animação e ilustrações 3D (ttf110, kickstand-dumbbell-romanian-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno unilateral sem carga — TalkToFit, animação e ilustrações 3D (ttf111, single-legged-romanian-deadlifts). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno unilateral com halteres em déficit — TalkToFit, animação e ilustrações 3D (ttf113, single-leg-dumbbell-romanian-deadlift-deficit). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão segmentar Jefferson com barra — TalkToFit, animação e ilustrações 3D (ttf114, barbell-spinal-jefferson-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão segmentar Jefferson sem carga — TalkToFit, animação e ilustrações 3D (ttf115, bodyweight-spinal-jefferson-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão segmentar Jefferson com halteres — TalkToFit, animação e ilustrações 3D (ttf116, dumbbell-spinal-jefferson-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão segmentar Jefferson com kettlebell — TalkToFit, animação e ilustrações 3D (ttf117, kettlebell-spinal-jefferson-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Bom dia com halter — TalkToFit, animação e ilustrações 3D (ttf119, dumbbell-good-morning). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno com elástico — TalkToFit, animação e ilustrações 3D (ttf121, band-romanian-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Aprendizagem da dobradiça de quadril — TalkToFit, animação e ilustrações 3D (ttf122, hip-hinge-drill). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Varredura dinâmica dos posteriores da coxa — TalkToFit, animação e ilustrações 3D (ttf123, romanian-deadlift-hamstring-sweeps). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Levantamento terra sumô com kettlebell — TalkToFit, animação e ilustrações 3D (ttf124, kettlebell-sumo-deadlift). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Caminhada do fazendeiro com halteres — TalkToFit, animação e ilustrações 3D (ttf127, dumbbell-farmer-carry). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Caminhada do fazendeiro com kettlebells — TalkToFit, animação e ilustrações 3D (ttf128, kettlebell-farmers-carry). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Caminhada com barra hexagonal — TalkToFit, animação e ilustrações 3D (ttf129, trap-bar-carry). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Caminhada unilateral com halter — TalkToFit, animação e ilustrações 3D (ttf130, dumbbell-suitcase-carry). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de quadril com elástico entre as pernas — TalkToFit, animação e ilustrações 3D (ttf133, band-pull-through). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Terra romeno na máquina com anilhas — TalkToFit, animação e ilustrações 3D (ttf134, lever-romanian-deadlift-plate-loaded). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Ponte de glúteos no solo com barra — TalkToFit, animação e ilustrações 3D (ttf136, barbell-glute-bridge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação pélvica com barra e base assimétrica — TalkToFit, animação e ilustrações 3D (ttf141, b-stance-hip-thrust). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação pélvica unilateral no banco sem carga — TalkToFit, animação e ilustrações 3D (ttf142, single-leg-hip-thrust). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação pélvica unilateral com halter — TalkToFit, animação e ilustrações 3D (ttf143, dumbbell-single-leg-hip-thrust). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação pélvica com halter e calcanhares elevados — TalkToFit, animação e ilustrações 3D (ttf145, dumbbell-heels-elevated-hip-thrust). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação pélvica com halter em quatro e calcanhar elevado — TalkToFit, animação e ilustrações 3D (ttf146, dumbbell-figure-four-heels-elevated-hip-thrust). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Ponte no solo com halter e pés elevados — TalkToFit, animação e ilustrações 3D (ttf147, dumbbell-feet-elevated-glute-bridge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão de joelho unilateral com disco deslizante — TalkToFit, animação e ilustrações 3D (ttf149, single-leg-slider-leg-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de tronco no banco a 45° — TalkToFit, animação e ilustrações 3D (ttf151, machine-45-degree-back-extension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de tronco no banco romano horizontal — TalkToFit, animação e ilustrações 3D (ttf152, back-extension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de tronco a 45° com apoio assimétrico — TalkToFit, animação e ilustrações 3D (ttf153, b-stance-back-extension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de tronco a 45° com halter — TalkToFit, animação e ilustrações 3D (ttf154, dumbbell-back-extension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão lombar sentada na máquina — TalkToFit, animação e ilustrações 3D (ttf155, machine-back-extension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão reversa de quadril no banco alto — TalkToFit, animação e ilustrações 3D (ttf156, reverse-hyperextension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Inclinação lateral no banco romano a 45° — TalkToFit, animação e ilustrações 3D (ttf157, roman-chair-45-degree-side-bend). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de tronco e pernas com halteres — TalkToFit, animação e ilustrações 3D (ttf159, dumbbell-superman). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abdução em concha com miniband — TalkToFit, animação e ilustrações 3D (ttf160, banded-clamshell). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Coice na polia com joelho estendido e apoio no banco — TalkToFit, animação e ilustrações 3D (ttf166, cable-bench-straight-leg-kickback). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Coice de glúteo na máquina — TalkToFit, animação e ilustrações 3D (ttf167, glute-kickback-machine). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abdução de quadril em quatro apoios — TalkToFit, animação e ilustrações 3D (ttf168, fire-hydrants). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Adução de quadril com deslizamento lateral — TalkToFit, animação e ilustrações 3D (ttf173, slider-adductor-slide). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação de panturrilhas com kettlebells — TalkToFit, animação e ilustrações 3D (ttf175, kettlebell-calf-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Panturrilha com descida excêntrica no degrau — TalkToFit, animação e ilustrações 3D (ttf178, eccentric-calf-lowers). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encolhimento de ombros na máquina de panturrilhas — TalkToFit, animação e ilustrações 3D (ttf180, standing-calf-raise-machine-shrug). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Panturrilha em pé no Smith — TalkToFit, animação e ilustrações 3D (ttf181, smith-machine-calf-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação de sóleo em pé com joelhos flexionados — TalkToFit, animação e ilustrações 3D (ttf182, bent-knee-soleus-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação de panturrilhas com tronco inclinado — TalkToFit, animação e ilustrações 3D (ttf183, bodyweight-donkey-calf-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação de panturrilhas sentada com halteres — TalkToFit, animação e ilustrações 3D (ttf185, seated-calf-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Dorsiflexão sentada com halter — TalkToFit, animação e ilustrações 3D (ttf187, dumbbell-tibialis-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Dorsiflexão excêntrica com elástico — TalkToFit, animação e ilustrações 3D (ttf188, banded-eccentric-tibialis-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino reto com barra e pegada aberta — TalkToFit, animação e ilustrações 3D (ttf190, wide-grip-barbell-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino reto com barra em pegada supinada — TalkToFit, animação e ilustrações 3D (ttf192, reverse-grip-barbell-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino com barra em inclinação alta — TalkToFit, animação e ilustrações 3D (ttf194, barbell-high-incline-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino reto no Smith — TalkToFit, animação e ilustrações 3D (ttf196, smith-machine-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino fechado no Smith — TalkToFit, animação e ilustrações 3D (ttf197, smith-machine-close-grip-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino inclinado no Smith — TalkToFit, animação e ilustrações 3D (ttf198, smith-machine-incline-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino declinado no Smith — TalkToFit, animação e ilustrações 3D (ttf199, smith-machine-decline-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino JM com barra — TalkToFit, animação e ilustrações 3D (ttf200, jm-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino neutro com halteres em inclinação alta — TalkToFit, animação e ilustrações 3D (ttf206, dumbbell-neutral-high-incline-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino reto unilateral com halter — TalkToFit, animação e ilustrações 3D (ttf208, dumbbell-single-arm-chest-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino reto com kettlebells — TalkToFit, animação e ilustrações 3D (ttf209, kettlebell-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino inclinado com kettlebells — TalkToFit, animação e ilustrações 3D (ttf210, kettlebell-incline-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Crucifixo inclinado com rotação dos halteres — TalkToFit, animação e ilustrações 3D (ttf215, incline-dumbbell-fly-with-twist). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Crucifixo na polia deitado em banco reto — TalkToFit, animação e ilustrações 3D (ttf216, cable-bench-chest-fly). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino reto na polia — TalkToFit, animação e ilustrações 3D (ttf217, cable-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino declinado na polia — TalkToFit, animação e ilustrações 3D (ttf219, cable-decline-bench-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Pullover com barra — TalkToFit, animação e ilustrações 3D (ttf220, barbell-pullover). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação frontal com pullover deitado — TalkToFit, animação e ilustrações 3D (ttf222, front-raise-and-pullover). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Pullover deitado com elástico — TalkToFit, animação e ilustrações 3D (ttf223, band-pullover). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Tríceps testa com barra reta — TalkToFit, animação e ilustrações 3D (ttf224, barbell-skullcrusher). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Tríceps testa com halteres em banco declinado — TalkToFit, animação e ilustrações 3D (ttf227, dumbbell-decline-skullcrusher). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão Tate com halteres — TalkToFit, animação e ilustrações 3D (ttf228, tate-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão inclinada com mãos afastadas — TalkToFit, animação e ilustrações 3D (ttf236, wide-incline-push-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão fechada com apoio em halteres — TalkToFit, animação e ilustrações 3D (ttf239, dumbbell-close-grip-push-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão explosiva com apoio em kettlebells — TalkToFit, animação e ilustrações 3D (ttf240, plyometric-kettlebell-push-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão inclinada com pegada invertida — TalkToFit, animação e ilustrações 3D (ttf241, reverse-grip-incline-push-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão arqueiro — TalkToFit, animação e ilustrações 3D (ttf242, archer-push-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão pliométrica inclinada — TalkToFit, animação e ilustrações 3D (ttf245, incline-push-up-depth-jump). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Sustentação nas paralelas — TalkToFit, animação e ilustrações 3D (ttf248, parallel-bar-support-hold). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Mergulho sentado na máquina — TalkToFit, animação e ilustrações 3D (ttf250, machine-dips). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino horizontal sentado na máquina — TalkToFit, animação e ilustrações 3D (ttf251, machine-chest-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino inclinado unilateral na máquina articulada — TalkToFit, animação e ilustrações 3D (ttf254, lever-incline-single-arm-chest-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Crucifixo na máquina peck deck — TalkToFit, animação e ilustrações 3D (ttf256, machine-pec-fly). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Crucifixo em pé na polia média — TalkToFit, animação e ilustrações 3D (ttf258, cable-pec-fly). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Crucifixo unilateral em pé na polia — TalkToFit, animação e ilustrações 3D (ttf261, single-arm-cable-fly). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino em pé na polia — TalkToFit, animação e ilustrações 3D (ttf262, cable-chest-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Supino unilateral em pé na polia — TalkToFit, animação e ilustrações 3D (ttf263, cable-standing-single-arm-chest-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento Z com barra no chão — TalkToFit, animação e ilustrações 3D (ttf266, z-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento sentado no Smith — TalkToFit, animação e ilustrações 3D (ttf267, smith-machine-seated-overhead-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento com barra atrás da cabeça — TalkToFit, animação e ilustrações 3D (ttf268, behind-the-neck-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento Bradford — TalkToFit, animação e ilustrações 3D (ttf269, bradford-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento em pé com halteres — TalkToFit, animação e ilustrações 3D (ttf270, standing-dumbbell-overhead-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento em pé com halteres e pegada neutra — TalkToFit, animação e ilustrações 3D (ttf272, standing-neutral-grip-dumbbell-overhead-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento unilateral em pé com halter — TalkToFit, animação e ilustrações 3D (ttf273, single-arm-dumbbell-overhead-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento unilateral com halter em pegada neutra — TalkToFit, animação e ilustrações 3D (ttf274, dumbbell-single-arm-neutral-overhead-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento militar com dois kettlebells em pé — TalkToFit, animação e ilustrações 3D (ttf276, two-arm-kettlebell-military-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento sentado no banco com dois kettlebells — TalkToFit, animação e ilustrações 3D (ttf277, kettlebell-seated-overhead-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento lateral em pé com um kettlebell — TalkToFit, animação e ilustrações 3D (ttf278, single-arm-kettlebell-military-press-to-side). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento Arnold em pé — TalkToFit, animação e ilustrações 3D (ttf279, arnold-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento com impulso de pernas e halteres — TalkToFit, animação e ilustrações 3D (ttf280, dumbbell-push-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento com impulso de pernas e kettlebells — TalkToFit, animação e ilustrações 3D (ttf281, kettlebell-push-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento frontal na máquina com anilhas — TalkToFit, animação e ilustrações 3D (ttf283, machine-plate-loaded-front-military-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento em pé nas polias baixas — TalkToFit, animação e ilustrações 3D (ttf284, cable-overhead-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação lateral sentada com halteres — TalkToFit, animação e ilustrações 3D (ttf287, dumbbell-seated-lateral-raises). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação lateral completa sentada com halteres — TalkToFit, animação e ilustrações 3D (ttf288, dumbbell-seated-full-lateral-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação lateral unilateral com elástico — TalkToFit, animação e ilustrações 3D (ttf290, band-single-arm-lateral-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação lateral unilateral com halter e corpo inclinado — TalkToFit, animação e ilustrações 3D (ttf292, leaning-single-arm-dumbbell-lateral-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação lateral na polia com inclinação do corpo — TalkToFit, animação e ilustrações 3D (ttf293, leaning-cable-lateral-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abertura posterior unilateral deitado de lado — TalkToFit, animação e ilustrações 3D (ttf296, dumbbell-lying-single-arm-rear-lateral-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação lateral unilateral no banco inclinado — TalkToFit, animação e ilustrações 3D (ttf297, single-arm-incline-lateral-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação frontal com barra — TalkToFit, animação e ilustrações 3D (ttf299, barbell-front-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação frontal com kettlebell — TalkToFit, animação e ilustrações 3D (ttf300, kettlebell-front-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação frontal com anilha — TalkToFit, animação e ilustrações 3D (ttf301, plate-front-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação lateral com fechamento frontal — TalkToFit, animação e ilustrações 3D (ttf302, lateral-raise-to-front-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação frontal de bruços no banco inclinado — TalkToFit, animação e ilustrações 3D (ttf304, dumbbell-incline-front-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Crucifixo invertido sentado com halteres — TalkToFit, animação e ilustrações 3D (ttf307, dumbbell-seated-rear-delt-fly). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Crucifixo invertido com cabos cruzados — TalkToFit, animação e ilustrações 3D (ttf308, cable-crossover-rear-delt-fly). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação em Y e T de bruços no banco — TalkToFit, animação e ilustrações 3D (ttf309, prone-y-t-raises). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento de bruços no banco inclinado — TalkToFit, animação e ilustrações 3D (ttf310, anti-gravity-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada alta com barra reta — TalkToFit, animação e ilustrações 3D (ttf311, barbell-upright-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada alta unilateral com halter — TalkToFit, animação e ilustrações 3D (ttf314, dumbbell-single-arm-upright-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada alta na polia com barra — TalkToFit, animação e ilustrações 3D (ttf315, cable-upright-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento cubano com barra — TalkToFit, animação e ilustrações 3D (ttf317, cuban-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encolhimento de ombros com kettlebells — TalkToFit, animação e ilustrações 3D (ttf320, kettlebell-shrug). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encolhimento de ombros com barra hexagonal — TalkToFit, animação e ilustrações 3D (ttf321, trap-bar-shrug). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encolhimento de ombros sentado com halteres — TalkToFit, animação e ilustrações 3D (ttf323, dumbbell-seated-shrug). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encolhimento de ombros com elástico — TalkToFit, animação e ilustrações 3D (ttf324, band-shrug). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encolhimento inclinado com barra atrás do corpo — TalkToFit, animação e ilustrações 3D (ttf325, barbell-behind-the-back-30-degree-shrug). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encolhimento inclinado nas polias baixas — TalkToFit, animação e ilustrações 3D (ttf326, cable-30-degree-shrug). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Halo em pé com halter — TalkToFit, animação e ilustrações 3D (ttf330, dumbbell-halo). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Halo em pé com kettlebell — TalkToFit, animação e ilustrações 3D (ttf331, kettlebell-halo). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento bilateral com barra ancorada — TalkToFit, animação e ilustrações 3D (ttf332, landmine-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento unilateral com barra ancorada — TalkToFit, animação e ilustrações 3D (ttf333, single-arm-landmine-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Sustentação de barra acima da cabeça — TalkToFit, animação e ilustrações 3D (ttf334, overhead-hold-with-load). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Desenvolvimento unilateral sentado de lado no Smith — TalkToFit, animação e ilustrações 3D (ttf335, smith-machine-single-arm-shoulder-press-seated-side-on). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Passagem de bastão acima da cabeça — TalkToFit, animação e ilustrações 3D (ttf336, broomstick-pass-throughs). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Sustentação de anilhas em pinça — TalkToFit, animação e ilustrações 3D (ttf339, plate-pinch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca direta com barra e pegada fechada — TalkToFit, animação e ilustrações 3D (ttf341, close-grip-barbell-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca direta com barra e pegada aberta — TalkToFit, animação e ilustrações 3D (ttf342, wide-grip-barbell-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca direta com barra W — TalkToFit, animação e ilustrações 3D (ttf681, ez-bar-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca martelo simultânea com halteres — TalkToFit, animação e ilustrações 3D (ttf345, dumbbell-hammer-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca simultânea sentada com halteres — TalkToFit, animação e ilustrações 3D (ttf346, seated-dumbbell-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca unilateral em pé com halter — TalkToFit, animação e ilustrações 3D (ttf349, dumbbell-standing-single-arm-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca martelo unilateral em pé — TalkToFit, animação e ilustrações 3D (ttf350, dumbbell-standing-single-arm-hammer-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca com dois kettlebells — TalkToFit, animação e ilustrações 3D (ttf352, kettlebell-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca em taça com kettlebell — TalkToFit, animação e ilustrações 3D (ttf353, kettlebell-goblet-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca de bíceps com mochila — TalkToFit, animação e ilustrações 3D (ttf354, backpack-curls). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca inversa com barra na polia baixa — TalkToFit, animação e ilustrações 3D (ttf357, cable-bar-reverse-grip-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca martelo no banco inclinado — TalkToFit, animação e ilustrações 3D (ttf361, dumbbell-incline-hammer-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca Scott inversa com barra W — TalkToFit, animação e ilustrações 3D (ttf365, ez-bar-reverse-preacher-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca martelo no banco Scott — TalkToFit, animação e ilustrações 3D (ttf367, dumbbell-hammer-preacher-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca Scott bilateral na máquina — TalkToFit, animação e ilustrações 3D (ttf368, machine-preacher-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca Scott unilateral no banco inclinado — TalkToFit, animação e ilustrações 3D (ttf369, dumbbell-single-arm-incline-bench-preacher-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca isométrica com toalha — TalkToFit, animação e ilustrações 3D (ttf370, towel-isometric-curls). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Tríceps na polia com pegada supinada — TalkToFit, animação e ilustrações 3D (ttf372, reverse-grip-tricep-pushdown). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Tríceps na polia com barra em V — TalkToFit, animação e ilustrações 3D (ttf374, machine-cable-v-bar-push-downs). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Tríceps unilateral com corda na polia — TalkToFit, animação e ilustrações 3D (ttf375, cable-single-arm-rope-pushdown). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Tríceps cruzado unilateral na polia — TalkToFit, animação e ilustrações 3D (ttf376, cross-body-cable-tricep-extension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Tríceps francês com barra reta na polia — TalkToFit, animação e ilustrações 3D (ttf378, cable-overhead-straight-bar-extensions). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Tríceps francês em pé com corda na polia baixa — TalkToFit, animação e ilustrações 3D (ttf379, cable-overhead-tricep-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Coice de tríceps bilateral com halteres — TalkToFit, animação e ilustrações 3D (ttf383, dumbbell-tricep-kickback). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Coice de tríceps com elástico — TalkToFit, animação e ilustrações 3D (ttf384, band-tricep-kickbacks). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão de punhos com barra — TalkToFit, animação e ilustrações 3D (ttf387, barbell-wrist-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão de punhos com halteres — TalkToFit, animação e ilustrações 3D (ttf388, dumbbell-wrist-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão de punho com ênfase excêntrica e halter — TalkToFit, animação e ilustrações 3D (ttf390, loaded-wrist-flexor-eccentric). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de punho com ênfase excêntrica e halter — TalkToFit, animação e ilustrações 3D (ttf391, loaded-wrist-extensor-eccentric). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Enrolamento de punhos com carga suspensa — TalkToFit, animação e ilustrações 3D (ttf394, wrist-roller). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada Yates com barra — TalkToFit, animação e ilustrações 3D (ttf398, yates-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada curvada com barra para deltoides posteriores — TalkToFit, animação e ilustrações 3D (ttf399, barbell-rear-delt-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada curvada no Smith — TalkToFit, animação e ilustrações 3D (ttf400, smith-machine-bent-over-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada curvada bilateral com kettlebells — TalkToFit, animação e ilustrações 3D (ttf403, kettlebell-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada curvada com mochila — TalkToFit, animação e ilustrações 3D (ttf404, backpack-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada curvada em pé com elástico — TalkToFit, animação e ilustrações 3D (ttf405, band-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada gorila alternada com kettlebells — TalkToFit, animação e ilustrações 3D (ttf406, kettlebell-gorilla-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada unilateral com kettlebell apoiada no banco — TalkToFit, animação e ilustrações 3D (ttf408, kettlebell-single-arm-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada unilateral com halter em base afastada — TalkToFit, animação e ilustrações 3D (ttf409, dumbbell-row-unilateral). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada unilateral com barra ancorada e pegada neutra — TalkToFit, animação e ilustrações 3D (ttf411, single-arm-landmine-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada inclinada com halteres e cotovelos fechados — TalkToFit, animação e ilustrações 3D (ttf415, dumbbell-incline-row-elbows-in). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada cavalinho com apoio do peito — TalkToFit, animação e ilustrações 3D (ttf416, chest-supported-t-bar-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada cavalinho em pé na máquina com anilhas — TalkToFit, animação e ilustrações 3D (ttf417, machine-plate-loaded-t-bar-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada com barra de bruços no banco alto — TalkToFit, animação e ilustrações 3D (ttf418, seal-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada de bruços com barra curvada no centro — TalkToFit, animação e ilustrações 3D (ttf419, lying-cambered-barbell-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada inclinada com toalha em suporte fixo — TalkToFit, animação e ilustrações 3D (ttf421, towel-doorframe-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada renegada com kettlebells — TalkToFit, animação e ilustrações 3D (ttf422, kettlebell-renegade-rows). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada sentada na polia com pegada aberta — TalkToFit, animação e ilustrações 3D (ttf424, wide-grip-seated-cable-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada sentada na polia com barra reta — TalkToFit, animação e ilustrações 3D (ttf425, straight-bar-bench-mid-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada sentada na polia com supinação — TalkToFit, animação e ilustrações 3D (ttf426, cable-supinating-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada baixa unilateral sentada na polia — TalkToFit, animação e ilustrações 3D (ttf427, cable-seated-single-arm-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada sentada unilateral supinada na polia — TalkToFit, animação e ilustrações 3D (ttf428, cable-single-arm-underhand-grip-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada em pé na polia com barra — TalkToFit, animação e ilustrações 3D (ttf429, cable-row-bar-standing-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada unilateral em pé na polia com pegada neutra — TalkToFit, animação e ilustrações 3D (ttf430, cable-single-arm-neutral-grip-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada unilateral na polia para deltoide posterior — TalkToFit, animação e ilustrações 3D (ttf431, cable-single-arm-rear-delt-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada unilateral na polia alta com apoio no banco — TalkToFit, animação e ilustrações 3D (ttf432, cable-single-arm-high-row-bench-supported). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada articulada com puxada de cima para baixo — TalkToFit, animação e ilustrações 3D (ttf433, hammer-strength-high-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada articulada unilateral com puxada alta — TalkToFit, animação e ilustrações 3D (ttf434, hammer-strength-single-arm-high-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada articulada unilateral com pegada neutra — TalkToFit, animação e ilustrações 3D (ttf436, hammer-strength-single-arm-iso-lateral-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada na máquina com pegada supinada — TalkToFit, animação e ilustrações 3D (ttf438, machine-underhand-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Face pull com barra na polia — TalkToFit, animação e ilustrações 3D (ttf440, cable-bar-face-pull). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Face pull ajoelhado com corda — TalkToFit, animação e ilustrações 3D (ttf441, cable-rope-kneeling-face-pull). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Face pull sentado com corda — TalkToFit, animação e ilustrações 3D (ttf442, cable-seated-rope-face-pull). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Face pull com elástico ancorado no alto — TalkToFit, animação e ilustrações 3D (ttf443, band-high-face-pull). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Barra fixa com pegada extra-aberta — TalkToFit, animação e ilustrações 3D (ttf445, wide-grip-pull-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Barra fixa com pegada neutra — TalkToFit, animação e ilustrações 3D (ttf447, neutral-grip-pull-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Barra fixa com carga adicional — TalkToFit, animação e ilustrações 3D (ttf448, weighted-pull-ups). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Barra fixa assistida com elástico — TalkToFit, animação e ilustrações 3D (ttf449, band-assisted-pull-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Barra fixa assistida com pés na caixa — TalkToFit, animação e ilustrações 3D (ttf450, foot-assisted-pull-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Barra fixa com pernas em L — TalkToFit, animação e ilustrações 3D (ttf452, l-sit-pull-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Suspensão estática na barra fixa — TalkToFit, animação e ilustrações 3D (ttf453, dead-hang). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Suspensão em toalha na barra fixa — TalkToFit, animação e ilustrações 3D (ttf455, towel-hang). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Subida à barra com transição para apoio — TalkToFit, animação e ilustrações 3D (ttf456, muscle-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Puxada frontal com pegada extra-aberta — TalkToFit, animação e ilustrações 3D (ttf458, wide-grip-lat-pulldown). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Puxada frontal fechada supinada — TalkToFit, animação e ilustrações 3D (ttf459, narrow-pulldown). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Puxada frontal com triângulo — TalkToFit, animação e ilustrações 3D (ttf460, neutral-grip-lat-pulldown). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Puxada frontal unilateral na polia — TalkToFit, animação e ilustrações 3D (ttf461, single-arm-lat-pulldown). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Puxada alta sentada com elástico — TalkToFit, animação e ilustrações 3D (ttf462, band-seated-pulldown). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Puxada aberta na máquina com anilhas — TalkToFit, animação e ilustrações 3D (ttf465, lever-lateral-wide-pulldown). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Pullover na máquina — TalkToFit, animação e ilustrações 3D (ttf466, machine-lat-pullover). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Pulldown com braços estendidos e corda — TalkToFit, animação e ilustrações 3D (ttf468, cable-rope-pullover). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abdominal completo no solo — TalkToFit, animação e ilustrações 3D (ttf470, sit-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abdominal completo com halter ao peito — TalkToFit, animação e ilustrações 3D (ttf471, dumbbell-situp). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abdominal completo com pressão de barra — TalkToFit, animação e ilustrações 3D (ttf472, press-sit-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Inseto morto com halteres — TalkToFit, animação e ilustrações 3D (ttf479, dead-bug-weighted). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Giro russo com halter — TalkToFit, animação e ilustrações 3D (ttf480, dumbbell-russian-twist). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abdominal curto no banco declinado — TalkToFit, animação e ilustrações 3D (ttf482, decline-crunch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abdominal completo no banco declinado — TalkToFit, animação e ilustrações 3D (ttf483, decline-sit-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abdominal declinado com halter atrás da cabeça — TalkToFit, animação e ilustrações 3D (ttf484, dumbbell-decline-crunch-behind-head). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Bandeira do dragão no banco — TalkToFit, animação e ilustrações 3D (ttf485, bench-dragon-flag). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rotação de tronco na máquina — TalkToFit, animação e ilustrações 3D (ttf488, selectorized-torso-rotation-machine). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Prancha RKC com tensão ativa — TalkToFit, animação e ilustrações 3D (ttf490, rkc-plank). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Prancha serrote com discos deslizantes — TalkToFit, animação e ilustrações 3D (ttf491, body-saw). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Prancha alta estática — TalkToFit, animação e ilustrações 3D (ttf492, hand-plank). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de braço e perna opostos em quatro apoios — TalkToFit, animação e ilustrações 3D (ttf494, bird-dog). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Prancha lateral com halter sustentado — TalkToFit, animação e ilustrações 3D (ttf497, dumbbell-side-plank). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Prancha lateral com elevação de halter — TalkToFit, animação e ilustrações 3D (ttf498, side-plank-lateral-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Prancha Copenhagen longa com elevação do quadril — TalkToFit, animação e ilustrações 3D (ttf499, copenhagen-plank). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação dos pés até a barra fixa — TalkToFit, animação e ilustrações 3D (ttf502, toes-to-bar). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação de joelhos nas paralelas — TalkToFit, animação e ilustrações 3D (ttf503, dip-bar-knee-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação de pernas nas paralelas com halter — TalkToFit, animação e ilustrações 3D (ttf504, weighted-parallel-bar-straight-leg-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Sustentação em L nas paralelas — TalkToFit, animação e ilustrações 3D (ttf505, l-sit-hold-parallel-bars). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação de joelhos na cadeira romana — TalkToFit, animação e ilustrações 3D (ttf506, captains-chair-knee-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Lenhador na polia média — TalkToFit, animação e ilustrações 3D (ttf507, cable-wood-chopper). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Lenhador com elástico ancorado no alto — TalkToFit, animação e ilustrações 3D (ttf510, band-wood-chopper). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Pressão Pallof em pé com elástico — TalkToFit, animação e ilustrações 3D (ttf511, pallof-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão lateral em pé na polia baixa — TalkToFit, animação e ilustrações 3D (ttf514, cable-side-bend). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encaixe alto de barra a partir do chão — TalkToFit, animação e ilustrações 3D (ttf515, power-clean-no-overhead-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encaixe alto de barra a partir da suspensão — TalkToFit, animação e ilustrações 3D (ttf516, hang-power-clean). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encaixe de barra em agachamento a partir da suspensão — TalkToFit, animação e ilustrações 3D (ttf517, hang-clean). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encaixe de barra com desenvolvimento — TalkToFit, animação e ilustrações 3D (ttf518, barbell-clean-and-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Arremesso olímpico com barra — TalkToFit, animação e ilustrações 3D (ttf519, barbell-clean-and-jerk). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Arremesso com recepção paralela — TalkToFit, animação e ilustrações 3D (ttf520, push-jerk). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Arremesso com recepção em passada — TalkToFit, animação e ilustrações 3D (ttf521, split-jerk). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Arranco olímpico com barra — TalkToFit, animação e ilustrações 3D (ttf522, barbell-snatch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Arranco com recepção alta — TalkToFit, animação e ilustrações 3D (ttf523, barbell-power-snatch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Arranco a partir da suspensão — TalkToFit, animação e ilustrações 3D (ttf524, hang-snatch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Arranco de força sem reagachar — TalkToFit, animação e ilustrações 3D (ttf525, barbell-muscle-snatch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Puxada de arranco com barra — TalkToFit, animação e ilustrações 3D (ttf526, snatch-pull). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Puxada alta com pegada de arranco — TalkToFit, animação e ilustrações 3D (ttf527, snatch-grip-high-pull). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encaixe e desenvolvimento unilateral com halter — TalkToFit, animação e ilustrações 3D (ttf529, dumbbell-single-arm-clean-and-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Encaixe e desenvolvimento com dois kettlebells — TalkToFit, animação e ilustrações 3D (ttf530, double-kettlebell-clean-and-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Burpee com arranco duplo de halteres — TalkToFit, animação e ilustrações 3D (ttf533, devil-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão com remadas e desenvolvimento de halteres — TalkToFit, animação e ilustrações 3D (ttf534, man-maker). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Levantamento turco com halter — TalkToFit, animação e ilustrações 3D (ttf535, dumbbell-turkish-get-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Moinho com halter — TalkToFit, animação e ilustrações 3D (ttf537, dumbbell-windmill). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Queda rápida para posição de aterrissagem — TalkToFit, animação e ilustrações 3D (ttf545, snap-down-landing). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Saltos laterais cronometrados em um pé — TalkToFit, animação e ilustrações 3D (ttf551, timed-side-hop-test). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Saída da caixa com aterrissagem em um pé — TalkToFit, animação e ilustrações 3D (ttf553, 2-to-1-landing). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca inversa em suspensão — TalkToFit, animação e ilustrações 3D (ttf556, suspension-reverse-biceps-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Face pull em suspensão — TalkToFit, animação e ilustrações 3D (ttf557, suspension-face-pull). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abertura em T em suspensão — TalkToFit, animação e ilustrações 3D (ttf559, suspension-t-fly). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Elevação em I em suspensão — TalkToFit, animação e ilustrações 3D (ttf560, suspension-i-raise). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abertura em W em suspensão — TalkToFit, animação e ilustrações 3D (ttf561, suspension-w-fly). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rotação externa em posição de espantalho na suspensão — TalkToFit, animação e ilustrações 3D (ttf562, suspension-shoulder-scarecrow). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada unilateral em suspensão — TalkToFit, animação e ilustrações 3D (ttf563, suspension-single-arm-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca unilateral em suspensão — TalkToFit, animação e ilustrações 3D (ttf564, suspension-single-arm-biceps-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remada invertida horizontal em suspensão — TalkToFit, animação e ilustrações 3D (ttf566, suspension-inverted-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rosca de bíceps horizontal em suspensão — TalkToFit, animação e ilustrações 3D (ttf567, suspension-inverted-biceps-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento com remada em suspensão — TalkToFit, animação e ilustrações 3D (ttf569, suspension-squat-row). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Dobradiça de quadril assistida em suspensão — TalkToFit, animação e ilustrações 3D (ttf570, suspension-assisted-hip-hinge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Agachamento com salto assistido em suspensão — TalkToFit, animação e ilustrações 3D (ttf571, suspension-assisted-jump-squat). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Dobradiça unilateral assistida em suspensão — TalkToFit, animação e ilustrações 3D (ttf575, suspension-assisted-single-leg-hinge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Afundo cruzado em suspensão — TalkToFit, animação e ilustrações 3D (ttf576, suspension-crossing-balance-lunge). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Crucifixo em suspensão — TalkToFit, animação e ilustrações 3D (ttf579, suspension-chest-fly). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Crucifixo em suspensão com base em passada — TalkToFit, animação e ilustrações 3D (ttf580, suspension-split-fly). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão em suspensão com apoio de um pé — TalkToFit, animação e ilustrações 3D (ttf581, suspension-single-leg-chest-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão relógio em suspensão — TalkToFit, animação e ilustrações 3D (ttf582, suspension-clock-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de tríceps ajoelhada em suspensão — TalkToFit, animação e ilustrações 3D (ttf584, suspension-kneeling-triceps-extension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de tronco ajoelhada em suspensão — TalkToFit, animação e ilustrações 3D (ttf585, suspension-kneeling-rollout). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão unilateral em suspensão — TalkToFit, animação e ilustrações 3D (ttf586, suspension-single-arm-chest-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Prancha alta com pés em suspensão — TalkToFit, animação e ilustrações 3D (ttf588, suspension-high-plank). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão de braços com pés em suspensão — TalkToFit, animação e ilustrações 3D (ttf589, suspension-feet-elevated-push-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão com recolhimento dos joelhos em suspensão — TalkToFit, animação e ilustrações 3D (ttf592, suspension-atomic-push-up). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Escalador com pés em suspensão — TalkToFit, animação e ilustrações 3D (ttf593, suspension-mountain-climber). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão invertida de ombros em suspensão — TalkToFit, animação e ilustrações 3D (ttf595, suspension-inverted-shoulder-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Ponte de glúteos em suspensão — TalkToFit, animação e ilustrações 3D (ttf597, suspension-hip-press). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Alongamento de posteriores em suspensão — TalkToFit, animação e ilustrações 3D (ttf598, suspension-hamstring-stretch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Saída de velocista em suspensão — TalkToFit, animação e ilustrações 3D (ttf600, suspension-sprinter-start). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Alongamento de flexores do quadril em suspensão — TalkToFit, animação e ilustrações 3D (ttf601, suspension-half-kneeling-hip-flexor-stretch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Prancha lateral com pés em suspensão — TalkToFit, animação e ilustrações 3D (ttf602, suspension-side-plank). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Burpee unilateral em suspensão — TalkToFit, animação e ilustrações 3D (ttf603, suspension-burpee). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Sereia do Pilates — TalkToFit, animação e ilustrações 3D (ttf605, pilates-mermaid). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão e extensão do joelho com a coxa elevada — TalkToFit, animação e ilustrações 3D (ttf606, knee-flexion-extension-range-of-motion). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão dos ombros deitado sem bastão — TalkToFit, animação e ilustrações 3D (ttf607, supine-overhead-shoulder-flexion-test). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Alongamento abdominal deitado com braços acima da cabeça — TalkToFit, animação e ilustrações 3D (ttf608, abdominals-stretch-variation-four). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rotação torácica em quatro apoios com mão na nuca — TalkToFit, animação e ilustrações 3D (ttf613, quadruped-thoracic-rotation). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão de coluna de bruços com pressão das mãos — TalkToFit, animação e ilustrações 3D (ttf615, prone-press-up-spinal-extension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Alongamento abdominal na postura da cobra — TalkToFit, animação e ilustrações 3D (ttf616, abdominals-stretch-variation-one). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Alongamento abdominal na postura da esfinge — TalkToFit, animação e ilustrações 3D (ttf617, abdominals-stretch-variation-three). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Alongamento abdominal ajoelhado em extensão — TalkToFit, animação e ilustrações 3D (ttf618, abdominals-stretch-variation-two). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Equilíbrio estático em um pé — TalkToFit, animação e ilustrações 3D (ttf624, single-leg-balance). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Equilíbrio em um pé com alcance multidirecional — TalkToFit, animação e ilustrações 3D (ttf625, single-leg-balance-reach). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Caminhada com abraço alternado dos joelhos — TalkToFit, animação e ilustrações 3D (ttf626, walking-knee-hugs). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Abertura de peitoral na parede com braço estendido — TalkToFit, animação e ilustrações 3D (ttf627, standing-wall-shoulder-opening-stretch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Alongamento aranha a partir da prancha — TalkToFit, animação e ilustrações 3D (ttf628, spiderman-stretch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Afundo profundo com cotovelo ao solo e rotação torácica — TalkToFit, animação e ilustrações 3D (ttf629, worlds-greatest-stretch). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Retração cervical sentada — TalkToFit, animação e ilustrações 3D (ttf631, seated-chin-tuck-neck-retraction). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Inclinação pélvica anterior e posterior no banco — TalkToFit, animação e ilustrações 3D (ttf633, seated-pelvic-tilt-anterior-posterior). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Círculos de ombros sentado com retração escapular — TalkToFit, animação e ilustrações 3D (ttf634, seated-shoulder-rolls-scapular-retraction). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão torácica sentada com abertura do peito — TalkToFit, animação e ilustrações 3D (ttf635, seated-thoracic-extension-chest-opener). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Rotação interna e externa de quadril sentado — TalkToFit, animação e ilustrações 3D (ttf638, seated-hip-rotation-range-test). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Flexão cervical deitado no banco — TalkToFit, animação e ilustrações 3D (ttf639, neck-curl). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Extensão cervical de bruços no banco inclinado — TalkToFit, animação e ilustrações 3D (ttf640, neck-extension). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Caminhada nos calcanhares e nas pontas dos pés — TalkToFit, animação e ilustrações 3D (ttf641, heel-and-toe-walks). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Caminhada em esteira inclinada — TalkToFit, animação e ilustrações 3D (ttf643, incline-treadmill-walk). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Corrida contínua de longa duração — TalkToFit, animação e ilustrações 3D (ttf644, long-run). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Corrida em ritmo sustentado — TalkToFit, animação e ilustrações 3D (ttf645, tempo-run). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Corrida intervalada em pista — TalkToFit, animação e ilustrações 3D (ttf646, running-intervals). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Trote de recuperação após corrida — TalkToFit, animação e ilustrações 3D (ttf647, running-cooldown). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Corrida com repetições em subida — TalkToFit, animação e ilustrações 3D (ttf648, hill-climb-repeats). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Corrida em trilha — TalkToFit, animação e ilustrações 3D (ttf649, trail-run). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Caminhada em trilha com mochila — TalkToFit, animação e ilustrações 3D (ttf652, hiking). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Saltos consecutivos à frente em uma perna — TalkToFit, animação e ilustrações 3D (ttf653, single-leg-bound). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Arrancada de corrida a partir do afundo — TalkToFit, animação e ilustrações 3D (ttf654, lunge-sprint). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Ciclismo indoor em bicicleta de spinning — TalkToFit, animação e ilustrações 3D (ttf655, indoor-cycling-spin-bike). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Aquecimento na bicicleta ergométrica — TalkToFit, animação e ilustrações 3D (ttf657, cycling-warmup). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Volta à calma na bicicleta ergométrica — TalkToFit, animação e ilustrações 3D (ttf658, cycling-cooldown). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Ciclismo intervalado na bicicleta ergométrica — TalkToFit, animação e ilustrações 3D (ttf659, cycling-intervals). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Sprint em pé na bicicleta de spinning — TalkToFit, animação e ilustrações 3D (ttf660, cycling-sprint). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Passada no aparelho de trajetória em arco — TalkToFit, animação e ilustrações 3D (ttf663, arc-trainer). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Remo ergométrico intervalado — TalkToFit, animação e ilustrações 3D (ttf667, rowing-intervals). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Sprint no remo ergométrico — TalkToFit, animação e ilustrações 3D (ttf668, rowing-sprint). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Boxe sombra em base fixa — TalkToFit, animação e ilustrações 3D (ttf673, shadow-boxing). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Nado crawl — TalkToFit, animação e ilustrações 3D (ttf674, freestyle-swim). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Tiros intervalados de nado crawl — TalkToFit, animação e ilustrações 3D (ttf675, swim-sprint-intervals). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Crawl com flutuador entre as pernas — TalkToFit, animação e ilustrações 3D (ttf676, swim-pull-drill). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Pernada de crawl com prancha — TalkToFit, animação e ilustrações 3D (ttf677, swim-kick-drill). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Nado costas — TalkToFit, animação e ilustrações 3D (ttf678, backstroke-swim). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Nado peito — TalkToFit, animação e ilustrações 3D (ttf679, breaststroke-swim). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.
+Nado borboleta — TalkToFit, animação e ilustrações 3D (ttf680, butterfly-swim). MIT © 2026 Mustafa Cihat Aykaş. Equipamentos gym3d sob MIT © 2026 devteamdrew.

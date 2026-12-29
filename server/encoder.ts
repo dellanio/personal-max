@@ -2,7 +2,7 @@ import { Tokenizer } from '@huggingface/tokenizers'
 import * as ort from 'onnxruntime-node'
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
-import { catalog } from '../src/catalog.ts'
+import { suggestionCatalog as catalog } from '../src/catalog.ts'
 
 const dir = fileURLToPath(new URL('../models/minilm/', import.meta.url))
 async function init() {

@@ -271,10 +271,22 @@
   color: var(--deep);
 }
 .kinds {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   gap: 6px;
   padding: 0 0 14px;
+}
+.kinds .videoFilter .compact {
+  display: none;
+}
+@container (max-width: 300px) {
+  .motionFilter + .videoFilter :is(svg, span:not(.compact)) {
+    display: none;
+  }
+  .kinds .motionFilter + .videoFilter .compact {
+    display: inline;
+  }
 }
 .kinds .select {
   flex: 1;
@@ -297,7 +309,7 @@
 }
 .kinds button[aria-pressed='true'] {
   border-color: #ffd0b8;
-  color: var(--deep);
+  color: #a4330c;
   background: var(--tint);
   font-weight: 650;
 }

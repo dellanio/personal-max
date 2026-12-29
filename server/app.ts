@@ -11,7 +11,7 @@ import { mkdirSync, unlinkSync, readFileSync, rmSync } from 'node:fs'
 import { ZodError } from 'zod'
 import { archived, catalog } from '../src/catalog.ts'
 import { applyMediaChanges, mediaChanges } from '../src/libraryChanges.ts'
-import { protectLibrary } from './libraryHistory.ts'
+import { checkProductionData, protectLibrary } from './libraryHistory.ts'
 import { snapshot, id, validRow, type Workspace, type Sheet, type Log } from '../src/model.ts'
 import { seed } from './seed.ts'
 import { openVault } from './vault.ts'
@@ -54,7 +54,10 @@ CREATE INDEX IF NOT EXISTS logs_idx ON logs(owner,student);
 `)
 const libraryWithHistory = [...catalog, ...archived]
 const mediaUpdates = mediaChanges(libraryWithHistory)
-if (production) protectLibrary(db, libraryWithHistory)
+if (production) {
+  checkProductionData(db)
+  protectLibrary(db, libraryWithHistory)
+}
 const vault = openVault(db, dir, process.env.ASSESSMENT_KEY_FILE)
 const media = mediaStore(db, dir)
 const token = () => randomBytes(24).toString('base64url')

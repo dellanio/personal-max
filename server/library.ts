@@ -8,6 +8,7 @@ function published(): LibraryData {
     const { libraryData } = JSON.parse(readFileSync('dist/.vite/library.json', 'utf8'))
     if (
       libraryData?.source &&
+      !libraryData.interactive &&
       libraryData.families &&
       Array.isArray(libraryData.variations) &&
       Array.isArray(libraryData.specificGroups)
@@ -19,4 +20,6 @@ function published(): LibraryData {
   throw Error('Biblioteca de produção ausente ou inválida. Execute npm run build:release.')
 }
 export const libraryData =
-  process.env.NODE_ENV === 'production' ? published() : (await import('../src/libraryData.ts')).libraryData
+  process.env.NODE_ENV === 'production'
+    ? published()
+    : (await import('../src/libraryPreview.ts')).libraryData

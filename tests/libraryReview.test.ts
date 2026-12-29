@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { catalog } from '../src/catalog.ts'
+import { catalog } from '../scripts/libraryCandidates.ts'
 import { validApproval, type Inventory } from '../scripts/libraryAudit.ts'
 import { reviewQueue, applyReviews } from '../scripts/libraryReview.ts'
 import { parseReport, mergeReviews, type Opinion } from '../tools/review/decisions.ts'

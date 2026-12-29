@@ -6,7 +6,9 @@ Aplicação web em português do Brasil para montar, entregar e acompanhar trein
 
 ## Biblioteca em revisão
 
-O catálogo em revisão reúne **600 exercícios, 400 vídeos e 200 pares de imagens**. 330 exercícios são novos e 60 já existentes ganharam vídeo. As 276 animações e os 114 pares de ilustrações originais têm selo **3D**.
+O ambiente interno reúne **1.014 exercícios**. O lote F05 chega a 600 cadastros, com 400 vídeos e 200 pares de imagens. A [integração do TalkToFit](docs/biblioteca/TALKTOFIT.md) acrescenta **414 exercícios com 3D interativo**, cada um com dois modelos e duas imagens de apoio. Para experimentar, ative **3D** na biblioteca, procure por `ttf073` e escolha **Abrir 3D**.
+
+Os dois lotes têm revisões independentes. O F05 inclui 330 novos cadastros e troca as fotos por vídeo em 60 exercícios anteriores. O filtro **Com vídeo** considera os vídeos gravados e as animações pré-renderizadas. O filtro **3D** seleciona os modelos que permitem girar a câmera.
 
 Consulte o [guia da biblioteca](docs/BIBLIOTECA.md), a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx) e as [instruções para revisar o piloto e os lotes](docs/biblioteca/REVISAO.md). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado da versão 1.1 continua com 270 exercícios e 124 vídeos.
 

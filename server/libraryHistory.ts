@@ -5,6 +5,39 @@ import type { DatabaseSync } from 'node:sqlite'
 import type { Exercise } from '../src/model.ts'
 import { mediaVersion } from '../src/libraryChanges.ts'
 
+// A database that has only run under an internal build has no production history yet.
+// Check the structured values, including older versions that a trainer could restore.
+export function checkProductionData(db: DatabaseSync) {
+  const published = db
+    .prepare(
+      `
+    SELECT 1 FROM events WHERE instr(sheet, '"motion"') > 0
+      AND EXISTS (
+        SELECT 1 FROM json_each(events.sheet, '$.library') AS exercise
+        WHERE json_type(exercise.value, '$.motion') = 'array'
+      ) LIMIT 1`,
+    )
+    .get()
+  const draft = db
+    .prepare(
+      `
+    SELECT 1 FROM owners WHERE instr(data, '"ttf') > 0
+      AND EXISTS (
+        SELECT 1 FROM json_tree(owners.data) AS item
+        WHERE item.key = 'exercise' AND item.value GLOB 'ttf[0-9][0-9][0-9]'
+        AND NOT EXISTS (
+          SELECT 1 FROM json_each(owners.data, '$.custom') AS own
+          WHERE json_extract(own.value, '$.id') = item.value
+        )
+      ) LIMIT 1`,
+    )
+    .get()
+  if (published || draft)
+    throw Error(
+      'Este banco contém exercícios 3D em revisão. Use o DATA_DIR de produção separado dos testes.',
+    )
+}
+
 // Persist only public library metadata. Never start a smaller package over a
 // database whose worksheets and links may already refer to later releases.
 export function protectLibrary(db: DatabaseSync, entries: Exercise[], dir = 'dist') {

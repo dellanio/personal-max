@@ -1,6 +1,8 @@
 # Revisão das demonstrações
 
-O catálogo de teste tem 600 exercícios, 400 vídeos e 200 pares de imagens. Esta expansão acrescenta 330 exercícios e troca as duas fotos por vídeo em 60 IDs anteriores. Todos os novos arquivos têm o selo **3D**. Os originais de fichas antigas permanecem disponíveis.
+O kit F05 cobre 600 exercícios, 400 vídeos e 200 pares de imagens. Esta expansão acrescenta 330 exercícios e troca as duas fotos por vídeo em 60 IDs anteriores. Todos os novos arquivos têm o selo **3D**. Os originais de fichas antigas permanecem disponíveis.
+
+Os [414 exercícios interativos do TalkToFit](TALKTOFIT.md) têm inventário próprio e ficam fora deste kit. Os pareceres dos lotes F05 não autorizam a publicação do 3D interativo.
 
 ## Revisar sem internet
 

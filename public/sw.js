@@ -4,10 +4,12 @@ const version = 'pm-__BUILD__',
 // The build lists only filenames. Media bytes still come solely from the sheet.
 const published = '__RELEASED_MEDIA__'
 const currentMedia = new Set(published.split(' '))
+const motionFiles = new Set('__MOTION_FILES__'.split(' ').filter(Boolean))
+const viewerFiles = '__MOTION_VIEWER__'.split(' ').filter(Boolean)
 const withdrawn = (path) =>
   !published.startsWith('_') &&
-  /^\/media\/[\w-]+-v\d+(-2)?\.(webp|mp4)$/.test(path) &&
-  !currentMedia.has(path.slice(7))
+  ((/^\/media\/[\w-]+-v\d+(-2)?\.(webp|mp4)$/.test(path) && !currentMedia.has(path.slice(7))) ||
+    (path.startsWith('/motion/') && !motionFiles.has(path)))
 
 self.addEventListener('install', (event) =>
   event.waitUntil(
@@ -33,8 +35,26 @@ self.addEventListener('activate', (event) =>
         if (k.startsWith('pm-') && k.endsWith('-shell') && k !== shell) await caches.delete(k)
         if (k.startsWith('pm-sheet-')) {
           const cache = await caches.open(k)
-          for (const request of await cache.keys())
-            if (withdrawn(new URL(request.url).pathname)) await cache.delete(request)
+          let interactive = false
+          for (const request of await cache.keys()) {
+            const path = new URL(request.url).pathname
+            if (withdrawn(path) || (path.startsWith('/assets/') && !viewerFiles.includes(path)))
+              await cache.delete(request)
+            else if (motionFiles.has(path)) interactive = true
+          }
+          // Refresh the viewer for sheets that were saved before this application update.
+          if (interactive) {
+            const missing = []
+            for (const name of viewerFiles) if (!(await cache.match(name))) missing.push(name)
+            try {
+              if (missing.length)
+                await cache.addAll(
+                  missing.map((name) => new Request(name, { signal: AbortSignal.timeout(5000) })),
+                )
+            } catch {
+              // The two positions remain available. The sheet will retry on its next online visit.
+            }
+          }
         }
       }
       await self.clients.claim()
@@ -56,13 +76,22 @@ self.addEventListener('message', (event) => {
       try {
         await c.add(manifest)
       } catch {}
-      const safe = assets.filter(
-        (path) => /^\/(media|people|uploads)\/[\w-]+\.(webp|jpg|mp4)$/.test(path) && !withdrawn(path),
-      )
+      const safe = [
+        ...new Set(
+          (Array.isArray(assets) ? assets : []).filter(
+            (path) =>
+              typeof path === 'string' &&
+              (motionFiles.has(path) ||
+                (/^\/(media|people|uploads)\/[\w-]+\.(webp|jpg|mp4)$/.test(path) && !withdrawn(path))),
+          ),
+        ),
+      ]
+      if (safe.some((path) => motionFiles.has(path))) safe.push(...viewerFiles)
       for (const old of await c.keys())
         if (!old.url.endsWith('manifest.webmanifest') && !safe.includes(new URL(old.url).pathname))
           await c.delete(old)
-      for (const file of safe.sort((a, b) => Number(a.endsWith('mp4')) - Number(b.endsWith('mp4')))) {
+      const priority = (path) => (/\.(webp|txt)$/.test(path) ? 0 : path.endsWith('.mp4') ? 2 : 1)
+      for (const file of safe.sort((a, b) => priority(a) - priority(b))) {
         try {
           if (!(await c.match(file))) await c.add(file)
         } catch {}
@@ -112,7 +141,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(new Response(null, { status: 404 }))
     return
   }
-  if (!/^\/(assets|media|uploads|people)\//.test(url.pathname)) return
+  if (!/^\/(assets|media|uploads|people|motion)\//.test(url.pathname)) return
   event.respondWith(
     (async () => {
       const cached = await caches.match(url.pathname)

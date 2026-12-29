@@ -1,3 +1,4 @@
+import { motionFiles } from './motion/files'
 import { summaryFor, executor, compileSteps, describeStep, techniqueFor } from './techniques'
 import { TechniqueGuide } from './TechniqueGuide'
 import { useEffect, useState, useRef, useMemo } from 'react'
@@ -114,7 +115,12 @@ function warm(sheet: Sheet, token: string, ongoing?: Sheet) {
         .flatMap((s) => [
           s.trainer.photo,
           s.branding?.logo,
-          ...s.library.flatMap((e) => [e.image, e.secondImage, e.video]),
+          ...s.library.flatMap((e) => [
+            e.image,
+            e.secondImage,
+            e.video,
+            ...(import.meta.env.PM_RELEASE ? [] : motionFiles(e)),
+          ]),
         ])
         .filter(Boolean),
     }),
@@ -250,6 +256,12 @@ export default function Student({
       resume = () => {
         if (!document.hidden) sync()
       }
+    // During an upgrade the previous worker can receive and ignore the first 3D asset list.
+    const refreshOfflineCopy = () => {
+      const { sheet, progress } = current.current
+      if (token && sheet && !cleared.current) warm(sheet, token, progress?.sheet)
+    }
+    navigator.serviceWorker?.addEventListener('controllerchange', refreshOfflineCopy)
     sync()
     addEventListener('online', sync)
     addEventListener('offline', disconnected)
@@ -259,6 +271,7 @@ export default function Student({
     }, 12000)
     return () => {
       clearInterval(retry)
+      navigator.serviceWorker?.removeEventListener('controllerchange', refreshOfflineCopy)
       removeEventListener('online', sync)
       removeEventListener('offline', disconnected)
       document.removeEventListener('visibilitychange', resume)

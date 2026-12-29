@@ -21,7 +21,8 @@ async function buildRelease() {
     // Do not give Vite access to the candidate media directory or unreviewed text.
     cpSync('public', publicDir, {
       recursive: true,
-      filter: (path) => !['public/media', 'public/creditos.txt'].includes(path.replaceAll('\\', '/')),
+      filter: (path) =>
+        !['public/media', 'public/motion', 'public/creditos.txt'].includes(path.replaceAll('\\', '/')),
     })
     mkdirSync(join(publicDir, 'media'))
     writeFileSync(join(publicDir, 'creditos.txt'), credits)
@@ -29,7 +30,11 @@ async function buildRelease() {
 
     const source = join(temp, 'library.json')
     writeFileSync(source, JSON.stringify(summary))
-    await build({ publicDir, resolve: { alias: { '#library': source } } })
+    await build({
+      publicDir,
+      define: { 'import.meta.env.PM_RELEASE': 'true' },
+      resolve: { alias: { '#library': source } },
+    })
     await import('./offline.mjs')
     // A failed build must not leave a marker authorizing a candidate bundle.
     copyFileSync(source, 'dist/.vite/library.json')

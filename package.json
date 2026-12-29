@@ -9,8 +9,11 @@
     "build:release": "tsc --noEmit && node scripts/build.mjs --release",
     "check:release": "npm run build:release && node tests/release.mjs",
     "dev": "vite",
-    "e2e": "node tests/browser.mjs && node tests/management.mjs && node tests/productivity.mjs && node tests/advanced.mjs && node tests/studios.mjs && node tests/privacy.mjs && node tests/pilot.mjs && node tests/field.mjs && node tests/library.mjs && node tests/evolution.mjs && node tests/periodization.mjs && node tests/techniques.mjs && node tests/review.mjs",
-    "check": "npm run build && npm test && npm run e2e",
+    "e2e": "node tests/browser.mjs && node tests/management.mjs && node tests/productivity.mjs && node tests/advanced.mjs && node tests/studios.mjs && node tests/privacy.mjs && node tests/pilot.mjs && node tests/field.mjs && node tests/library.mjs && node tests/motion.mjs && node tests/evolution.mjs && node tests/periodization.mjs && node tests/techniques.mjs && node tests/review.mjs",
+    "check": "npm run motion:audit && npm run build && npm test && npm run e2e",
+    "motion:import": "node tools/talktofit/import.mjs",
+    "motion:render": "node tools/talktofit/render.mjs",
+    "motion:audit": "node tools/talktofit/audit.mjs",
     "memory": "node scripts/memory.mjs",
     "opening": "node tests/opening.mjs",
     "library:review": "node scripts/review-library.mjs export",
@@ -39,6 +42,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sharp": "0.35.6",
+    "three": "0.188.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -49,6 +53,7 @@
     "@types/papaparse": "^5.5.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "0.188.0",
     "@vitejs/plugin-react": "^6.4.0",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
@@ -68,7 +73,7 @@
   "imports": {
     "#library": {
       "node": "./server/library.ts",
-      "default": "./src/libraryData.ts"
+      "default": "./src/libraryPreview.ts"
     }
   }
 }

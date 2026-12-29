@@ -18,3 +18,9 @@ O plano F05 está em docs/superpowers/plans/2026-12-27-biblioteca-600.md. A refe
 Em uma cópia separada, execute npm run library:refresh para conferir quais assinaturas mudaram, inclusive nas alternativas. Grave com --apply e a lista exata de IDs, gere outro kit e obtenha os dois novos pareceres. Nunca troque os bytes de uma mídia já publicada na mesma URL. Use a versão seguinte no catálogo e no estúdio.
 
 Para suspender conteúdo já publicado, parta da última versão aprovada e use suspended em docs/biblioteca/revisoes.json conforme docs/biblioteca/REVISAO.md. Preserve a tabela library_history e os IDs das fichas. A produção recusa pacotes que removem IDs ou regridem versões. Verifique as URLs, os registros do aluno e o cache na reconexão.
+
+## Revisar os exercícios interativos
+
+Considere os 600 exercícios do F05 como a base anterior ao 3D interativo. O lote TalkToFit adiciona 414 exercícios em revisão e leva o catálogo interno a 1.014. A tabela docs/biblioteca/talktofit.tsv compara 682 movimentos da fonte com os IDs locais. Para conferir um deles, ative o filtro 3D e pesquise pelo ID, por exemplo ttf073. Preserve os IDs ao atualizar a origem, mesmo se a ordem das linhas mudar.
+
+Consulte docs/biblioteca/TALKTOFIT.md e execute npm run motion:audit e npm run motion:render. As revisões de execução e direitos em docs/biblioteca/revisoes-3d.json são independentes do kit F05. O build de produção exclui o lote interativo inteiro até a homologação. Valide essa separação com npm run check:release.

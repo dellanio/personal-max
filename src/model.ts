@@ -11,6 +11,8 @@ export type Exercise = {
   secondImage?: string
   video: string
   illustrated?: boolean
+  /** Rigs and equipment for a locally hosted interactive demonstration. */
+  motion?: string[]
   suspended?: boolean
 }
 export type Row = {

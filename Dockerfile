@@ -12,7 +12,7 @@ COPY --from=codecs /ffmpeg /ffprobe /usr/local/bin/
 RUN --mount=type=bind,source=.,target=/source \
     cp -R /source/. /app/ && npm run build:release && npm prune --omit=dev --no-audit --no-fund && \
     mkdir -p /release/public && cp public/manifest.webmanifest /release/public/ && \
-    mv src/libraryData.ts /tmp/candidate-data.ts && \
+    mkdir /tmp/candidates && mv src/libraryData.ts src/libraryPreview.ts src/motion /tmp/candidates/ && \
     mv dist node_modules src server models package.json /release/
 
 FROM base AS runtime

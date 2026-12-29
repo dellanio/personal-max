@@ -163,13 +163,13 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
     [equipment, setEquipment] = useState(''),
     [kind, setKind] = useState(''),
     [mine, setMine] = useState(false),
-    [videos, setVideos] = useState(false),
+    [media, setMedia] = useState<'' | 'video' | 'motion'>(''),
     [fav, setFav] = useState(false)
   const [added, setAdded] = useState('')
   const list = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (list.current) list.current.scrollTop = 0
-  }, [query, muscle, equipment, kind, mine, videos, fav])
+  }, [query, muscle, equipment, kind, mine, media, fav])
   const fuse = useMemo(
     () =>
       new Fuse(
@@ -188,13 +188,17 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
       ),
     [library],
   )
-  const filtered = (query.trim() ? fuse.search(clean(query.trim())).map((x) => x.item) : library).filter(
+  // Reviewers can paste the stable ID from the comparison sheet without fuzzy neighbours.
+  const term = clean(query.trim())
+  const exact = term && library.find((e) => e.id.toLowerCase() === term)
+  const results = !term ? library : exact ? [exact] : fuse.search(term).map((x) => x.item)
+  const filtered = results.filter(
     (e) =>
       (!fav || favorites.includes(e.id)) &&
       (!muscle || muscle === e.muscle) &&
       (!equipment || equipment === e.equipment) &&
       (!kind || kind === e.kind) &&
-      (!videos || e.video) &&
+      (!media || (media === 'video' ? e.video : e.motion)) &&
       (!mine || custom.some((x) => x.id === e.id)),
   )
   function options(key: 'muscle' | 'equipment' | 'kind') {
@@ -260,8 +264,27 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
         </div>
         <div className="kinds">
           <Select title="Categoria" value={kind} onChange={setKind} options={options('kind')} />
-          <button aria-pressed={videos} onClick={() => setVideos(!videos)}>
-            <Video size={15} /> Com vídeo
+          {library.some((e) => e.motion) && (
+            <button
+              type="button"
+              aria-label="3D interativo"
+              className="motionFilter"
+              title="3D interativo em revisão"
+              aria-pressed={media === 'motion'}
+              onClick={() => setMedia(media === 'motion' ? '' : 'motion')}
+            >
+              3D
+            </button>
+          )}
+          <button
+            aria-label="Com vídeo"
+            className="videoFilter"
+            aria-pressed={media === 'video'}
+            onClick={() => setMedia(media === 'video' ? '' : 'video')}
+          >
+            <Video size={15} />
+            <span>Com vídeo</span>
+            <span className="compact">Vídeo</span>
           </button>
           {create && (
             <button aria-pressed={mine} onClick={() => setMine(!mine)}>
@@ -317,7 +340,7 @@ export function Library({ library, favorites, show, add, create, custom }: Libra
                 setMuscle('')
                 setEquipment('')
                 setKind('')
-                setVideos(false)
+                setMedia('')
                 setMine(false)
                 setFav(false)
               }}

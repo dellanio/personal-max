@@ -1153,6 +1153,7 @@ const specificGroups = [
 ]
 
 export type LibraryData = {
+  interactive?: import('./model.ts').Exercise[]
   source: string
   families: string
   variations: string[]

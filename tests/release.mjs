@@ -1,6 +1,8 @@
-// Run after npm run build:release. This is deliberately separate from the 600-item test build.
+// Run after npm run build:release. Keep both candidate collections out of production.
 import { strict as assert } from 'node:assert'
+import { spawnSync } from 'node:child_process'
 import { readFileSync, readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { quantity } from '../tools/review/decisions.ts'
 import { catalog } from '../scripts/libraryCandidates.ts'
@@ -23,14 +25,60 @@ assert.ok(probe)
 assert.deepEqual(JSON.parse(read('dist/.vite/library.json')).libraryData, expected.libraryData)
 assert.deepEqual(new Set(readdirSync('dist/media').map((name) => '/media/' + name)), expected.media)
 assert.equal(read('dist/creditos.txt'), expected.credits)
+assert.ok(!readdirSync('dist').includes('motion'))
+assert.ok(!Object.hasOwn(JSON.parse(read('dist/.vite/manifest.json')), 'src/motion/player/index.ts'))
+assert.ok(!readdirSync('dist/assets').some((name) => /^(player|motion-core)-/.test(name)))
+for (const file of ['dist/creditos.txt', 'dist/sw.js', 'dist/.vite/library.json', 'dist/offline.json'])
+  assert.doesNotMatch(read(file), /ttf\d{3}\b|TalkToFit|\/motion\/v1\//i, file)
 const bundled = readdirSync('dist/assets')
   .filter((name) => name.endsWith('.js'))
   .map((name) => read('dist/assets/' + name))
   .join('\n')
+assert.doesNotMatch(
+  bundled,
+  /ttf\d{3}\||Machine 45 Degree Single Leg Press|WebGLRenderer|\/motion\/v1|TalkToFit/,
+)
 for (const exercise of catalog) {
   if (unapproved(exercise)) assert.ok(!bundled.includes(exercise.name + '|'), exercise.id)
 }
 const publicOrigin = 'https://personalmax.example'
+// A saved internal link could expose a complete candidate even with an approved client bundle.
+const internal = await launch(3976)
+try {
+  const api = client(internal.url)
+  await api('demo', {})
+  const { data, revision, workspaceId } = await api('workspace')
+  const block = data.students[0].weeks[0].blocks[0]
+  block.rows = [newRow('ttf073')]
+  const saved = await api('workspace', { data, revision, workspaceId }, 200, 'PUT')
+  const link = await api('publication/publish', {
+    block: block.id,
+    student: data.students[0].id,
+    revision: saved.revision,
+    workspaceId,
+    previous: 0,
+  })
+  const before = (await api('t/' + link.token)).sheet
+  assert.ok(before.library[0].motion?.length)
+  const startup = spawnSync(process.execPath, ['server/app.ts'], {
+    env: {
+      ...process.env,
+      NODE_ENV: 'production',
+      PUBLIC_ORIGIN: publicOrigin,
+      DATA_DIR: resolve(internal.folder),
+      ASSESSMENT_KEY_FILE: resolve(internal.folder, 'assessments.key'),
+      PORT: '0',
+    },
+    encoding: 'utf8',
+    timeout: 8000,
+  })
+  assert.ifError(startup.error)
+  assert.notEqual(startup.status, 0)
+  assert.match(startup.stderr, /DATA_DIR de produção separado/)
+  assert.deepEqual((await api('t/' + link.token)).sheet, before)
+} finally {
+  await internal.stop()
+}
 const { url, stop } = await launch(3974, { NODE_ENV: 'production', PUBLIC_ORIGIN: publicOrigin })
 let browser
 try {
@@ -38,6 +86,10 @@ try {
   await api('demo', {})
   const { data, revision, workspaceId } = await api('workspace')
   const block = data.students[0].weeks[0].blocks[0]
+  block.rows = [newRow('ttf073')]
+  await api('workspace', { data, revision, workspaceId }, 400, 'PUT')
+  for (const path of ['ttf073.zip', 'ttf073.webp', 'ttf073-2.webp', 'body-grip-female.zip', 'female.jpg'])
+    assert.equal((await fetch(url + '/motion/v1/' + path)).status, 404, path)
   const held = catalog.find(unapproved)
   if (held) {
     block.rows = [newRow(held.id)]
@@ -83,6 +135,7 @@ try {
   const library = page.locator('.library')
   await library.locator('#librarySearch').waitFor()
   assert.equal(await library.locator('.exercise').count(), expected.catalog.length)
+  assert.equal(await library.getByRole('button', { name: '3D interativo' }).count(), 0)
   await library.getByRole('button', { name: 'Com vídeo', exact: true }).click()
   assert.equal(await library.locator('.exercise').count(), videos)
   await library.getByRole('button', { name: 'Com vídeo', exact: true }).click()
