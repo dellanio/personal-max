@@ -1,3 +1,4 @@
+import { DeliveryLink } from './Domains'
 import { summaryFor, techniqueIssue, describeStep } from './techniques'
 import { CyclePlanner, CycleStampLabel } from './CyclePlanner'
 import { fitsWorkspace } from './periodization'
@@ -135,7 +136,8 @@ export default function Trainer({ initial }: { initial: Home }) {
     [filter, setFilter] = useState(''),
     [model, pick] = useState<Block>()
   const [copied, copy] = useState(false),
-    [url, setUrl] = useState('')
+    [url, setUrl] = useState(''),
+    [canonical, setCanonical] = useState('')
   const timer = useRef<number>(0),
     main = useRef<HTMLElement>(null)
   const student = students.find((s) => s.id === sid) || students[0],
@@ -361,7 +363,9 @@ export default function Trainer({ initial }: { initial: Home }) {
     }
   }
   function shared(key: string, slug?: string) {
-    setUrl(location.origin + '/t/' + (slug ? slug + '/' : '') + key)
+    const official = location.origin + '/t/' + (slug ? slug + '/' : '') + key
+    setUrl(official)
+    setCanonical(official)
     copy(false)
     open('share')
   }
@@ -1384,6 +1388,15 @@ export default function Trainer({ initial }: { initial: Home }) {
             <p>
               Compartilhe este link somente com <b>{student.name}</b>.
             </p>
+            <DeliveryLink
+              workspace={home.workspaceId}
+              canonical={canonical}
+              current={url}
+              choose={(next) => {
+                setUrl(next)
+                copy(false)
+              }}
+            />
             <input id="shareUrl" readOnly onFocus={(e) => e.target.select()} value={url} />
             <div className="pair">
               <button className="primary" onClick={copyLink}>

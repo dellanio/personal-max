@@ -1,0 +1,98 @@
+.domainCard,
+.domainSwitch,
+.domainCard label,
+.domainCard dl {
+  display: grid;
+  min-width: 0;
+  gap: 13px;
+  overflow-wrap: anywhere;
+}
+.domainCard {
+  padding: clamp(16px, 3vw, 26px);
+}
+.domainTitle,
+.domainCard form,
+.domainActions,
+.domainHost {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.domainTitle svg {
+  color: var(--deep);
+}
+.domainCard p,
+.domainCard label {
+  font-size: 14px;
+  color: var(--sub);
+}
+.domainHost b {
+  color: var(--ink);
+}
+.domainHost span {
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 5px 9px;
+  background: var(--tint);
+  color: #92320e;
+}
+.domainHost span.active {
+  color: #11614a;
+  background: #e2f6ed;
+}
+.domainCard form {
+  align-items: flex-end;
+}
+.domainCard label {
+  gap: 6px;
+  flex: 1 1 240px;
+  font-weight: 600;
+}
+.domainCard input {
+  font-weight: 400;
+  font-size: 16px;
+  min-width: 0;
+  width: 100%;
+}
+.domainCard input,
+.domainCard button,
+.domainSwitch button {
+  min-height: 48px;
+}
+.domainCard dl {
+  grid-template-columns: auto minmax(0, 1fr);
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 14px;
+}
+.domainCard dt {
+  font-weight: 600;
+  font-size: 13px;
+}
+.domainCard dd {
+  font: 13px/1.4 monospace;
+  user-select: all;
+  margin: 0;
+}
+.domainCard .domainRemove,
+.domainCard p[role='alert'],
+.domainSwitch p[role='alert'] {
+  color: #a52f1c;
+}
+.domainSwitch {
+  gap: 6px;
+}
+@media (max-width: 620px) {
+  .domainCard dl {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .domainCard dd:not(:last-child) {
+    margin-bottom: 9px;
+  }
+  .domainCard button {
+    width: 100%;
+  }
+}

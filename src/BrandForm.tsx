@@ -1,3 +1,4 @@
+import { DomainPanel } from './Domains'
 import { useEffect, useState } from 'react'
 import {
   Check,
@@ -18,7 +19,7 @@ import { catalog } from './catalog'
 import type { ManageProps } from './ManageShared'
 
 const palette = ['#ff672f', '#e94263', '#844cff', '#2563eb', '#008c87', '#62ce57', '#cedc35']
-export function BrandForm({ data, save }: ManageProps) {
+export function BrandForm({ data, save, workspace }: ManageProps & { workspace: string }) {
   const [values, update] = useState(data.branding || defaultBrand)
   const [file, setFile] = useState<File>(),
     [url, setUrl] = useState(''),
@@ -251,6 +252,7 @@ export function BrandForm({ data, save }: ManageProps) {
           </p>
         </div>
       </div>
+      <DomainPanel key={workspace} workspace={workspace} />
     </div>
   )
 }

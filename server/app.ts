@@ -20,6 +20,7 @@ import { progressPhotos } from './progressPhotos.ts'
 import type { Photos, Pose } from '../src/photos.ts'
 import { calendar } from './calendar.ts'
 import { studios } from './studios.ts'
+import { domains } from './domains.ts'
 import { pilot } from './pilot.ts'
 import { billing } from './billing.ts'
 import { privacy } from './privacy.ts'
@@ -114,6 +115,8 @@ function startSession(res: Response, uid: string) {
 }
 const commerce = billing(db, requireOwner, fail)
 app.disable('x-powered-by')
+const domainApi = express.Router({ caseSensitive: true })
+app.use(domains(domainApi, db, requireOwner, fail, rateLimit))
 app.use((req, res, next) => {
   res.set({
     'X-Content-Type-Options': 'nosniff',
@@ -142,6 +145,7 @@ app.use((req, res, next) => {
 })
 commerce.webhook(app)
 app.use(express.json({ limit: '8mb' }))
+app.use(domainApi)
 indexLegacySessions(db)
 app.get('/api/health', (_req, res) => {
   db.prepare('SELECT 1 FROM vault_meta WHERE id=1').get()

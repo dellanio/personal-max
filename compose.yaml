@@ -12,6 +12,7 @@ services:
       - '127.0.0.1:3000:3000'
     environment:
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Defina a origem HTTPS no arquivo .env}
+      CUSTOM_DOMAIN_TARGET: ${CUSTOM_DOMAIN_TARGET:-}
       PORTAL_PROXY_IP: ${PORTAL_PROXY_IP:-}
       BILLING_SANDBOX: ${BILLING_SANDBOX:-}
       STRIPE_TEST_KEY: ${STRIPE_TEST_KEY:-}

@@ -127,7 +127,7 @@ export function Management({
             refresh={refresh}
           />
         )}
-        {section === 'marca' && <BrandForm {...props} />}
+        {section === 'marca' && <BrandForm {...props} workspace={home.workspaceId} />}
       </div>
     </main>
   )

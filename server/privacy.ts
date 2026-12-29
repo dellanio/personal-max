@@ -189,6 +189,14 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
         )
         .all(uid, uid),
     )
+    json(
+      'dominios',
+      db
+        .prepare(
+          'SELECT host,status,checked,validUntil FROM delivery_domains WHERE owner=? ORDER BY checked',
+        )
+        .all(uid),
+    )
     json('conta', { email: user.email, emailVerifiedAt: mail.verified(uid) || null, ...w })
     const members = db
       .prepare('SELECT id,email,expires,teacher IS NOT NULL AS active FROM members WHERE owner=?')
