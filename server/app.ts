@@ -156,8 +156,13 @@ app.use(express.json({ limit: '8mb' }))
 app.use(domainApi)
 indexLegacySessions(db)
 app.get('/api/health', (_req, res) => {
-  db.prepare('SELECT 1 FROM vault_meta WHERE id=1').get()
-  res.json({ ok: true })
+  let ok = false
+  try {
+    ok = !!db.prepare('SELECT 1 FROM vault_meta WHERE id=1').get()
+  } catch {
+    // An unavailable database and a missing control row both mean the service is not ready.
+  }
+  res.status(ok ? 200 : 503).json({ ok })
 })
 app.post('/api/demo', (req, res) => {
   if (!owner(req)) startSession(res, createOwner())

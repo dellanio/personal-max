@@ -2,7 +2,31 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { EventEmitter, once } from 'node:events'
 import express from 'express'
+import { DatabaseSync } from 'node:sqlite'
+import { launch } from './fixture.ts'
 import { apiMetrics, operationalMetrics } from '../server/operationalMetrics.ts'
+
+test('A saúde do serviço requer a linha de controle e falha sem expor dados do banco', async (t) => {
+  const { url, folder, stop } = await launch(4171)
+  t.after(stop)
+  const db = new DatabaseSync(folder + '/personal.sqlite')
+  t.after(() => db.close())
+  async function probe(ok: boolean) {
+    const response = await fetch(url + '/api/health')
+    assert.equal(response.status, ok ? 200 : 503)
+    assert.equal(response.headers.get('cache-control'), 'no-store')
+    assert.deepEqual(await response.json(), { ok })
+  }
+  await probe(true)
+  db.exec('UPDATE vault_meta SET id=2 WHERE id=1')
+  await probe(false)
+  db.exec('UPDATE vault_meta SET id=1 WHERE id=2')
+  await probe(true)
+  db.exec('ALTER TABLE vault_meta RENAME TO unavailable')
+  await probe(false)
+  db.exec('ALTER TABLE unavailable RENAME TO vault_meta')
+  await probe(true)
+})
 
 class Reply extends EventEmitter {
   statusCode = 200
