@@ -34,7 +34,7 @@ const unavailable = 'Área alimentar indisponível para esta conta.'
 const invalid = 'O código expirou ou já foi usado. Peça outro ao profissional.'
 const stale = 'A autorização ou o plano mudou. Atualize a área alimentar.'
 const credential = z.strictObject({
-  id: z.uuid(),
+  id: z.uuid().toLowerCase(),
   name: z.string().trim().min(2).max(100),
   registration: z.string().regex(/^CRN-\d{1,2} \d{3,10}$/),
   verifiedOn: z.iso.date(),

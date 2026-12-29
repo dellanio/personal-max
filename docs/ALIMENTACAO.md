@@ -25,7 +25,7 @@ NUTRITION_AUTHORS='[{"id":"00000000-0000-4000-8000-000000000001","name":"Pessoa 
 ```
 
 - `NUTRITION_ENABLED` habilita o fluxo apenas com o valor `1`. Confira a lista completa antes de reiniciar o servidor ou recriar o contêiner.
-- `NUTRITION_AUTHORS` é uma lista JSON. Use um UUID e um registro únicos por profissional. Informe o registro no formato `CRN-3 12345` e as datas de verificação e fim da habilitação em `AAAA-MM-DD`. A validade operacional deve refletir a revisão manual programada. Não há consulta automática ao conselho. O servidor também exige o e-mail confirmado a cada leitura do papel.
+- `NUTRITION_AUTHORS` é uma lista JSON. Use um UUID e um registro únicos por profissional. O servidor trata letras maiúsculas e minúsculas no UUID como equivalentes. Repetir o mesmo UUID, mesmo com grafias ou registros diferentes, invalida a lista e pausa a entrega. Informe o registro no formato `CRN-3 12345` e as datas de verificação e fim da habilitação em `AAAA-MM-DD`. A validade operacional deve refletir a revisão manual programada. Não há consulta automática ao conselho. O servidor também exige o e-mail confirmado a cada leitura do papel.
 - `NUTRITION_CLAMD_PORT` recebe somente uma porta TCP de 1 a 65535. O destino é sempre `127.0.0.1`. Em contêiner, o processo `clamd` precisa compartilhar o **mesmo namespace de rede** da aplicação. O Compose apenas repassa a configuração. Ele não instala nem publica o antivírus. Não exponha essa porta à rede. Configure o serviço para escutar em loopback, mantenha assinaturas atualizadas, use limites de fluxo e análise compatíveis com 5 MiB e desative a retenção de amostras. Valide o serviço real e o processo de atualização das assinaturas antes do piloto.
 
 ### Envio e varredura

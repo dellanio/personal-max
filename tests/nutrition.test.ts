@@ -436,16 +436,43 @@ test('Tempo offline não prorroga a retenção de conteúdo nem do histórico', 
   assert.equal(f.db.prepare('SELECT COUNT(*) n FROM nutrition_versions').get()?.n, 0)
 })
 
-for (const [label, value] of [
+test('Mudar a caixa do UUID preserva a autorização e o PDF ao reiniciar', async (t) => {
+  const f = await scenario(t)
+  const grant = await f.grant()
+  const file = pdf('Documento válido antes e depois da reinicialização')
+  await f.author.request(f.desk + '/document', upload(grant, 0, file))
+  const before = await f.pupil.request(f.portal)
+  const upper = { ...f.credentials, id: f.authorId.toUpperCase() }
+  await f.restart({ NUTRITION_AUTHORS: JSON.stringify([upper]) })
+  assert.deepEqual(await f.pupil.request(f.portal), before)
+  assert.equal((await f.author.request(f.desk)).grants[0].id, grant)
+  assert.deepEqual(await f.pupil.request(f.portal + '/document', { grant, previous: 1 }), file)
+
+  // Retirar o profissional de uma lista válida continua sendo uma revogação.
+  await f.restart({ NUTRITION_AUTHORS: JSON.stringify([{ ...upper, id: crypto.randomUUID() }]) })
+  assert.equal((await f.pupil.request(f.portal)).grant, null)
+  assert.equal(f.db.prepare('SELECT COUNT(content) n FROM nutrition_versions').get()?.n, 0)
+})
+
+for (const [label, config] of [
   ['ausente', undefined],
   ['vazia', ''],
   ['em branco', '   '],
   ['inválida', '['],
+  [
+    'com UUID repetido em caixas diferentes',
+    (credentials: typeof identity & { id: string }) =>
+      JSON.stringify([
+        credentials,
+        { ...credentials, id: credentials.id.toUpperCase(), registration: 'CRN-2 99998' },
+      ]),
+  ],
 ] as const)
   test(
     'Lista de profissionais ' + label + ' pausa leituras sem impedir a restauração ou a revogação',
     async (t) => {
       const f = await scenario(t)
+      const value = typeof config === 'function' ? config(f.credentials) : config
       const grant = await f.grant()
       const document = f.portal + '/document',
         input = { grant, previous: 1 }
