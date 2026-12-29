@@ -7,6 +7,7 @@ import { unzipSync, strFromU8 } from 'fflate'
 import { launch } from './fixture.ts'
 import { seed } from '../server/seed.ts'
 import { id, today } from '../src/model.ts'
+import type { PilotAction } from '../src/pilotModel.ts'
 
 function client(url: string) {
   let cookie = ''
@@ -362,4 +363,83 @@ test('Aulas novas invalidam a confirmação de exclusão do titular e do profess
     (await owner(calendar)).events.map((lesson: { status: string }) => lesson.status),
     ['scheduled', 'cancelled', 'cancelled', 'cancelled'],
   )
+})
+
+test('A cópia da conta separa a retirada da pesquisa e a do teste de montagem', async (t) => {
+  const { url, stop, folder } = await launch(4159)
+  t.after(stop)
+  const trainer = client(url)
+  const current = 'senha fictícia de validação'
+  const email = 'pesquisa@example.org'
+  await trainer('register', { name: 'Personal', email, password: current })
+  const { workspaceId } = await trainer('workspace')
+  const pilot = 'pilot/' + workspaceId
+  const privacy = 'privacy/' + workspaceId
+  const change = async (action: PilotAction) =>
+    trainer(pilot, { ...action, version: (await trainer(pilot)).subscription.version })
+  const exported = async () => {
+    const zip = await trainer(privacy + '/export', {
+      revision: (await trainer('workspace')).revision,
+      scope: 'account',
+      current,
+      photos: false,
+      files: false,
+    })
+    return JSON.parse(strFromU8(zip['piloto.json']))
+  }
+  const share: PilotAction = {
+    action: 'shareTest',
+    consent: true,
+    result: {
+      assemblyMs: 83000,
+      firstSetMs: 8500,
+      baselineSeconds: null,
+      wrongRecipient: false,
+      obstacle: null,
+    },
+  }
+  const data = seed(true)
+  async function research() {
+    await change({ action: 'metrics', enabled: true })
+    const { revision } = await trainer('workspace')
+    await trainer('workspace', { workspaceId, revision, data }, 200, 'PUT')
+    await change({ action: 'feedback', answer: 'maybe' })
+    const record = await exported()
+    assert.ok(record.subscription.consent)
+    assert.equal(record.subscription.feedback, 'maybe')
+    assert.ok(record.metrics.some((m: { signal: string }) => m.signal === 'draft'))
+    return record
+  }
+
+  await research()
+  await change(share)
+  const both = await exported()
+  assert.equal(both.fieldResult.assemblyMs, share.result.assemblyMs)
+  await change({ action: 'metrics', enabled: false })
+  const onlyTest = await exported()
+  assert.equal(onlyTest.subscription.consent, null)
+  assert.equal(onlyTest.subscription.feedback, null)
+  assert.deepEqual(onlyTest.metrics, [])
+  assert.deepEqual(onlyTest.fieldResult, both.fieldResult)
+
+  data.students[0].weeks[0].blocks[0].note = 'Segunda atividade'
+  const again = await research()
+  assert.deepEqual(again.fieldResult, both.fieldResult)
+  await change({ action: 'removeTest' })
+  const onlyResearch = await exported()
+  assert.equal(onlyResearch.fieldResult, null)
+  assert.equal(onlyResearch.subscription.consent, again.subscription.consent)
+  assert.equal(onlyResearch.subscription.feedback, again.subscription.feedback)
+  assert.deepEqual(onlyResearch.metrics, again.metrics)
+
+  await change(share)
+  const db = new DatabaseSync(folder + '/personal.sqlite', { readOnly: true })
+  t.after(() => db.close())
+  const queries = ['pilot', 'pilot_usage', 'field_results'].map((table) =>
+    db.prepare('SELECT 1 FROM ' + table + ' WHERE owner=?'),
+  )
+  for (const query of queries) assert.ok(query.get(workspaceId))
+  const { confirmation } = await trainer(privacy)
+  await trainer(privacy, { current, email, confirm: true, confirmation }, 200, 'DELETE')
+  for (const query of queries) assert.equal(query.get(workspaceId), undefined)
 })
