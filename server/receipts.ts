@@ -4,7 +4,13 @@ import type { Express, Request } from 'express'
 import { z } from 'zod'
 import type { Workspace } from '../src/model.ts'
 import type { Invoice } from '../src/management.ts'
-import type { Connection, DirectReceipt, PaymentState } from '../src/billingModel.ts'
+import type {
+  Connection,
+  DirectReceipt,
+  PaymentState,
+  StudentRemoval,
+  StudentRemovalCheck,
+} from '../src/billingModel.ts'
 import type { Failure, Order, Payments } from './testPayments.ts'
 type Profile = {
   owner: string
@@ -13,7 +19,9 @@ type Profile = {
   status: Connection
   revision: number
 }
+type PendingOrder = Pick<Order, 'id' | 'amount' | 'status' | 'revision' | 'session'> & { invoice: string }
 type Tools = {
+  canReview: boolean
   actor: (req: Request) => { id: string }
   service: () => Payments
   atomic: <T>(fn: () => T) => T
@@ -159,7 +167,33 @@ export function directReceipts(db: DatabaseSync, tools: Tools, fail: Failure) {
     db.prepare('UPDATE owners SET data=?,revision=revision+1 WHERE id=?').run(JSON.stringify(data), o.owner)
     return status
   }
-  function guard(owner: string, next: Workspace) {
+  // A warning remains available even when new sandbox operations are disabled.
+  // Bind consent to each attempt, including a checkout issued while the dialog
+  // was open. Provider references never leave this process.
+  function removal(owner: string, student: string): StudentRemovalCheck {
+    const rows = db
+      .prepare(
+        `SELECT id,invoice,amount,status,revision,session FROM billing_orders
+        WHERE owner=? AND student=? AND ${active} AND status<>'paid' ORDER BY id`,
+      )
+      .all(owner, student) as PendingOrder[]
+    return {
+      canReview: tools.canReview,
+      pending: rows.map(({ amount, status, invoice }) => ({ amount, status, invoice })),
+      confirmation: rows.length
+        ? createHash('sha256')
+            .update(JSON.stringify(['remove-student', owner, student, rows]))
+            .digest('hex')
+        : null,
+    }
+  }
+  function guard(owner: string, next: Workspace, removed: Workspace['students'], consent?: StudentRemoval) {
+    const changed = 'Os recebimentos mudaram. Confira as operações do aluno antes de excluir.'
+    if (consent && !removed.some((s) => s.id === consent.student)) fail(409, changed)
+    for (const { id } of removed) {
+      const confirmed = consent?.student === id ? consent.confirmation : null
+      if (removal(owner, id).confirmation !== confirmed) fail(409, changed)
+    }
     for (const row of db
       .prepare(
         'SELECT student,invoice,invoiceKey,settled FROM billing_orders WHERE owner=? AND settled IS NOT NULL',
@@ -172,6 +206,12 @@ export function directReceipts(db: DatabaseSync, tools: Tools, fail: Failure) {
     }
   }
   function install(app: Express, route: string) {
+    app.get(route + '/student-removal/:student', (req, res) => {
+      const owner = actor(req).id
+      const student = String(req.params.student)
+      if (!read(owner).students.some((s) => s.id === student)) fail(404, 'Aluno indisponível nesta conta.')
+      res.json(removal(owner, student))
+    })
     app.post(route + '/connect', async (req, res) => {
       const owner = authorized(req)
       empty.parse(req.body)

@@ -1,4 +1,4 @@
-import { billingEditor } from './billingEditor.mjs'
+import { billingEditor, billingDeletion } from './billingEditor.mjs'
 import { createHash, randomBytes } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { chromium } from 'playwright'
@@ -9,7 +9,8 @@ import { seed } from '../server/seed.ts'
 const stripe = await stripeFixture(4021)
 const { url, stop, folder } = await launch(4021, stripe.env)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
-const page = await browser.newPage({ locale: 'pt-BR', viewport: { width: 1440, height: 960 } })
+const trainer = await browser.newContext({ locale: 'pt-BR', viewport: { width: 1440, height: 960 } })
+const page = await trainer.newPage()
 page.setDefaultTimeout(6500)
 const errors = []
 page.on('pageerror', (e) => errors.push(e.message))
@@ -247,6 +248,7 @@ try {
   assert.equal(await pix.inputValue(), 'pix@example.org')
   await page.keyboard.press('Escape')
   await billingEditor({ page, url, stripe, call, button, workspaceId, name: names[0] })
+  await billingDeletion({ page, url, stripe, call, button, workspaceId, fit, name: names[0] })
   assert.deepEqual(errors, [])
   console.log('OK · assinatura, cancelamento, recebimento direto, estorno e Pix de 320 a 1440 px')
 } finally {

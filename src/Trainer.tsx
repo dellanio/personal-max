@@ -81,6 +81,7 @@ import { Restrictions, RestrictionReview } from './RestrictionDialog'
 import { conflicts } from './restrictions'
 import { PortalAccess } from './PortalAccess'
 import { Privacy } from './Privacy'
+import { DeleteStudent } from './DeleteStudent'
 import { Account } from './Account'
 import { Profile, StudentForm, ExerciseForm, Form, Field, val } from './Forms'
 import { pdf } from './pdf'
@@ -1275,75 +1276,73 @@ export default function Trainer({ initial }: { initial: Home }) {
           </div>
         </Modal>
       )}
-      {modal.startsWith('delete') && (
+      {modal === 'deleteStudent' && student && (
+        <DeleteStudent
+          key={student.id}
+          student={student}
+          workspace={home.email ? home.workspaceId : ''}
+          position={students.indexOf(student) + 1}
+          published={home.links.some((l) => l.student === student.id)}
+          close={close}
+          flush={flush}
+          finance={() => {
+            close()
+            manage('financeiro')
+          }}
+          remove={async (consent) => {
+            await commit({ ...data, students: students.filter((s) => s.id !== student.id) }, consent)
+            setW(0)
+            setB(0)
+            close()
+            toast('Aluno excluído.')
+            refresh().catch((e) => toast(errorMessage(e)))
+          }}
+        />
+      )}
+      {['deleteWeek', 'deleteBlock', 'deleteModel'].includes(modal) && (
         <Modal title="Confirmar exclusão" close={close}>
           <div className="stack">
-            {modal === 'deleteStudent' && home.links.some((l) => l.student === student.id) ? (
-              <p>Revogue os links ativos de {student.name} no histórico de cada treino antes de excluir.</p>
-            ) : (
-              <>
-                {modal === 'deleteStudent' && (
-                  <p className="notice">
-                    Excluir o aluno também apaga suas restrições, avaliações físicas, cobranças e seu
-                    histórico de publicações e treinos concluídos. Esta ação é permanente.
-                  </p>
-                )}
-                <p>
-                  Excluir{' '}
-                  <b>
-                    {
-                      {
-                        deleteStudent: student?.name,
-                        deleteBlock: b?.title,
-                        deleteWeek: 'Semana ' + (weekIndex + 1),
-                        deleteModel: model?.title,
-                      }[modal]
-                    }
-                  </b>
-                  {modal === 'deleteStudent' ? ' e todas as fichas deste aluno' : ''}?
-                </p>
-                <div className="actions">
-                  <button className="btn" onClick={close}>
-                    Cancelar
-                  </button>
-                  <button
-                    className="primary destructive"
-                    onClick={() => {
-                      if (modal === 'deleteStudent') {
-                        change({ ...data, students: students.filter((s) => s.id !== student.id) })
-                        resetHistory()
-                        setW(0)
-                        setB(0)
-                        close()
-                        flush()
-                          .then(refresh)
-                          .then(() => toast('Aluno excluído.'))
-                          .catch((e) => toast(errorMessage(e)))
-                        return
-                      }
-                      if (modal === 'deleteModel')
-                        change({ ...data, templates: templates.filter((t) => t.id !== model?.id) })
-                      if (modal === 'deleteBlock') {
-                        changeWeek({
-                          ...w,
-                          blocks: w.blocks.length === 1 ? [block()] : w.blocks.filter((x) => x.id !== b.id),
-                        })
-                        setB(0)
-                      }
-                      if (modal === 'deleteWeek') {
-                        update({ ...student, weeks: weeks.filter((x) => x.id !== w.id) })
-                        setW(0)
-                        setB(0)
-                      }
-                      close()
-                      toast('Exclusão realizada. Ctrl + Z para desfazer.')
-                    }}
-                  >
-                    Excluir
-                  </button>
-                </div>
-              </>
-            )}
+            <p>
+              Excluir{' '}
+              <b>
+                {
+                  {
+                    deleteBlock: b?.title,
+                    deleteWeek: 'Semana ' + (weekIndex + 1),
+                    deleteModel: model?.title,
+                  }[modal]
+                }
+              </b>
+              ?
+            </p>
+            <div className="actions">
+              <button className="btn" onClick={close}>
+                Cancelar
+              </button>
+              <button
+                className="primary destructive"
+                onClick={() => {
+                  if (modal === 'deleteModel')
+                    change({ ...data, templates: templates.filter((t) => t.id !== model?.id) })
+                  if (modal === 'deleteBlock') {
+                    changeWeek({
+                      ...w,
+                      blocks: w.blocks.length === 1 ? [block()] : w.blocks.filter((x) => x.id !== b.id),
+                    })
+                    setB(0)
+                  }
+                  if (modal === 'deleteWeek') {
+                    update({ ...student, weeks: weeks.filter((x) => x.id !== w.id) })
+                    setW(0)
+                    setB(0)
+                  }
+                  close()
+                  toast('Exclusão realizada. Ctrl + Z para desfazer.')
+                }}
+              >
+                Excluir
+              </button>
+            </div>
           </div>
         </Modal>
       )}

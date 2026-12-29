@@ -1459,3 +1459,16 @@
 .cell.rest input:focus + i {
   display: none;
 }
+
+.studentRemoval {
+  overflow-wrap: anywhere;
+}
+.studentRemoval .notice {
+  display: grid;
+  gap: 10px;
+}
+.studentRemoval .btn,
+.studentRemoval .primary {
+  min-height: 48px;
+  white-space: normal;
+}

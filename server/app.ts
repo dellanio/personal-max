@@ -328,7 +328,7 @@ app.get('/api/workspace', (req, res) => {
 })
 app.put('/api/workspace', (req, res) => {
   const user = requireOwner(req)
-  const { revision, data, workspaceId } = schema.save.parse(req.body)
+  const { revision, data, workspaceId, studentRemoval } = schema.save.parse(req.body)
   if (workspaceId !== user.id || revision !== user.revision)
     fail(409, 'Dados alterados em outra aba ou pela equipe. Recarregue a página para continuar.')
   if (!media.canUse(user.id, data)) fail(400, 'Mídia indisponível nesta conta. Envie o arquivo novamente.')
@@ -355,9 +355,9 @@ app.put('/api/workspace', (req, res) => {
   const changedLibrary = JSON.stringify(previous.custom) !== JSON.stringify(data.custom)
   const removed = prior.filter((s) => !ids.has(s.id))
   const previousStudents = new Map(prior.map((s) => [s.id, s.weeks]))
-  db.exec('BEGIN')
+  db.exec('BEGIN IMMEDIATE')
   try {
-    commerce.guard(user.id, data)
+    commerce.guard(user.id, data, removed, studentRemoval)
     for (const s of removed) {
       db.prepare('DELETE FROM billing_orders WHERE owner=? AND student=?').run(user.id, s.id)
       team.removeStudent(user.id, s.id)

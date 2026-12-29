@@ -112,3 +112,74 @@ export async function billingEditor({ page, url, stripe, call, button, workspace
   await page.keyboard.press('Escape')
   console.log('OK · baixa e estorno durante a edição, desfazer, refazer e conflitos reais')
 }
+
+export async function billingDeletion({ page, url, stripe, call, button, workspaceId, fit, name }) {
+  const route = 'billing/' + workspaceId
+  const { revision, data } = await call('workspace')
+  const student = data.students[0]
+  const first = await call(route + '/receipt', {
+    revision,
+    student: student.id,
+    invoice: student.invoices[0].id,
+  })
+  await page.goto(url)
+  const dialog = page.getByRole('dialog', { name: 'Confirmar exclusão' })
+  const consent = dialog.getByRole('checkbox')
+  const erase = button('Excluir só os dados locais', dialog)
+  async function ask() {
+    await page.locator('.chosenStudent').press('Enter')
+    await button('Excluir aluno').press('Enter')
+    await dialog.waitFor()
+    await dialog.getByText(/podem continuar/i).waitFor()
+    assert.equal(await consent.isChecked(), false)
+    assert.equal(await erase.isDisabled(), true)
+  }
+  await ask()
+  await fit(dialog)
+  await button('Conferir no Financeiro', dialog).press('Enter')
+  await page.getByRole('region', { name: 'Recebimento direto de teste' }).waitFor()
+  await button('Treinos').press('Enter')
+  await ask()
+  await consent.press('Space')
+  assert.equal(await erase.isEnabled(), true)
+
+  const other = await page.context().newPage()
+  other.setDefaultTimeout(6500)
+  await other.goto(url)
+  await button('Gestão', other).click()
+  await button('Financeiro', other).click()
+  const receipts = other.getByRole('region', { name: 'Recebimento direto de teste' })
+  const choices = receipts.getByLabel('Cobrança de teste')
+  await choices.selectOption({
+    label: await choices.locator('option').filter({ hasText: name }).first().innerText(),
+  })
+  await button('Cancelar link de teste', receipts).press('Enter')
+  await button('Gerar link de teste', receipts).press('Enter')
+  await receipts.getByRole('link', { name: 'Abrir pagamento de teste' }).waitFor()
+  const replacement = [...stripe.sessions.values()].at(-1)
+  assert.notEqual(replacement.ref, first.id)
+  await other.close()
+  await page.bringToFront()
+  const requests = stripe.requests.length
+  await erase.press('Enter')
+  await dialog
+    .getByRole('alert')
+    .filter({ hasText: /recebimentos mudaram/i })
+    .waitFor()
+  await consent.waitFor()
+  assert.equal(await consent.isChecked(), false)
+  assert.equal(await erase.isDisabled(), true)
+  assert.equal((await call('workspace')).data.students[0].id, student.id)
+  await consent.press('Space')
+  await erase.press('Enter')
+  await dialog.waitFor({ state: 'hidden' })
+  await page.getByText('Aluno excluído.', { exact: true }).waitFor()
+  const after = (await call('workspace')).data.students
+  assert.equal(after[0].id, data.students[1].id)
+  assert.equal(after.length, data.students.length - 1)
+  assert.ok(after[0].invoices[0].paid)
+  assert.equal((await call(route)).connection, 'ready')
+  assert.equal(replacement.state, 'open')
+  assert.equal(stripe.requests.length, requests)
+  console.log('OK · exclusão local informada, nova tentativa em outra aba e checkout externo preservado')
+}

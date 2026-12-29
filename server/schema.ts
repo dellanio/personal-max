@@ -138,7 +138,18 @@ export const workspace = z.object({
   favorites: z.array(key),
 })
 export const save = z
-  .object({ workspaceId: z.uuid(), data: workspace, revision: z.number().int() })
+  .object({
+    workspaceId: z.uuid(),
+    data: workspace,
+    revision: z.number().int(),
+    studentRemoval: z
+      .strictObject({
+        student: key,
+        localOnly: z.literal(true),
+        confirmation: z.string().regex(/^[a-f0-9]{64}$/),
+      })
+      .optional(),
+  })
   .refine(({ data }) => new Set(data.students.map((s) => s.id)).size === data.students.length)
 export const account = z.object({
   email: z.email().max(254).toLowerCase(),

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import type { Home, Workspace } from './model'
+import type { StudentRemoval } from './billingModel'
 import { api, errorMessage, HttpError } from './common'
 import { invoiceUpdate } from './workspaceInvoices'
 
@@ -70,10 +71,10 @@ export function useWorkspace(initial: Home) {
     setError('')
     return true
   }
-  async function write(sent: Workspace) {
+  async function write(sent: Workspace, studentRemoval?: StudentRemoval) {
     const result = await api(
       'workspace',
-      { data: sent, revision: revision.current, workspaceId: initial.workspaceId },
+      { data: sent, revision: revision.current, workspaceId: initial.workspaceId, studentRemoval },
       'PUT',
     )
     revision.current = result.revision
@@ -184,7 +185,7 @@ export function useWorkspace(initial: Home) {
     return () => removeEventListener('focus', reload)
   }, [])
   // Keep payment and branding operations outside the keyboard undo stack.
-  async function commit(next: Workspace) {
+  async function commit(next: Workspace, studentRemoval?: StudentRemoval) {
     const before = latest.current
     await flush()
     if (before !== latest.current) {
@@ -192,7 +193,7 @@ export function useWorkspace(initial: Home) {
       if (!merged) throw new HttpError(409, 'Os dados mudaram. Confira a operação antes de salvar.')
       next = merged
     }
-    await write(next)
+    await write(next, studentRemoval)
     back.current = []
     forward.current = []
     latest.current = next

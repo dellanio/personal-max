@@ -12,7 +12,7 @@ const password = 'senha de testes de cobrança'
 async function setup(port: number, t: import('node:test').TestContext) {
   const stripe = await stripeFixture(port)
   t.after(stripe.stop)
-  const { url, folder, stop } = await launch(port, stripe.env)
+  const { url, folder, stop, restart } = await launch(port, stripe.env)
   t.after(stop)
   const db = new DatabaseSync(folder + '/personal.sqlite')
   t.after(() => db.close())
@@ -37,6 +37,7 @@ async function setup(port: number, t: import('node:test').TestContext) {
   return {
     db,
     folder,
+    restart,
     a,
     b,
     stripe,
@@ -722,4 +723,106 @@ test('Só uma mudança remota restrita às faturas aceita os rascunhos e histór
   assert.equal(invoiceUpdate(original, original), undefined)
   remote.students[1].weeks[0].blocks[0].note = 'Equipe'
   assert.equal(invoiceUpdate(original, remote), undefined)
+})
+
+async function removalTest(t: import('node:test').TestContext) {
+  const app = await directTest(t)
+  const { a, route, student, workspaceId, link } = app
+  await a('publication/revoke', {
+    workspaceId,
+    revision: (await a('workspace')).revision,
+    previous: link.version,
+    block: student.weeks[0].blocks[0].id,
+    student: student.id,
+  })
+  const current = await a('workspace')
+  const data = { ...current.data, students: current.data.students.slice(1) }
+  const remove = (studentRemoval?: unknown, status = 409) =>
+    a(
+      'workspace',
+      {
+        workspaceId,
+        data,
+        revision: current.revision,
+        studentRemoval,
+      },
+      status,
+      'PUT',
+    )
+  const path = route + '/student-removal/' + student.id
+  return { ...app, path, remove, other: data.students[0] }
+}
+
+test('Excluir aluno com recebimento pendente exige confirmação local independente da conta', async (t) => {
+  const { a, b, db, path, route, workspaceId, student, other, remove, session, stripe } =
+    await removalTest(t)
+  await remove()
+  assert.equal((await a('workspace')).data.students[0].id, student.id)
+  await b(path, undefined, 403)
+  await a(route + '/student-removal/inexistente', undefined, 404)
+  const check = await a(path)
+  assert.deepEqual(check.pending, [{ amount: 7500, status: 'pending', invoice: student.invoices![0].id }])
+  assert.doesNotMatch(JSON.stringify(check), /acct_|cs_test_|whsec_|sub_|pi_|sk_test_/)
+  const consent = { student: student.id, localOnly: true, confirmation: check.confirmation }
+  await remove({ ...consent, localOnly: false }, 400)
+  await remove({ ...consent, student: other.id })
+  await remove({ ...consent, confirmation: (await a('privacy/' + workspaceId)).confirmation })
+  assert.equal((await a('workspace')).data.students[0].id, student.id)
+  const requests = stripe.requests.length
+  await remove(consent, 200)
+  assert.equal(stripe.requests.length, requests)
+  assert.equal(session.state, 'open')
+  assert.equal((await a('workspace')).data.students[0].id, other.id)
+  assert.equal((await a(route)).connection, 'ready')
+  assert.equal(db.prepare('SELECT count(*) n FROM billing_orders WHERE student=?').get(student.id)?.n, 0)
+  await a(path, undefined, 404)
+})
+
+test('Trocar uma tentativa por outra de mesmo valor e mudar a situação invalidam a confirmação do aluno', async (t) => {
+  const { stripe, a, route, path, student, remove, checkout, input, db } = await removalTest(t)
+  const confirm = async () => ({
+    student: student.id,
+    localOnly: true,
+    confirmation: (await a(path)).confirmation,
+  })
+  await remove({ student: student.id, localOnly: true, confirmation: '0'.repeat(64) })
+  const stale = await confirm()
+  await a(route + '/cancel', { id: checkout.id })
+  await a(route + '/receipt', input)
+  const fresh = await confirm()
+  assert.notEqual(fresh.confirmation, stale.confirmation)
+  await remove(stale)
+  const session = [...stripe.sessions.values()].at(-1)!
+  session.state = 'failed'
+  assert.equal(
+    (await stripe.send(stripe.event(session, 'checkout.session.async_payment_failed'), true)).status,
+    200,
+  )
+  await remove(fresh)
+  const latest = await confirm()
+  assert.notEqual(latest.confirmation, fresh.confirmation)
+  assert.equal((await a(path)).pending[0].status, 'failed')
+  const requests = stripe.requests.length
+  await remove(latest, 200)
+  assert.equal(stripe.requests.length, requests)
+  assert.equal(session.state, 'failed')
+  assert.equal(db.prepare('SELECT count(*) n FROM billing_orders').get()?.n, 0)
+  assert.equal(db.prepare('SELECT count(*) n FROM billing_events').get()?.n, 0)
+})
+
+test('Mesmo sem o sandbox, a exclusão exige ciência do pedido aberto após a primeira consulta', async (t) => {
+  const { stripe, a, route, path, student, remove, checkout, input, restart } = await removalTest(t)
+  await a(route + '/cancel', { id: checkout.id })
+  const empty = await a(path)
+  assert.equal(empty.confirmation, null)
+  await a(route + '/receipt', input)
+  await restart({ BILLING_SANDBOX: '' })
+  await remove()
+  const check = await a(path)
+  assert.equal(check.pending.length, 1)
+  assert.equal(check.canReview, false)
+  const requests = stripe.requests.length
+  await remove({ student: student.id, localOnly: true, confirmation: check.confirmation }, 200)
+  assert.equal(stripe.requests.length, requests)
+  assert.equal([...stripe.sessions.values()].at(-1)?.state, 'open')
 })

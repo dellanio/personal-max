@@ -21,6 +21,12 @@ export type PaymentSummary = {
 }
 export type Connection = 'off' | 'none' | 'pending' | 'ready' | 'paused'
 export type DirectReceipt = PaymentSummary & { student: string; invoice: string }
+export type StudentRemovalCheck = {
+  canReview: boolean
+  pending: Pick<DirectReceipt, 'amount' | 'status' | 'invoice'>[]
+  confirmation: string | null
+}
+export type StudentRemoval = { student: string; localOnly: true; confirmation: string }
 export type BillingInfo =
   | { enabled: false }
   | {

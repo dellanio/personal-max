@@ -79,7 +79,11 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
     if (!order || order.account !== payments.account || terminal(order) || !order.plan) return null
     return { plan: order.plan, ends: order.status === 'active' ? order.until : null, status: order.status }
   }
-  const direct = directReceipts(db, { actor, service, atomic, external, open }, fail)
+  const direct = directReceipts(
+    db,
+    { actor, service, atomic, external, open, canReview: !!payments?.connectEnabled },
+    fail,
+  )
   function summarize(owner: string): BillingInfo {
     if (!payments) return { enabled: false }
     const order = current(owner)

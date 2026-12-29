@@ -39,7 +39,13 @@ A segunda integração é optativa e exige Stripe Connect no ambiente de teste. 
 
 Quando uma baixa ou um estorno chega durante a edição de um treino, o editor pode salvar novamente com a revisão atual. Ele incorpora as faturas às ações de desfazer e refazer somente se os outros dados do servidor permaneceram iguais e o profissional não alterou faturas. Se houver conflito, o rascunho continua na aba. Copie as mudanças antes de recarregar.
 
-O arquivo da conta contém o estado do vínculo e um resumo das cobranças. A exportação por aluno inclui apenas as respectivas operações. A exclusão de um aluno elimina seus pedidos e registros de evento. Guarde os comprovantes fiscais e o registro de homologação no sistema autorizado antes de qualquer uso com pessoas reais.
+## Exclusão de aluno
+
+Antes de excluir o aluno, revogue as fichas publicadas. Se houver um pedido em aberto, recusado, em análise ou com divergência, use **Conferir no Financeiro** para revisar os recebimentos. Encerre os links ainda válidos quando necessário. Com a integração desativada, consulte a Stripe diretamente.
+
+**Excluir só os dados locais** exige uma confirmação específica para os pedidos atuais. A verificação se repete no servidor durante a exclusão. Se outra aba abrir uma nova tentativa, mesmo com o mesmo valor, confira novamente antes de confirmar. A exclusão apaga os pedidos e eventos daquele aluno no PersonalMax. Ela não cancela links, não movimenta dinheiro e não apaga a conta do profissional. Links que continuarem válidos na Stripe poderão receber pagamentos sem conciliação posterior no PersonalMax.
+
+O arquivo da conta contém o estado do vínculo e um resumo das cobranças. A exportação por aluno inclui apenas as respectivas operações. Guarde os comprovantes fiscais e o registro de homologação no sistema autorizado antes de qualquer uso com pessoas reais.
 
 ## Antes de qualquer lançamento
 
