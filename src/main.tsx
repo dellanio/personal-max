@@ -7,6 +7,8 @@ import { api, Brand, errorMessage } from './common'
 import type { Home } from './model'
 const Trainer = lazy(() => import('./Trainer'))
 const Student = lazy(() => import('./Student'))
+const Portal = lazy(() => import('./Portal'))
+const portal = /^\/portal\/?$/.test(location.pathname)
 const token = location.pathname.match(/^\/t\/(?:[a-z0-9-]+\/)?([\w-]{32})\/?$/)?.[1]
 const loading = (
   <div className="splash">
@@ -18,7 +20,7 @@ function Start() {
   const [home, setHome] = useState<Home>(),
     [error, setError] = useState('')
   useEffect(() => {
-    if (token) return
+    if (token || portal) return
     api<Home | null>('workspace')
       .then(async (current) => {
         if (current) return current
@@ -30,7 +32,9 @@ function Start() {
   }, [])
   return (
     <Suspense fallback={loading}>
-      {token ? (
+      {portal ? (
+        <Portal />
+      ) : token ? (
         <Student token={token} />
       ) : home ? (
         <Trainer initial={home} />

@@ -21,6 +21,7 @@ import { studios } from './studios.ts'
 import { pilot } from './pilot.ts'
 import { privacy } from './privacy.ts'
 import { mediaStore } from './media.ts'
+import { studentPortal } from './portal.ts'
 import { mailService } from './mail.ts'
 import * as schema from './schema.ts'
 
@@ -194,6 +195,7 @@ function forget(user: { id: string; email: string }) {
   attempts.delete('verify:' + user.id)
 }
 const mail = mailService(app, db, { requireOwner, fail, limit: rateLimit, hashPassword, reset })
+const portal = studentPortal(app, db, { requireOwner, mail, fail, limit: rateLimit, production })
 privacy(app, db, { pilotData: trial.personal, requireOwner, authorize, fail, mail, vault, media, forget })
 app.post('/api/security', async (req, res) => {
   const { current, password } = schema.security.parse(req.body)
@@ -319,6 +321,7 @@ app.put('/api/workspace', (req, res) => {
   try {
     for (const s of removed) {
       team.removeStudent(user.id, s.id)
+      portal.remove(user.id, s.id)
       db.prepare('DELETE FROM assessments WHERE owner=? AND student=?').run(user.id, s.id)
       db.prepare('DELETE FROM events WHERE owner=? AND student=?').run(user.id, s.id)
       db.prepare('DELETE FROM logs WHERE owner=? AND student=?').run(user.id, s.id)
@@ -720,6 +723,7 @@ app.get(/^\/assets\/([a-zA-Z0-9_.-]+\.(?:js|css|mjs))$/, (req, res, next) => {
   })
 })
 app.use(express.static('dist'))
+app.get('/portal', (_req, res) => res.set('Cache-Control', 'no-store').sendFile(resolve('dist/index.html')))
 // A slug labels a link. Its random token remains mandatory, including for old publications.
 app.get(['/t/:key/manifest.webmanifest', '/t/:slug/:key/manifest.webmanifest'], (req, res) => {
   const key = String(req.params.key)

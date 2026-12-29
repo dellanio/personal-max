@@ -35,7 +35,7 @@ function Week({
 }: {
   logs: RecordLog[]
   goal?: number
-  changeGoal: (n: number) => void
+  changeGoal?: (n: number) => void
   personal: boolean
 }) {
   const [offset, setOffset] = useState(0)
@@ -81,21 +81,33 @@ function Week({
           {n} {n === 1 ? 'dia ativo' : 'dias ativos'}
           {goal && n >= goal ? ' · Meta atingida' : ''}
         </strong>
-        <label>
-          Meta{' '}
-          <select aria-label="Meta semanal" value={goal || 0} onChange={(e) => changeGoal(+e.target.value)}>
-            {personal && <option value="0">Sem meta</option>}
-            {weekdays.map((_, i) => (
-              <option key={i} value={i + 1}>
-                {i + 1} {i ? 'dias' : 'dia'}
-              </option>
-            ))}
-          </select>
-        </label>
+        {changeGoal ? (
+          <label>
+            Meta{' '}
+            <select
+              aria-label="Meta semanal"
+              value={goal || 0}
+              onChange={(e) => changeGoal(+e.target.value)}
+            >
+              {personal && <option value="0">Sem meta</option>}
+              {weekdays.map((_, i) => (
+                <option key={i} value={i + 1}>
+                  {i + 1} {i ? 'dias' : 'dia'}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : (
+          <strong>{goal ? 'Meta de ' + goal + (goal === 1 ? ' dia' : ' dias') : 'Sem meta semanal'}</strong>
+        )}
       </div>
       <small>
-        {personal ? 'Meta do aluno para todas as fichas.' : 'Meta desta ficha neste aparelho.'} Cada dia
-        conta uma vez.
+        {!changeGoal
+          ? 'Meta geral definida pelo personal.'
+          : personal
+            ? 'Meta do aluno para todas as fichas.'
+            : 'Meta desta ficha neste aparelho.'}{' '}
+        Cada dia conta uma vez.
       </small>
     </section>
   )
@@ -260,7 +272,7 @@ function SessionRow({ point: p, trainer }: { point: Session; trainer: boolean })
 type Props = {
   logs: RecordLog[]
   goal?: number
-  changeGoal: (n: number) => void
+  changeGoal?: (n: number) => void
   initial?: string
   personal?: boolean
   insights?: (s: Series) => React.ReactNode

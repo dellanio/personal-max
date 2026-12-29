@@ -6,7 +6,7 @@ import { z } from 'zod'
 import { account } from './schema.ts'
 
 type Fail = (status: number, message: string) => never
-type Purpose = 'verify' | 'recover'
+type Purpose = 'verify' | 'recover' | 'portal'
 type Options = {
   requireOwner: (req: Request) => { id: string; email: string }
   fail: Fail
@@ -40,7 +40,12 @@ function sender() {
     disableUrlAccess: true,
   })
   return async (to: string, purpose: Purpose, code: string) => {
-    const subject = purpose === 'verify' ? 'Confirme seu e-mail' : 'Recupere o acesso'
+    const subject =
+      purpose === 'portal'
+        ? 'Acesse o portal do aluno'
+        : purpose === 'verify'
+          ? 'Confirme seu e-mail'
+          : 'Recupere o acesso'
     const result = await transport.sendMail({
       from,
       to,
@@ -104,7 +109,7 @@ export function mailService(
     } catch {
       if (pending.get(key) === entry) pending.delete(key)
       if (purpose === 'verify') fail(503, 'Falha no envio. Tente de novo mais tarde.')
-      console.warn('PersonalMax: falha no transporte de e-mail de recuperação.')
+      console.warn('PersonalMax: falha no transporte de e-mail de acesso.')
     }
   }
   function consume(uid: string, purpose: Purpose, code: string) {
@@ -161,5 +166,12 @@ export function mailService(
     consume(uid, 'recover', input.code)
     reset(uid, res, hash, salt)
   })
-  return { enabled: !!send, verified, clear }
+  return {
+    enabled: !!send,
+    verified,
+    clear,
+    sendPortal: (binding: string, email: string) => issue(binding, email, 'portal'),
+    confirmPortal: (binding: string, code: string) => consume(binding, 'portal', code),
+    cancelPortal: (binding: string) => pending.delete('portal/' + binding),
+  }
 }

@@ -1,0 +1,345 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import {
+  ArrowRight,
+  ChartNoAxesCombined,
+  ChevronRight,
+  Dumbbell,
+  KeyRound,
+  LogOut,
+  Mail,
+  RefreshCw,
+  ShieldCheck,
+} from 'lucide-react'
+import { api, Brand, errorMessage, HttpError } from './common'
+import type { PortalPage } from './portalModel'
+import { Evolution } from './Evolution'
+import './portal.css'
+
+function context() {
+  const fragment = new URLSearchParams(location.hash.slice(1))
+  return { invite: fragment.get('convite') ?? undefined, binding: fragment.get('vinculo') ?? undefined }
+}
+function bind(id: string) {
+  history.replaceState(null, '', '/portal#vinculo=' + encodeURIComponent(id))
+}
+function signal() {
+  if (typeof BroadcastChannel !== 'undefined') {
+    const channel = new BroadcastChannel('pm-portal')
+    channel.postMessage('session')
+    channel.close()
+  }
+}
+function Login({ message, enter }: { message: string; enter: (id: string) => void }) {
+  const [email, setEmail] = useState('')
+  const [code, setCode] = useState('')
+  const [sent, setSent] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [cooldown, setCooldown] = useState(0)
+  const { invite, binding } = context()
+  useEffect(() => {
+    if (cooldown > 0) {
+      const id = setTimeout(() => setCooldown(cooldown - 1), 1000)
+      return () => clearTimeout(id)
+    }
+  }, [cooldown])
+  async function submit(confirm: boolean) {
+    if (busy) return
+    setError('')
+    setBusy(true)
+    try {
+      const address = { email, invite, binding }
+      if (confirm) {
+        const session = await api<{ id: string }>('portal/confirm', { ...address, code })
+        enter(session.id)
+      } else {
+        await api('portal/code', address)
+        setSent(true)
+        setCode('')
+        setCooldown(60)
+      }
+    } catch (e) {
+      setError(errorMessage(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <main className="portalLogin">
+      <Brand />
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          submit(sent)
+        }}
+      >
+        <span className="portalBadge">{sent ? <KeyRound size={26} /> : <Mail size={26} />}</span>
+        <h1>{sent ? 'Confirme seu e-mail' : 'Portal do aluno'}</h1>
+        <p>
+          {sent ? (
+            <>
+              Se o acesso estiver disponível, o código chegará a <strong>{email}</strong>. Ele vale por 15
+              minutos.
+            </>
+          ) : invite ? (
+            'Use o e-mail cadastrado pelo seu personal para aceitar o convite.'
+          ) : (
+            'Entre com o e-mail que você confirmou no convite do seu personal.'
+          )}
+        </p>
+        {sent ? (
+          <label>
+            Código de 8 dígitos
+            <input
+              key="code"
+              required
+              autoFocus
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{8}"
+              maxLength={8}
+              placeholder="00000000"
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+            />
+          </label>
+        ) : (
+          <label>
+            Seu e-mail
+            <input
+              key="email"
+              type="email"
+              required
+              maxLength={254}
+              autoComplete="email"
+              placeholder="voce@exemplo.com.br"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </label>
+        )}
+        {(error || (!sent && message)) && <p role="alert">{error || message}</p>}
+        <button className="primary" disabled={busy}>
+          {sent ? 'Entrar no portal' : 'Receber código'}
+          <ArrowRight size={18} />
+        </button>
+        {sent ? (
+          <div className="portalResend">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setSent(false)
+                setError('')
+                setCode('')
+              }}
+            >
+              Corrigir e-mail
+            </button>
+            <button type="button" disabled={busy || cooldown > 0} onClick={() => submit(false)}>
+              Reenviar{cooldown ? ' em ' + cooldown + 's' : ''}
+            </button>
+          </div>
+        ) : (
+          invite && <a href="/portal">Já confirmei meu e-mail</a>
+        )}
+        <small>
+          {sent
+            ? 'Confira também a pasta de spam. Se tiver mais de um personal, peça o link de acesso específico.'
+            : 'No primeiro acesso, o convite é obrigatório. Se ele venceu, peça outro ao personal.'}
+        </small>
+      </form>
+    </main>
+  )
+}
+
+function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => void; leave: () => void }) {
+  const [view, setView] = useState<'sheets' | 'evolution'>('sheets')
+  return (
+    <div className="studentPortal">
+      <header>
+        <Brand />
+        <button className="icon" aria-label="Atualizar portal" title="Atualizar portal" onClick={refresh}>
+          <RefreshCw size={18} />
+        </button>
+        <button className="portalLeave" onClick={leave}>
+          <LogOut size={17} /> Sair
+        </button>
+      </header>
+      <main>
+        <div className="portalIntro">
+          <small>Portal do aluno</small>
+          <h1>Olá, {page.student.trim().split(/\s+/)[0]}!</h1>
+          <p>
+            Seu personal · <b>{page.trainer}</b>
+          </p>
+        </div>
+        <nav aria-label="Portal do aluno">
+          <button aria-pressed={view === 'sheets'} onClick={() => setView('sheets')}>
+            <Dumbbell size={18} />
+            Fichas
+          </button>
+          <button aria-pressed={view === 'evolution'} onClick={() => setView('evolution')}>
+            <ChartNoAxesCombined size={18} />
+            Evolução
+          </button>
+        </nav>
+        {view === 'sheets' ? (
+          <section className="portalSheets">
+            <h2>
+              Meus treinos <span>{page.links.length}</span>
+            </h2>
+            {page.links.length === 0 && (
+              <p className="muted">
+                Ainda não há fichas publicadas. Quando seu personal publicar um treino, ele aparecerá aqui.
+              </p>
+            )}
+            {page.links.map((link) => (
+              <a key={link.token} href={'/t/' + link.token}>
+                <span className="portalLetter" aria-label={link.label}>
+                  {link.label.replace(/^Treino /, '')}
+                </span>
+                <div>
+                  <h3>{link.title || link.label}</h3>
+                  <p>
+                    Semana {link.week} · {link.count} {link.count === 1 ? 'exercício' : 'exercícios'}
+                  </p>
+                </div>
+                <ChevronRight size={20} />
+              </a>
+            ))}
+          </section>
+        ) : (
+          <Evolution logs={page.logs} goal={page.goal} />
+        )}
+        <footer>
+          <ShieldCheck size={18} />
+          <small>
+            Em um aparelho compartilhado, saia ao terminar. Os treinos salvos offline ficam separados do
+            portal e podem continuar no aparelho.
+          </small>
+        </footer>
+      </main>
+    </div>
+  )
+}
+
+// The portal never persists a profile or workout list. An individual /t/ link
+// has its own offline scope and must continue to work after portal revocation.
+export default function Portal() {
+  const [page, setPage] = useState<PortalPage>()
+  const [mode, setMode] = useState<'loading' | 'login' | 'home' | 'retry' | 'logout'>('loading')
+  const [notice, setNotice] = useState('')
+  const generation = useRef(0)
+  const leaving = useRef<string | undefined>(undefined)
+  const load = useCallback(async () => {
+    if (leaving.current) return
+    const g = ++generation.current
+    const { invite, binding } = context()
+    if (invite !== undefined) {
+      setPage(undefined)
+      setMode('login')
+      return
+    }
+    try {
+      const result = await api<PortalPage>(
+        'portal/home' + (binding !== undefined ? '?binding=' + encodeURIComponent(binding) : ''),
+      )
+      if (g !== generation.current) return
+      if (!binding) bind(result.id)
+      setPage(result)
+      setMode('home')
+      setNotice('')
+    } catch (e) {
+      if (g !== generation.current) return
+      setPage(undefined)
+      const login = e instanceof HttpError && [400, 401, 403, 404].includes(e.status)
+      setNotice(login && !binding ? '' : errorMessage(e))
+      setMode(login ? 'login' : 'retry')
+    }
+  }, [])
+  useEffect(() => {
+    document.title = 'Portal do aluno · Personal Max'
+    const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('pm-portal') : null
+    if (channel) channel.onmessage = load
+    const timer = setInterval(() => {
+      if (!document.hidden && mode === 'home') load()
+    }, 15000)
+    const resume = () => {
+      if (!document.hidden && mode !== 'login') load()
+    }
+    const hide = () => {
+      ++generation.current
+      setPage(undefined)
+    }
+    const show = (e: PageTransitionEvent) => {
+      if (e.persisted) load()
+    }
+    const changed = () => location.reload()
+    if (mode === 'loading') load()
+    window.addEventListener('pagehide', hide)
+    window.addEventListener('pageshow', show)
+    window.addEventListener('hashchange', changed)
+    window.addEventListener('online', resume)
+    document.addEventListener('visibilitychange', resume)
+    return () => {
+      clearInterval(timer)
+      channel?.close()
+      window.removeEventListener('pagehide', hide)
+      window.removeEventListener('pageshow', show)
+      window.removeEventListener('hashchange', changed)
+      window.removeEventListener('online', resume)
+      document.removeEventListener('visibilitychange', resume)
+    }
+  }, [load, mode])
+  async function leave() {
+    const id = page?.id || leaving.current
+    if (!id) return
+    leaving.current = id
+    ++generation.current
+    setPage(undefined)
+    setMode('loading')
+    try {
+      await api('portal/logout', { binding: id })
+    } catch (e) {
+      if (!(e instanceof HttpError && e.status === 401)) {
+        setMode('logout')
+        setNotice('Não foi possível encerrar a sessão no servidor. Reconecte-se e tente sair novamente.')
+        return
+      }
+    }
+    leaving.current = undefined
+    setNotice('')
+    setMode('login')
+    signal()
+  }
+  if (mode === 'login')
+    return (
+      <Login
+        message={notice}
+        enter={(id) => {
+          bind(id)
+          signal()
+          setMode('loading')
+        }}
+      />
+    )
+  if (mode === 'logout' || mode === 'retry')
+    return (
+      <main className="splash">
+        <Brand />
+        <p role="alert">{notice}</p>
+        <button className="primary" onClick={mode === 'logout' ? leave : load}>
+          {mode === 'logout' ? 'Tentar sair novamente' : 'Tentar novamente'}
+        </button>
+      </main>
+    )
+  if (!page)
+    return (
+      <div className="splash">
+        <Brand />
+        <div className="loading" role="status" aria-label="Abrindo o portal" />
+      </div>
+    )
+  return <Dashboard key={page.id} page={page} refresh={load} leave={leave} />
+}

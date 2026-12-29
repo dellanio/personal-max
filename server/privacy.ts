@@ -180,6 +180,10 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
     })
   }
   json('exercicios', [...custom, ...catalog.filter((e) => !student || used.has(e.id))])
+  json(
+    'portal',
+    db.prepare('SELECT student,email,created,verified,expires FROM portal_access' + where).all(...params),
+  )
   json('links-ativos', db.prepare('SELECT student,block,version,created FROM links' + where).all(...params))
   // No session identifiers, publication tokens, invite codes, password or recovery material.
   let events = 0,

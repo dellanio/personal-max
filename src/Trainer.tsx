@@ -76,6 +76,7 @@ import { useWorkspace } from './useWorkspace'
 import { FirstSteps } from './FirstSteps'
 import { Pilot } from './Pilot'
 import './pilot.css'
+import { PortalAccess } from './PortalAccess'
 import { Privacy } from './Privacy'
 import { Account } from './Account'
 import { Profile, StudentForm, ExerciseForm, Form, Field, val } from './Forms'
@@ -626,6 +627,12 @@ export default function Trainer({ initial }: { initial: Home }) {
                       <ChartNoAxesCombined size={16} />
                       Evolução
                     </button>
+                    <button onClick={() => open('portal')} aria-label="Portal do aluno">
+                      <UserRound size={16} />
+                      <span>
+                        Portal<span> do aluno</span>
+                      </span>
+                    </button>
                     <button onClick={() => open('import')} aria-label="Importar planilha ou PDF">
                       <FileSpreadsheet size={16} />
                       <span>
@@ -766,6 +773,9 @@ export default function Trainer({ initial }: { initial: Home }) {
         <div className="toast" role="status">
           {notice}
         </div>
+      )}
+      {modal === 'portal' && student && (
+        <PortalAccess key={student.id} home={home} student={student} flush={flush} close={close} />
       )}
       {modal === 'cycle' && student && (
         <CyclePlanner

@@ -1,0 +1,62 @@
+.accessBody,
+.accessBody form,
+.accessBody label,
+.accessAsk,
+.accessInfo {
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.accessBody {
+  margin-top: 14px;
+}
+.accessBody label {
+  gap: 7px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.accessBody input,
+.accessBody button {
+  min-height: 48px;
+  max-width: 100%;
+}
+.accessBody input {
+  font-size: 16px;
+  font-weight: 400;
+  width: 100%;
+}
+.accessInfo {
+  padding: 15px;
+  background: var(--soft);
+  border-radius: 12px;
+  gap: 7px;
+}
+.accessInfo strong,
+.accessCopy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.accessInfo strong svg {
+  color: #12735d;
+}
+.accessCopy {
+  min-width: 0;
+  margin-top: 6px;
+}
+.accessCopy input {
+  font-size: 13px;
+}
+.accessBody [role='status'] {
+  color: #11664f;
+  font-weight: 600;
+}
+.accessRevoke,
+.accessBody [role='alert'] {
+  color: #b22b24;
+}
+.accessBody > small:last-child {
+  border-top: 1px solid var(--stroke);
+  padding-top: 12px;
+}

@@ -1,0 +1,29 @@
+# Portal individual do aluno
+
+O portal reúne as fichas publicadas para um aluno de uma conta. Cada ficha continua abrindo no player habitual, com sua própria meta local e sua fila offline. Revogar o portal preserva esses links.
+
+## Convidar e entrar
+
+1. Entre como titular, escolha o aluno no editor e abra **Portal do aluno**. Preencha o endereço combinado em particular com ele e clique em **Gerar convite**. A demonstração não emite convites. O envio de códigos exige o [SMTP configurado](OPERACAO.md).
+2. Confira o destinatário e envie o link por um canal privado. A tela mostra o segredo uma única vez. O convite vence em 24 horas. Se perder o endereço, gere outro e confirme a substituição.
+3. O aluno abre o link, informa o mesmo e-mail e solicita o código de oito dígitos. O código vale por 15 minutos e admite cinco tentativas. A primeira confirmação consome o convite.
+4. Depois da confirmação, o aluno pode salvar o endereço do portal nos favoritos. Em outro aparelho ou após sair, peça um novo código. Se o e-mail estiver em mais de um cadastro, use o link de acesso específico que o titular pode copiar no mesmo painel.
+5. Em **Fichas**, abra um treino publicado. Em **Evolução**, confira os exercícios executados e os dias ativos. A meta semanal geral vem do personal. Duas sessões no mesmo dia contam uma vez. Interrupções e fichas revogadas ficam fora deste resumo.
+
+## Revogar ou trocar o e-mail
+
+O titular pode escolher **Revogar acesso** ou confirmar um novo convite para outro endereço. As duas ações invalidam imediatamente a versão anterior do vínculo e suas sessões no servidor. A tela do aluno consulta o servidor ao voltar à aba, ao tocar em atualizar e a cada 15 segundos enquanto visível. Ao sair em uma aba, outras abas do mesmo navegador recebem um aviso local quando há suporte a `BroadcastChannel`.
+
+Para retirar uma ficha específica, revogue o link pela área de publicações. Uma cópia offline aberta pode continuar visível até o aparelho voltar a se conectar. Em equipamento compartilhado, não salve treinos offline. Sair da conta do personal e sair do portal são operações independentes.
+
+## Privacidade e operação
+
+- A sessão dura até sete dias e usa um cookie próprio HTTP-only, SameSite Strict e Secure em produção, restrito a `/api/portal`. O servidor guarda somente os resumos de convites e sessões. Códigos ficam em memória e são perdidos em uma reinicialização.
+- O segredo inicial viaja no fragmento do endereço. A confirmação o substitui por um identificador sem poder de autenticação. O portal requer conexão. Não grava fichas, nome, e-mail ou evolução em armazenamento persistente do navegador. O cache de um treino individual existe no escopo do próprio link.
+- A conta e o aluno delimitam todas as consultas. O portal exclui rascunhos, relatórios privados, respostas de esforço e desconforto, avaliações, telefone e dados financeiros.
+- A limpeza roda ao iniciar, diariamente e na gestão do acesso. Sessões vencidas perdem validade no vencimento. Convites não confirmados ficam identificados como expirados por até sete dias após vencerem para facilitar a reemissão, depois entram na limpeza. Vínculos confirmados permanecem até revogação, troca de e-mail ou exclusão do aluno ou da conta.
+- A exportação do titular inclui `portal.json` com e-mail, referência ao aluno e datas, sem códigos, cookies ou links. Para as permissões do piloto, use somente dados autorizados e revise os prazos de retenção antes de operar com alunos.
+
+## Verificação local
+
+Execute `node --test tests/portal.test.ts tests/privacy.test.ts` e, após `npm run build`, `node tests/portal.mjs`. Os testes usam bancos temporários, dois contextos de Chromium, um servidor de e-mail local com STARTTLS e dados fictícios.

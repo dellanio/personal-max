@@ -1,0 +1,226 @@
+body:has(.studentPortal, .portalLogin) {
+  margin: 0;
+  background: #f6f7f9;
+}
+.studentPortal,
+.portalLogin {
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+}
+.portalLogin,
+.portalLogin form,
+.portalLogin label,
+.portalSheets {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.portalLogin {
+  place-content: center;
+  justify-items: center;
+  padding: 26px 16px 66px;
+  gap: 28px;
+}
+.portalLogin form {
+  background: white;
+  padding: clamp(19px, 5vw, 34px);
+  border-radius: 18px;
+  width: min(100%, 426px);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 12px 48px #18253f09;
+}
+.portalLogin form h1 {
+  font-size: clamp(22px, 5vw, 28px);
+  margin-bottom: -8px;
+}
+.portalLogin p,
+.portalLogin small,
+.portalSheets p,
+.studentPortal footer small {
+  color: #596372;
+}
+.portalBadge,
+.portalLetter {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--tint);
+  color: #c33a0b;
+  width: 52px;
+  height: 52px;
+}
+.portalLogin label {
+  font-size: 13px;
+  font-weight: 650;
+  gap: 8px;
+  margin-top: 5px;
+}
+.portalLogin input {
+  font-weight: 450;
+  font-size: 16px;
+  width: 100%;
+  min-height: 48px;
+}
+.portalLogin input[inputmode='numeric'] {
+  letter-spacing: 0.22em;
+  font-size: 21px;
+}
+.portalLogin button,
+.studentPortal nav button,
+.studentPortal header button {
+  min-height: 48px;
+}
+.portalLogin .primary {
+  font-size: 15px;
+  background: #cc3d0a;
+}
+.portalLogin [role='alert'] {
+  color: #ac3222;
+}
+.portalLogin a,
+.portalResend {
+  color: #ac3509;
+  font-weight: 600;
+  text-align: center;
+  font-size: 13px;
+}
+.portalResend {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.studentPortal > header,
+.studentPortal > main {
+  max-width: 940px;
+  padding: 0 clamp(14px, 4vw, 32px);
+  margin: auto;
+}
+.studentPortal > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 74px;
+}
+.studentPortal .brand {
+  margin-right: auto;
+}
+.studentPortal header .icon {
+  width: 48px;
+}
+.studentPortal .portalLeave {
+  color: #4d5664;
+}
+.portalIntro {
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: 18px;
+  color: white;
+  background: radial-gradient(circle at 105% 190%, #8a432b 0%, transparent 52%), #1b212c;
+}
+.portalIntro small {
+  color: #ff9566;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.portalIntro h1 {
+  font-size: clamp(26px, 5vw, 36px);
+  margin: 6px 0;
+}
+.portalIntro p {
+  color: #e3e6eb;
+  font-size: 13px;
+}
+.studentPortal nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 14px 0 22px;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+.studentPortal nav button {
+  flex: 1 1 95px;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  color: #555f6d;
+}
+.studentPortal nav button[aria-pressed='true'] {
+  color: #bd390a;
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.portalSheets {
+  gap: 12px;
+}
+.portalSheets h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 4px;
+  font-size: 19px;
+}
+.portalSheets h2 span {
+  padding: 3px 9px;
+  border-radius: 20px;
+  font: 600 13px 'Inter Variable';
+  background: #e8ebf0;
+  color: #4d5664;
+}
+.portalSheets a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(10px, 2vw, 18px);
+  background: white;
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  padding: clamp(13px, 2.4vw, 22px);
+  box-shadow: 0 1px 3px #17223003;
+}
+.portalSheets a:hover {
+  border-color: #fc9d77;
+}
+.portalSheets a > svg {
+  color: var(--sub);
+}
+.portalLetter {
+  font: 800 22px var(--title);
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+}
+.portalSheets h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.portalSheets a p {
+  font-size: 13px;
+}
+.studentPortal footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--sub);
+  margin: 24px 0;
+  padding: 0 4px 20px;
+  max-width: 580px;
+}
+@media (max-width: 420px) {
+  .studentPortal > header {
+    gap: 4px;
+    min-height: 64px;
+  }
+  .studentPortal .brand {
+    font-size: 18px;
+  }
+  .studentPortal .brand img {
+    width: 28px;
+  }
+  .portalSheets a p {
+    font-size: 12px;
+  }
+  .portalLetter {
+    width: 38px;
+    height: 42px;
+  }
+}

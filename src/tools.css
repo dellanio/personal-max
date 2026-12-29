@@ -1,5 +1,6 @@
 .workTools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 14px;
   margin: 17px 0 0;
@@ -783,6 +784,9 @@
   }
   .workTools button:first-child {
     margin: 0;
+  }
+  .workTools button:last-child {
+    grid-column: 1 / -1;
   }
   .workTools button {
     font-size: 12px;
