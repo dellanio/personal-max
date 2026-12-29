@@ -39,6 +39,10 @@ async function scenario(context, url, mode) {
   const student = home.data.students[0]
   const block = student.weeks[0].blocks[0]
   block.rows = [{ ...block.rows[0], sets: '3', rest: '0', reps: '10' }]
+  if (mode === 'troca durante a conclusão') {
+    block.rows[0].alternatives = [{ exercise: '75', load: '12,5', reps: '8' }]
+    block.rows[0].sets = '2'
+  }
   const { revision } = await owner('workspace', home, 200, 'PUT')
   const { token, version } = await owner('publication/publish', {
     revision,
@@ -55,6 +59,77 @@ async function scenario(context, url, mode) {
     return page
   }
   const a = await open()
+  if (mode === 'suspensões consecutivas' || mode === 'revogação concorrente') {
+    const b = await open()
+    await Promise.all([a, b].map((p) => button(p, 'Iniciar treino').waitFor()))
+    const path = 'restrictions/' + home.workspaceId + '/' + student.id
+    const rules = [
+      { kind: 'exercise', target: block.rows[0].exercise, until: '', timeZone: 'UTC', reason: '' },
+    ]
+    const suspend = async (rev) => {
+      const saved = await owner(path, { revision: rev, rules }, 200, 'PUT')
+      await (
+        await delayRead(b, 423)
+      )()
+      await Promise.all([a, b].map(suspended))
+      return saved.revision
+    }
+    const first = await suspend(0)
+    const cleared = await owner(path, { revision: first, rules: [] }, 200, 'PUT')
+    const current = await owner('workspace')
+    const update = await owner('publication/publish', {
+      revision: current.revision,
+      workspaceId: home.workspaceId,
+      student: student.id,
+      block: block.id,
+      previous: version,
+    })
+    assert.ok(update.version > version)
+    const delayed = await delayRead(a, 200)
+    await (
+      await delayRead(b, 200)
+    )()
+    await Promise.all([a, b].map((p) => button(p, 'Iniciar treino').waitFor()))
+    if (mode === 'revogação concorrente') {
+      const latest = await owner('workspace')
+      await owner('publication/revoke', {
+        revision: latest.revision,
+        workspaceId: home.workspaceId,
+        student: student.id,
+        block: block.id,
+        previous: update.version,
+      })
+      await (
+        await delayRead(b, 404)
+      )()
+      await button(b, 'Tentar novamente').waitFor()
+      await delayed()
+      await a.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      )
+      for (const page of [a, b]) {
+        assert.ok(
+          await button(page, 'Tentar novamente').isVisible(),
+          'O link revogado deve avisar as duas abas',
+        )
+        assert.equal(await button(page, 'Iniciar treino').isVisible(), false)
+      }
+      return
+    }
+    await suspend(cleared.revision)
+    await delayed()
+    await a.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    )
+    for (const page of [a, b]) {
+      assert.ok(
+        await button(page, 'Verificar ficha').isVisible(),
+        'Uma leitura antiga não pode desfazer a segunda suspensão',
+      )
+      assert.equal(await button(page, 'Iniciar treino').isVisible(), false)
+    }
+    return
+  }
   if (mode === 'cópia removida') {
     const peer = await open()
     await button(peer, 'Iniciar treino').waitFor()
@@ -74,6 +149,50 @@ async function scenario(context, url, mode) {
   const started = a.waitForResponse((r) => new URL(r.url()).searchParams.get('active') === String(version))
   await click(a, 'Iniciar treino')
   await (await started).finished()
+  if (mode === 'troca durante a conclusão') {
+    const other = await open()
+    await button(other, 'Concluir série').waitFor()
+    await click(a, 'Trocar exercício')
+    await click(a, 'Ver Supino reto com halteres')
+    // Both windows act on the original row before either edit commits.
+    await a.evaluate(
+      () =>
+        new Promise((resolve) => {
+          const key = Object.keys(localStorage).find((k) => k.startsWith('personalmax:v'))
+          const wait = Promise.withResolvers()
+          window.releaseChoice = wait.resolve
+          navigator.locks.request(key, () => {
+            resolve()
+            return wait.promise
+          })
+        }),
+    )
+    await click(a, 'Usar alternativa')
+    await click(other, 'Concluir série')
+    await a.evaluate(async () => {
+      window.releaseChoice()
+      const key = Object.keys(localStorage).find((k) => k.startsWith('personalmax:v'))
+      await navigator.locks.request(key, () => {})
+    })
+    const progress = await a.evaluate(
+      () =>
+        JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith('personalmax:v'))[1]).progress,
+    )
+    assert.equal(progress.choices[block.rows[0].id], '75')
+    assert.equal(progress.sets.length, 0, 'A confirmação desatualizada não pode misturar exercícios')
+    await other.getByRole('heading', { name: 'Supino reto com halteres' }).waitFor()
+    await other.waitForTimeout(380)
+    await click(other, 'Concluir série')
+    await button(other, 'Desfazer última série').waitFor()
+    await other.waitForTimeout(380)
+    const submitted = other.waitForResponse(
+      (r) => r.request().method() === 'POST' && r.url().includes('/api/t/'),
+    )
+    await click(other, 'Concluir série')
+    assert.equal((await submitted).status(), 200)
+    assert.equal((await owner('workspace')).logs.length, 1)
+    return
+  }
   await a.getByLabel('Repetições feitas').fill('7')
   await click(a, 'Concluir série')
   await button(a, 'Desfazer última série').waitFor()
@@ -129,19 +248,39 @@ async function scenario(context, url, mode) {
   if (mode === 'confirmação simultânea' || offline) {
     // Os dois controles foram apresentados antes de qualquer confirmação.
     const responses = []
+    const accepted = Promise.withResolvers()
+    let readingDuringSubmit = 0
     const release = Promise.withResolvers()
     await context.route(route, async (request) => {
-      if (request.request().method() !== 'POST') return request.continue()
+      if (request.request().method() !== 'POST') {
+        if (responses.length) readingDuringSubmit++
+        return request.continue()
+      }
       const response = await request.fetch()
       responses.push(response.status())
+      accepted.resolve()
       await release.promise
       await request.fulfill({ response })
     })
     const buttons = await Promise.all([a, b].map((p) => button(p, partial).elementHandle()))
     await Promise.all(buttons.map((el) => el.evaluate((button) => button.click())))
-    await Promise.all([a, b].map((p) => p.getByText('Registro parcial aguardando sincronização.').waitFor()))
+    await Promise.all(
+      [a, b].map((p) => p.getByText('Registro parcial aguardando sincronização.').waitFor()),
+    )
+    await accepted.promise
+    // A background refresh must not overwrite the acknowledgement of the tab sending the partial.
+    await Promise.all(
+      [a, b].map((p) =>
+        p.evaluate(async () => {
+          dispatchEvent(new Event('online'))
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+        }),
+      ),
+    )
+    const raced = readingDuringSubmit
     release.resolve()
     await Promise.all([a, b].map((p) => p.getByText('Registro parcial enviado ao personal.').waitFor()))
+    assert.equal(raced, 0, mode + ' · a segunda aba deve aguardar a confirmação em trânsito')
     assert.deepEqual(responses, [200], mode + ' · um único POST enquanto a confirmação está em trânsito')
   } else {
     await second()
@@ -169,12 +308,19 @@ async function scenario(context, url, mode) {
   const state = await owner('workspace')
   assert.equal(state.logs.length, 0)
   const expected = mode === 'descarte antes do segundo 423' ? 0 : 1
-  assert.equal(state.interruptions.length, expected, mode + ' · um registro por sessão e só com confirmação')
+  assert.equal(
+    state.interruptions.length,
+    expected,
+    mode + ' · um registro por sessão e só com confirmação',
+  )
   if (expected) {
     const [log] = state.interruptions
     assert.equal(log.partial, true)
     assert.equal(log.version, version)
-    assert.deepEqual(log.sets.map((set) => set.actualReps), offline ? [7, 8, 9] : [7])
+    assert.deepEqual(
+      log.sets.map((set) => set.actualReps),
+      offline ? [7, 8, 9] : [7],
+    )
     assert.equal(log.id, session, 'A identidade do registro deve existir desde o início da sessão')
   }
 }
@@ -182,6 +328,9 @@ async function scenario(context, url, mode) {
 export async function restrictionTabs(browser, url) {
   const failures = []
   for (const mode of [
+    'suspensões consecutivas',
+    'revogação concorrente',
+    'troca durante a conclusão',
     'confirmação simultânea',
     'aba anterior ao início',
     'descarte antes do segundo 423',

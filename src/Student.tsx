@@ -49,6 +49,7 @@ import { pdf } from './pdf'
 import { Evolution } from './Evolution'
 import './student.css'
 type Progress = {
+  stepId?: string // Changes on a substitution, completed set or undo, including a return to the same set.
   id?: string // Older offline sessions acquire an ID on their next write.
   sheet: Sheet
   sets: SetLog[]
@@ -67,6 +68,8 @@ type Local = {
   queue: RecordLog[]
   progress?: Progress
   suspended?: boolean
+  barrier?: string // Invalidates reads started before a suspension or revocation in any tab.
+  revoked?: boolean
   held?: RecordLog[]
   partialSent?: boolean
   manualBlocked?: boolean
@@ -79,6 +82,7 @@ function sameStep(p: Progress, expected: Progress) {
     (!p.id || !expected.id || p.id === expected.id) &&
     p.sheet.version === expected.sheet.version &&
     p.started === expected.started &&
+    p.stepId === expected.stepId &&
     p.sets.length === expected.sets.length
   )
 }
@@ -99,7 +103,7 @@ function read(key: string): { local: Local; raw: string | null } {
 function restore(storage: string, legacy: string) {
   const latest = read(storage)
   const prior = read(legacy)
-  if (!prior.raw) return { ...latest, migrated: null }
+  if (!prior.raw || latest.local.revoked) return { ...latest, migrated: null }
   if (!latest.raw) return { local: prior.local, raw: null, migrated: prior.raw }
   // A tab running 1.0 can finish offline after a newer tab has saved a copy.
   const current = latest.local,
@@ -251,17 +255,23 @@ export default function Student({
       }
       return next
     }
-    return !preview && navigator.locks ? navigator.locks.request(storage, commit) : Promise.resolve(commit())
+    return !preview && navigator.locks
+      ? navigator.locks.request(storage, commit)
+      : Promise.resolve(commit())
   }
   function patch(fields: Partial<Progress>) {
     if (!progress) return
+    // Revalidate under the lock. A stale tab may still display the original exercise,
+    // or a set another tab has undone and repeated with a different load.
+    const revision = fields.choices || fields.sets ? { stepId: id() } : {}
     const apply = (state: Local) => {
       const p = state.progress
       if (p && sameStep(p, progress) && !locked(state))
-        return { ...state, progress: { ...p, ...fields } }
+        return { ...state, progress: { ...p, ...fields, ...revision } }
     }
-    // Controlled inputs must reflect keystrokes immediately, even while waiting for the lock.
-    if (!fields.sets) setLocal((state) => apply(state) ?? state)
+    // Reflect input, completion and undo immediately. The locked write reconciles
+    // this optimistic view against any changes from another tab.
+    setLocal((state) => apply(state) ?? state)
     void write(apply)
   }
   function decidePartial(send: boolean) {
@@ -278,6 +288,8 @@ export default function Student({
   }
   async function stopSession(requested: number | undefined, rejected?: RecordLog) {
     const next = await write((state) => {
+      if (state.revoked) return
+      state = { ...state, barrier: id() }
       const held = [...(state.held ?? [])]
       if (rejected) {
         // Another tab may have converted this same offline submission and already
@@ -345,8 +357,9 @@ export default function Student({
     // A separate lock keeps just this POST in one tab. Other tabs can still check
     // for suspension, change progress or retry after a lost acknowledgement.
     if (!navigator.locks) return send()
-    await navigator.locks.request(storage + ':send:' + entry.id, { ifAvailable: true }, (lock) => {
-      if (lock) return send()
+    return navigator.locks.request(storage + ':send:' + entry.id, { ifAvailable: true }, async (lock) => {
+      if (!lock) return 'busy' as const
+      await send()
     })
   }
   async function sync() {
@@ -358,7 +371,12 @@ export default function Student({
     syncing.current = true
     let requested: number | undefined
     try {
-      for (const entry of current.current.queue) await submit(entry)
+      for (const entry of current.current.queue) {
+        // A peer is writing the acknowledgement. A concurrent GET could persist
+        // an old copy of this queue before the storage event reaches this tab.
+        // The sending tab also refreshes the sheet. The normal retry handles a closed tab.
+        if ((await submit(entry)) === 'busy' && !current.current.progress) return
+      }
       const before = current.current
       const active = before.progress?.sheet.version
       requested = localVersion(before)
@@ -367,7 +385,7 @@ export default function Student({
       )
       const updated = await write((state) => {
         // Another tab may have learned of a suspension or revocation while this GET was in flight.
-        if (state.suspended && !before.suspended) return
+        if (state.barrier !== before.barrier || (state.suspended && !before.suspended)) return
         if (!state.sheet && before.sheet && !state.suspended) return
         if (state.sheet && state.sheet.version > response.sheet.version) return
         const progress = state.progress
@@ -398,6 +416,7 @@ export default function Student({
           sheet: response.sheet,
           progress: nextProgress,
           suspended: false,
+          revoked: undefined,
           partialSent: false,
           manualBlocked: false,
         }
@@ -410,7 +429,7 @@ export default function Student({
       if (e instanceof HttpError && e.status === 423) {
         if (!(await stopSession(requested))) resync.current = true
       } else if (e instanceof HttpError && e.status === 404) {
-        await write(() => blank)
+        await write(() => ({ ...blank, barrier: id(), revoked: true }))
         try {
           localStorage.removeItem(legacy)
         } catch {
@@ -613,9 +632,13 @@ export default function Student({
     return (
       <div className="splash">
         <Brand />
-        {error ? (
+        {error || local.revoked ? (
           <>
-            <p>{error}</p>
+            <p>
+              {local.revoked
+                ? 'Este link foi desativado ou não existe. Peça uma nova ficha ao seu personal.'
+                : error}
+            </p>
             <button
               className="primary"
               onClick={() => {
@@ -680,7 +703,15 @@ export default function Student({
       if (locked(state) || state.progress || state.sheet?.version !== active.version) return
       return {
         ...state,
-        progress: { id: id(), sheet: active, sets: [], started: Date.now(), until: 0, paused: 0, loads: {} },
+        progress: {
+          id: id(),
+          sheet: active,
+          sets: [],
+          started: Date.now(),
+          until: 0,
+          paused: 0,
+          loads: {},
+        },
       }
     })
     if (started && navigator.onLine) void sync()
