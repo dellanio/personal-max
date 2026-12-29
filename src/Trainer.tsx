@@ -115,7 +115,7 @@ export default function Trainer({ initial }: { initial: Home }) {
     error,
     flush,
     refresh,
-    refreshForCycle,
+    refreshCurrent,
     travel: restore,
     canUndo,
     canRedo,
@@ -810,7 +810,7 @@ export default function Trainer({ initial }: { initial: Home }) {
           library={library}
           close={close}
           flush={flush}
-          refresh={refresh}
+          refresh={refreshCurrent}
         />
       )}
       {modal === 'portal' && student && (
@@ -819,7 +819,7 @@ export default function Trainer({ initial }: { initial: Home }) {
       {modal === 'cycle' && student && (
         <CyclePlanner
           blocked={blocked}
-          refresh={refreshForCycle}
+          refresh={refreshCurrent}
           student={student}
           base={w}
           library={library}

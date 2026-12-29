@@ -116,7 +116,7 @@ export function useWorkspace(initial: Home) {
     } else stale('A sessão mudou. Recarregue a página antes de editar.')
   }
   const refresh = () => loadWorkspace(false)
-  async function refreshForCycle() {
+  async function refreshCurrent() {
     await flush()
     await loadWorkspace(true)
   }
@@ -149,7 +149,7 @@ export function useWorkspace(initial: Home) {
     change,
     flush,
     refresh,
-    refreshForCycle,
+    refreshCurrent,
     status,
     error,
     travel,

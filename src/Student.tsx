@@ -244,6 +244,7 @@ export default function Student({
       return
     }
     syncing.current = true
+    let active: number | undefined
     try {
       for (const entry of current.current.queue) {
         try {
@@ -276,7 +277,7 @@ export default function Student({
           }
         }
       }
-      const active = current.current.progress?.sheet.version
+      active = current.current.progress?.sheet.version
       const response = await api<{ sheet: Sheet; logs: RecordLog[]; mediaUpdates?: MediaChange[] }>(
         path + (active ? '&active=' + active : ''),
       )
@@ -316,7 +317,9 @@ export default function Student({
       warm(response.sheet, token, current.current.progress?.sheet)
     } catch (e) {
       if (e instanceof HttpError && e.status === 423) {
-        stopSession()
+        // A delayed response about an older version must not convert a new session to a partial.
+        if (current.current.progress?.sheet.version !== active) resync.current = true
+        else stopSession()
       } else if (e instanceof HttpError && e.status === 404) {
         write(blank)
         try {

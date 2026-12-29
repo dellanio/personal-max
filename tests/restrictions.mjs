@@ -327,6 +327,146 @@ try {
   })
   await m.reload()
   await m.getByText(/link foi desativado/).waitFor()
+  // A consulta de V1 recebe 423 depois que o aluno já está executando V2.
+  const base = await api('workspace')
+  const currentRow = base.data.students[0].weeks[0].blocks[0].rows[0]
+  currentRow.exercise = '73'
+  currentRow.alternatives = row.alternatives
+  const first = await api('publication/publish', {
+    ...publication,
+    revision: (await api('workspace', base, 'PUT')).revision,
+  })
+  const race = await open(390)
+  await race.goto(url + '/t/' + first.token)
+  await press(race, 'Iniciar treino')
+  await button(race, 'Sair do treino').waitFor()
+  currentRow.alternatives = []
+  base.revision = (await api('workspace')).revision
+  const second = await api('publication/publish', {
+    ...publication,
+    previous: first.version,
+    revision: (await api('workspace', base, 'PUT')).revision,
+  })
+  const reconnect = () => race.evaluate(() => window.dispatchEvent(new Event('online')))
+  await reconnect()
+  await waitForAsync(
+    race,
+    ([oldVersion, newVersion]) =>
+      Object.entries(localStorage).some(([key, value]) => {
+        if (!key.startsWith('personalmax:v')) return false
+        const local = JSON.parse(value)
+        return local.sheet?.version === newVersion && local.progress?.sheet.version === oldVersion
+      }),
+    9000,
+    [first.version, second.version],
+  )
+  const previousRules = await api('restrictions/' + scope)
+  const exclusion = { kind: 'exercise', target: '75', reason: '', until: '', timeZone: 'America/Sao_Paulo' }
+  await api('restrictions/' + scope, { revision: previousRules.revision, rules: [exclusion] }, 'PUT')
+  const gate = Promise.withResolvers()
+  const release = Promise.withResolvers()
+  await race.route(
+    player,
+    async (route) => {
+      const response = await route.fetch()
+      gate.resolve(response.status())
+      await release.promise
+      await route.fulfill({ response })
+    },
+    { times: 1 },
+  )
+  const request = race.waitForRequest(
+    (r) => new URL(r.url()).searchParams.get('active') === String(first.version),
+  )
+  await reconnect()
+  await request
+  assert.equal(await gate.promise, 423)
+  await press(race, 'Sair do treino')
+  await press(race, 'Descartar sessão')
+  await press(race, 'Iniciar treino')
+  await press(race, 'Concluir série')
+  const next = race.waitForResponse((r) => r.url().includes('/api/t/') && r.status() === 200)
+  release.resolve()
+  const checked = await next
+  const retained = await race.evaluate(() => {
+    const [, value] = Object.entries(localStorage).find(([k]) => k.startsWith('personalmax:v'))
+    const { progress, held, queue } = JSON.parse(value)
+    return [progress?.sheet.version, progress?.sets.length, held?.length ?? 0, queue.length]
+  })
+  assert.deepEqual(retained, [second.version, 1, 0, 0], 'O 423 de V1 não converte a série de V2 em parcial')
+  assert.equal(new URL(checked.url()).searchParams.get('active'), String(second.version))
+  assert.ok(await button(race, 'Concluir série').isVisible())
+  await race.close()
+  // Se a gravação ou a leitura subsequente perder a resposta, não liberar o editor desatualizado.
+  const failures = ['consulta do editor', 'resposta da gravação']
+  const protectedEditor = []
+  let submissions = 0
+  p.on('request', (request) => {
+    if (request.method() === 'PUT' && request.url().includes('/api/restrictions/')) submissions++
+  })
+  for (const failure of failures) {
+    const endpoint = 'restrictions/' + scope
+    const rules = await api(endpoint)
+    const clean = await api(endpoint, { revision: rules.revision, rules: [] }, 'PUT')
+    const current = await api('workspace')
+    await api('publication/publish', {
+      ...publication,
+      previous: current.links[0].version,
+      revision: current.revision,
+    })
+    await p.reload()
+    await p.getByText('Link publicado', { exact: true }).waitFor()
+    await opener.press('Enter')
+    await d.getByText(/nenhuma exclusão/i).waitFor()
+    await d.getByLabel('Exercício excluído').selectOption('73')
+    await d.locator('button:enabled').filter({ hasText: 'Salvar exclusão' }).waitFor()
+    if (failure === 'consulta do editor') {
+      await p.route('**/api/workspace', (route) => route.abort(), { times: 1 })
+    } else {
+      await p.route(
+        '**/api/restrictions/**',
+        async (route) => {
+          // Deixar o servidor confirmar a gravação antes de perder a resposta.
+          const result = await route.fetch()
+          assert.equal(result.status(), 200)
+          await route.abort()
+        },
+        { times: 1 },
+      )
+    }
+    await press(d, 'Salvar exclusão')
+    await d.getByRole('alert').waitFor()
+    assert.equal((await api(endpoint)).revision, clean.revision + 1)
+    await button(d, 'Fechar').click()
+    await p.keyboard.press('Escape')
+    if (!(await d.isVisible())) continue
+    protectedEditor.push(failure)
+    if (failure === 'resposta da gravação') {
+      // Uma leitura das regras sem o estado do editor ainda não permite fechar.
+      await p.route('**/api/workspace', (route) => route.abort(), { times: 1 })
+      await press(d, 'Recarregar restrições')
+      await d
+        .getByRole('alert')
+        .filter({ hasText: /Sem conexão/ })
+        .waitFor()
+      await p.keyboard.press('Escape')
+      assert.ok(await d.isVisible())
+    }
+    await press(d, 'Recarregar restrições')
+    await d.locator('button:enabled').filter({ hasText: 'Concluir' }).waitFor()
+    await p.keyboard.press('Escape')
+    await p.getByText('Link suspenso', { exact: true }).waitFor()
+    assert.ok(await button(p, 'Publicar treino').isDisabled())
+    await p.locator('#librarySearch').fill('Supino reto com barra')
+    assert.equal(
+      await p.locator('.library').getByTitle('Ver Supino reto com barra', { exact: true }).count(),
+      0,
+    )
+    await button(p, 'Baixar PDF').click()
+    await p.getByText(/Revise as incompatibilidades antes de baixar/).waitFor()
+  }
+  assert.deepEqual(protectedEditor, failures, 'O editor deve aguardar a confirmação das restrições')
+  assert.equal(submissions, failures.length, 'A recuperação não deve repetir a gravação')
   assert.deepEqual(errors, [])
   console.log('OK · restrições, teclado, importação, ditado, PDF, reconexão, envio parcial e revogação')
 } finally {

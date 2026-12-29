@@ -73,11 +73,12 @@ export function Restrictions({ student, workspace, library, close, flush, refres
   async function load() {
     wait(true)
     reset()
-    conflict(false)
     try {
       await flush()
-      setList(await api<RestrictionList>(path))
+      const updated = await api<RestrictionList>(path)
       await refresh()
+      setList(updated)
+      conflict(false)
     } catch (e) {
       setList(undefined)
       fail(errorMessage(e))
@@ -93,8 +94,10 @@ export function Restrictions({ student, workspace, library, close, flush, refres
     fail('')
     wait(true)
     notify('')
+    let saved = false
     try {
       const updated = await api<RestrictionList>(path, { revision: list.revision, rules }, 'PUT')
+      saved = true
       setList(updated)
       reset()
       const offline = !updated.suspended && updated.rules.some((r) => activeRule(r))
@@ -105,8 +108,20 @@ export function Restrictions({ student, workspace, library, close, flush, refres
       )
       await refresh()
     } catch (e) {
-      if (e instanceof HttpError && e.status === 409) conflict(true)
-      if (e instanceof HttpError && [401, 403, 404].includes(e.status)) {
+      // The server may have committed even when the PUT response was lost. Never resend it
+      // or expose the old search, PDF and links before both reads succeed.
+      if (saved || !(e instanceof HttpError) || e.status === 0 || e.status >= 500) {
+        conflict(true)
+        notify('')
+        fail(
+          saved
+            ? 'Restrições salvas. Recarregue as restrições para atualizar a ficha antes de continuar.'
+            : 'Não foi possível confirmar a gravação. Recarregue as restrições para conferir a ficha antes de continuar.',
+        )
+        return
+      }
+      if (e.status === 409) conflict(true)
+      if ([401, 403, 404].includes(e.status)) {
         reset()
         setList(undefined)
       }
@@ -121,7 +136,7 @@ export function Restrictions({ student, workspace, library, close, flush, refres
       title="Restrições do aluno"
       cls="restrictionDialog"
       close={() => {
-        if (!busy) close()
+        if (!busy && !stale) close()
       }}
     >
       <div className="stack">
@@ -136,7 +151,7 @@ export function Restrictions({ student, workspace, library, close, flush, refres
             </p>
           )}
           {(stale || (!list && error)) && (
-            <button className="btn" onClick={load}>
+            <button className="btn" disabled={busy} onClick={load}>
               Recarregar restrições
             </button>
           )}
@@ -150,7 +165,7 @@ export function Restrictions({ student, workspace, library, close, flush, refres
           )}
         </div>
         {!list && busy && <p role="status">Carregando restrições…</p>}
-        {list && (
+        {list && !stale && (
           <>
             <section className="restrictionList" aria-label="Exclusões cadastradas">
               {!list.rules.length ? (
