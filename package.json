@@ -9,6 +9,7 @@
     "build:release": "tsc --noEmit && node scripts/build.mjs --release",
     "check:release": "npm run build:release && node tests/release.mjs && node tests/productionPortal.mjs",
     "check:upgrade": "node tests/upgrade.mjs",
+    "check:ocr20": "node tests/ocr.mjs --20-pages",
     "dev": "vite",
     "e2e": "node tests/browser.mjs && node tests/management.mjs && node tests/productivity.mjs && node tests/advanced.mjs && node tests/studios.mjs && node tests/privacy.mjs && node tests/pilot.mjs && node tests/field.mjs && node tests/library.mjs && node tests/motion.mjs && node tests/evolution.mjs && node tests/periodization.mjs && node tests/techniques.mjs && node tests/review.mjs && node tests/substitutions.mjs && node tests/portal.mjs && node tests/restrictions.mjs && node tests/calendar.mjs && node tests/reminders.mjs && node tests/ocr.mjs && node tests/billing.mjs && node tests/domains.mjs && node tests/nutrition.mjs && node tests/wearables.mjs",
     "check": "npm run motion:audit && npm run build && npm test && npm run e2e",

@@ -5,8 +5,14 @@ import { launch } from './fixture.ts'
 import { readFileSync } from 'node:fs'
 const { url, stop } = await launch(3997)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
-const p = await browser.newPage({ locale: 'pt-BR', viewport: { width: 1440, height: 960 } })
-p.setDefaultTimeout(9000)
+const long = process.argv.includes('--20-pages')
+const p = await browser.newPage({
+  locale: 'pt-BR',
+  ...(long
+    ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }
+    : { viewport: { width: 1440, height: 960 } }),
+})
+p.setDefaultTimeout(long ? 25000 : 9000)
 const modal = p.getByRole('dialog')
 const btn = (name) => p.getByRole('button', { name, exact: true })
 const errors = [],
@@ -61,7 +67,7 @@ const fit = async (name) => {
       await p.screenshot({ path: 'test-results/' + name + '-' + width + '.png', animations: 'disabled' })
   }
 }
-try {
+async function standard() {
   const doc = new jsPDF({ compress: true })
   doc.text('Supino reto com barra 3 x 12 40 kg 60 s', 20, 40)
   doc.addPage()
@@ -230,6 +236,159 @@ try {
   console.log(
     'OK · OCR local, PDF misto e inclinado, página ilegível, cancelamento, decimal e confirmação por linha',
   )
+}
+
+// PSS accounts for a shared page once across Chromium processes. Use only the
+// current browser's PIDs, and discard incomplete samples rather than reporting zero.
+async function browserMB(cdp) {
+  if (process.platform !== 'linux') return null
+  const { processInfo } = await cdp.send('SystemInfo.getProcessInfo')
+  let kb = 0
+  for (const { id } of processInfo) {
+    if (!Number.isSafeInteger(id) || id < 1) return null
+    try {
+      const pss = readFileSync('/proc/' + id + '/smaps_rollup', 'utf8').match(/^Pss:\s+(\d+)\s+kB/m)
+      if (!pss) return null
+      kb += Number(pss[1])
+    } catch (error) {
+      if (['ENOENT', 'EACCES', 'EPERM', 'ESRCH'].includes(error.code)) return null
+      throw error
+    }
+  }
+  return kb ? Math.round((kb * 1024) / 100000) / 10 : null
+}
+
+async function longDocument() {
+  const compact = process.argv.includes('--compact')
+  const doc = new jsPDF({ compress: true })
+  doc.text('Supino reto com barra 3 x 12 40 kg 60 s', 20, 40)
+  for (let i = 2; i <= 20; i++) {
+    doc.addPage()
+    // Distinct rest times reveal missing, repeated or reordered pages.
+    await scan(
+      doc,
+      compact
+        ? 'Rosca direta 3 x 10 12,5 kg ' + (59 + i) + ' s'
+        : [
+            ['Exercício', 'Séries', 'Reps', 'Carga (kg)', 'Descanso (s)'],
+            ['Rosca direta', '3', '10', '12,5', String(59 + i)],
+          ],
+    )
+  }
+  const cpu = await p.context().newCDPSession(p)
+  await cpu.send('Emulation.setCPUThrottlingRate', { rate: 2 })
+  await p.goto(url)
+  await btn('Importar planilha ou PDF').click()
+  const state = async () => (await (await p.request.get(url + '/api/workspace')).json()).data
+  const original = await state()
+  writes.length = 0
+  const monitor = await browser.newBrowserCDPSession()
+  const initial = await browserMB(monitor)
+  const readings = []
+  let pending, failure
+  const timer = setInterval(() => {
+    if (pending || failure) return
+    pending = browserMB(monitor)
+      .then((value) => {
+        if (value !== null) readings.push(value)
+      })
+      .catch((e) => {
+        failure = e
+      })
+      .finally(() => {
+        pending = undefined
+      })
+  }, 250)
+  let cancelMs, readMs, pages, missing
+  try {
+    await upload(doc)
+    await modal.getByRole('checkbox', { name: 'Ler página 20', exact: true }).waitFor()
+    const checked = modal.locator('input[type=checkbox]:checked')
+    assert.equal(await checked.count(), 19)
+    const start = btn('Ler páginas com OCR')
+    const [worker] = await Promise.all([
+      p.waitForEvent('worker', (w) => w.url().includes('ocr.worker')),
+      start.click(),
+    ])
+    const cancelled = performance.now()
+    await Promise.all([
+      worker.waitForEvent('close', { timeout: 25000 }),
+      modal.getByText(/Leitura cancelada/).waitFor(),
+      btn('Cancelar leitura').click(),
+    ])
+    cancelMs = Math.round(performance.now() - cancelled)
+    assert.equal(await checked.count(), 19)
+    const rows = modal.locator('.pdfRows').first().locator('p')
+    assert.equal(await rows.count(), 1)
+    assert.deepEqual(await state(), original)
+    const began = performance.now()
+    await start.click()
+    await modal.getByText(/OCR concluído em 19 páginas/).waitFor({ timeout: 420000 })
+    readMs = Math.round(performance.now() - began)
+    const all = await rows.allInnerTexts()
+    assert.match(all[0], /Pág\. 1 .*Supino.*40\s*kg/i)
+    pages = all.map((row) => Number(/^Pág\. (\d+) · /.exec(row)?.[1]))
+    const full = Array.from({ length: 20 }, (_, i) => i + 1)
+    assert.deepEqual(
+      pages,
+      full.filter((n) => pages.includes(n)),
+      'Ordem original e uma linha por página aceita',
+    )
+    missing = full.filter((n) => !pages.includes(n))
+    if (missing.length)
+      await modal
+        .getByText('Páginas sem exercícios reconhecidos · ' + missing.join(', '), { exact: true })
+        .waitFor()
+    for (const text of all.slice(1)) assert.match(text, /Rosca.*12,5/i)
+  } finally {
+    clearInterval(timer)
+    await pending
+  }
+  if (failure) throw failure
+  await btn('Revisar treinos').click()
+  const lines = modal.locator('.reviewLine')
+  await lines.nth(pages.length - 1).waitFor()
+  assert.equal(await lines.count(), pages.length)
+  assert.equal(await lines.getByRole('checkbox').count(), pages.length - 1)
+  assert.ok(await btn('Adicionar à semana').isDisabled())
+  for (const [i, line] of (await lines.all()).entries()) {
+    for (const [label, expected] of Object.entries({
+      Séries: '3',
+      Repetições: i ? '10' : '12',
+      'Carga (kg)': i ? '12,5' : '40',
+      'Descanso (s)': String(59 + pages[i]),
+    }))
+      assert.equal(
+        await line.getByLabel(label, { exact: true }).inputValue(),
+        expected,
+        'Página ' + pages[i] + ' · ' + label,
+      )
+  }
+  assert.deepEqual(await state(), original)
+  assert.deepEqual(writes, [])
+  assert.deepEqual(external, [])
+  assert.deepEqual(errors, [])
+  console.log(
+    JSON.stringify({
+      layout: compact ? 'compact' : 'table',
+      recognized: pages.length,
+      missing,
+      cancelMs,
+      readMs,
+      pssBaseMB: initial,
+      pssPeakMB: readings.length ? Math.max(...readings) : null,
+      samples: readings.length,
+    }),
+  )
+  assert.deepEqual(missing, [], 'H04 · Repetir. A prévia alertou sobre páginas sem prescrição reconhecida.')
+  console.log(
+    'OK · 20 páginas emuladas, cancelamento, nova leitura, revisão obrigatória e rascunho preservado',
+  )
+}
+
+try {
+  if (long) await longDocument()
+  else await standard()
 } finally {
   await browser.close()
   await stop()

@@ -46,6 +46,32 @@ test('Vincula a confiança à página e bloqueia a gravação sem conferir cada 
   assert.equal(blocks[0].rows[1].load, '12,5')
   assert.doesNotMatch(JSON.stringify(blocks), /ocr|confidence|source|checked/)
 })
+test('Uma unidade ilegível na imagem não autoriza presumir quilos ou segundos', () => {
+  const text = ['12,5 Kk9g9 67 s', '12,5 kg 70 Ss', '12,5Kk9g 71 Ss', '12,5 kg 72 s']
+  const scans = text.map((value, index) =>
+    ocrWords(tsv(('Rosca direta 3 x 10 ' + value).split(' ')), index + 1),
+  )
+  const table = mergeScans(
+    parsePdfPages(
+      text.map(() => []),
+      { inspect: true },
+    ),
+    scans,
+  )
+  assert.deepEqual(table.pdf.empty, [1, 2, 3])
+  assert.deepEqual(table.pdf.rowPages, [4])
+  assert.equal(table.pdf.lines.length, 4)
+  assert.equal(table.rows.length, 2)
+  const [draft] = makeDrafts(table, 0, columns(table.rows[0]), [
+    { name: 'Rosca direta', id: '75' } as Exercise,
+  ])
+  const [row] = draft.rows
+  assert.equal(row.ocr?.page, 4)
+  assert.equal(row.load, '12,5')
+  assert.equal(row.rest, '72')
+  assert.throws(() => materialize([draft]), /Corrija/)
+})
+
 test('Um PDF apenas com imagens pode ser inspecionado sem criar treinos', () => {
   const table = parsePdfPages([[], []], { inspect: true })
   assert.deepEqual(table.pdf?.empty, [1, 2])
