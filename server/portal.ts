@@ -11,6 +11,7 @@ import type { mailService } from './mail.ts'
 
 type Failure = (status: number, message: string) => never
 type Services = {
+  nutritionAvailable: (binding: string) => boolean
   requireOwner: (req: Request) => { id: string; email: string; data: string }
   mail: ReturnType<typeof mailService>
   fail: Failure
@@ -318,6 +319,7 @@ export function studentPortal(app: Express, db: DatabaseSync, services: Services
       watchAvailable:
         process.env.WEARABLES_SIMULATOR === '1' ||
         !!db.prepare('SELECT 1 FROM watch_consents WHERE binding=?').get(id),
+      nutrition: services.nutritionAvailable(id) ? true : undefined,
       student: pupil.name,
       trainer: data.trainer.name,
       goal: pupil.weeklyGoal,

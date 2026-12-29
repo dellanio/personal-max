@@ -11,6 +11,7 @@ export type Access = {
 }
 export type PortalPage = {
   watchAvailable?: boolean
+  nutrition?: boolean
   id: string
   student: string
   trainer: string

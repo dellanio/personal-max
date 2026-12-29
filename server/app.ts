@@ -29,6 +29,7 @@ import { mediaStore } from './media.ts'
 import { wearables } from './wearables.ts'
 import { studentPortal } from './portal.ts'
 import { reminders } from './reminders.ts'
+import { nutrition } from './nutrition.ts'
 import { mailService } from './mail.ts'
 import * as schema from './schema.ts'
 
@@ -221,10 +222,19 @@ function forget(user: { id: string; email: string }) {
 }
 calendar(app, db, requireOwner, fail)
 const mail = mailService(app, db, { requireOwner, fail, limit: rateLimit, hashPassword, reset })
-const portal = studentPortal(app, db, { requireOwner, mail, fail, limit: rateLimit, production })
+const portal = studentPortal(app, db, {
+  requireOwner,
+  mail,
+  fail,
+  limit: rateLimit,
+  production,
+  nutritionAvailable: (binding): boolean => nutritionService.available(binding),
+})
+const nutritionService = nutrition(app, db, { requireOwner, portal, mail, vault, fail, limit: rateLimit })
 reminders(app, db, portal, vault, fail)
 wearables(app, db, portal, vault, fail)
 privacy(app, db, {
+  nutrition: nutritionService,
   limits,
   pilotData: trial.personal,
   requireOwner,
@@ -322,6 +332,7 @@ app.get('/api/workspace', (req, res) => {
     incompatible: limits.blocked(user.id, data.custom),
     guide: trial.guide(user.id),
     mailEnabled: mail.enabled,
+    nutritionAuthor: nutritionService.profile(user.id) ? true : undefined,
     workspaceId: user.id,
     data,
     revision: user.revision,

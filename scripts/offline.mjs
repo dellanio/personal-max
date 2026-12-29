@@ -26,7 +26,7 @@ const assets = readdirSync('dist/assets')
     (f) =>
       !f.endsWith('.gz') &&
       !viewerFiles.includes('assets/' + f) &&
-      !/^(ocr\.worker|tesseract-core-lstm\.wasm|Portal|Trainer|FieldTest|planilha\.worker|readPdf|pdf\.worker\.min)-/.test(
+      !/^(ocr\.worker|tesseract-core-lstm\.wasm|Portal|Trainer|Nutrition|FieldTest|planilha\.worker|readPdf|pdf\.worker\.min)-/.test(
         f,
       ) &&
       (!f.endsWith('.woff2') || f.includes('-latin-')),

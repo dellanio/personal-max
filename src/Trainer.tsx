@@ -5,6 +5,7 @@ import { fitsWorkspace } from './periodization'
 import { TechniqueGuide, Alternatives } from './TechniqueGuide'
 import { useState, useMemo, useEffect, useRef, lazy, Suspense } from 'react'
 import {
+  Apple,
   Dumbbell,
   FileSpreadsheet,
   Sparkles,
@@ -80,6 +81,7 @@ import './pilot.css'
 import { Restrictions, RestrictionReview } from './RestrictionDialog'
 import { conflicts } from './restrictions'
 import { PortalAccess } from './PortalAccess'
+import { NutritionPanel } from './Nutrition'
 import { Privacy } from './Privacy'
 import { DeleteStudent } from './DeleteStudent'
 import { Account } from './Account'
@@ -501,6 +503,9 @@ export default function Trainer({ initial }: { initial: Home }) {
               { label: 'Meu perfil', icon: <UserRound />, action: () => open('profile') },
               { label: 'Minha marca', icon: <Palette />, action: () => manage('marca') },
               { label: 'Equipe e estúdios', icon: <Users />, action: () => manage('equipe') },
+              ...(home.nutritionAuthor
+                ? [{ label: 'Planos alimentares', icon: <Apple />, action: () => open('nutrition') }]
+                : []),
               ...(home.email
                 ? [
                     { label: 'Privacidade e dados', icon: <LockKeyhole />, action: () => open('privacy') },
@@ -1039,6 +1044,9 @@ export default function Trainer({ initial }: { initial: Home }) {
           <Profile person={trainer} save={(trainer) => change({ ...data, trainer })} close={close} />
           <p className="muted">{home.email || 'Conta de demonstração'}</p>
         </Modal>
+      )}
+      {modal === 'nutrition' && home.nutritionAuthor && (
+        <NutritionPanel key={home.workspaceId} workspace={home.workspaceId} close={close} />
       )}
       {modal === 'privacy' && !home.email && (
         <Modal title="Privacidade e dados" close={close}>

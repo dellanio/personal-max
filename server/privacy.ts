@@ -1,4 +1,5 @@
 import type { restrictions } from './restrictions.ts'
+import type { nutrition } from './nutrition.ts'
 import { readSession } from './logs.ts'
 import type { Express, Request } from 'express'
 import { createHash } from 'node:crypto'
@@ -16,6 +17,7 @@ import { catalog } from '../src/catalog.ts'
 type User = { id: string; email: string; data: string; revision: number }
 type Fail = (status: number, message: string) => never
 type Services = {
+  nutrition: ReturnType<typeof nutrition>
   limits: ReturnType<typeof restrictions>
   pilotData: (id: string) => unknown
   requireOwner: (req: Request) => User
@@ -85,6 +87,22 @@ export function privacy(app: Express, db: DatabaseSync, services: Services) {
     return { email, verified: mail.verified(id), mailEnabled: mail.enabled, impact, confirmation, revision }
   }
   const route = '/api/privacy/:workspace'
+  // No document or access history in trainer archives, even if an author also has a studio.
+  app.post('/api/portal/nutrition/:binding/export', (req, res) => {
+    const { details, pdf } = services.nutrition.exportStudent(req)
+    const files: Record<string, Uint8Array> = {
+      'alimentacao.json': strToU8(JSON.stringify(details, null, 2)),
+    }
+    if (pdf) files['plano.pdf'] = pdf
+    res
+      .set({
+        'Cache-Control': 'private, no-store',
+        'Content-Disposition': 'attachment; filename="alimentacao.zip"',
+        'Cross-Origin-Resource-Policy': 'same-origin',
+      })
+      .type('application/zip')
+      .end(zipSync(files, { level: 0 }))
+  })
   app.get(route, (req, res) => res.json(details(requireAccount(req))))
   app.post(route + '/export', async (req, res) => {
     requireAccount(req)
@@ -123,6 +141,7 @@ export function privacy(app: Express, db: DatabaseSync, services: Services) {
         db.prepare('DELETE FROM ' + table + ' WHERE owner=?').run(id)
       }
       media.release(id)
+      services.nutrition.erase(id)
       db.prepare('DELETE FROM owners WHERE id=?').run(id)
       db.exec('COMMIT')
     } catch (e) {
@@ -201,6 +220,8 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
         )
         .all(uid),
     )
+    const credential = services.nutrition.profile(uid)
+    if (credential) json('credencial-alimentar', credential)
     json('conta', { email: user.email, emailVerifiedAt: mail.verified(uid) || null, ...w })
     const members = db
       .prepare('SELECT id,email,expires,teacher IS NOT NULL AS active FROM members WHERE owner=?')

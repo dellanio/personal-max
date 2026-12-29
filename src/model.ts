@@ -115,6 +115,7 @@ export type RecordLog = Log & {
   prescribed?: Record<string, Alternative & { name: string }>
 }
 export type Home = {
+  nutritionAuthor?: boolean
   incompatible?: { student: string; ids: string[] }[]
   guide?: boolean
   mailEnabled?: boolean

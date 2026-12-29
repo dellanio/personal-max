@@ -1,0 +1,254 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { unzipSync } from 'fflate'
+import { chromium } from 'playwright'
+import { date, identity, nutritionFixture, pdf, session } from './nutritionFixture.ts'
+
+process.env.TMPDIR = resolve('test-results')
+const f = await nutritionFixture(4031)
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
+const errors = []
+const button = (page, name) => page.getByRole('button', { name, exact: true })
+const click = (page, name) => button(page, name).click()
+const setSession = async (page, client, portal) => {
+  const [name, value] = client.cookie().split('=')
+  await page.context().addCookies([
+    {
+      name,
+      value,
+      domain: 'localhost',
+      path: portal ? '/api/portal' : '/',
+      httpOnly: true,
+      sameSite: 'Strict',
+    },
+  ])
+}
+const pageFor = async (client, portal = false) => {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 920 }, locale: 'pt-BR' })
+  const page = await context.newPage()
+  page.setDefaultTimeout(6000)
+  page.on('pageerror', (error) => errors.push(error.message))
+  await setSession(page, client, portal)
+  await page.goto(f.url + (portal ? '/portal#vinculo=' + f.binding : ''))
+  return page
+}
+const fits = async (page, title) => {
+  for (const width of [1440, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 920 })
+    await page.evaluate(() => document.fonts.ready)
+    assert.ok(
+      await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <= innerWidth + 1 &&
+          [...document.querySelectorAll('dialog,.nutrition,.nutrition article')].every(
+            (item) => item.scrollWidth <= item.clientWidth + 1,
+          ) &&
+          [...document.querySelectorAll('.nutrition button')].every(
+            (el) => el.getBoundingClientRect().height >= 48,
+          ),
+      ),
+      title + ' a ' + width + 'px',
+    )
+    if (width === 320 || width === 1440)
+      await page.screenshot({
+        path: 'test-results/nutrition-' + title + '-' + width + '.png',
+        fullPage: true,
+        animations: 'disabled',
+      })
+  }
+}
+const focused = (target) => target.evaluate((el) => el === document.activeElement)
+
+try {
+  await f.enable()
+  const owner = await pageFor(f.owner)
+  await click(owner, 'Minha conta')
+  assert.equal(await button(owner, 'Planos alimentares').count(), 0)
+  const author = await pageFor(f.author)
+  const profile = button(author, 'Minha conta')
+  await profile.focus()
+  await author.keyboard.press('Enter')
+  await button(author, 'Planos alimentares').press('Enter')
+  const panel = author.getByRole('dialog', { name: 'Planos alimentares' })
+  await panel.getByText(identity.name, { exact: true }).waitFor()
+  assert.ok(await panel.evaluate((el) => el.contains(document.activeElement)))
+  await panel.getByText(/Nenhuma autorização/).waitFor()
+  const pupil = await pageFor(f.pupil, true)
+  await button(pupil, 'Alimentação').press('Enter')
+  const input = pupil.getByLabel('Código do profissional', { exact: true })
+  await input.fill('00000000000000000000')
+  await input.press('Enter')
+  await pupil.getByRole('alert').waitFor()
+  const invite = async () => {
+    const last = (await panel.getByLabel('Código de vínculo').count())
+      ? await panel.getByLabel('Código de vínculo').inputValue()
+      : ''
+    const generated = author.waitForResponse((r) => r.url().endsWith('/invite'))
+    await click(panel, 'Gerar código de vínculo')
+    await generated
+    const field = panel.getByLabel('Código de vínculo')
+    await field.waitFor()
+    await author.waitForFunction(
+      (previous) => document.querySelector('[aria-label="Código de vínculo"]')?.value !== previous,
+      last,
+    )
+    const code = await field.inputValue()
+    assert.match(code, /^[0-9A-F]{20}$/)
+    await input.fill(code)
+    await input.press('Enter')
+    await pupil.getByText(identity.name, { exact: true }).waitFor()
+    await pupil.getByText(identity.registration, { exact: true }).waitFor()
+  }
+  await invite()
+  await fits(pupil, 'consentimento')
+  await click(pupil, 'Recusar vínculo')
+  await input.waitFor()
+  await invite()
+  await button(pupil, 'Autorizar profissional').press('Enter')
+  await pupil.getByText(/Ainda não há plano/).waitFor()
+  await click(panel, 'Atualizar vínculos')
+  await panel.getByLabel('PDF do plano').waitFor()
+  const send = async (file, label) => {
+    await panel
+      .getByLabel('PDF do plano')
+      .setInputFiles({ name: 'teste.pdf', mimeType: 'application/pdf', buffer: file })
+    await panel.getByLabel('Válido até').fill(date(8))
+    await click(panel, label)
+  }
+  await send(Buffer.from('Arquivo inválido'), 'Enviar plano')
+  await panel.getByRole('alert').waitFor()
+  const first = pdf('Plano inicial')
+  await send(first, 'Enviar plano')
+  await panel.getByText(/Versão 1/).waitFor()
+  await fits(author, 'profissional')
+  await click(pupil, 'Atualizar alimentação')
+  await pupil.getByText(/Versão 1/).waitFor()
+  await fits(pupil, 'aluno')
+  await pupil.route(
+    '**/api/' + f.portal,
+    async (route) => {
+      const response = await route.fetch()
+      const data = await response.json()
+      delete data.grant.author
+      await route.fulfill({ response, json: data })
+    },
+    { times: 1 },
+  )
+  await click(pupil, 'Atualizar alimentação')
+  await pupil.getByRole('alert').waitFor()
+  assert.equal(await button(pupil, 'Baixar plano (PDF)').count(), 0)
+  await click(pupil, 'Atualizar alimentação')
+  await pupil.getByText(/Versão 1/).waitFor()
+  const download = async (label) => {
+    const pending = pupil.waitForEvent('download')
+    await click(pupil, label)
+    return readFileSync(await (await pending).path())
+  }
+  assert.deepEqual(await download('Baixar plano (PDF)'), first)
+  const archive = unzipSync(await download('Exportar alimentação'))
+  assert.deepEqual(Buffer.from(archive['plano.pdf']), first)
+  const second = pdf('Plano substituto')
+  await send(second, 'Substituir plano')
+  await panel.getByText(/Versão 2/).waitFor()
+  await click(pupil, 'Atualizar alimentação')
+  await pupil.getByText(/Versão 2/).waitFor()
+  assert.deepEqual(await download('Baixar plano (PDF)'), second)
+  await click(panel, 'Retirar plano')
+  await click(panel, 'Confirmar retirada')
+  await panel.getByText(/Retirado/).waitFor()
+  await click(pupil, 'Atualizar alimentação')
+  await pupil.getByText(/Retirado/).waitFor()
+  assert.equal(await button(pupil, 'Baixar plano (PDF)').count(), 0)
+  await send(second, 'Enviar plano')
+  await panel.getByText(/Versão 3/).waitFor()
+  await click(pupil, 'Atualizar alimentação')
+  const downloads = []
+  pupil.on('download', (download) => downloads.push(download))
+  const other = session(f.url)
+  await f.bind(other, f.data.students[1].id)
+  await pupil.route(
+    '**/api/' + f.portal + '/export',
+    async (route) => {
+      const response = await route.fetch()
+      assert.equal(response.status(), 200)
+      await setSession(pupil, other, true)
+      await route.fulfill({ response })
+    },
+    { times: 1 },
+  )
+  const denied = pupil.waitForResponse((r) => r.url().endsWith(f.portal) && r.status() === 401)
+  await click(pupil, 'Exportar alimentação')
+  await denied
+  await pupil.getByRole('alert').waitFor()
+  assert.equal(downloads.length, 0, 'a troca do vínculo durante a exportação bloqueia o ZIP')
+  await setSession(pupil, f.pupil, true)
+  await click(pupil, 'Atualizar alimentação')
+  await pupil.getByText(/Versão 3/).waitFor()
+  await pupil.route(
+    '**/api/' + f.portal + '/document',
+    async (route) => {
+      const response = await route.fetch()
+      assert.equal(response.status(), 200)
+      await f.restart({ NUTRITION_AUTHORS: '[' })
+      await route.fulfill({ response })
+    },
+    { times: 1 },
+  )
+  await click(pupil, 'Baixar plano (PDF)')
+  await pupil.getByText(/Entrega suspensa/).waitFor()
+  await f.restart({ NUTRITION_AUTHORS: JSON.stringify([f.credentials]) })
+  await click(pupil, 'Atualizar alimentação')
+  await button(pupil, 'Baixar plano (PDF)').waitFor()
+  assert.equal(downloads.length, 0, 'a suspensão durante o download impede a entrega do PDF')
+  const sibling = await pupil.context().newPage()
+  await sibling.goto(pupil.url())
+  await click(sibling, 'Alimentação')
+  const block = Promise.withResolvers(),
+    release = Promise.withResolvers()
+  await pupil.route(
+    '**/api/portal/nutrition/*/document',
+    async (route) => {
+      const response = await route.fetch()
+      assert.equal(response.status(), 200)
+      block.resolve()
+      await release.promise
+      await route.fulfill({ response })
+    },
+    { times: 1 },
+  )
+  await click(pupil, 'Baixar plano (PDF)')
+  await block.promise
+  await click(sibling, 'Revogar autorização')
+  await click(sibling, 'Confirmar revogação')
+  await sibling.getByLabel('Código do profissional').waitFor()
+  release.resolve()
+  await pupil.getByLabel('Código do profissional').waitFor()
+  assert.equal(downloads.length, 0, 'um arquivo suspenso não deve ser entregue após revogação')
+  await author.keyboard.press('Escape')
+  await panel.waitFor({ state: 'hidden' })
+  assert.ok(await focused(profile))
+  const cache = await pupil.evaluate(async () => {
+    await navigator.serviceWorker.ready
+    const entries = await Promise.all(
+      (await caches.keys()).map(async (key) =>
+        (await (await caches.open(key)).keys()).map((r) => new URL(r.url).pathname),
+      ),
+    )
+    return { paths: entries.flat(), local: localStorage.length, session: sessionStorage.length }
+  })
+  assert.ok(!cache.paths.some((path) => path.startsWith('/api/') || /\.(pdf|zip)$/.test(path)))
+  assert.ok(
+    !cache.paths.some((path) => path.startsWith('/assets/Nutrition-')),
+    'o módulo privado deve ficar fora do cache do treino',
+  )
+  assert.equal(cache.local, 0)
+  assert.equal(cache.session, 0)
+  assert.deepEqual(errors, [])
+  console.log(
+    'OK · alimentação, autorização e recusa, PDF e ZIP, retirada e revogação em duas abas, cache, teclado, foco e telas de 320 a 1440 px',
+  )
+} finally {
+  await browser.close()
+  await f.stop()
+}

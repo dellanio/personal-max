@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
+  Apple,
   ArrowRight,
   CalendarClock,
   ChartNoAxesCombined,
@@ -18,6 +19,7 @@ import { appointmentTime, statuses } from './calendar'
 import { Wearables } from './Wearables'
 import { Evolution } from './Evolution'
 import { NotificationSettings } from './NotificationSettings'
+import { Nutrition } from './Nutrition'
 import './portal.css'
 
 function context() {
@@ -198,7 +200,7 @@ function Upcoming({ appointments }: { appointments: PortalPage['appointments'] }
   )
 }
 function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => void; leave: () => void }) {
-  const [view, setView] = useState<'sheets' | 'evolution' | 'watch'>('sheets')
+  const [view, setView] = useState<'sheets' | 'evolution' | 'watch' | 'nutrition'>('sheets')
   return (
     <div className="studentPortal">
       <header>
@@ -227,6 +229,11 @@ function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => 
             <ChartNoAxesCombined size={18} />
             Evolução
           </button>
+          {page.nutrition && (
+            <button aria-pressed={view === 'nutrition'} onClick={() => setView('nutrition')}>
+              <Apple size={18} /> Alimentação
+            </button>
+          )}
           {page.watchAvailable && (
             <button aria-pressed={view === 'watch'} onClick={() => setView('watch')}>
               <Watch size={18} />
@@ -235,7 +242,9 @@ function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => 
           )}
         </nav>
         <NotificationSettings page={page} />
-        {view === 'watch' && page.watchAvailable ? (
+        {view === 'nutrition' && page.nutrition ? (
+          <Nutrition binding={page.id} />
+        ) : view === 'watch' && page.watchAvailable ? (
           <Wearables page={page} expired={refresh} />
         ) : view !== 'evolution' ? (
           <>
