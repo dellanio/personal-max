@@ -326,7 +326,7 @@ async function longDocument() {
     await modal.getByText(/OCR concluído em 19 páginas/).waitFor({ timeout: 420000 })
     readMs = Math.round(performance.now() - began)
     const all = await rows.allInnerTexts()
-    assert.match(all[0], /Pág\. 1 .*Supino.*40\s*kg/i)
+    assert.match(all[0], /Pág\. 1 .*Supino reto com barra.*40\s*kg/i)
     pages = all.map((row) => Number(/^Pág\. (\d+) · /.exec(row)?.[1]))
     const full = Array.from({ length: 20 }, (_, i) => i + 1)
     assert.deepEqual(
@@ -339,7 +339,7 @@ async function longDocument() {
       await modal
         .getByText('Páginas sem exercícios reconhecidos · ' + missing.join(', '), { exact: true })
         .waitFor()
-    for (const text of all.slice(1)) assert.match(text, /Rosca.*12,5/i)
+    for (const text of all.slice(1)) assert.match(text, /Rosca direta.*12,5/i)
   } finally {
     clearInterval(timer)
     await pending
@@ -352,6 +352,13 @@ async function longDocument() {
   assert.equal(await lines.getByRole('checkbox').count(), pages.length - 1)
   assert.ok(await btn('Adicionar à semana').isDisabled())
   for (const [i, line] of (await lines.all()).entries()) {
+    const name = i ? 'Rosca direta' : 'Supino reto com barra'
+    const exercise = line.getByLabel('Exercício do catálogo', { exact: true })
+    const reason = 'Exercício divergente na página ' + pages[i] + '. H04 · Repetir.'
+    const source = await line.locator('.matchName small').innerText()
+    assert.equal(source.split(' · ').at(-1).trim().toLowerCase(), name.toLowerCase(), reason)
+    assert.equal(await exercise.inputValue(), i ? '91' : '73', reason)
+    assert.equal(await exercise.locator('option:checked').innerText(), name, reason)
     for (const [label, expected] of Object.entries({
       Séries: '3',
       Repetições: i ? '10' : '12',

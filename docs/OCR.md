@@ -29,9 +29,9 @@ npm run check:ocr20
 npm run check:ocr20 -- --compact
 ```
 
-Cada PDF sintético tem uma página com texto, 19 digitalizadas e um descanso diferente por página. O ensaio cancela o processamento, confere a prévia e o rascunho, reinicia a leitura e compara séries, repetições, carga e descanso de cada linha aceita com a página de origem. Exige revisão manual e termina sem adicionar exercícios. O navegador emula 390 × 844 com a CPU limitada a metade da velocidade de referência.
+Cada PDF sintético tem uma página com texto, 19 digitalizadas e um descanso diferente por página. O ensaio cancela o processamento, confere a prévia e o rascunho, reinicia a leitura e compara o nome completo, o exercício selecionado no catálogo, as séries, as repetições, a carga e o descanso de cada linha aceita com a página de origem. Exige revisão manual e termina sem adicionar exercícios. O navegador emula 390 × 844 com a CPU limitada a metade da velocidade de referência.
 
-- `recognized` conta as linhas encontradas nas 20 páginas. `missing` lista as páginas omitidas. Se faltar uma linha, o teste exige que a prévia mostre quais páginas ficaram de fora e termina com erro. Registre **Repetir** para H04 e confira o original. Não complete uma unidade ambígua por inferência.
+- `recognized` conta as linhas encontradas nas 20 páginas. `missing` lista as páginas omitidas. Se faltar uma linha, o teste exige que a prévia mostre quais páginas ficaram de fora e termina com erro. Registre **Repetir** para H04 e confira o original. Uma seleção vazia ou divergente no catálogo também exige repetir a conferência. Não complete uma unidade ambígua por inferência.
 - `cancelMs` vai da ação de cancelar ao encerramento do processo de OCR e ao aviso na tela. `readMs` vai do reinício à mensagem de conclusão. A primeira abertura e o cancelamento ficam fora desse segundo tempo.
 - No Linux, `pssBaseMB` e `pssPeakMB` representam a soma da memória proporcional (PSS) dos processos dessa instância do Chromium em MB decimais. Acompanhe `samples`, a quantidade de leituras completas com intervalo nominal de 250 ms. O maior valor observado inclui o navegador inteiro e pode omitir picos entre leituras. `null` indica falta de medição.
 
