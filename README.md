@@ -1,8 +1,8 @@
-# PersonalMax 1.5
+# PersonalMax 2.0
 
 Aplicação web em português do Brasil para montar, entregar e acompanhar treinos. O fluxo principal é gratuito e sem anúncios. A instalação da página do aluno é opcional.
 
-[Plano de produto](docs/PLANO.md) · [Memória do projeto](.memory/README.md) · [Editor](docs/exemplos/desktop.png) · [Página do aluno](docs/exemplos/aluno.png) · [Descanso](docs/exemplos/timer.png) · [PDF de exemplo](docs/exemplos/treino.pdf)
+[Plano de produto](docs/PLANO.md) · [Pendências de homologação](docs/HOMOLOGACAO.md) · [Memória do projeto](.memory/README.md) · [Editor](docs/exemplos/desktop.png) · [Página do aluno](docs/exemplos/aluno.png) · [Descanso](docs/exemplos/timer.png) · [PDF de exemplo](docs/exemplos/treino.pdf)
 
 ## Biblioteca em revisão
 
@@ -11,6 +11,15 @@ O ambiente interno reúne **1.014 exercícios**. O lote F05 chega a 600 cadastro
 Os dois lotes têm revisões independentes. O F05 inclui 330 novos cadastros e troca as fotos por vídeo em 60 exercícios anteriores. O filtro **Com vídeo** considera os vídeos gravados e as animações pré-renderizadas. O filtro **3D** seleciona os modelos que permitem girar a câmera.
 
 Consulte o [guia da biblioteca](docs/BIBLIOTECA.md), a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx) e as [instruções para revisar o piloto e os lotes](docs/biblioteca/REVISAO.md). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado continua com 270 exercícios e 124 vídeos.
+
+## Novidades da versão 2.0
+
+O [portal do aluno](docs/PORTAL.md) reúne as fichas, a agenda e a evolução. Duas áreas de teste opcionais ficam desligadas por padrão.
+
+- Em **Alimentação**, o aluno autoriza um profissional com credencial verificada e consulta o [PDF vigente](docs/ALIMENTACAO.md). O envio exige validação do arquivo e varredura pelo ClamAV local. Cada autorização pode ser revogada. O personal não recebe acesso aos documentos pelo fato de prescrever treinos.
+- Em **Relógio**, o aluno experimenta a [importação simulada de atividades](docs/RELOGIO.md), escolhe o fuso e confirma ou desfaz a associação com uma sessão. São atividades fictícias. Os registros de força, as cargas e os recordes permanecem intactos.
+
+Consulte o [roteiro de homologação](docs/HOMOLOGACAO.md) para distinguir os testes locais das validações com aparelhos, provedores, profissionais e conteúdo licenciado.
 
 ## Novidades da versão 1.5
 

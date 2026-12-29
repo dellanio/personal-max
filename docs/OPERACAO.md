@@ -88,3 +88,11 @@ Monitore espaço disponível, memória durante exportações e inferência local
 Com `OPERATIONAL_METRICS=1`, cada processo escreve um resumo JSON na saída padrão a cada hora completa de execução. Por padrão os contadores ficam desligados. O serviço registra apenas quantas respostas da API terminaram com sucesso ou redirecionamento (`completed`), com código 4xx (`clientError`), com código 5xx (`serverError`) ou foram interrompidas antes de terminar (`interrupted`). A verificação de saúde, as páginas e os arquivos estáticos ficam de fora.
 
 O resumo da instalação inteira não contém caminhos, horários individuais, identificadores, endereços de rede, dados de saúde, conteúdo de fichas ou credenciais. Janelas com menos de dez respostas são descartadas. Os totais ficam na memória até o fechamento da hora ou a reinicialização. Não representam pessoas únicas nem permitem separar a atividade de um aluno. A opção é independente da [pesquisa voluntária](PILOTO.md). Verifique a finalidade, quem pode ler os logs e o prazo de retenção dos registros da infraestrutura antes de habilitar.
+
+## Módulos opcionais do portal
+
+Mantenha o [envio de planos alimentares](ALIMENTACAO.md) e o [simulador de relógio](RELOGIO.md) desligados ao iniciar uma instalação. Para testar, use dados fictícios e confira o [roteiro de homologação](HOMOLOGACAO.md). O Compose lê as variáveis de exemplo. Ele não instala o scanner nem registra aplicativos em fabricantes.
+
+- O envio exige habilitação verificada, e-mail confirmado, autorização do aluno, PDF passivo e varredura local com resultado limpo. Desligar a opção geral pausa a entrega. A lista explícita `[]` com a opção ligada remove todas as autorias e seus PDFs. Confira os efeitos antes de mudar a lista.
+- O relógio utiliza uma única origem simulada. Desligar o simulador impede novas autorizações e importações. Quem já importou dados pode exportá-los e removê-los.
+- Preserve o banco e sua chave em cópias separadas, com acesso restrito. Em uma restauração isolada, valide leitura, autorização e revogação com registros de teste. Reaplique as exclusões ocorridas depois da cópia antes de voltar a servir o portal.

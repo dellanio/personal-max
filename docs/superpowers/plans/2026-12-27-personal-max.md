@@ -2,7 +2,7 @@
 
 > Para execução com Superpowers, usar `superpowers:executing-plans` ou `superpowers:subagent-driven-development`. As caixas registram o trabalho verificado. Cada seção pode ser entregue e revisada separadamente.
 
-**Objetivo** · Levar os 13 itens à entrega gradual, iniciando por F01. O plano descreve trabalho futuro e não promete uma data de lançamento.
+**Objetivo** · Levar os 13 itens à entrega gradual, iniciando por F01. As etapas técnicas e as aprovações externas são registradas separadamente. Consulte o [roteiro de homologação](../../HOMOLOGACAO.md) antes de ativar qualquer integração.
 
 **Arquitetura** · Manter semanas, blocos e linhas como formato de edição. Preservar publicações versionadas e controlar acesso no servidor. Isolar integrações opcionais atrás de adaptadores com implementações simuladas para teste.
 
@@ -140,12 +140,20 @@ A integração F07 na versão 1.4 acrescentou as próximas atividades da agenda 
 
 ## F12 · Documentos alimentares
 
-- [ ] Testar em `tests/nutrition.test.ts` área privada, autorização, vigência, vínculo trocado e histórico de versões.
-- [ ] Criar papel de autoria independente do estúdio e testar a recusa ao personal sem vínculo profissional autorizado. Criar `server/nutrition.ts` com autor habilitado verificado, tamanho máximo de 5 MiB, validação de PDF, varredura, armazenamento privado cifrado, leitura autenticada sem cache e trilha de acesso. Integrar exportação e exclusão em `server/privacy.ts`.
-- [ ] Criar `src/Nutrition.tsx` no portal e tela do profissional habilitado. Rodar `node --test tests/nutrition.test.ts`. Verificar que nenhuma publicação de treino ou cache público inclui o documento.
+- [x] Testar em `tests/nutrition.test.ts` área privada, autorização, vigência, vínculo trocado e histórico de versões.
+- [x] Criar papel de autoria independente do estúdio e testar a recusa ao personal sem vínculo profissional autorizado. Criar `server/nutrition.ts` com autor habilitado verificado, tamanho máximo de 5 MiB, validação de PDF, varredura, armazenamento privado cifrado, leitura autenticada sem cache e trilha de acesso. Integrar exportação e exclusão em `server/privacy.ts`.
+- [x] Criar `src/Nutrition.tsx` no portal e tela do profissional habilitado. Rodar `node --test tests/nutrition.test.ts`. Verificar que nenhuma publicação de treino ou cache público inclui o documento.
+
+- [ ] Validar o fluxo de documentos com profissional habilitado e jurídico, conferir credenciais e verificar o ClamAV real na infraestrutura autorizada.
 
 ## F13 · Importação de relógios
 
-- [ ] Criar `tests/wearables.test.ts` com fornecedor simulado, sessão perto da meia-noite, reenvio e desvinculação durante a sincronização.
-- [ ] Criar `server/wearables.ts` com adaptador de autorização, leitura incremental e revogação. Proteger credenciais fora do editor, validar o vínculo em cada lote e impor unicidade por origem e atividade. Guardar a atividade separadamente dos registros de força.
-- [ ] Criar `src/Wearables.tsx` no portal para revisar e associar treinos. Rodar `node --test tests/wearables.test.ts`. Recusar duplicatas e confirmar que uma corrida importada não altera o recorde de supino. Registrar decisão de plataforma antes da integração real.
+- [x] Criar `tests/wearables.test.ts` com fornecedor simulado, sessão perto da meia-noite, reenvio e desvinculação durante a sincronização.
+- [x] Criar `server/wearables.ts` com adaptador de autorização, leitura incremental e revogação. Proteger credenciais fora do editor, validar o vínculo em cada lote e impor unicidade por origem e atividade. Guardar a atividade separadamente dos registros de força.
+- [x] Criar `src/Wearables.tsx` no portal para revisar e associar treinos. Rodar `node --test tests/wearables.test.ts`. Recusar duplicatas e confirmar que uma corrida importada não altera o recorde de supino. Registrar no [guia de relógios](../../RELOGIO.md) a decisão de usar uma origem simulada neste protótipo.
+
+- [ ] Levantar aparelhos do piloto e validar API oficial, permissão mínima, custos, revogação e privacidade com o titular antes de selecionar o fabricante.
+
+## Homologação do catálogo interativo
+
+- [ ] Concluir a revisão individual de execução e direitos dos [414 exercícios 3D do TalkToFit](../../biblioteca/TALKTOFIT.md). A aprovação de F05 é independente. Uma liberação posterior exige autorização explícita e ajuste da seleção de produção.

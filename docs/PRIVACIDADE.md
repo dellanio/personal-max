@@ -50,6 +50,14 @@ Confira o resumo antes de confirmar. A exclusão exige o e-mail da conta, a senh
 
 Os arquivos vinculados exclusivamente à conta deixam de ser servidos e são removidos após a transação. Uma falha de remoção física fica pendente para nova tentativa ao iniciar o servidor. Na atualização, mídias antigas são vinculadas pelos campos de mídia dos cadastros e das publicações. Arquivos antigos que perderam todas as referências não podem ser atribuídos automaticamente e exigem revisão operacional. Um backup antigo pode conter dados já excluídos. Mantenha uma política de retenção e reconcilie as exclusões antes de colocar uma restauração em serviço.
 
+## Permissões do portal
+
+O portal oferece exportações privadas separadas. As atividades importadas, suas associações, as autorizações alimentares, os documentos e a trilha de acesso ficam fora do arquivo do responsável pelos treinos e das fichas públicas. O titular deve avisar o aluno antes de remover ou substituir o vínculo, mesmo quando o e-mail permanece igual. A troca e a revogação do acesso ao portal, a exclusão do aluno ou o encerramento da conta responsável excluem os dados privados daquele vínculo no banco ativo.
+
+- O aluno pode [exportar os dados do relógio](RELOGIO.md) em JSON e remover todas as atividades da origem. A autorização dura 30 dias. O fuso e o horário da atividade permanecem separados de qualquer série de força.
+- A [exportação de alimentação](ALIMENTACAO.md) do aluno inclui o histórico ainda disponível e o PDF vigente quando a entrega é permitida. O ZIP da conta de um profissional habilitado inclui a própria credencial em `credencial-alimentar.json`. O resumo de exclusão confere as autorizações e os documentos de sua autoria. Excluir a conta do autor retira os documentos. A área pode ser suspensa sem apagar os arquivos dentro do prazo de guarda.
+- Aplicam-se os prazos de retenção e as instruções de exclusão dos guias de cada área. Arquivos já baixados e cópias de segurança seguem ciclos próprios. Proteja os dispositivos e reconcilie exclusões em toda restauração.
+
 ## Dados de operação comercial
 
 - A conta inteira contém `dominios.json` com o nome, estado e datas, `recebimento-teste.json` com o estado da conta de recebimento e `pagamentos-teste.json` com os pedidos. A exportação por aluno inclui apenas os pedidos daquele aluno. O ZIP omite códigos de DNS, atalhos, credenciais e identificadores da Stripe.

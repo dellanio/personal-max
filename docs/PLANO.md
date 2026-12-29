@@ -162,11 +162,20 @@ A [evolução](EVOLUCAO.md) reúne histórico por exercício, metas e alertas pa
 | [Assinaturas e recebimentos de teste](PAGAMENTOS.md) | Verificar eventos, separar as contas, reconciliar renovação, baixa, disputa e estorno e preservar Pix e acesso às fichas |
 | [Domínio de entrega](DOMINIOS.md) | Verificar controle, destino e TLS com simulador, revogar o atalho e manter o acesso oficial, inclusive ao PDF e ao modo offline |
 
-## Desenvolvimento após a versão 1.5
+## Etapa 16 · Versão 2.0
 
-A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. A versão 1.1 inclui F01 e F02. A 1.2 acrescenta F03 e F04. A 1.3 reúne a revisão interna de F05 e o controle de restrições de F06. A 1.4 integra a agenda e os lembretes no portal (F07 e F08), com OCR local no editor (F09). A 1.5 reúne conciliação de teste (F10) e endereços personalizados (F11). A homologação dos lotes F05 e dos 414 movimentos interativos continua pendente.
+| Entrega | Critério verificado |
+| --- | --- |
+| [Planos alimentares privados](ALIMENTACAO.md) | Confirmar a identidade do profissional e a autorização específica, testar PDF vigente com varredura simulada, substituição, retirada, exportação e revogação |
+| [Atividades do relógio](RELOGIO.md) | Testar origem simulada, fuso local, deduplicação, associação manual e perda de permissão sem alterar a evolução de força |
+
+## Escopo de 1.1 a 2.0
+
+A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. A versão 1.1 inclui F01 e F02. A 1.2 acrescenta F03 e F04. A 1.3 reúne a revisão interna de F05 e o controle de restrições de F06. A 1.4 integra a agenda e os lembretes no portal (F07 e F08), com OCR local no editor (F09). A 1.5 reúne conciliação de teste (F10) e endereços personalizados (F11). A 2.0 reúne o envio privado de documentos (F12) e a importação de relógios com simulador (F13). A homologação dos lotes F05 e dos 414 movimentos interativos continua pendente.
 
 ## Próximas etapas
+
+O [roteiro de homologação](HOMOLOGACAO.md) organiza as validações de campo, a operação e as autorizações externas.
 
 Entrevistar de 8 a 12 profissionais com diferentes rotinas, conforme a recomendação do anexo. Cronometrar a montagem da mesma ficha de oito exercícios na ferramenta atual e no PersonalMax, registrar erros de destinatário, tempo até a primeira série, dificuldades de busca e perdas de progresso. Testar em academias com sinal intermitente e em aparelhos de entrada. Repetir a medição de abertura em aparelhos físicos e comparar com o ensaio automatizado de 2 s. O projeto não recebeu dados detalhados de entrevistas ou de medição em campo.
 
