@@ -15,6 +15,10 @@ export type Order = {
   created: number
   revision: number
   lastEvent: number
+  student: string | null
+  invoice: string | null
+  invoiceKey: string | null
+  settled: string | null
 }
 export type Snapshot = { status: PaymentState; until?: number; subscription?: string; intent?: string }
 export type Failure = (code: number, message: string) => never
@@ -138,7 +142,12 @@ export function testPayments(fail: Failure) {
         c.currency === 'brl' &&
         ref(c.payment_intent) === id,
     )
-    return c.amount_refunded > 0 || c.refunded || c.disputed ? 'refunded' : o.plan ? 'active' : 'paid'
+    expect(
+      Number.isSafeInteger(c.amount_refunded) && c.amount_refunded >= 0 && c.amount_refunded <= o.amount,
+    )
+    if (c.refunded && c.amount_refunded === o.amount) return 'refunded'
+    if (c.amount_refunded || c.refunded || c.disputed) return o.plan ? 'refunded' : 'conflict'
+    return o.plan ? 'active' : 'paid'
   }
   async function snapshot(o: Order, cancel = false): Promise<Snapshot> {
     await merchant()
@@ -226,7 +235,8 @@ export function testPayments(fail: Failure) {
   }
   function notice(raw: Buffer, signature: string, direct: boolean): Notice | null {
     const signingSecret = direct ? e.STRIPE_TEST_CONNECT_SECRET : secret
-    if (!signingSecret || !Buffer.isBuffer(raw)) return fail(400, 'Evento inválido.')
+    if ((direct && !connectEnabled) || !signingSecret || !Buffer.isBuffer(raw))
+      return fail(400, 'Evento inválido.')
     let event: Stripe.Event
     try {
       event = sdk.webhooks.constructEvent(raw, signature, signingSecret)
@@ -234,6 +244,12 @@ export function testPayments(fail: Failure) {
       return fail(400, 'Assinatura de evento inválida.')
     }
     if (
+      !event ||
+      typeof event.type !== 'string' ||
+      typeof event.id !== 'string' ||
+      !ref(event.data?.object) ||
+      (event.account != null &&
+        (typeof event.account !== 'string' || !/^acct_[a-zA-Z0-9]+$/.test(event.account))) ||
       event.livemode !== false ||
       !/^evt_[a-zA-Z0-9]+$/.test(event.id) ||
       event.object !== 'event' ||
@@ -265,12 +281,43 @@ export function testPayments(fail: Failure) {
       case 'payment_intent.payment_failed':
       case 'payment_intent.canceled':
         return { ...base, by: 'intent', reference: event.data.object.id }
+      case 'charge.dispute.created':
+      case 'charge.dispute.updated':
+      case 'charge.dispute.closed':
       case 'charge.refunded':
         return { ...base, by: 'intent', reference: ref(event.data.object.payment_intent) }
       default:
         return null
     }
   }
-  return { account, prices, checkout, snapshot, notice }
+  const connectEnabled =
+    !!e.STRIPE_TEST_CONNECT_SECRET?.startsWith('whsec_') && e.STRIPE_TEST_CONNECT_SECRET !== secret
+  async function connect(binding: string) {
+    await merchant()
+    const connected = await sdk.accounts.create(
+      { type: 'standard', country: 'BR', metadata: { binding } },
+      { idempotencyKey: 'pm-profile-' + binding },
+    )
+    expect(connected.id !== account && connected.metadata?.binding === binding)
+    return connected.id
+  }
+  async function ready(id: string, binding: string) {
+    await merchant()
+    const record = await sdk.accounts.retrieve(id)
+    expect(id !== account && record.id === id && record.metadata?.binding === binding)
+    return !!record.details_submitted && !!record.charges_enabled
+  }
+  async function onboarding(id: string) {
+    expect(id !== account)
+    const link = await sdk.accountLinks.create({
+      type: 'account_onboarding',
+      account: id,
+      return_url: origin + '/?connect=retorno',
+      refresh_url: origin + '/?connect=atualizar',
+    })
+    expect(official(link.url, 'connect.stripe.com'))
+    return link.url
+  }
+  return { account, prices, checkout, snapshot, notice, connectEnabled, connect, ready, onboarding }
 }
 export type Payments = NonNullable<ReturnType<typeof testPayments>>

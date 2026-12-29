@@ -1,3 +1,4 @@
+import { directReceipts } from './receipts.ts'
 import { randomUUID } from 'node:crypto'
 import type { DatabaseSync } from 'node:sqlite'
 import express, { type Express, type Request, type Response } from 'express'
@@ -17,7 +18,8 @@ const safeSummary = ({ id, plan, amount, status, until, created }: Order): Payme
   created,
 })
 const conflict = 'A cobrança mudou. Atualize os dados antes de continuar.'
-const terminal = (o: Order) => o.status === 'cancelled' || o.status === 'expired'
+const terminal = (o: Order) =>
+  o.status === 'cancelled' || o.status === 'expired' || (!o.plan && o.status === 'refunded')
 const day = 86400000
 
 // The pilot is independent of the paid test contract. Turning off the adapter
@@ -39,9 +41,9 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
    CREATE INDEX IF NOT EXISTS billing_event_order ON billing_events(item);`)
   const purge = () => {
     db.prepare('DELETE FROM billing_events WHERE created<?').run(Date.now() - 90 * day)
-    db.prepare("DELETE FROM billing_orders WHERE status IN ('cancelled','expired') AND created<?").run(
-      Date.now() - 90 * day,
-    )
+    db.prepare(
+      "DELETE FROM billing_orders WHERE (status IN ('cancelled','expired') OR (plan IS NULL AND status='refunded')) AND created<?",
+    ).run(Date.now() - 90 * day)
   }
   purge()
   setInterval(purge, day).unref()
@@ -77,10 +79,16 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
     if (!order || order.account !== payments.account || terminal(order) || !order.plan) return null
     return { plan: order.plan, ends: order.status === 'active' ? order.until : null, status: order.status }
   }
+  const direct = directReceipts(db, { actor, service, atomic, external, open }, fail)
   function summarize(owner: string): BillingInfo {
     if (!payments) return { enabled: false }
     const order = current(owner)
-    return { enabled: true, prices: payments.prices, subscription: order ? safeSummary(order) : null }
+    return {
+      enabled: true,
+      ...direct.summary(owner),
+      prices: payments.prices,
+      subscription: order ? safeSummary(order) : null,
+    }
   }
   function record(owner: string, message: string) {
     db.prepare('UPDATE pilot SET version=version+1 WHERE owner=?').run(owner)
@@ -127,6 +135,7 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
       )
       .run(result.session, order.id, owner, result.session)
     if (!row.changes) fail(409, conflict)
+    if (!order.plan) direct.validate(order)
     return { id: order.id, url: result.url }
   }
   const seen = (n: Notice) =>
@@ -137,8 +146,9 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
       if (!row) fail(404, 'Cobrança indisponível.')
       if (notice && seen(notice)) return row
       if (terminal(row) || (notice && notice.time < row.lastEvent)) return row
-      if (row.revision !== before.revision) fail(409, conflict)
-      const { status, subscription = row.subscription, intent = row.intent, until = null } = latest
+      if (row.revision !== before.revision || row.session !== before.session) fail(409, conflict)
+      const { subscription = row.subscription, intent = row.intent, until = null } = latest
+      const status = row.plan ? latest.status : direct.settle(row, latest.status)
       const changed =
         status !== row.status ||
         subscription !== row.subscription ||
@@ -168,7 +178,12 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
   }
   async function refresh(order: Order, cancel: boolean, req?: Request, n?: Notice) {
     if (terminal(order)) return order
-    if (!order.session) fail(409, 'Reabra o checkout para confirmar a criação antes de continuar.')
+    if (!order.session) {
+      // No URL is returned before the session is recorded. Abandoning a reservation
+      // invalidates any concurrent opener, which only accepts pending rows.
+      if (cancel && req && order.status === 'pending') return apply(order, { status: 'cancelled' })
+      fail(409, 'Reabra o checkout para confirmar a criação antes de continuar.')
+    }
     const result = await external(() => service().snapshot(order, cancel))
     if (req && actor(req).id !== order.owner) fail(403, 'A conta mudou.')
     return apply(order, result, n)
@@ -194,6 +209,7 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
     app.post(eventPath, express.raw({ type: 'application/json', limit: '256kb', inflate: false }), hook)
   function install(app: Express) {
     const route = '/api/billing/:workspace'
+    direct.install(app, route)
     app.get(route, (req, res) => res.json(summarize(actor(req).id)))
     app.post(route + '/subscription', async (req, res) => {
       const uid = actor(req).id
@@ -204,10 +220,11 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
       app.post(route + '/' + action, async (req, res) => {
         const uid = actor(req).id
         const { id } = identity.parse(req.body)
+        service()
         const order = find(uid, id) ?? fail(404, 'Cobrança indisponível.')
         const result = await refresh(order, action === 'cancel', req)
         res.json(safeSummary(result))
       })
   }
-  return { install, webhook, eventPath, membership }
+  return { install, webhook, eventPath, membership, guard: direct.guard }
 }

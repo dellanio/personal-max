@@ -118,7 +118,15 @@ export function Management({
         {section === 'equipe' && (
           <Team home={home} data={data} open={open} flush={flush} refresh={refresh} create={create} />
         )}
-        {section === 'financeiro' && <Finance {...props} create={create} />}
+        {section === 'financeiro' && (
+          <Finance
+            {...props}
+            create={create}
+            uid={home.email ? home.workspaceId : ''}
+            flush={flush}
+            refresh={refresh}
+          />
+        )}
         {section === 'marca' && <BrandForm {...props} />}
       </div>
     </main>

@@ -16,6 +16,7 @@ export function useBilling(uid: string) {
   const request = useRef<AbortController | null>(null)
   const reload = () => retry((x) => x + 1)
   useEffect(() => {
+    if (!uid) return
     const ctrl = new AbortController()
     fail('')
     api<BillingInfo>(path, undefined, 'GET', ctrl.signal)

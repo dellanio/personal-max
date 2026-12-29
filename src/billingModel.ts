@@ -18,7 +18,15 @@ export type PaymentSummary = {
   until: number | null
   created: number
 }
+export type Connection = 'off' | 'none' | 'pending' | 'ready' | 'paused'
+export type DirectReceipt = PaymentSummary & { student: string; invoice: string }
 export type BillingInfo =
   | { enabled: false }
-  | { enabled: true; prices: Record<PaidPlan, number>; subscription: PaymentSummary | null }
+  | {
+      enabled: true
+      prices: Record<PaidPlan, number>
+      subscription: PaymentSummary | null
+      connection: Connection
+      receipts: DirectReceipt[]
+    }
 export type HostedLink = { url: string; id: string }

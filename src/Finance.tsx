@@ -15,6 +15,8 @@ import {
   BadgeCheck,
   X,
 } from 'lucide-react'
+import { useBilling } from './Billing'
+import { DirectReceipts, type BillingSync } from './DirectReceipts'
 import { Modal, Menu, SearchBox, clean } from './common'
 import { Form, Field, val } from './Forms'
 import { type ManageProps, Metric, Contact, StudentLabel } from './ManageShared'
@@ -26,7 +28,15 @@ type Task =
   | { type: 'edit' | 'duplicate' | 'remove' | 'settle' | 'contact'; target: Target }
   | { type: 'new' | 'payment'; target?: undefined }
 const formatPeriod = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' })
-export function Finance({ data, save, create }: ManageProps & { create: () => void }) {
+export function Finance({
+  data,
+  save,
+  create,
+  uid,
+  flush,
+  refresh,
+}: ManageProps & BillingSync & { uid: string; create: () => void }) {
+  const billing = useBilling(uid)
   const [task, open] = useState<Task>(),
     [filter, status] = useState('Todas'),
     [period, setPeriod] = useState(''),
@@ -74,6 +84,12 @@ export function Finance({ data, save, create }: ManageProps & { create: () => vo
         label: paid ? 'Desfazer recebimento' : 'Registrar recebimento',
         icon: paid ? <Undo2 /> : <HandCoins />,
         action: () => open({ type: 'settle', target: t }),
+        disabled:
+          !!paid &&
+          billing.config?.enabled &&
+          billing.config.receipts.some(
+            (r) => r.invoice === t.invoice.id && r.student === t.student.id && r.status === 'paid',
+          ),
       },
       {
         label: 'Repetir no próximo mês',
@@ -125,6 +141,7 @@ export function Finance({ data, save, create }: ManageProps & { create: () => vo
           </button>
         </div>
       </div>
+      {uid && <DirectReceipts billing={billing} bills={bills} flush={flush} refresh={refresh} />}
       <div className="between period">
         <label className="inline">
           <CalendarDays size={17} />

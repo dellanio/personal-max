@@ -190,3 +190,182 @@ test('Conta da plataforma divergente bloqueia o checkout. Cancelar uma página a
   await stripe.send(stripe.event(session))
   assert.equal((await a(pilot)).subscription.active, 'free')
 })
+
+test('Recebimento direto na conta conectada. Pagamento único, assinatura separada, estorno e exclusão', async (t) => {
+  const { stripe, a, b, db, route, student, workspaceId, pilot } = await setup(4023, t)
+  const invoice = student.invoices![0]
+  const input = { student: student.id, invoice: invoice.id }
+  await a(route + '/receipt', input, 409)
+  await b(route + '/connect', {}, 403)
+  await a(route + '/connect', { account: stripe.platform }, 400)
+  const link = await a(route + '/connect', {})
+  assert.match(link.url, /^https:\/\/connect.stripe.com\//)
+  const connected = [...stripe.accounts.values()][0]
+  assert.equal((await a(route)).connection, 'pending')
+  await a(route + '/receipt', input, 409)
+  connected.ready = true
+  await a(route + '/account', {})
+  assert.equal((await a(route)).connection, 'ready')
+  await a(route + '/receipt', { ...input, amount: 1 }, 400)
+  await b(route + '/receipt', input, 403)
+  await a(route + '/receipt', { ...input, invoice: crypto.randomUUID() }, 404)
+  const checkout = await a(route + '/receipt', input)
+  const session = [...stripe.sessions.values()][0]
+  assert.equal(session.stripeAccount, connected.id)
+  assert.notEqual(session.stripeAccount, stripe.platform)
+  assert.equal(session.mode, 'payment')
+  assert.equal(session.amount, invoice.amount)
+  const key = { id: checkout.id }
+  assert.equal((await a(route + '/receipt', input)).url, checkout.url)
+  assert.equal(stripe.sessions.size, 1)
+  const state = () => a('workspace')
+  const before = await state()
+  session.state = 'paid'
+  const stamp = stripe.event(session)
+  assert.equal((await stripe.send(stamp)).status, 400)
+  assert.equal((await stripe.send(stamp, true, true)).status, 400)
+  assert.equal((await stripe.send({ ...stamp, account: stripe.platform }, true)).status, 400)
+  assert.equal((await state()).revision, before.revision)
+  session.amount++
+  assert.equal((await stripe.send(stamp, true)).status, 422)
+  session.amount--
+  assert.equal((await stripe.send(stamp, true)).status, 200)
+  assert.equal((await stripe.send(stamp, true)).status, 200)
+  await a(route + '/reconcile', key)
+  const settled = await state()
+  assert.equal(settled.revision, before.revision + 1)
+  assert.match(settled.data.students[0].invoices[0].paid, /^\d{4}-\d\d-\d\d$/)
+  assert.equal((await a(pilot)).subscription.active, 'free')
+  assert.equal((await a(route)).receipts[0].status, 'paid')
+  settled.data.students[0].invoices[0].paid = ''
+  await a('workspace', { workspaceId, data: settled.data, revision: settled.revision }, 409, 'PUT')
+  session.state = 'refunded'
+  const refund = stripe.event(session, 'charge.refunded')
+  assert.equal((await stripe.send(refund, true)).status, 200)
+  assert.equal((await stripe.send(refund, true)).status, 200)
+  assert.equal((await state()).data.students[0].invoices[0].paid, '')
+  assert.equal((await state()).revision, settled.revision + 1)
+  session.state = 'paid'
+  await stripe.send(stripe.event(session, 'payment_intent.succeeded', { created: stamp.created }), true)
+  assert.equal((await state()).data.students[0].invoices[0].paid, '')
+  await a(route + '/disconnect', {})
+  assert.equal((await a(route)).connection, 'paused')
+  await a(route + '/receipt', input, 409)
+  assert.ok(!JSON.stringify(stripe.requests).includes(student.name))
+  const current = await state()
+  await a('publication/revoke', {
+    workspaceId,
+    revision: current.revision,
+    previous: current.links[0].version,
+    block: student.weeks[0].blocks[0].id,
+    student: student.id,
+  })
+  const after = await state()
+  after.data.students = after.data.students.slice(1)
+  await a('workspace', { data: after.data, workspaceId, revision: after.revision }, 200, 'PUT')
+  assert.equal(db.prepare('SELECT count(*) n FROM billing_orders WHERE student IS NOT NULL').get()?.n, 0)
+  assert.equal(db.prepare('SELECT count(*) n FROM billing_events').get()?.n, 0)
+})
+test('A conciliação não sobrescreve o Pix manual ou as alterações da fatura', async (t) => {
+  const { stripe, a, route, student, workspaceId } = await setup(4024, t)
+  await a(route + '/connect', {})
+  const account = [...stripe.accounts.values()][0]
+  account.ready = true
+  await a(route + '/account', {})
+  const invoice = student.invoices![0]
+  await a(route + '/receipt', { student: student.id, invoice: invoice.id })
+  const current = await a('workspace')
+  const manual = '2026-04-14'
+  current.data.students[0].invoices[0].paid = manual
+  await a('workspace', { data: current.data, workspaceId, revision: current.revision }, 200, 'PUT')
+  const session = [...stripe.sessions.values()][0]
+  session.state = 'paid'
+  await stripe.send(stripe.event(session), true)
+  assert.equal((await a(route)).receipts[0].status, 'conflict')
+  session.state = 'refunded'
+  await stripe.send(stripe.event(session, 'charge.refunded'), true)
+  assert.equal((await a('workspace')).data.students[0].invoices[0].paid, manual)
+})
+
+async function directTest(t: import('node:test').TestContext) {
+  const app = await setup(4024, t)
+  const { stripe, a, route, student } = app
+  await a(route + '/connect', {})
+  const account = [...stripe.accounts.values()][0]
+  account.ready = true
+  await a(route + '/account', {})
+  const input = { student: student.id, invoice: student.invoices![0].id }
+  const checkout = await a(route + '/receipt', input)
+  return { ...app, account, input, checkout, session: [...stripe.sessions.values()][0] }
+}
+
+test('Recebimento parcial ou disputado exige revisão sem desfazer a baixa integral', async (t) => {
+  const { stripe, a, route, session } = await directTest(t)
+  session.state = 'paid'
+  await stripe.send(stripe.event(session), true)
+  const before = await a('workspace')
+  session.disputed = true
+  assert.equal((await stripe.send(stripe.event(session, 'charge.dispute.created'), true)).status, 200)
+  assert.equal((await a(route)).receipts[0].status, 'conflict')
+  assert.equal((await a('workspace')).revision, before.revision)
+  session.disputed = false
+  await stripe.send(stripe.event(session, 'charge.dispute.closed'), true)
+  assert.equal((await a(route)).receipts[0].status, 'paid')
+  session.partialRefund = 1000
+  await stripe.send(stripe.event(session, 'charge.refunded'), true)
+  assert.equal((await a(route)).receipts[0].status, 'conflict')
+  assert.equal((await a('workspace')).revision, before.revision)
+  session.state = 'refunded'
+  await stripe.send(stripe.event(session, 'charge.refunded'), true)
+  assert.equal((await a('workspace')).data.students[0].invoices[0].paid, '')
+})
+
+test('Fatura editada não é liquidada pelo link antigo e admite nova cobrança após estorno integral', async (t) => {
+  const { a, route, stripe, session, workspaceId, input } = await directTest(t)
+  const { revision, data } = await a('workspace')
+  data.students[0].invoices[0].amount = 9500
+  await a('workspace', { workspaceId, revision, data }, 200, 'PUT')
+  await a(route + '/receipt', input, 409)
+  session.state = 'paid'
+  await stripe.send(stripe.event(session), true)
+  assert.equal((await a(route)).receipts[0].status, 'conflict')
+  assert.equal((await a('workspace')).data.students[0].invoices[0].paid, '')
+  session.state = 'refunded'
+  await stripe.send(stripe.event(session, 'charge.refunded'), true)
+  assert.equal((await a(route)).receipts[0].status, 'refunded')
+  const next = await a(route + '/receipt', input)
+  const latest = [...stripe.sessions.values()].at(-1)!
+  assert.equal(latest.amount, 9500)
+  latest.state = 'paid'
+  await a(route + '/reconcile', { id: next.id })
+  const paid = await a('workspace')
+  assert.ok(paid.data.students[0].invoices[0].paid)
+  await stripe.send(stripe.event(session, 'charge.refunded'), true)
+  assert.equal((await a('workspace')).revision, paid.revision)
+})
+
+test('Evento assinado truncado não aciona o provedor nem credita uma assinatura', async (t) => {
+  const { stripe, a, route, pilot } = await setup(4024, t)
+  await a(route + '/subscription', { plan: 'studio' })
+  const s = [...stripe.sessions.values()][0]
+  s.state = 'paid'
+  const count = stripe.requests.length
+  for (const data of [null, {}, { object: { id: [] } }, { object: { id: '' } }])
+    assert.equal((await stripe.send({ ...stripe.event(s), data })).status, 400)
+  assert.equal(stripe.requests.length, count)
+  assert.equal((await a(pilot)).subscription.active, 'free')
+})
+test('Pode cancelar uma reserva que falhou antes de emitir qualquer link', async (t) => {
+  const { stripe, a, route, pilot } = await setup(4024, t)
+  stripe.setAccount('acct_outra')
+  await a(route + '/subscription', { plan: 'studio' }, 422)
+  const pending = (await a(route)).subscription
+  assert.equal(pending.status, 'pending')
+  await a(route + '/cancel', { id: pending.id })
+  assert.equal((await a(route)).subscription.status, 'cancelled')
+  assert.equal((await a(pilot)).subscription.active, 'free')
+  assert.equal(stripe.sessions.size, 0)
+  stripe.setAccount(stripe.platform)
+  await a(route + '/subscription', { plan: 'pro' })
+  assert.equal(stripe.sessions.size, 1)
+})

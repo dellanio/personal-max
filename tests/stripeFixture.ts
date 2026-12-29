@@ -15,6 +15,8 @@ type Session = {
   amount: number
   currency: string
   ref: string
+  disputed?: boolean
+  partialRefund?: number
   state: 'open' | 'failed' | 'paid' | 'cancelled' | 'refunded' | 'expired'
   until: number
   sub: string
@@ -199,9 +201,9 @@ export async function stripeFixture(port: number) {
               amount: s.amount,
               currency: s.currency,
               payment_intent: s.intent,
-              amount_refunded: s.state === 'refunded' ? s.amount : 0,
+              amount_refunded: s.state === 'refunded' ? s.amount : (s.partialRefund ?? 0),
               refunded: s.state === 'refunded',
-              disputed: false,
+              disputed: !!s.disputed,
             }
           : null,
       })

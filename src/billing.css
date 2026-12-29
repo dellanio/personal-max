@@ -73,3 +73,23 @@
     font-size: 13px;
   }
 }
+
+.receiptSelect {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.receiptSelect select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  text-overflow: ellipsis;
+}
+.billingPane .billingActions > a {
+  text-decoration: none;
+  text-align: center;
+  height: auto;
+  padding-block: 10px;
+}

@@ -353,7 +353,9 @@ app.put('/api/workspace', (req, res) => {
   const previousStudents = new Map(prior.map((s) => [s.id, s.weeks]))
   db.exec('BEGIN')
   try {
+    commerce.guard(user.id, data)
     for (const s of removed) {
+      db.prepare('DELETE FROM billing_orders WHERE owner=? AND student=?').run(user.id, s.id)
       team.removeStudent(user.id, s.id)
       portal.remove(user.id, s.id)
       db.prepare('DELETE FROM restrictions WHERE owner=? AND student=?').run(user.id, s.id)

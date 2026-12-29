@@ -159,9 +159,20 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
   )
   const custom = student ? w.custom.filter((e) => used.has(e.id)) : w.custom
   const selectedMedia = [...sources(custom), student?.photo || '']
-  if (student) json('aluno', student)
-  else {
+  if (student) {
+    json('aluno', student)
+    json(
+      'pagamentos-teste',
+      db
+        .prepare('SELECT amount,status,created,invoice FROM billing_orders WHERE owner=? AND student=?')
+        .all(uid, student.id),
+    )
+  } else {
     json('piloto', services.pilotData(uid))
+    json(
+      'recebimento-teste',
+      db.prepare('SELECT status FROM billing_profiles WHERE owner=?').get(uid) || null,
+    )
     json(
       'pagamentos-teste',
       db
