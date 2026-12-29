@@ -149,7 +149,7 @@ Para servir alunos, execute `npm run build:release`, defina `NODE_ENV=production
 
 No PowerShell, defina `$env:ONNXRUNTIME_NODE_INSTALL = "skip"` antes de executar `npm ci`.
 
-Abra [localhost na porta 3000](http://localhost:3000). O processo atende em todas as interfaces. A variável PORT altera a porta e DATA_DIR define onde gravar o SQLite e os uploads. Por padrão esses dados ficam em `data/`. Preserve a pasta entre reinicializações e faça cópia segura da chave de avaliações e relatos de esforço. Para produção, separe a chave do banco com `ASSESSMENT_KEY_FILE`. Use uma instância com disco persistente. Para desenvolvimento, mantenha a API na porta 3000 e execute `npm run dev` em outro terminal. O Vite encaminha API e uploads. Teste o modo offline com o build servido por `npm start`.
+Abra [localhost na porta 3000](http://localhost:3000). Por padrão o processo atende em todas as interfaces. Para restringir uma execução direta à própria máquina, use `PM_BIND_HOST=127.0.0.1 npm start`. A variável PORT altera a porta e DATA_DIR define onde gravar o SQLite e os uploads. Por padrão esses dados ficam em `data/`. Preserve a pasta entre reinicializações e faça cópia segura da chave de avaliações e relatos de esforço. Para produção, separe a chave do banco com `ASSESSMENT_KEY_FILE`. Use uma instância com disco persistente. Para desenvolvimento, mantenha a API na porta 3000 e execute `npm run dev` em outro terminal. O Vite encaminha API e uploads. Teste o modo offline com o build servido por `npm start`.
 
 ## Experimentar em cinco minutos
 

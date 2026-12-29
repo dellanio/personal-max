@@ -8,6 +8,8 @@ A engenharia pode repetir os ensaios abaixo com dados fictícios. O titular deci
 
 Use um clone isolado, com histórico desde a 1.1 e os [pré-requisitos de instalação](../../README.md#obter-o-projeto). Registre a revisão e o ambiente na ficha privada. A versão de referência destes testes está em [`b76a592`](https://github.com/dellanio/personal-max/commit/b76a5926fa5b19bb0431589278be115540813b01).
 
+**Isole também a rede.** O servidor iniciado diretamente escuta em todas as interfaces IPv4 por padrão. Para os ensaios diretos, use `PM_BIND_HOST=127.0.0.1 npm start`. Os testes que usam `tests/fixture.ts` já restringem a API à máquina local. As versões históricas da atualização ignoram essa opção. Bloqueie o acesso externo às portas de teste, inclusive à 4156 durante a restauração. Não encaminhe essas portas pelo proxy da instalação.
+
 1. Confira `git status --short`, `git rev-parse HEAD` e `git lfs fsck`. Execute `sha256sum --check SHA256SUMS` dentro de `models/minilm` e de `models/whisper-base`.
 2. Execute a [sequência de verificação](../HOMOLOGACAO.md#verifica%C3%A7%C3%A3o-t%C3%A9cnica-e-revers%C3%A3o) até `npm run check`. Ela cria a compilação interna de revisão, executa os testes e percorre as telas. Use essa compilação para os ensaios opcionais de navegador.
 3. Rode os complementos abaixo em separado e registre as lacunas por frente. Use contas, fichas e documentos fictícios. A inspeção automática das mídias só cobre integridade e reprodução.

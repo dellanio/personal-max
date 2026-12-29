@@ -87,6 +87,7 @@ async function rehearse(sequence, smtp) {
       env: {
         PATH: process.env.PATH,
         NODE_ENV: 'production',
+        PM_BIND_HOST: '127.0.0.1',
         PUBLIC_ORIGIN: 'https://personalmax.example',
         PORT: String(port),
         DATA_DIR: resolve(folder, 'data'),

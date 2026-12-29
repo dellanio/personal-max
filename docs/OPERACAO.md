@@ -16,7 +16,7 @@ curl --fail http://127.0.0.1:3000/api/health
 ```
 
 4. Configure o proxy no mesmo servidor. Encaminhe o domínio na raiz para `127.0.0.1:3000`, preserve a origem da requisição, redirecione HTTP para HTTPS e não armazene respostas privadas em cache. Limite tentativas de autenticação e volumes de requisições no proxy. [Configure o IP do proxy para o portal](#códigos-do-portal-atrás-do-proxy). Para uploads, permita o corpo multipart de 30 MB mais o cabeçalho. Evite registrar caminhos completos de links de treino, cookies, senhas, códigos, corpo das solicitações e dados clínicos.
-5. Teste com contas fictícias de responsável e professor. Valide o domínio no celular, publicação, entrega de e-mail, revogação, reabertura sem rede e restauração de uma cópia. A resposta `{"ok":true}` de `/api/health` verifica a API e uma leitura do SQLite. Ela não mede entregabilidade de e-mail, espaço em disco nem disponibilidade do proxy.
+5. Teste com contas fictícias de responsável e professor. Valide o domínio no celular, publicação, entrega de e-mail, revogação, reabertura sem rede e restauração de uma cópia. A resposta `{"ok":true}` de `/api/health` confirma que a API encontrou a linha de controle no SQLite. Uma falha na consulta ou uma linha ausente gera HTTP 503 com `{"ok":false}`. Ela não mede entregabilidade de e-mail, espaço em disco nem disponibilidade do proxy.
 
 A imagem usa Node 24, FFmpeg estático e o usuário sem privilégios `node`. O Compose mantém o sistema de arquivos raiz em modo de leitura, com volumes separados para `/data` e `/keys`. A origem declarada deve coincidir com o domínio usado no navegador. O modo de produção exige HTTPS, emite cookies Secure e aplica HSTS. Uma instalação direta pode usar o fluxo do [README](../README.md) com as mesmas variáveis, um supervisor de processos e proxy. Para múltiplas réplicas, revise primeiro a arquitetura do banco, sessões e limites de tentativas.
 
@@ -51,6 +51,7 @@ Para retirar um movimento da expansão, siga as [instruções de suspensão e co
 | Variável | Valor esperado |
 | --- | --- |
 | `NODE_ENV` | `production` na imagem. Na execução local de desenvolvimento, pode ficar ausente |
+| `PM_BIND_HOST` | Na execução direta, `127.0.0.1` restringe a API à máquina do proxy. O padrão `0.0.0.0` mantém a escuta nas interfaces IPv4. No Compose, mantenha esse padrão dentro do contêiner e exponha somente a porta local do host. |
 | `PUBLIC_ORIGIN` | Origem HTTPS obrigatória no modo de produção |
 | `PORTAL_PROXY_IP` | IP exato do proxy imediato que substitui `X-Real-IP`. Deixe vazio em acesso direto |
 | `DATA_DIR` | Banco SQLite e diretório `uploads`. O padrão local é `data` |

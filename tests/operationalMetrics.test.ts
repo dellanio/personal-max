@@ -2,6 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { EventEmitter, once } from 'node:events'
 import express from 'express'
+import { createServer } from 'node:net'
+import { networkInterfaces } from 'node:os'
 import { DatabaseSync } from 'node:sqlite'
 import { launch } from './fixture.ts'
 import { apiMetrics, operationalMetrics } from '../server/operationalMetrics.ts'
@@ -26,6 +28,24 @@ test('A saúde do serviço requer a linha de controle e falha sem expor dados do
   await probe(false)
   db.exec('ALTER TABLE unavailable RENAME TO vault_meta')
   await probe(true)
+})
+
+test('A API de ensaio atende no loopback e não ocupa o endereço da rede local', async (t) => {
+  const port = 4172
+  const { url, stop } = await launch(port)
+  t.after(stop)
+  assert.equal((await fetch(url + '/api/health')).status, 200)
+  // A second listener can acquire this port only when the API did not bind to all interfaces.
+  const address = Object.values(networkInterfaces())
+    .flat()
+    .find((ip) => ip?.family === 'IPv4' && !ip.internal)
+  if (!address) return
+  const other = createServer((socket) => socket.destroy())
+  t.after(() => {
+    if (other.listening) other.close()
+  })
+  other.listen(port, address.address)
+  await once(other, 'listening')
 })
 
 class Reply extends EventEmitter {

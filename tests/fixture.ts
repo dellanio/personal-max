@@ -38,6 +38,7 @@ export async function launch(
         SMTP_USER: '',
         SMTP_PASSWORD: '',
         ...environment,
+        PM_BIND_HOST: '127.0.0.1',
         ASSESSMENT_KEY_FILE: resolve(folder, 'assessments.key'),
         PORT: String(port),
         DATA_DIR: resolve(folder),

@@ -37,6 +37,9 @@ process.umask(0o077)
 const app = express()
 app.enable('case sensitive routing')
 const production = process.env.NODE_ENV === 'production'
+const host = process.env.PM_BIND_HOST ?? '0.0.0.0'
+if (host !== '127.0.0.1' && host !== '0.0.0.0')
+  throw Error('Configure PM_BIND_HOST com 127.0.0.1 ou 0.0.0.0.')
 const origin = process.env.PUBLIC_ORIGIN
 if (production && (!origin || !origin.startsWith('https://') || new URL(origin).origin !== origin))
   throw Error('Configure PUBLIC_ORIGIN com a origem HTTPS, sem caminho ou barra final.')
@@ -906,4 +909,4 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   res.status(500).json({ message: 'Falha no servidor. Tente novamente.' })
 })
 const port = Number(process.env.PORT || 3000)
-app.listen(port, '0.0.0.0', () => console.log('PersonalMax disponível na porta ' + port))
+app.listen(port, host, () => console.log('PersonalMax disponível na porta ' + port))
