@@ -45,7 +45,8 @@ const credential = z.strictObject({
 function verifiedAuthors() {
   const entries = new Map<string, NutritionAuthor>()
   try {
-    const parsed = z.array(credential).parse(JSON.parse(process.env.NUTRITION_AUTHORS || '[]'))
+    // Only an explicit, valid JSON array represents a new professional roster.
+    const parsed = z.array(credential).parse(JSON.parse(process.env.NUTRITION_AUTHORS ?? ''))
     const registrations = new Set<string>()
     for (const { id, ...profile } of parsed) {
       if (
@@ -109,10 +110,8 @@ function context(grant: Grant, version: number) {
 export function nutrition(app: Express, db: DatabaseSync, services: Services) {
   const { requireOwner, portal, mail, limit, vault } = services
   const fail: Failure = services.fail
-  const authors = verifiedAuthors()
-  const configured = process.env.NUTRITION_ENABLED === '1'
-  const paused = configured && !authors
-  const enabled = configured && !paused
+  const authors = process.env.NUTRITION_ENABLED === '1' ? verifiedAuthors() : null
+  const enabled = authors !== null
   const desk = '/api/nutrition/:workspace',
     area = '/api/portal/nutrition/:binding'
   db.exec(
@@ -178,13 +177,16 @@ export function nutrition(app: Express, db: DatabaseSync, services: Services) {
       'UPDATE nutrition_versions SET content=NULL,closed=?,reason=? WHERE grant_id=? AND closed IS NULL',
     ).run(closed, reason, grant)
   }
-  function refreshGrant(grant: Grant) {
+  function expirePlan(id: string) {
     const open = db
       .prepare('SELECT until FROM nutrition_versions WHERE grant_id=? AND closed IS NULL')
-      .get(grant.id)
-    if (open && String(open.until) < date()) retire(grant.id, 'expired', endOf(String(open.until)))
+      .get(id)
+    if (open && String(open.until) < date()) retire(id, 'expired', endOf(String(open.until)))
+  }
+  function refreshGrant(grant: Grant) {
+    expirePlan(grant.id)
     if (grant.validUntil < date()) end(grant.id, 'expirada', endOf(grant.validUntil))
-    else if (!paused && JSON.stringify(profile(grant.author)) !== grant.profile)
+    else if (enabled && JSON.stringify(profile(grant.author)) !== grant.profile)
       end(grant.id, 'credencial encerrada')
     else return true
     return false
@@ -371,6 +373,7 @@ export function nutrition(app: Express, db: DatabaseSync, services: Services) {
         if (verdict !== 'clean') fail(503, 'Varredura indisponível. Nada foi publicado. Tente novamente.')
         const version = grant.lastVersion + 1
         const encrypted = vault.seal(file.buffer, context(grant, version))
+        expirePlan(grant.id)
         retire(grant.id, 'replaced')
         db.prepare(
           'INSERT INTO nutrition_versions(grant_id,version,starts,until,created,content) VALUES(?,?,?,?,?,?)',

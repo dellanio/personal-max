@@ -397,17 +397,28 @@ test('Outro autor habilitado não altera, substitui nem retira um plano alheio. 
   assert.deepEqual(await pupil.request(portal + '/document', { grant, previous: 1 }), file)
 })
 
-test('Desligar a entrega revoga o plano, mantém só o histórico temporário e preserva o treino', async (t) => {
+test('Desligar suspende a entrega, preserva o PDF e ainda permite exportar metadados e revogar', async (t) => {
   const f = await scenario(t)
   const grant = await f.grant()
-  await f.author.request(f.desk + '/document', upload(grant, 0))
-  await f.restart({ NUTRITION_ENABLED: '' })
+  const file = pdf(),
+    input = { grant, previous: 1 }
+  await f.author.request(f.desk + '/document', upload(grant, 0, file))
+  await f.restart({ NUTRITION_ENABLED: '0', NUTRITION_AUTHORS: '[]' })
   assert.equal((await f.pupil.request('portal/home')).id, f.binding)
-  assert.equal((await f.pupil.request(f.portal)).grant, null)
-  await f.pupil.request(f.portal + '/document', { grant, previous: 1 }, 409)
-  assert.equal(f.db.prepare('SELECT count(content) n FROM nutrition_versions').get()?.n, 0)
-  const archive = unzipSync(await f.pupil.request(f.portal + '/export', { grant: null, previous: 0 }))
+  const state = await f.pupil.request(f.portal)
+  assert.equal(state.enabled, false)
+  assert.equal(state.grant?.id, grant)
+  await f.author.request(f.desk + '/invite', {}, 403)
+  await f.author.request(f.desk + '/document', upload(grant, 1), 403)
+  await f.pupil.request(f.portal + '/document', input, 410)
+  assert.equal(f.db.prepare('SELECT count(content) n FROM nutrition_versions').get()?.n, 1)
+  const archive = unzipSync(await f.pupil.request(f.portal + '/export', input))
   assert.deepEqual(Object.keys(archive), ['alimentacao.json'])
+  await f.restart({ NUTRITION_ENABLED: '1', NUTRITION_AUTHORS: JSON.stringify([f.credentials]) })
+  assert.deepEqual(await f.pupil.request(f.portal + '/document', input), file)
+  await f.restart({ NUTRITION_ENABLED: undefined, NUTRITION_AUTHORS: '[' })
+  await f.pupil.request(f.portal + '/revoke', { grant })
+  assert.equal(f.db.prepare('SELECT count(content) n FROM nutrition_versions').get()?.n, 0)
   f.db.prepare('UPDATE nutrition_grants SET ended=?').run(date(-31))
   await f.restart({})
   assert.equal((await f.pupil.request('portal/home')).nutrition, undefined)
@@ -425,21 +436,68 @@ test('Tempo offline não prorroga a retenção de conteúdo nem do histórico', 
   assert.equal(f.db.prepare('SELECT COUNT(*) n FROM nutrition_versions').get()?.n, 0)
 })
 
-test('Erro de configuração bloqueia a entrega sem apagar todos os documentos ou impedir a revogação', async (t) => {
+for (const [label, value] of [
+  ['ausente', undefined],
+  ['vazia', ''],
+  ['em branco', '   '],
+  ['inválida', '['],
+] as const)
+  test(
+    'Lista de profissionais ' + label + ' pausa leituras sem impedir a restauração ou a revogação',
+    async (t) => {
+      const f = await scenario(t)
+      const grant = await f.grant()
+      const document = f.portal + '/document',
+        input = { grant, previous: 1 }
+      const file = pdf('Documento de teste')
+      await f.author.request(f.desk + '/document', upload(grant, 0, file))
+      await f.restart({ NUTRITION_AUTHORS: value }, true)
+      assert.equal((await f.pupil.request(f.portal)).enabled, false)
+      await f.author.request(f.desk, undefined, 403)
+      await f.pupil.request(document, input, 410)
+      const archive = unzipSync(await f.pupil.request(f.portal + '/export', input))
+      assert.deepEqual(Object.keys(archive), ['alimentacao.json'])
+      await f.restart({ NUTRITION_AUTHORS: JSON.stringify([f.credentials]) })
+      assert.deepEqual(await f.pupil.request(document, input), file)
+      await f.restart({ NUTRITION_AUTHORS: value }, true)
+      await f.pupil.request(f.portal + '/revoke', { grant })
+      assert.equal(f.db.prepare('SELECT COUNT(content) n FROM nutrition_versions').get()?.n, 0)
+    },
+  )
+
+test('O histórico preserva a expiração à meia-noite UTC antes de uma substituição imediata', async (t) => {
   const f = await scenario(t)
   const grant = await f.grant()
-  const document = f.portal + '/document',
-    input = { grant, previous: 1 }
-  const file = pdf('Documento de teste')
-  await f.author.request(f.desk + '/document', upload(grant, 0, file))
-  await f.restart({ NUTRITION_AUTHORS: '[' })
+  await f.author.request(f.desk + '/document', upload(grant, 0))
+  // A nova vigência é cadastrada antes da primeira leitura ou limpeza periódica do dia.
+  f.db.prepare('UPDATE nutrition_versions SET starts=?,until=?').run(date(-10), date(-1))
+  await f.author.request(f.desk + '/document', upload(grant, 1))
+  const zip = unzipSync(await f.pupil.request(f.portal + '/export', { grant, previous: 2 }))
+  const [prior, current] = JSON.parse(strFromU8(zip['alimentacao.json'])).grants[0].versions
+  assert.equal(prior.status, 'expired')
+  assert.equal(prior.closed, date() + 'T00:00:00.000Z')
+  assert.equal(current.status, 'current')
+})
+
+test('A opção desligada ignora a lista sem aviso. A opção ligada diagnostica a lista inválida', async (t) => {
+  const f = await scenario(t, false)
+  await f.restart({ NUTRITION_ENABLED: '0', NUTRITION_AUTHORS: '[' })
+  assert.equal((await f.pupil.request('portal/home')).nutrition, undefined)
+  await f.restart({ NUTRITION_ENABLED: '1' }, true)
   await f.author.request(f.desk, undefined, 403)
-  await f.pupil.request(document, input, 410)
-  const archive = unzipSync(await f.pupil.request(f.portal + '/export', input))
-  assert.deepEqual(Object.keys(archive), ['alimentacao.json'])
-  await f.restart({ NUTRITION_AUTHORS: JSON.stringify([f.credentials]) })
-  assert.deepEqual(await f.pupil.request(document, input), file)
-  await f.restart({ NUTRITION_AUTHORS: '[' })
-  await f.pupil.request(f.portal + '/revoke', { grant })
-  assert.equal(f.db.prepare('SELECT COUNT(content) n FROM nutrition_versions').get()?.n, 0)
+})
+
+test('A expiração apaga o PDF durante a pausa sem revogar autorização ainda vigente', async (t) => {
+  const f = await scenario(t)
+  const grant = await f.grant()
+  await f.author.request(f.desk + '/document', upload(grant, 0))
+  f.db.prepare('UPDATE nutrition_versions SET until=?').run(date(-1))
+  await f.restart({ NUTRITION_ENABLED: '0' })
+  const { grant: current } = await f.pupil.request(f.portal)
+  assert.equal(current?.id, grant)
+  assert.equal(current.plan.status, 'expired')
+  assert.equal(f.db.prepare('SELECT count(content) n FROM nutrition_versions').get()?.n, 0)
+  await f.restart({ NUTRITION_ENABLED: '1' })
+  await f.pupil.request(f.portal + '/document', { grant, previous: 1 }, 410)
+  await f.author.request(f.desk + '/document', upload(grant, 1))
 })

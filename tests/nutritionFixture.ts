@@ -98,13 +98,31 @@ export function session(url: string) {
 export async function nutritionFixture(port: number) {
   const mail = await mailbox()
   const clam = await scanner()
-  const server = await launch(port, {
-    ...mail.env,
-    PORTAL_PROXY_IP: '',
-    NUTRITION_ENABLED: '',
-    NUTRITION_AUTHORS: '[]',
-    NUTRITION_CLAMD_PORT: clam.port,
-  })
+  const expected: number[] = [],
+    received: number[] = []
+  let generation = 0
+  function consumeWarning(line: string) {
+    if (line !== 'PersonalMax: confira a configuração dos profissionais de alimentação.') return false
+    received.push(generation)
+    return expected[received.length - 1] === generation
+  }
+  const server = await launch(
+    port,
+    {
+      ...mail.env,
+      PORTAL_PROXY_IP: '',
+      NUTRITION_ENABLED: '',
+      NUTRITION_AUTHORS: undefined,
+      NUTRITION_CLAMD_PORT: clam.port,
+    },
+    process.cwd(),
+    consumeWarning,
+  )
+  async function restart(overrides: Record<string, string | undefined>, expectWarning = false) {
+    generation++
+    if (expectWarning) expected.push(generation)
+    await server.restart(overrides)
+  }
   const { url } = server
   const owner = session(url),
     author = session(url),
@@ -142,7 +160,7 @@ export async function nutritionFixture(port: number) {
   const credentials = { ...identity, id: authorId }
   const enable = async (overrides: Record<string, string> = {}) => {
     await verify(author, authorId, professional)
-    await server.restart({
+    await restart({
       NUTRITION_ENABLED: '1',
       NUTRITION_AUTHORS: JSON.stringify([credentials]),
       ...overrides,
@@ -156,6 +174,7 @@ export async function nutritionFixture(port: number) {
   }
   return {
     ...server,
+    restart,
     owner,
     author,
     pupil,
@@ -183,6 +202,11 @@ export async function nutritionFixture(port: number) {
       await server.stop()
       await clam.stop()
       await mail.stop()
+      assert.deepEqual(
+        received,
+        expected,
+        'deve haver exatamente um aviso em cada inicialização com lista inválida e área ligada',
+      )
     },
   }
 }

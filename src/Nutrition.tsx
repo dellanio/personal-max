@@ -61,12 +61,16 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const active = useRef<AbortController | null>(null)
+  const active = useRef<{ request: AbortController; silent: boolean } | null>(null)
   const run = useCallback(
     async (action?: Action<T>, silent = false) => {
-      if (active.current) return
+      // A background read must neither swallow a click nor overwrite its result.
+      if (active.current) {
+        if (silent || !active.current.silent) return
+        active.current.request.abort()
+      }
       const request = new AbortController()
-      active.current = request
+      active.current = { request, silent }
       const timer = setTimeout(() => request.abort(), 30000)
       if (!silent) {
         setBusy(true)
@@ -84,7 +88,7 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
         refreshed = true
         commit?.(next)
       } catch (e) {
-        if (active.current !== request) return
+        if (active.current?.request !== request) return
         if (
           !refreshed &&
           !(action && e instanceof HttpError && [400, 410, 422, 429, 503].includes(e.status))
@@ -97,7 +101,7 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
         )
       } finally {
         clearTimeout(timer)
-        if (active.current === request) {
+        if (active.current?.request === request) {
           active.current = null
           setBusy(false)
         }
@@ -111,7 +115,7 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
       if (!document.hidden) run(undefined, true)
     }
     const hide = () => {
-      active.current?.abort()
+      active.current?.request.abort()
       active.current = null
       setData(undefined)
     }
@@ -121,7 +125,7 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
     document.addEventListener('visibilitychange', refresh)
     return () => {
       clearInterval(timer)
-      active.current?.abort()
+      active.current?.request.abort()
       active.current = null
       window.removeEventListener('pagehide', hide)
       window.removeEventListener('pageshow', refresh)

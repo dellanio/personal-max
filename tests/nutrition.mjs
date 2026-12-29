@@ -27,6 +27,7 @@ const setSession = async (page, client, portal) => {
 const pageFor = async (client, portal = false) => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 920 }, locale: 'pt-BR' })
   const page = await context.newPage()
+  if (portal) await page.clock.install()
   page.setDefaultTimeout(6000)
   page.on('pageerror', (error) => errors.push(error.message))
   await setSession(page, client, portal)
@@ -59,6 +60,17 @@ const fits = async (page, title) => {
   }
 }
 const focused = (target) => target.evaluate((el) => el === document.activeElement)
+async function waitForRoute(promise) {
+  let timer
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(Error('A requisição esperada não chegou.')), 10000)
+  })
+  try {
+    await Promise.race([promise, timeout])
+  } finally {
+    clearTimeout(timer)
+  }
+}
 
 try {
   await f.enable()
@@ -167,6 +179,9 @@ try {
   pupil.on('download', (download) => downloads.push(download))
   const other = session(f.url)
   await f.bind(other, f.data.students[1].id)
+  // Keep periodic reads outside the simulated cookie switch and server restarts.
+  // Resume the shared clock before loading the second tab.
+  await pupil.clock.pauseAt(new Date(Date.now() + 1000))
   await pupil.route(
     '**/api/' + f.portal + '/export',
     async (route) => {
@@ -190,7 +205,7 @@ try {
     async (route) => {
       const response = await route.fetch()
       assert.equal(response.status(), 200)
-      await f.restart({ NUTRITION_AUTHORS: '[' })
+      await f.restart({ NUTRITION_AUTHORS: '[' }, true)
       await route.fulfill({ response })
     },
     { times: 1 },
@@ -201,7 +216,9 @@ try {
   await click(pupil, 'Atualizar alimentação')
   await button(pupil, 'Baixar plano (PDF)').waitFor()
   assert.equal(downloads.length, 0, 'a suspensão durante o download impede a entrega do PDF')
+  await pupil.clock.resume()
   const sibling = await pupil.context().newPage()
+  sibling.setDefaultTimeout(6000)
   await sibling.goto(pupil.url())
   await click(sibling, 'Alimentação')
   const block = Promise.withResolvers(),
@@ -218,12 +235,50 @@ try {
     { times: 1 },
   )
   await click(pupil, 'Baixar plano (PDF)')
-  await block.promise
+  await waitForRoute(block.promise)
   await click(sibling, 'Revogar autorização')
-  await click(sibling, 'Confirmar revogação')
-  await sibling.getByLabel('Código do profissional').waitFor()
-  release.resolve()
+  // Hold the real background GET, then confirm exactly once while it is outstanding.
+  const reading = Promise.withResolvers(),
+    allowRead = Promise.withResolvers(),
+    finished = Promise.withResolvers()
+  let revocations = 0
+  sibling.on('request', (r) => {
+    if (r.method() === 'POST' && r.url().endsWith(f.portal + '/revoke')) revocations++
+  })
+  await sibling.route(
+    '**/api/' + f.portal,
+    async (route) => {
+      const response = await route.fetch()
+      assert.equal(response.status(), 200)
+      assert.ok((await response.json()).grant)
+      reading.resolve()
+      await allowRead.promise
+      try {
+        await route.fulfill({ response })
+      } finally {
+        finished.resolve()
+      }
+    },
+    { times: 1 },
+  )
+  await sibling.clock.fastForward(16000)
+  await waitForRoute(reading.promise)
+  try {
+    const revoked = sibling.waitForResponse(
+      (r) => r.url().endsWith(f.portal + '/revoke') && r.status() === 200,
+    )
+    await click(sibling, 'Confirmar revogação')
+    await revoked
+    await sibling.getByLabel('Código do profissional').waitFor()
+  } finally {
+    allowRead.resolve()
+    release.resolve()
+  }
+  await waitForRoute(finished.promise)
   await pupil.getByLabel('Código do profissional').waitFor()
+  assert.equal(revocations, 1)
+  assert.equal((await f.pupil.request(f.portal)).grant, null)
+  assert.equal(await button(sibling, 'Baixar plano (PDF)').count(), 0)
   assert.equal(downloads.length, 0, 'um arquivo suspenso não deve ser entregue após revogação')
   await author.keyboard.press('Escape')
   await panel.waitFor({ state: 'hidden' })
@@ -246,7 +301,7 @@ try {
   assert.equal(cache.session, 0)
   assert.deepEqual(errors, [])
   console.log(
-    'OK · alimentação, autorização e recusa, PDF e ZIP, retirada e revogação em duas abas, cache, teclado, foco e telas de 320 a 1440 px',
+    'OK · alimentação, autorização e recusa, PDF e ZIP, retirada e revogação em duas abas com consulta automática pendente, cache, teclado, foco e telas de 320 a 1440 px',
   )
 } finally {
   await browser.close()

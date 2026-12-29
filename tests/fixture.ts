@@ -3,11 +3,18 @@ import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync, mkdirSync } from 'node:fs'
 import { once } from 'node:events'
 import { resolve } from 'node:path'
-export async function launch(port: number, environment: Record<string, string> = {}, cwd = process.cwd()) {
+import { createInterface } from 'node:readline'
+type Environment = Record<string, string | undefined>
+export async function launch(
+  port: number,
+  environment: Environment = {},
+  cwd = process.cwd(),
+  consumeStderr?: (line: string) => boolean,
+) {
   mkdirSync('test-results', { recursive: true })
   const folder = mkdtempSync('test-results/isolated-')
-  const create = () =>
-    spawn(process.execPath, [resolve('server/app.ts')], {
+  const create = () => {
+    const child = spawn(process.execPath, [resolve('server/app.ts')], {
       cwd,
       env: {
         ...process.env,
@@ -28,12 +35,19 @@ export async function launch(port: number, environment: Record<string, string> =
         PORT: String(port),
         DATA_DIR: resolve(folder),
       },
-      stdio: ['ignore', 'pipe', 'inherit'],
+      stdio: ['ignore', 'pipe', consumeStderr ? 'pipe' : 'inherit'],
     })
+    if (consumeStderr && child.stderr) {
+      createInterface({ input: child.stderr }).on('line', (line) => {
+        if (!consumeStderr(line)) process.stderr.write(line + '\n')
+      })
+    }
+    return child
+  }
   let server = create()
   async function ready() {
     await Promise.race([
-      once(server.stdout, 'data'),
+      once(server.stdout!, 'data'),
       once(server, 'exit').then(() => {
         throw new Error('Falha ao iniciar servidor')
       }),
@@ -52,7 +66,7 @@ export async function launch(port: number, environment: Record<string, string> =
       await once(server, 'exit')
     }
   }
-  async function restart(overrides: Record<string, string>) {
+  async function restart(overrides: Environment) {
     await halt()
     environment = { ...environment, ...overrides }
     server = create()

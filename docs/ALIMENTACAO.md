@@ -34,11 +34,18 @@ O limite é **5 MiB** (5.242.880 bytes). A primeira versão aceita apenas PDF si
 
 O servidor envia os bytes em memória pelo protocolo local `INSTREAM` e exige a resposta limpa exata do ClamAV. Detecção, falha de conexão, porta ausente, resposta incompleta ou demora acima de 10 segundos bloqueiam a publicação. O envio não substitui o plano anterior quando falha. Há até dois envios simultâneos por processo. O servidor revalida a sessão profissional, a autorização, as datas e a revisão antes da gravação. Em conflito, atualize os vínculos e confira a versão antes de tentar de novo.
 
+### Pausa e retomada
+
+Defina `NUTRITION_ENABLED=0` e reinicie a aplicação para pausar a área. A opção desligada ignora a lista de profissionais e não gera aviso. Com `NUTRITION_ENABLED=1`, a ausência de `NUTRITION_AUTHORS`, um valor em branco ou uma lista inválida também causam uma pausa, com um alerta genérico no servidor. Mantenha o campo em branco quando a lista não estiver disponível.
+
+A pausa preserva as autorizações e os PDFs ainda válidos. Ela bloqueia novas autorizações, envios e downloads de documentos. O aluno continua podendo revogar e exportar os metadados em ZIP, sem o PDF. O navegador confere a disponibilidade novamente antes de entregar uma resposta em trânsito. Os prazos de vigência e retenção continuam correndo. Revogação, vencimento e exclusão continuam apagando o conteúdo correspondente.
+
+Para retomar, confira e restaure a lista válida com as mesmas credenciais, defina `NUTRITION_ENABLED=1` e reinicie todas as instâncias. Confira a leitura de um plano vigente em uma sessão de teste. Os códigos pendentes devem ser reemitidos. Para pausar apenas novos envios, deixe a porta do antivírus vazia e preserve a habilitação e a lista.
+
 ### Revogação e descadastramento
 
-- Para retirar a habilitação, suspenda a entrada de novos pedidos na instância durante a troca, retire o UUID da lista, reinicie todas as instâncias com a mesma configuração e confira a recusa da área profissional. Não mantenha uma instância com a lista antiga em atendimento. A remoção ou alteração da credencial, o vencimento ou a perda da confirmação do e-mail encerram os vínculos correspondentes. Reabilitar o autor não restaura os planos revogados.
-- **Desligar a área encerra todas as autorizações e apaga os PDFs** na inicialização. Uma lista válida vazia também retira todos os autores. Oriente os alunos a exportar os dados antes de uma desativação programada. Para pausar somente novos envios, deixe a porta do antivírus vazia e preserve a habilitação e a lista.
-- Se a lista estiver malformada com a área ligada, o servidor bloqueia a entrega e novos envios até a correção. O aluno ainda pode revogar e exportar o histórico sem PDF. Corrija a lista, confira os registros e reinicie. O alerta de configuração não inclui nomes, códigos ou conteúdo clínico.
+- Para retirar a habilitação, suspenda a entrada de novos pedidos durante a troca. Com `NUTRITION_ENABLED=1`, retire o UUID da lista JSON válida, reinicie todas as instâncias com a mesma configuração e confira a recusa da área profissional. A remoção ou alteração da credencial, o vencimento ou a perda da confirmação do e-mail encerram os vínculos correspondentes. Reabilitar o autor não restaura os planos revogados.
+- **Com a área ligada, `NUTRITION_AUTHORS=[]` remove todos os profissionais e apaga todos os PDFs.** Use essa lista vazia explícita apenas quando a remoção for intencional. Oriente os alunos a exportar os arquivos antes de um descadastramento programado.
 - A substituição ou remoção do acesso ao portal, a exclusão do aluno ou da conta responsável e a exclusão da conta de autoria removem os respectivos vínculos, versões, acessos e códigos associados por transação e chaves estrangeiras. Retire também o UUID desativado da configuração do operador.
 
 ## Proteção e retenção
@@ -52,7 +59,7 @@ O servidor envia os bytes em memória pelo protocolo local `INSTREAM` e exige a 
 
 Cada consulta exige sessão válida e vínculo exato. O servidor usa respostas privadas sem cache para PDF e ZIP. Os arquivos e a trilha ficam fora do JSON de edição, das publicações e do armazenamento offline. O banco mantém os metadados em tabelas privadas. Proteja o volume e os backups, guarde a chave do cofre separadamente, limite acessos e aplique os prazos também a restaurações e cópias de segurança.
 
-A limpeza ocorre na inicialização e a cada cinco minutos. O vencimento bloqueia a leitura imediatamente e a consulta do vínculo também limpa o PDF vencido. A contagem dos prazos de expiração usa a data original, inclusive após indisponibilidade. O portal pode oferecer a exportação do histórico até o fim do prazo, mesmo com a área desligada.
+A limpeza ocorre na inicialização e a cada cinco minutos. O vencimento bloqueia a leitura imediatamente e a consulta do vínculo também limpa o PDF vencido. O histórico registra o vencimento à meia-noite UTC do dia seguinte ao último dia válido, inclusive após indisponibilidade ou substituição antes da próxima limpeza. O portal pode oferecer a exportação do histórico até o fim do prazo, mesmo com a área desligada.
 
 Restrinja os registros do proxy. Não registre caminhos com identificadores, corpos, códigos, cookies, nomes de arquivos, dados de saúde ou conteúdo das fichas. Para acompanhamento técnico use somente contagens agregadas por resultado HTTP dos envios e leituras, sem identificadores pessoais.
 
