@@ -4,7 +4,7 @@ Comece pelo [contexto do projeto](contexto/personal-max.md) e consulte o [proced
 
 A pasta `.memory/` reúne as páginas compartilhadas do projeto `dellanio-personal-max` no workspace `default`. Use `contexto/` para o estado do produto, `decisions/` para decisões e seus motivos, `procedures/` para procedimentos, `concepts/` para conceitos e `gotchas/` para problemas conhecidos.
 
-Para preparar a próxima rodada, consulte o [plano de homologação e piloto da versão 2.0](../docs/superpowers/plans/2026-12-29-homologacao-piloto.md). Os modelos são públicos. Mantenha decisões individuais, dados de campo e evidências preenchidas fora da memória compartilhada.
+Para preparar a próxima rodada, consulte o [plano de homologação e piloto da versão 2.0](../docs/superpowers/plans/2026-12-29-homologacao-piloto.md). Para repetir os ensaios, siga a [verificação técnica](../docs/piloto/VERIFICACAO-TECNICA.md). Os modelos são públicos. Mantenha decisões individuais, dados de campo e evidências preenchidas fora da memória compartilhada.
 
 ## Sincronizar com o AI Memory
 

@@ -21,7 +21,7 @@ O [portal do aluno](docs/PORTAL.md) reúne as fichas, a agenda e a evolução. D
 
 ## Próxima etapa · Homologação e piloto
 
-O [plano da rodada](docs/superpowers/plans/2026-12-29-homologacao-piloto.md) detalha as quatro verificações para abrir o piloto com 8 a 12 profissionais e as [oito decisões independentes](docs/HOMOLOGACAO.md#decis%C3%B5es-ainda-em-aberto). A equipe dispõe de um [roteiro de campo](docs/piloto/ROTEIRO.md) e de uma [planilha em branco](docs/superpowers/plans/2026-12-29-homologacao-piloto.xlsx). Mantenha os registros preenchidos em local privado.
+O [plano da rodada](docs/superpowers/plans/2026-12-29-homologacao-piloto.md) detalha as quatro verificações para abrir o piloto com 8 a 12 profissionais e as [oito decisões independentes](docs/HOMOLOGACAO.md#decis%C3%B5es-ainda-em-aberto). A equipe dispõe de um [roteiro de campo](docs/piloto/ROTEIRO.md) e de uma [planilha em branco](docs/superpowers/plans/2026-12-29-homologacao-piloto.xlsx). A [verificação técnica](docs/piloto/VERIFICACAO-TECNICA.md) reúne os ensaios que podem ser repetidos com dados fictícios. Mantenha os registros preenchidos em local privado.
 
 ## Novidades da versão 1.5
 

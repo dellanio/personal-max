@@ -35,6 +35,8 @@ O [plano de execução da rodada](superpowers/plans/2026-12-29-homologacao-pilot
 
 ## Verificação técnica e reversão
 
+Consulte a [verificação por frente](piloto/VERIFICACAO-TECNICA.md) para reproduzir os ensaios complementares, interpretar as falhas e identificar o que depende de aparelhos, profissionais ou infraestrutura autorizada.
+
 Em uma cópia isolada, com Node 24 e os pré-requisitos do [projeto](../README.md), execute os comandos na ordem abaixo. O primeiro conjunto usa o catálogo interno. A verificação de produção recompila o pacote com a seleção permitida.
 
 ```sh

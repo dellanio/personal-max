@@ -1,0 +1,42 @@
+# Verificação técnica do PersonalMax 2.0
+
+[Guia de homologação](../HOMOLOGACAO.md) · [Plano da rodada](../superpowers/plans/2026-12-29-homologacao-piloto.md) · [Ficha de evidência em branco](REGISTRO.md)
+
+A engenharia pode repetir os ensaios abaixo com dados fictícios. O titular decide sobre convites depois de receber os quatro pareceres da base na configuração do piloto. Mantenha os resultados individuais, arquivos de teste, endereços de acesso e cópias preenchidas fora do Git e da memória do projeto.
+
+## Ordem de execução
+
+Use um clone isolado, com histórico desde a 1.1 e os [pré-requisitos de instalação](../../README.md#obter-o-projeto). Registre a revisão e o ambiente na ficha privada. A versão de referência destes testes está em [`abe2577`](https://github.com/dellanio/personal-max/commit/abe2577f4caae13ac37855c35a485b29a5af360c).
+
+1. Confira `git status --short`, `git rev-parse HEAD` e `git lfs fsck`. Execute `sha256sum --check SHA256SUMS` dentro de `models/minilm` e de `models/whisper-base`.
+2. Execute a [sequência de verificação](../HOMOLOGACAO.md#verifica%C3%A7%C3%A3o-t%C3%A9cnica-e-revers%C3%A3o) até `npm run check`. Ela cria a compilação interna de revisão, executa os testes e percorre as telas. Use essa compilação para os ensaios opcionais de navegador.
+3. Rode os complementos abaixo em separado e registre as lacunas por frente. Use contas, fichas e documentos fictícios. A inspeção automática das mídias só cobre integridade e reprodução.
+4. Termine com `npm run check:release`, `npm run check:upgrade` e `npm run opening -- --release`, nessa ordem. Reserve a máquina para as cinco aberturas. Confira o campo `mode` igual a `production` e `fixture` igual a `field` em `test-results/opening.json`. Se voltar a compilar o catálogo interno, repita a sequência de produção antes de avaliar o pacote.
+
+## Quatro verificações da base
+
+| Frente | O que o ensaio local consegue verificar | O que a equipe ainda precisa confirmar |
+| --- | --- | --- |
+| B01 · Pacote | O [ensaio de abertura](../../tests/opening.mjs) exige a ficha de campo com oito exercícios sem carga e usa o mesmo modo no servidor e no navegador. O pacote de produção deve conter 270 exercícios e 124 vídeos, sem lotes aprovados nem visualizador 3D. | Usar o mesmo commit, o mesmo pacote e a configuração examinada. Uma mediana acima de 2.000 ms exige investigar e repetir. |
+| B02 · Operação | O [ensaio do portal via HTTPS](../../tests/productionPortal.mjs) usa certificado temporário e caixa SMTP local. A [restauração por etapas](../../tests/recovery.mjs) identifica uma cópia anterior à exclusão, às revogações e a uma nova sessão. A reaplicação dos eventos conhecidos deve conservar o arquivo correto e uma só ocorrência da nova sessão. | Testar origem, proxy, entrega de e-mail, suporte, alertas e [recuperação](../OPERACAO.md) em infraestrutura autorizada. O teste local trabalha com uma cópia temporária e eventos que ele mesmo gerou. A instalação exige cópia externa cifrada, chave separada e registro independente dos eventos posteriores. |
+| B03 · Privacidade | O [teste da exportação integral](../../tests/privacy.test.ts) verifica as duas ordens de retirada. Sair da pesquisa apaga marcações e opinião. Apagar o resultado da montagem preserva a pesquisa. Excluir a conta remove os dois conjuntos. | Validar os direitos das mídias, o aviso, as finalidades, os prazos e o canal de retirada. Recolher também as cópias locais autorizadas. |
+| B04 · Treino e portal | Os testes cobrem homônimos, alternativa autorizada, recarga offline, reconexão, suspensão e envio parcial. A [agenda em duas abas](../../tests/calendar.mjs) exige uma única reserva para o aluno correto. | Repetir em aparelhos de entrada e na rede prevista. Registrar cinco aberturas por perfil e conferir o histórico após voltar à rede. |
+
+## Complementos e limites
+
+| Frente | Como repetir e interpretar |
+| --- | --- |
+| H01 · [Biblioteca F05](../biblioteca/REVISAO.md) | `npm run library:audit -- --candidate` confere o catálogo de trabalho. `npm run library:review` gera o kit privado para a revisão. A auditoria sem `--candidate` deve recusar os itens sem os dois pareceres. Na simulação de importação, omita `--apply`. |
+| H02 · [TalkToFit](../biblioteca/TALKTOFIT.md) | `npm run motion:audit` e `node tests/motion.mjs` verificam o inventário e o uso do visualizador. Rode `npm run motion:render` sem `--write` para testar a renderização de todos os exercícios nos dois modelos. Confira também `ttf073` e a disponibilidade das duas imagens sem WebGL. A fila de 414 exercícios é independente da F05. |
+| H03 · [Lembretes](../LEMBRETES.md) | `node --test tests/reminders.test.ts` usa um relógio controlado. Confira o silêncio às 22h e até as 6h59, o retorno às 7h, a janela de 60 minutos e o vencimento às 9h. O envio por provedor e o recebimento em aparelhos exigem ensaio próprio. |
+| H04 · [Leitura de PDF](../OCR.md#ensaio-com-20-p%C3%A1ginas) | Compare `npm run check:ocr20` e `npm run check:ocr20 -- --compact`. Cada comando cancela e reinicia a leitura de um arquivo sintético. Confira o número de linhas, as páginas ausentes e os valores originais. Mantenha digitação ou texto nativo revisado se houver divergência. |
+| H05 · [Cobranças](../PAGAMENTOS.md) | `node --test tests/billing.test.ts` usa eventos locais, inclusive duplicados e atrasados, em contas distintas. A conciliação com o provedor depende do ambiente de testes autorizado e dos termos comerciais. |
+| H06 · [Domínio](../DOMINIOS.md) | `node --test tests/domains.test.ts` verifica ativação, suspensão e revogação com dependências simuladas. Repita a conferência de DNS, TLS, SNI e isolamento no proxy do subdomínio autorizado. |
+| H07 · [PDF privado](../ALIMENTACAO.md#ensaio-com-clamav) | Use `npm run check:clamav` com a porta do antivírus local de teste configurada. O ensaio geral usa um simulador. A habilitação profissional, o consentimento e os prazos dependem dos responsáveis. |
+| H08 · [Relógio](../RELOGIO.md) | `node --test tests/wearables.test.ts` verifica a origem simulada, o fuso, as permissões e as associações. Antes de escolher um fabricante, levante os aparelhos, as condições da API, os custos e como revogar o acesso. |
+
+## Limites observados no laboratório
+
+- **OCR em linhas compactas.** A leitura pode identificar todas as páginas e ainda omitir exercícios quando confunde a unidade da carga ou do descanso. A prévia indica os números afetados. Compare o documento inteiro antes de prosseguir. Uma leitura em tabela com cabeçalhos claros pode dar um resultado diferente com os mesmos valores.
+- **Ditado.** A voz sintetizada e a forma de captura podem alterar a transcrição. Confira e edite o pedido antes de gerar uma sugestão. O teste opcional com arquivo e microfone confere uma palavra de controle. Avalie a qualidade com gravações autorizadas antes de depender do ditado.
+- **Coleta.** Na [planilha em branco](../superpowers/plans/2026-12-29-homologacao-piloto.xlsx), teste os quatro casos da tarefa 5 do plano em uma cópia descartável. Mantenha os tempos emulados fora da aba **Aparelhos** e os casos fictícios fora da coleta. Sem uma rodada autorizada, não há base para inferir preferência, economia de tempo ou receita.
