@@ -568,3 +568,55 @@ test('Exclusão da conta reconfere novos acessos do portal e planos do autor sem
     'DELETE',
   )
 })
+
+test('Exclusão da conta do autor recusa confirmação anterior à troca de PDF com os mesmos totais', async (t) => {
+  const f = await scenario(t)
+  const path = 'privacy/' + f.authorId
+  const personal = 'privacy/' + f.workspaceId
+  const grant = await f.grant()
+  await f.author.request(f.desk + '/document', upload(grant, 0))
+  const before = await f.author.request(path)
+  const coach = await f.owner.request(personal)
+  const replacement = pdf('Versão substituída em outra aba')
+  await f.author.request(f.desk + '/document', upload(grant, 1, replacement))
+  assert.deepEqual((await f.author.request(path)).impact, before.impact)
+  assert.equal((await f.owner.request(personal)).confirmation, coach.confirmation)
+  await f.author.request(
+    path,
+    { email: before.email, current: password, confirmation: before.confirmation, confirm: true },
+    409,
+    'DELETE',
+  )
+  assert.deepEqual(await f.pupil.request(f.portal + '/document', { grant, previous: 2 }), replacement)
+})
+
+test('Exclusão da conta do personal recusa confirmação anterior à reemissão do mesmo acesso', async (t) => {
+  const f = await scenario(t)
+  const path = 'privacy/' + f.workspaceId
+  const before = await f.owner.request(path)
+  const replacement = await f.bind(f.pupil, f.student, f.binding)
+  assert.notEqual(replacement, f.binding)
+  assert.deepEqual((await f.owner.request(path)).impact, before.impact)
+  await f.owner.request(
+    path,
+    { email: f.coach, current: password, confirmation: before.confirmation, confirm: true },
+    409,
+    'DELETE',
+  )
+  assert.equal((await f.pupil.request('portal/home')).id, replacement)
+})
+
+test('Nova autorização na mesma revisão muda a confirmação apenas do autor', async (t) => {
+  const f = await scenario(t)
+  const path = 'privacy/' + f.authorId
+  const personal = 'privacy/' + f.workspaceId
+  const grant = await f.grant()
+  const before = await f.author.request(path)
+  const coach = await f.owner.request(personal)
+  await f.pupil.request(f.portal + '/revoke', { grant })
+  assert.notEqual(await f.grant(), grant)
+  const after = await f.author.request(path)
+  assert.deepEqual(after.impact, before.impact)
+  assert.notEqual(after.confirmation, before.confirmation)
+  assert.equal((await f.owner.request(personal)).confirmation, coach.confirmation)
+})

@@ -63,6 +63,12 @@ export function privacy(app: Express, db: DatabaseSync, services: Services) {
   function details(user: User): PrivacyInfo {
     const { id, email, revision } = user
     const count = (query: string) => Number(db.prepare('SELECT COUNT(*) n FROM ' + query).get(id)!.n)
+    // A replacement can leave the totals unchanged. Keep these identities internal to the confirmation.
+    const access = db.prepare('SELECT id FROM portal_access WHERE owner=? ORDER BY id').all(id)
+    // Only the professional's own grants, never the private choices of a trainer's students.
+    const grants = db
+      .prepare('SELECT id,revision FROM nutrition_grants WHERE author=? AND ended IS NULL ORDER BY id')
+      .all(id)
     const impact = {
       students: (JSON.parse(user.data) as Workspace).students.length,
       assessments: count('assessments WHERE owner=?'),
@@ -76,9 +82,8 @@ export function privacy(app: Express, db: DatabaseSync, services: Services) {
       members: count('members WHERE owner=?'),
       joined: count('members WHERE teacher=?'),
       uploads: count('media_owners WHERE owner=?'),
-      portalAccess: count('portal_access WHERE owner=?'),
-      // Count a professional's own work, never the private choices of a trainer's students.
-      authorizations: count('nutrition_grants WHERE author=? AND ended IS NULL'),
+      portalAccess: access.length,
+      authorizations: grants.length,
       documents: count(
         'nutrition_versions v JOIN nutrition_grants g ON g.id=v.grant_id WHERE g.author=? AND v.content IS NOT NULL',
       ),
@@ -88,7 +93,7 @@ export function privacy(app: Express, db: DatabaseSync, services: Services) {
       aliases: count('delivery_aliases a JOIN delivery_domains d ON d.id=a.domain WHERE d.owner=?'),
     }
     const confirmation = createHash('sha256')
-      .update(JSON.stringify([id, revision, impact]))
+      .update(JSON.stringify([id, revision, impact, access, grants]))
       .digest('hex')
     return { email, verified: mail.verified(id), mailEnabled: mail.enabled, impact, confirmation, revision }
   }
