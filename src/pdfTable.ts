@@ -1,10 +1,18 @@
 import { columns, fields, headers, type Field } from './importPlan.ts'
+import type { Scan } from './ocr.ts'
 import type { Table } from './readWorkbook.ts'
 
 export type TextRun = { text: string; x: number; y: number; size: number; font: string }
 type Line = { items: TextRun[]; text: string; page: number }
 type Anchor = { x: number; key: Field; header: string }
-export type PdfSource = { pages: number; empty: number[]; lines: string[]; origins: string[] }
+export type PdfSource = {
+  pages: number
+  empty: number[]
+  lines: string[]
+  origins: string[]
+  rowPages: number[]
+  scans: Scan[]
+}
 function groupLines(page: TextRun[], number: number): Line[] {
   const lines: TextRun[][] = []
   for (const run of [...page].sort((a, b) => b.y - a.y || a.x - b.x)) {
@@ -51,9 +59,19 @@ function compact(text: string): Partial<Record<Field, string>> | undefined {
   if (!m || !/[a-zá-ú]/i.test(m[1])) return
   return { exercise: m[1].trim(), sets: m[2], reps: m[3], load: m[4], rest: m[5] }
 }
-export function parsePdfPages(pages: TextRun[][]): Table {
+export function parsePdfPages(
+  pages: TextRun[][],
+  options: { scans?: Scan[]; inspect?: boolean } = {},
+): Table {
   const rows: string[][] = [fields.map((k) => headers[k])]
-  const pdf: PdfSource = { pages: pages.length, empty: [], lines: [], origins: [] }
+  const pdf: PdfSource = {
+    pages: pages.length,
+    empty: [],
+    lines: [],
+    origins: [],
+    rowPages: [],
+    scans: options.scans ?? [],
+  }
   let group = 'Treino importado',
     anchors: Anchor[] = []
   let lastFont = '',
@@ -62,6 +80,12 @@ export function parsePdfPages(pages: TextRun[][]): Table {
     lastPage = 0
   const column = (k: Field) => fields.indexOf(k)
   for (const [i, page] of pages.entries()) {
+    // A rasterized page uses its own coordinate system. Do not carry column
+    // boundaries from a neighbouring page across the format change.
+    if (pdf.scans.some((s) => s.page === i + 1 || s.page === i)) {
+      anchors = []
+      own = false
+    }
     const before = rows.length
     lastIndex = -1
     for (const line of groupLines(page, i + 1)) {
@@ -133,6 +157,7 @@ export function parsePdfPages(pages: TextRun[][]): Table {
       // Free notes and arbitrary page text must never travel into a published draft.
       data.note = ''
       rows.push(fields.map((k) => data[k] || ''))
+      pdf.rowPages.push(line.page)
       pdf.origins.push('Pág. ' + line.page + ' · ' + text)
       lastFont = items[0].font
       lastPage = i
@@ -140,11 +165,11 @@ export function parsePdfPages(pages: TextRun[][]): Table {
     }
     if (before === rows.length) pdf.empty.push(i + 1)
   }
-  if (!pdf.lines.length)
+  if (!pdf.lines.length && !options.inspect)
     throw Error(
       'PDF sem texto selecionável. Para fichas digitalizadas, reconheça o texto antes de importar.',
     )
-  if (rows.length === 1)
+  if (rows.length === 1 && !options.inspect)
     throw Error(
       'Nenhuma série reconhecida. Use uma tabela com Exercício, Séries e Repetições ou linhas como “Rosca direta 3 x 12”.',
     )

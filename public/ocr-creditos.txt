@@ -1,0 +1,13 @@
+PersonalMax · Leitura local de documentos em português
+
+Motor Tesseract.js Core 7.0.0, componente LSTM, licença Apache 2.0
+https://github.com/naptha/tesseract.js-core
+
+Dados de reconhecimento por.traineddata, LSTM inteiro para português
+https://github.com/tesseract-ocr/tessdata_fast
+Os dados Tesseract são distribuídos sob a licença Apache 2.0.
+Consulte /ocr-apache-2.0.txt para ler a licença incluída no build.
+
+O pacote @tesseract.js-data/por 1.0.0 distribui os dados em 4.0.0_best_int.
+https://www.npmjs.com/package/@tesseract.js-data/por
+O pacote indica licença MIT. O aplicativo usa somente os dados de idioma.

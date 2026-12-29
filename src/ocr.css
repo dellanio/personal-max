@@ -1,0 +1,76 @@
+.ocrPanel {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #f4cfbc;
+  background: #fff8f4;
+  min-width: 0;
+}
+.ocrPanel h3,
+.ocrPanel label,
+.ocrCheck label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ocrPanel h3 svg {
+  color: var(--deep);
+}
+.ocrPanel p,
+.ocrCheck {
+  font-size: 13px;
+  color: #555b64;
+  line-height: 1.55;
+}
+.ocrPanel fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.ocrPanel legend {
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 5px;
+}
+.ocrPanel label,
+.ocrCheck label {
+  font-weight: 600;
+  min-height: 48px;
+  cursor: pointer;
+}
+.ocrPanel label {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: white;
+}
+.ocrPanel input,
+.ocrCheck input[type='checkbox'] {
+  margin: 0;
+  min-height: 0;
+  min-width: 18px;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--deep);
+}
+.ocrPanel button,
+.toolsDialog .reviewFooter button {
+  min-height: 48px;
+}
+.ocrCheck {
+  border-left: 3px solid var(--accent);
+  padding: 2px 0 0 10px;
+  margin: 12px 0;
+}
+.ocrCheck b {
+  color: #983911;
+}
+.ocrCheck label {
+  color: var(--ink);
+  padding: 6px 0;
+}

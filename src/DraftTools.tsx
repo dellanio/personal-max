@@ -13,6 +13,7 @@ import {
   ArrowLeft,
   ChevronsUpDown,
 } from 'lucide-react'
+import { OcrPanel } from './OcrPanel'
 import { type Block, type Student, type Exercise, stats } from './model'
 import { suggestionCatalog as catalog } from './catalog'
 import { Modal, api, errorMessage, Thumb } from './common'
@@ -167,6 +168,26 @@ const RowReview = memo(function RowReview({
             ) : (
               <p className="notice">Sem alternativa compatível neste grupo. Revise a linha.</p>
             ))}
+          {r.ocr && (
+            <div className="ocrCheck">
+              <b>
+                OCR · Página {r.ocr.page} ·{' '}
+                {r.ocr.confidence < 85 ? 'Baixa confiança' : 'Revisão necessária'}
+              </b>
+              <p>
+                Compare nome, colunas, decimais, kg e segundos com o original. A leitura pode trocar números
+                ou unidades.
+              </p>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={!!r.checked}
+                  onChange={(e) => update({ checked: e.target.checked })}
+                />
+                Conferi esta linha com o original
+              </label>
+            </div>
+          )}
           {!r.exercise && hint && (
             <button className="textBtn matchHint" onClick={() => update({ exercise: hint.id })}>
               <Check size={14} />
@@ -224,8 +245,8 @@ function MappingView({
         <h3>Conferir leitura do PDF</h3>
         <div className="notice">
           <b>
-            {rows.length - 1} exercícios reconhecidos em {pdf.pages}{' '}
-            {pdf.pages === 1 ? 'página' : 'páginas'}
+            {rows.length - 1} {rows.length === 2 ? 'exercício reconhecido' : 'exercícios reconhecidos'} em{' '}
+            {pdf.pages} {pdf.pages === 1 ? 'página' : 'páginas'}
           </b>
           <p>
             Compare com o original. Dados sem estrutura e observações livres ficam de fora. Campos ausentes
@@ -452,6 +473,7 @@ export default function DraftTools({
   }))
   const [recording, setRecording] = useState(false)
   const [suggestion, setSuggestion] = useState<Suggestion>()
+  const [pdf, setPdf] = useState<File>()
   const [file, setFile] = useState(''),
     [tables, setTables] = useState<Table[]>([]),
     [tab, setTab] = useState(0),
@@ -479,7 +501,14 @@ export default function DraftTools({
     setDrafts((all) =>
       all.map((d) =>
         d.rows.some((r) => r.id === id)
-          ? { ...d, rows: d.rows.map((r) => (r.id === id ? { ...r, ...patch } : r)) }
+          ? {
+              ...d,
+              rows: d.rows.map((r) =>
+                r.id === id
+                  ? { ...r, ...patch, ...(r.ocr && patch.checked === undefined ? { checked: false } : {}) }
+                  : r,
+              ),
+            }
           : d,
       ),
     )
@@ -501,6 +530,7 @@ export default function DraftTools({
       const result = await read(f)
       setTables(result)
       setFile(f.name)
+      setPdf(result[0]?.pdf ? f : undefined)
       choose(result, 0)
     } catch (e) {
       fail(errorMessage(e))
@@ -644,14 +674,28 @@ export default function DraftTools({
             update={(patch) => setQ((old) => ({ ...old, ...patch }))}
           />
         ) : tables.length ? (
-          <MappingView
-            tables={tables}
-            tab={tab}
-            header={header}
-            map={map}
-            choose={(i, line) => choose(tables, i, line)}
-            setMap={setMap}
-          />
+          <>
+            {pdf && tables[tab].pdf && (
+              <OcrPanel
+                key={tables[tab].pdf.scans.length}
+                file={pdf}
+                pdf={tables[tab].pdf}
+                wait={wait}
+                resolve={(result) => {
+                  setTables(result)
+                  choose(result, 0)
+                }}
+              />
+            )}
+            <MappingView
+              tables={tables}
+              tab={tab}
+              header={header}
+              map={map}
+              choose={(i, line) => choose(tables, i, line)}
+              setMap={setMap}
+            />
+          </>
         ) : (
           <>
             <label
@@ -664,7 +708,7 @@ export default function DraftTools({
             >
               <FileSpreadsheet size={36} />
               <h3>Arraste sua ficha para cá</h3>
-              <p>Excel, CSV, TSV ou PDF com texto · Até 5 MB</p>
+              <p>Excel, CSV, TSV ou PDF com texto ou imagem · Até 5 MB</p>
               <span className="btn">Escolher arquivo</span>
               <input
                 aria-label="Escolher arquivo"
@@ -693,7 +737,7 @@ export default function DraftTools({
             </div>
           </>
         )}
-        {(error || busy) && (
+        {(error || (busy && !pdf)) && (
           <p className={'notice ' + (error ? 'danger' : '')} role="status">
             {error || (ai ? 'A IA está selecionando exercícios…' : 'Lendo arquivo…')}
           </p>
@@ -715,6 +759,7 @@ export default function DraftTools({
                   else if (ai) close()
                   else {
                     setTables([])
+                    setPdf(undefined)
                     setFile('')
                   }
                 }}
@@ -743,7 +788,11 @@ export default function DraftTools({
                   Gerar rascunho
                 </button>
               ) : (
-                <button className="primary" disabled={busy} onClick={preview}>
+                <button
+                  className="primary"
+                  disabled={busy || !!(tables[tab]?.pdf && tables[tab].rows.length < 2)}
+                  onClick={preview}
+                >
                   Revisar treinos
                   <ArrowRight />
                 </button>

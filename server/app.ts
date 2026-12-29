@@ -119,6 +119,13 @@ app.use((req, res, next) => {
     'Content-Security-Policy':
       "default-src 'self'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'self'; object-src 'none'; base-uri 'self'",
   })
+  // Only the isolated OCR worker needs WebAssembly. It loads the engine and
+  // Portuguese model from the same deployment and cannot contact other hosts.
+  if (/^\/assets\/ocr\.worker-[\w-]+\.js$/.test(req.path))
+    res.set(
+      'Content-Security-Policy',
+      "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'",
+    )
   if (production) {
     res.set('Strict-Transport-Security', 'max-age=31536000')
     if (req.method !== 'GET' && req.headers.origin && req.headers.origin !== origin)

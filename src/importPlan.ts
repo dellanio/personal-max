@@ -1,3 +1,4 @@
+import type { Origin } from './ocr.ts'
 import Fuse from 'fuse.js'
 import { newRow, block, id, validRow, type Block, type Exercise, type Row } from './model.ts'
 import type { Table } from './readWorkbook.ts'
@@ -53,7 +54,14 @@ export function restSeconds(value: string, header = '') {
     return String(Math.round(Number(t.replace(',', '.')) * 60))
   return t.replace(/\s*(?:s|segundos?|seg|")\.?$/, '')
 }
-export type DraftRow = Row & { source?: string; hint?: string; skip?: boolean; line?: number }
+export type DraftRow = Row & {
+  source?: string
+  hint?: string
+  skip?: boolean
+  line?: number
+  ocr?: Origin
+  checked?: boolean
+}
 export type Draft = Omit<Block, 'rows'> & { rows: DraftRow[] }
 export const createExercise = '__new__'
 export function makeDrafts(table: Table, header: number, map: Mapping, library: Exercise[]): Draft[] {
@@ -80,10 +88,12 @@ export function makeDrafts(table: Table, header: number, map: Mapping, library: 
         .replace('.', ','),
       restSeconds(get('rest'), table.rows[header]?.[map.rest]),
     )
+    const scan = table.pdf?.scans.find((s) => s.page === table.pdf?.rowPages[i - 1])
+    const attention = scan ? { ocr: { page: scan.page, confidence: scan.confidence } } : {}
     if (!groups.has(title)) groups.set(title, block(title))
     groups
       .get(title)!
-      .rows.push({ ...r, source, hint, line: i + 1, tempo: get('tempo'), note: get('note') })
+      .rows.push({ ...r, ...attention, source, hint, line: i + 1, tempo: get('tempo'), note: get('note') })
   }
   if (!groups.size)
     throw Error('Nenhum exercício encontrado abaixo do cabeçalho. Confira a linha e as colunas.')
@@ -91,6 +101,7 @@ export function makeDrafts(table: Table, header: number, map: Mapping, library: 
 }
 export function issues(r: DraftRow) {
   const problems: string[] = []
+  if (r.ocr && !r.checked) problems.push('Confira a leitura da página ' + r.ocr.page)
   if (!r.exercise || (r.exercise === createExercise && (!r.source || r.source.length > 90)))
     problems.push('Escolha o exercício')
   if (!/^\d{1,2}$/.test(r.sets) || !Number(r.sets)) problems.push('Séries de 1 a 99')

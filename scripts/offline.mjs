@@ -3,6 +3,7 @@ import { gzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
 // PDF text extraction uses its own fallback fonts, outside the student's offline cache.
 cpSync('node_modules/pdfjs-dist/standard_fonts', 'dist/pdf-fonts', { recursive: true })
+cpSync('node_modules/tesseract.js-core/LICENSE', 'dist/ocr-apache-2.0.txt')
 // Regenerate the worker whenever a new build changes the cached application shell.
 const manifest = JSON.parse(readFileSync('dist/.vite/manifest.json', 'utf8'))
 const viewer = manifest['src/motion/player/index.ts']
@@ -25,7 +26,9 @@ const assets = readdirSync('dist/assets')
     (f) =>
       !f.endsWith('.gz') &&
       !viewerFiles.includes('assets/' + f) &&
-      !/^(Portal|Trainer|FieldTest|planilha\.worker|readPdf|pdf\.worker\.min)-/.test(f) &&
+      !/^(ocr\.worker|tesseract-core-lstm\.wasm|Portal|Trainer|FieldTest|planilha\.worker|readPdf|pdf\.worker\.min)-/.test(
+        f,
+      ) &&
       (!f.endsWith('.woff2') || f.includes('-latin-')),
   )
   .map((f) => '/assets/' + f)
