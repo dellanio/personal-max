@@ -9,7 +9,7 @@ services:
     tmpfs:
       - /tmp:rw,nosuid,nodev,size=128m
     ports:
-      - "127.0.0.1:3000:3000"
+      - '127.0.0.1:3000:3000'
     environment:
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Defina a origem HTTPS no arquivo .env}
       PORTAL_PROXY_IP: ${PORTAL_PROXY_IP:-}
@@ -19,6 +19,9 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
     volumes:
       - data:/data
       - keys:/keys

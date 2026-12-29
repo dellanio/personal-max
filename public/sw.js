@@ -164,3 +164,39 @@ self.addEventListener('fetch', (event) => {
     })(),
   )
 })
+
+// Um push pode ter ficado no provedor durante uma saída, troca de conta ou
+// remarcação. A sessão atual precisa confirmar a tag uma única vez, sem cache.
+self.addEventListener('push', (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        const tag = event.data?.json()?.tag
+        if (typeof tag !== 'string' || !/^[\w-]{22}$/.test(tag)) return
+        const response = await fetch('/api/portal/reminders/display', {
+          method: 'POST',
+          credentials: 'same-origin',
+          cache: 'no-store',
+          redirect: 'error',
+          signal: AbortSignal.timeout(8000),
+          headers: { 'Content-Type': 'application/json', 'X-Personal-Max': '1' },
+          body: JSON.stringify({ tag }),
+        })
+        if (!response.ok || (await response.json()).show !== true) return
+        await self.registration.showNotification('PersonalMax', {
+          body: 'Você tem um lembrete. Abra o portal para conferir.',
+          tag: 'pm-reminder-' + tag,
+          icon: '/icon-192.png',
+          renotify: false,
+        })
+      } catch {
+        // Sem confirmação online, não mostrar um aviso possivelmente obsoleto.
+      }
+    })(),
+  )
+})
+self.addEventListener('notificationclick', (event) => {
+  if (!/^pm-reminder-[\w-]{22}$/.test(event.notification.tag)) return
+  event.notification.close()
+  event.waitUntil(self.clients.openWindow('/portal'))
+})

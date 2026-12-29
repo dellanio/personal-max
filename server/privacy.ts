@@ -204,6 +204,27 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
       .map((l) => ({ ...l, suspended: services.limits.isSuspended(Number(l.version)) })),
   )
   json(
+    'lembretes',
+    db
+      .prepare(
+        `SELECT student,preferences,updated,revision,
+      (SELECT count(*) FROM reminder_devices d JOIN portal_sessions s ON d.session=s.digest
+        WHERE s.binding=a.id AND s.expires>? AND (d.expires IS NULL OR d.expires>?)) devices,
+      a.id FROM portal_access a JOIN reminder_settings p ON p.binding=a.id` + where,
+      )
+      .all(Date.now(), Date.now(), ...params)
+      .map(({ id, preferences, ...row }) => ({
+        ...row,
+        ...JSON.parse(String(preferences)),
+        deliveries: db
+          .prepare(
+            `SELECT kind,event,version,due,j.expires,attempts,sent,shown
+          FROM reminder_jobs j JOIN portal_sessions s ON j.session=s.digest WHERE s.binding=?`,
+          )
+          .all(id),
+      })),
+  )
+  json(
     'agenda',
     db
       .prepare(

@@ -15,6 +15,7 @@ import { api, Brand, errorMessage, HttpError } from './common'
 import { isBinding, type PortalPage } from './portalModel'
 import { appointmentTime, statuses } from './calendar'
 import { Evolution } from './Evolution'
+import { NotificationSettings } from './NotificationSettings'
 import './portal.css'
 
 function context() {
@@ -225,6 +226,7 @@ function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => 
             Evolução
           </button>
         </nav>
+        <NotificationSettings page={page} />
         {view === 'sheets' ? (
           <>
             <Upcoming appointments={page.appointments} />

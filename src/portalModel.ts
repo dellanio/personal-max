@@ -19,3 +19,18 @@ export type PortalPage = {
   links: { title: string; label: string; token: string; week: number; count: number; version: number }[]
   logs: RecordLog[]
 }
+
+export type ReminderPreferences = {
+  internal: boolean
+  lessons: boolean
+  invoices: boolean
+  zone: string
+  quietStart: string
+  quietEnd: string
+}
+export type ReminderPanel = ReminderPreferences & {
+  revision: number
+  push: boolean
+  publicKey: string | null
+  notices: { kind: 'lesson' | 'invoice'; at: number }[]
+}

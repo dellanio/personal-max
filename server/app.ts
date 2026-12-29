@@ -24,6 +24,7 @@ import { pilot } from './pilot.ts'
 import { privacy } from './privacy.ts'
 import { mediaStore } from './media.ts'
 import { studentPortal } from './portal.ts'
+import { reminders } from './reminders.ts'
 import { mailService } from './mail.ts'
 import * as schema from './schema.ts'
 
@@ -200,6 +201,7 @@ function forget(user: { id: string; email: string }) {
 calendar(app, db, requireOwner, fail)
 const mail = mailService(app, db, { requireOwner, fail, limit: rateLimit, hashPassword, reset })
 const portal = studentPortal(app, db, { requireOwner, mail, fail, limit: rateLimit, production })
+reminders(app, db, portal, vault, fail)
 privacy(app, db, {
   limits,
   pilotData: trial.personal,
