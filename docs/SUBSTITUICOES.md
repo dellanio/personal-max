@@ -26,4 +26,6 @@ O **Histórico** mostra o movimento executado e identifica o original com **No l
 
 A sessão guarda a escolha neste aparelho e mantém a versão iniciada, inclusive após recarga sem internet. Para sincronizar, abra o mesmo link neste navegador quando a conexão voltar. Reenviar o mesmo registro não duplica o treino. Apagar os dados do site antes da sincronização pode excluir registros pendentes.
 
+Prefira uma aba por treino. Em navegadores com Web Locks e IndexedDB, a ficha confere o número da gravação antes de aceitar uma troca, uma série ou um desfazer. Se aparecer um aviso de atualização em outra aba, confira o exercício e a série antes de repetir a ação. Bloquear o armazenamento ou usar um navegador sem esses recursos limita a proteção contra edições simultâneas. Um rascunho de uma sessão suspensa, revogada ou incompatível com a prescrição é descartado na recarga.
+
 Quem tem o link pode consultar o histórico das sessões concluídas, incluindo trocas. Os relatos de esforço, dificuldade e desconforto ficam fora da consulta pública. A exportação individual inclui as opções, as publicações e as sessões do aluno. Revogar o link bloqueia novos envios e leituras. Uma cópia offline pode permanecer disponível até o aparelho voltar a consultar o servidor. Consulte [Privacidade](PRIVACIDADE.md) para os procedimentos de exportação e exclusão.

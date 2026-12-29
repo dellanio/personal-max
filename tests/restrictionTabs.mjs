@@ -39,7 +39,7 @@ async function scenario(context, url, mode) {
   const student = home.data.students[0]
   const block = student.weeks[0].blocks[0]
   block.rows = [{ ...block.rows[0], sets: '3', rest: '0', reps: '10' }]
-  if (mode === 'troca durante a conclusão') {
+  if (mode.startsWith('troca durante a conclusão')) {
     block.rows[0].alternatives = [{ exercise: '75', load: '12,5', reps: '8' }]
     block.rows[0].sets = '2'
   }
@@ -130,6 +130,36 @@ async function scenario(context, url, mode) {
     }
     return
   }
+  if (mode === 'remoção com leitura atrasada') {
+    const peer = await open()
+    await button(peer, 'Iniciar treino').waitFor()
+    const delayed = await delayRead(peer, 200)
+    await peer.evaluate((token) => {
+      const key = 'personalmax:v2:' + token
+      const old = localStorage.getItem(key)
+      const get = Storage.prototype.getItem
+      Storage.prototype.getItem = function (k) {
+        return k === key ? old : get.call(this, k)
+      }
+      window.removed = new Promise((resolve) => {
+        window.addEventListener('storage', (event) => {
+          if (event.key === key && !event.newValue) resolve()
+        })
+      })
+    }, token)
+    await click(a, 'Privacidade')
+    await click(a, 'Remover cópia deste aparelho')
+    await button(a, 'Abrir ficha novamente').waitFor()
+    await peer.evaluate(() => window.removed)
+    await delayed()
+    await peer.evaluate((token) => navigator.locks.request('personalmax:v2:' + token, () => {}), token)
+    assert.ok(
+      await button(peer, 'Abrir ficha novamente').isVisible(),
+      'A remoção precisa prevalecer sobre o cache antigo e a resposta pendente',
+    )
+    assert.equal(await a.evaluate((token) => localStorage.getItem('personalmax:v2:' + token), token), null)
+    return
+  }
   if (mode === 'cópia removida') {
     const peer = await open()
     await button(peer, 'Iniciar treino').waitFor()
@@ -149,6 +179,44 @@ async function scenario(context, url, mode) {
   const started = a.waitForResponse((r) => new URL(r.url()).searchParams.get('active') === String(version))
   await click(a, 'Iniciar treino')
   await (await started).finished()
+  if (mode === 'rascunho incompatível') {
+    await button(a, 'Concluir série').waitFor()
+    await context.setOffline(true)
+    await a.evaluate(async (token) => {
+      const key = 'personalmax:v2:' + token
+      await navigator.locks.request(key, () => {
+        const { progress: p, barrier } = JSON.parse(localStorage.getItem(key))
+        const stepId = crypto.randomUUID()
+        const step = (id, count) => JSON.stringify([p.id, p.started, p.sheet.version, id, count, barrier])
+        sessionStorage.setItem(
+          key + ':inputs',
+          JSON.stringify({
+            sources: [step(p.stepId, 0)],
+            target: step(stepId, 1),
+            fields: {
+              stepId,
+              loads: {},
+              until: 0,
+              paused: 0,
+              sets: [{ row: p.sheet.block.rows[0].id, set: 1, load: '5', reps: '10', alternative: '75' }],
+            },
+          }),
+        )
+      })
+    }, token)
+    await a.reload({ waitUntil: 'domcontentloaded' })
+    await button(a, 'Concluir série').waitFor()
+    await a.waitForFunction(
+      (token) => !sessionStorage.getItem('personalmax:v2:' + token + ':inputs'),
+      token,
+    )
+    assert.equal(
+      await button(a, 'Desfazer última série').isVisible(),
+      false,
+      'Um rascunho de uma alternativa não autorizada não pode avançar a sessão',
+    )
+    return
+  }
   if (mode === 'recarregar durante uma edição') {
     const other = await open()
     await button(other, 'Concluir série').waitFor()
@@ -185,7 +253,7 @@ async function scenario(context, url, mode) {
     await a.waitForFunction(() => !JSON.stringify(sessionStorage).includes('discomfort'))
     return
   }
-  if (mode === 'troca durante a conclusão') {
+  if (mode.startsWith('troca durante a conclusão')) {
     const other = await open()
     await button(other, 'Concluir série').waitFor()
     await click(a, 'Trocar exercício')
@@ -203,6 +271,37 @@ async function scenario(context, url, mode) {
           })
         }),
     )
+    if (mode.endsWith('atrasada')) {
+      // Web Locks and the per-renderer localStorage cache use separate browser channels.
+      // Model a cache that receives the winning write only after the next lock is granted.
+      await other.evaluate(() => {
+        const key = Object.keys(localStorage).find((k) => k.startsWith('personalmax:v'))
+        const old = localStorage.getItem(key)
+        const get = Storage.prototype.getItem
+        const set = Storage.prototype.setItem
+        let scheduled = false
+        window.staleWrite = false
+        Storage.prototype.setItem = function (k, value) {
+          if (k === key && get.call(this, key) !== old) window.staleWrite = true
+          return set.call(this, k, value)
+        }
+        Storage.prototype.getItem = function (k) {
+          const raw = get.call(this, k)
+          if (k !== key || this !== localStorage || raw === old) return raw
+          if (!scheduled) {
+            scheduled = true
+            setTimeout(() => {
+              Storage.prototype.getItem = get
+              Storage.prototype.setItem = set
+              window.dispatchEvent(
+                new StorageEvent('storage', { key, oldValue: old, newValue: get.call(localStorage, key) }),
+              )
+            }, 200)
+          }
+          return old
+        }
+      })
+    }
     await click(a, 'Usar alternativa')
     await click(other, 'Concluir série')
     await a.evaluate(async () => {
@@ -214,19 +313,35 @@ async function scenario(context, url, mode) {
       () =>
         JSON.parse(Object.entries(localStorage).find(([k]) => k.startsWith('personalmax:v'))[1]).progress,
     )
-    assert.equal(progress.choices[block.rows[0].id], '75')
+    assert.ok(
+      !(await other.evaluate(() => window.staleWrite)),
+      'A cópia antiga não pode sobrescrever a troca',
+    )
+    assert.equal(progress.choices?.[block.rows[0].id], '75')
     assert.equal(progress.sets.length, 0, 'A confirmação desatualizada não pode misturar exercícios')
     await other.getByRole('heading', { name: 'Supino reto com halteres' }).waitFor()
     await other.waitForTimeout(380)
     await click(other, 'Concluir série')
     await button(other, 'Desfazer última série').waitFor()
     await other.waitForTimeout(380)
-    const submitted = other.waitForResponse(
-      (r) => r.request().method() === 'POST' && r.url().includes('/api/t/'),
-    )
+    // Both tabs observe the shared queue. Either one can acquire the send lock.
+    const submitted = context.waitForEvent('response', {
+      predicate: (r) => r.request().method() === 'POST' && new URL(r.url()).pathname === '/api/t/' + token,
+    })
     await click(other, 'Concluir série')
     assert.equal((await submitted).status(), 200)
-    assert.equal((await owner('workspace')).logs.length, 1)
+    await other.waitForFunction(() => {
+      const key = Object.keys(localStorage).find((k) => k.startsWith('personalmax:v'))
+      const state = JSON.parse(localStorage.getItem(key))
+      return !state.progress && state.queue.length === 0
+    })
+    const { logs } = await owner('workspace')
+    assert.equal(logs.length, 1)
+    assert.equal(logs[0].id, progress.id)
+    assert.deepEqual(
+      logs[0].sets.map((s) => s.alternative),
+      ['75', '75'],
+    )
     return
   }
   await a.getByLabel('Repetições feitas').fill('7')
@@ -365,15 +480,18 @@ export async function restrictionTabs(browser, url) {
   const failures = []
   for (const mode of [
     'recarregar durante uma edição',
+    'rascunho incompatível',
     'suspensões consecutivas',
     'revogação concorrente',
     'troca durante a conclusão',
+    'troca durante a conclusão com cópia atrasada',
     'confirmação simultânea',
     'aba anterior ao início',
     'descarte antes do segundo 423',
     'leitura anterior',
     'treino concluído offline',
     'cópia removida',
+    'remoção com leitura atrasada',
   ]) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'pt-BR' })
     context.setDefaultTimeout(9000)

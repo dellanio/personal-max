@@ -85,7 +85,35 @@ try {
   await student.screenshot({ path: 'test-results/privacidade-aluno.png' })
   const cached = () =>
     student.evaluate((token) => localStorage.getItem('personalmax:v2:' + token), publicToken)
-  assert.ok(await cached())
+  const counters = () =>
+    student.evaluate(async () => {
+      const db = await new Promise((resolve, reject) => {
+        const req = indexedDB.open('personalmax-copy')
+        req.onsuccess = () => resolve(req.result)
+        req.onerror = () => reject(req.error)
+      })
+      try {
+        const tx = db.transaction('revisions')
+        const store = tx.objectStore('revisions')
+        const keys = store.getAllKeys()
+        const values = store.getAll()
+        await new Promise((resolve, reject) => {
+          tx.oncomplete = resolve
+          tx.onabort = () => reject(tx.error)
+        })
+        return { stores: [...db.objectStoreNames], keys: keys.result, values: values.result }
+      } finally {
+        db.close()
+      }
+    })
+  const { copyRevision } = JSON.parse(await cached())
+  assert.match(copyRevision.id, /^[0-9a-f-]{36}$/)
+  assert.ok(Number.isSafeInteger(copyRevision.version) && copyRevision.version > 0)
+  assert.deepEqual(await counters(), {
+    stores: ['revisions'],
+    keys: [copyRevision.id],
+    values: [copyRevision.version],
+  })
   await click('Remover cópia deste aparelho', student)
   await student.getByText(/A cópia da ficha foi removida/).waitFor()
   assert.equal(
@@ -93,9 +121,26 @@ try {
     null,
   )
   assert.equal(await cached(), null)
+  assert.deepEqual(await counters(), { stores: ['revisions'], keys: [], values: [] })
   await click('Abrir ficha novamente', student)
   await student.getByText('Iniciar treino', { exact: true }).waitFor()
   await student.close()
+  // Restricted browsers still need to work when only localStorage and Web Locks are available.
+  const restricted = await browser.newPage()
+  await restricted.addInitScript(() => {
+    Object.defineProperty(window, 'indexedDB', {
+      get() {
+        throw new DOMException('Armazenamento indisponível', 'SecurityError')
+      },
+    })
+  })
+  await restricted.goto(url + '/t/' + publicToken)
+  await click('Iniciar treino', restricted)
+  await restricted.waitForFunction(
+    (token) => !!JSON.parse(localStorage.getItem('personalmax:v2:' + token))?.progress?.id,
+    publicToken,
+  )
+  await restricted.close()
   await p.goto(url)
   await privacy()
   await fit()

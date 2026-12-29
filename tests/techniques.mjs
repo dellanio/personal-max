@@ -147,7 +147,10 @@ try {
   const link = await p.locator('#shareUrl').inputValue()
   await click(p, 'Fechar')
   assert.equal((await call('workspace')).data.students[0].weeks[0].blocks[0].techniques.length, 2)
-  const m = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: 'pt-BR' })
+  const mobile = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'pt-BR' })
+  const holder = await mobile.newPage()
+  await holder.goto(url + '/mark.svg')
+  const m = await mobile.newPage()
   m.on('pageerror', (e) => errors.push(e.message))
   m.setDefaultTimeout(7000)
   // Restore a real linear version, one set away from finishing, after its link became advanced.
@@ -215,8 +218,24 @@ try {
   await m.getByLabel('Repetições feitas').fill('7')
   await complete(true)
   await current('Drop-set · Série 1 · Etapa 3')
+  // Keep the shared write pending until the new page has restored the tab's draft.
+  await holder.evaluate(
+    (token) =>
+      new Promise((resolve) => {
+        const held = Promise.withResolvers()
+        window.releaseUndo = held.resolve
+        navigator.locks.request('personalmax:v2:' + token, () => {
+          resolve()
+          return held.promise
+        })
+      }),
+    token,
+  )
   await click(m, 'Desfazer última etapa')
   await m.reload({ waitUntil: 'domcontentloaded' })
+  await weight.waitFor()
+  await holder.evaluate(() => window.releaseUndo())
+  await holder.close()
   await current('Drop-set · Série 1 · Etapa 2')
   assert.equal(await weight.inputValue(), '14,5')
   assert.equal(await m.getByLabel('Repetições feitas').inputValue(), '7')

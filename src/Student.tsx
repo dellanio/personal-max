@@ -1,3 +1,5 @@
+import { saveDraft, restoreDraft, type Progress } from './workoutDraft'
+import { withCurrentCopy, type CopyRevision } from './copyRevision'
 import { motionFiles } from './motion/files'
 import { summaryFor, executor, compileSteps, describeStep, techniqueFor } from './techniques'
 import { TechniqueGuide } from './TechniqueGuide'
@@ -48,20 +50,8 @@ import { applyMediaChanges, type MediaChange } from './libraryChanges'
 import { pdf } from './pdf'
 import { Evolution } from './Evolution'
 import './student.css'
-type Progress = {
-  stepId?: string // Changes on a substitution, completed set or undo, including a return to the same set.
-  id?: string // Older offline sessions acquire an ID on their next write.
-  sheet: Sheet
-  sets: SetLog[]
-  started: number
-  until: number
-  paused: number
-  loads: Record<string, string>
-  choices?: Record<string, string>
-  actual?: string
-  feedback?: Feedback
-}
 type Local = {
+  copyRevision?: CopyRevision
   goal?: number
   sheet?: Sheet
   logs: RecordLog[]
@@ -85,34 +75,6 @@ function sameStep(p: Progress, expected: Progress) {
     p.stepId === expected.stepId &&
     p.sets.length === expected.sets.length
   )
-}
-type Inputs = Pick<Progress, 'actual' | 'feedback' | 'loads'>
-const inputKey = (p: Progress, barrier?: string) =>
-  JSON.stringify([p.id, p.started, p.sheet.version, p.stepId, p.sets.length, barrier])
-function draftInputs({ actual, feedback, loads }: Inputs): Inputs {
-  return { actual, feedback, loads }
-}
-// Session storage is per tab. Keep only the current fields while their Web Lock
-// is pending, so an immediate reload cannot discard a report of discomfort.
-function restoreInputs(key: string, state: Local): Inputs | undefined {
-  try {
-    const raw = sessionStorage.getItem(key)
-    if (!raw) return
-    const edit = JSON.parse(raw)
-    const p = state.progress
-    if (
-      p &&
-      !state.revoked &&
-      !locked(state) &&
-      edit?.step === inputKey(p, state.barrier) &&
-      edit.fields?.loads
-    ) {
-      return draftInputs(edit.fields)
-    }
-    sessionStorage.removeItem(key)
-  } catch {
-    // The shared copy is still available when session storage is disabled.
-  }
 }
 const blank: Local = { logs: [], queue: [] }
 const mmss = (s: number) =>
@@ -196,18 +158,22 @@ export default function Student({
   const migration = useRef<string | null>(null)
   const stored = useRef<string | null>(null)
   const editKey = storage + ':inputs'
-  const resumed = useRef<Inputs | undefined>(undefined)
+  const resumed = useRef<ReturnType<typeof restoreDraft>>(undefined)
   const [local, setLocal] = useState<Local>(() => {
     if (preview) return { ...blank, sheet: preview }
     const { local, raw, migrated } = restore(storage, legacy)
     stored.current = raw
     migration.current = migrated
-    resumed.current = restoreInputs(editKey, local)
+    resumed.current = restoreDraft(
+      editKey,
+      local.revoked || locked(local) ? undefined : local.progress,
+      local.barrier,
+    )
     if (resumed.current && local.progress)
-      return { ...local, progress: { ...local.progress, ...resumed.current } }
+      return { ...local, progress: { ...local.progress, ...resumed.current.fields } }
     return local
   })
-  const current = useRef(local),
+  const current = useRef<Local>(resumed.current ? { ...local, progress: resumed.current.base } : local),
     syncing = useRef(false),
     resync = useRef(false)
   const [error, setError] = useState(''),
@@ -242,11 +208,12 @@ export default function Student({
   const saving = useRef(false)
   const cleared = useRef(false)
   const [localWarning, report] = useState('')
-  function adoptLatest() {
+  function adoptLatest(removed = false) {
     if (preview || cleared.current) return
     try {
-      const raw = localStorage.getItem(storage)
-      if (raw === stored.current) return
+      // A removal event is authoritative, even when the renderer can still read a stale value.
+      const raw = removed ? null : localStorage.getItem(storage)
+      if (!removed && raw === stored.current) return
       const state: Local = raw ? JSON.parse(raw) : blank
       stored.current = raw
       current.current = state
@@ -258,6 +225,20 @@ export default function Student({
     } catch {
       // Preserve the in-memory copy when storage is inaccessible.
     }
+  }
+  function underLock<T>(commit: () => T) {
+    if (preview || !navigator.locks) return Promise.resolve(commit())
+    return navigator.locks.request(storage, () =>
+      withCurrentCopy(
+        storage,
+        () => read(storage).local.copyRevision,
+        commit,
+        () => {
+          setLocal(current.current)
+          warn('A outra aba ainda está atualizando a ficha. Confira a série e tente de novo.')
+        },
+      ),
+    )
   }
   function write(change: (state: Local) => Local | undefined) {
     // Serialize only the read/modify/write, never the network request. A background tab
@@ -271,6 +252,10 @@ export default function Student({
         return
       }
       if (next.progress && !next.progress.id) next.progress = { ...next.progress, id: id() }
+      if (!preview && navigator.locks) {
+        const prior = current.current.copyRevision
+        next.copyRevision = { id: prior?.id ?? id(), version: (prior?.version ?? 0) + 1 }
+      }
       current.current = next
       setLocal(next)
       if (!preview) {
@@ -288,18 +273,16 @@ export default function Student({
       }
       return next
     }
-    return !preview && navigator.locks
-      ? navigator.locks.request(storage, commit)
-      : Promise.resolve(commit())
+    return underLock(commit)
   }
-  function patch(fields: Partial<Progress>) {
-    if (!progress) return
+  function patch(fields: Partial<Progress>, source = progress) {
+    if (!source) return
     // Revalidate under the lock. A stale tab may still display the original exercise,
     // or a set another tab has undone and repeated with a different load.
-    const revision = fields.choices || fields.sets ? { stepId: id() } : {}
+    const revision = fields.choices || fields.sets ? { stepId: fields.stepId || id() } : {}
     const apply = (state: Local) => {
       const p = state.progress
-      if (p && sameStep(p, progress) && !locked(state))
+      if (p && sameStep(p, source) && !locked(state))
         return { ...state, progress: { ...p, ...fields, ...revision } }
     }
     // Reflect input, completion and undo immediately. The locked write reconciles
@@ -308,16 +291,10 @@ export default function Student({
     let backup: string | undefined
     if (
       !preview &&
-      !fields.sets &&
-      !fields.choices &&
-      (fields.feedback || fields.loads || fields.actual !== undefined)
+      (fields.sets || fields.choices || fields.feedback || fields.loads || fields.actual !== undefined)
     ) {
       try {
-        backup = JSON.stringify({
-          step: inputKey(progress, local.barrier),
-          fields: draftInputs({ ...progress, ...fields }),
-        })
-        sessionStorage.setItem(editKey, backup)
+        backup = saveDraft(editKey, source, { ...source, ...fields, ...revision }, local.barrier)
       } catch {
         // Continue with the normal shared write when this optional fallback is disabled.
       }
@@ -520,12 +497,12 @@ export default function Student({
   useEffect(() => {
     if (preview) return
     if (resumed.current) {
-      patch(resumed.current)
+      patch(resumed.current.fields, resumed.current.base)
       resumed.current = undefined
     }
 
     const changed = (event: StorageEvent) => {
-      if (event.key === storage || !event.key) adoptLatest()
+      if (event.key === storage || !event.key) adoptLatest(event.newValue === null)
     }
     const disconnected = () => setOffline(true),
       resume = () => {
@@ -633,7 +610,7 @@ export default function Student({
       return true
     }
     try {
-      const removed = navigator.locks ? await navigator.locks.request(storage, remove) : remove()
+      const removed = await underLock(remove)
       if (!removed) return
       if ('caches' in window) await caches.delete('pm-sheet-' + token)
       current.current = blank
