@@ -150,7 +150,7 @@ async function rehearse(sequence, smtp) {
     })
     const portal = 'student-access/' + workspaceId + '/' + student
     const calendar = 'calendar/' + workspaceId
-    let access
+    let access, appointment
     async function verify() {
       assert.deepEqual((await guest(link)).sheet, original)
       // A reconnecting device can retry the original write on every deployment.
@@ -187,14 +187,21 @@ async function rehearse(sequence, smtp) {
         await pupil('portal/code', input)
         await pupil('portal/confirm', { ...input, code: await smtp.code(0, email) })
       }
-      if (version === '1.4')
-        await owner(calendar, {
+      if (version === '1.4') {
+        const slot = {
           student,
           member: null,
           local: today(new Date(Date.now() + 86400000)) + 'T10:00',
           minutes: 60,
           zone: 'America/Sao_Paulo',
-        })
+        }
+        const { events } = await owner(calendar, slot)
+        assert.equal(events.length, 1)
+        appointment = events[0]
+        assert.ok(appointment.id)
+        assert.equal(appointment.status, 'scheduled')
+        for (const [key, value] of Object.entries(slot)) assert.equal(appointment[key], value)
+      }
       await verify()
     }
     const events = access
@@ -228,11 +235,11 @@ async function rehearse(sequence, smtp) {
       // Still isolated. The snapshot predates the deletion, revocations and new session.
       await assert.rejects(events.check, /A exclusão precisa ser reaplicada/)
       await events.replay()
-      assert.match(JSON.stringify(await owner(calendar)), /America\/Sao_Paulo/)
       await owner(portal, { previous: access.id }, 200, 'DELETE')
       await start()
       await pupil('portal/home', undefined, 401)
       await events.check()
+      assert.deepEqual((await owner(calendar)).events, [appointment], 'Aula preservada após reiniciar')
       integrity(resolve(folder, 'data'))
       assert.equal((await owner(assessment))[0].notes, 'REGISTRO_RESTRITO')
       console.log('OK · exclusão, mídias, revogações e nova sessão reconciliadas após restauração')
