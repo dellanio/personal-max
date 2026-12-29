@@ -84,11 +84,11 @@ export function DirectReceipts({ billing, bills, flush, refresh }: Props) {
   function generate() {
     if (!selected) return
     run(async (signal) => {
-      await flush()
+      const revision = await flush()
       if (signal.aborted) return
       const next = await api<HostedLink>(
         path + '/receipt',
-        { student: selected.student.id, invoice: selected.invoice.id },
+        { student: selected.student.id, invoice: selected.invoice.id, revision },
         'POST',
         signal,
       )
@@ -242,9 +242,9 @@ export function DirectReceipts({ billing, bills, flush, refresh }: Props) {
                   <RefreshCw size={16} />
                   Conferir recebimento
                 </button>
-                {waiting && (
+                {(waiting || order.status === 'failed') && (
                   <button className="btn" disabled={busy} onClick={() => reconcile('cancel')}>
-                    Cancelar link de teste
+                    {waiting ? 'Cancelar link de teste' : 'Encerrar tentativa recusada'}
                   </button>
                 )}
               </>

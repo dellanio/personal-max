@@ -125,12 +125,23 @@ export function testPayments(fail: Failure) {
     expect(official(s.url, 'checkout.stripe.com'))
     return { session: s.id, url: s.url }
   }
-  async function payment(o: Order, id: string): Promise<PaymentState> {
+  async function payment(o: Order, id: string, closeFailure = false): Promise<PaymentState> {
     const intent = await sdk.paymentIntents.retrieve(id, { expand: ['latest_charge'] }, settings(o))
     expect(intent.id === id && !intent.livemode && intent.currency === 'brl' && intent.amount === o.amount)
     if (!o.plan) expect(intent.metadata?.order === o.id)
     if (intent.status === 'canceled') return 'cancelled'
-    if (intent.status !== 'succeeded') return intent.status === 'processing' ? 'pending' : 'failed'
+    if (intent.status === 'requires_payment_method') {
+      // A completed, unpaid checkout cannot be reopened. Never release a
+      // processing payment or a captured amount for a second attempt.
+      if (
+        closeFailure &&
+        intent.amount_received === 0 &&
+        (!intent.latest_charge || (typeof intent.latest_charge === 'object' && !intent.latest_charge.paid))
+      )
+        return 'cancelled'
+      return 'failed'
+    }
+    if (intent.status !== 'succeeded') return 'pending'
     const c = intent.latest_charge
     expect(
       intent.amount_received === o.amount &&
@@ -149,7 +160,11 @@ export function testPayments(fail: Failure) {
     if (c.amount_refunded || c.refunded || c.disputed) return o.plan ? 'refunded' : 'conflict'
     return o.plan ? 'active' : 'paid'
   }
-  async function snapshot(o: Order, cancel = false): Promise<Snapshot> {
+  async function snapshot(
+    o: Order,
+    cancel: boolean,
+    correlate: (kind: 'intent' | 'subscription', reference: string) => void,
+  ): Promise<Snapshot> {
     await merchant()
     expect(o.session && (o.plan ? o.account === account : o.account !== account))
     let s = await sdk.checkout.sessions.retrieve(o.session, {}, settings(o))
@@ -165,12 +180,18 @@ export function testPayments(fail: Failure) {
     if (!o.plan) {
       const intent = ref(s.payment_intent)
       expect(intent && (!o.intent || intent === o.intent))
-      const status = await payment(o, intent)
+      correlate('intent', intent)
+      const status = await payment(
+        o,
+        intent,
+        cancel && o.status === 'failed' && s.payment_status === 'unpaid' && !s.url,
+      )
       if (status === 'paid') expect(s.payment_status === 'paid')
       return { status, intent }
     }
     const id = ref(s.subscription)
     expect(id && (!o.subscription || o.subscription === id))
+    correlate('subscription', id)
     let sub = await sdk.subscriptions.retrieve(id, { expand: ['latest_invoice'] })
     expect(
       sub.id === id &&
@@ -223,6 +244,7 @@ export function testPayments(fail: Failure) {
     )
     const intent = ref(p.payment.payment_intent)
     expect(intent)
+    correlate('intent', intent)
     const status = await payment(o, intent)
     const until = line.current_period_end * 1000
     expect(Number.isSafeInteger(until))

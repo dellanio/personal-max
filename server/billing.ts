@@ -184,7 +184,16 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
       if (cancel && req && order.status === 'pending') return apply(order, { status: 'cancelled' })
       fail(409, 'Reabra o checkout para confirmar a criação antes de continuar.')
     }
-    const result = await external(() => service().snapshot(order, cancel))
+    // A webhook can arrive while the authoritative payment read is in flight.
+    // Pin the reference from the verified checkout or invoice first. Only apply()
+    // may change status, balance or entitlements after the payment itself is verified.
+    function correlate(kind: 'intent' | 'subscription', reference: string) {
+      const column = kind === 'intent' ? 'intent' : 'subscription'
+      db.prepare(
+        'UPDATE billing_orders SET ' + column + '=? WHERE id=? AND account=? AND session=? AND revision=?',
+      ).run(reference, order.id, order.account, order.session, order.revision)
+    }
+    const result = await external(() => service().snapshot(order, cancel, correlate))
     if (req && actor(req).id !== order.owner) fail(403, 'A conta mudou.')
     return apply(order, result, n)
   }

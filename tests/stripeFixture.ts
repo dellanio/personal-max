@@ -3,6 +3,13 @@ import { once } from 'node:events'
 import { randomUUID } from 'node:crypto'
 import Stripe from 'stripe'
 
+function gate() {
+  let resolve!: () => void
+  const promise = new Promise<void>((done) => {
+    resolve = done
+  })
+  return { resolve, promise }
+}
 const platform = 'acct_pmplatform'
 const secret = 'whsec_' + randomUUID(),
   connected = 'whsec_' + randomUUID()
@@ -31,6 +38,14 @@ export async function stripeFixture(port: number) {
   const requests: { path: string; account: string; method: string; data: string }[] = []
   const keys = new Map<string, string>()
   let platformId = platform
+  function hold(path: string) {
+    const reached = gate(),
+      release = gate()
+    delay = { path, reached, release }
+    return { reached: reached.promise, resume: release.resolve }
+  }
+  let delay:
+    { path: string; reached: ReturnType<typeof gate>; release: ReturnType<typeof gate> } | undefined
   const server = createServer(async (req, res) => {
     if (req.headers.authorization !== 'Bearer ' + key) {
       res.writeHead(401)
@@ -45,8 +60,17 @@ export async function stripeFixture(port: number) {
     const account = String(req.headers['stripe-account'] || platformId)
     requests.push({ path, account, method, data })
     const reply = (value: unknown, code = 200) => {
-      res.writeHead(code, { 'Content-Type': 'application/json' })
-      res.end(JSON.stringify(value))
+      const body = JSON.stringify(value)
+      function finish() {
+        res.writeHead(code, { 'Content-Type': 'application/json' })
+        res.end(body)
+      }
+      if (delay?.path === path) {
+        const wait = delay
+        delay = undefined
+        wait.reached.resolve()
+        void wait.release.promise.then(finish)
+      } else finish()
     }
     const missing = () =>
       reply({ error: { type: 'invalid_request_error', message: 'Não encontrado' } }, 404)
@@ -266,6 +290,7 @@ export async function stripeFixture(port: number) {
     accounts,
     requests,
     platform,
+    hold,
     setAccount: (id: string) => {
       platformId = id
     },

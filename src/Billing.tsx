@@ -65,7 +65,7 @@ export function Billing({
   const hosted = useRef<HTMLAnchorElement>(null)
   useEffect(() => {
     if (checkout) hosted.current?.focus()
-  }, [checkout])
+  }, [checkout, config])
   if (config?.enabled === false || (!config && !error)) return null
   const sub = (config?.enabled && config.subscription) || null
   const open = sub && !['cancelled', 'expired'].includes(sub.status)

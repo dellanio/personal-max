@@ -194,7 +194,7 @@ test('Conta da plataforma divergente bloqueia o checkout. Cancelar uma página a
 test('Recebimento direto na conta conectada. Pagamento único, assinatura separada, estorno e exclusão', async (t) => {
   const { stripe, a, b, db, route, student, workspaceId, pilot } = await setup(4023, t)
   const invoice = student.invoices![0]
-  const input = { student: student.id, invoice: invoice.id }
+  const input = { student: student.id, invoice: invoice.id, revision: (await a('workspace')).revision }
   await a(route + '/receipt', input, 409)
   await b(route + '/connect', {}, 403)
   await a(route + '/connect', { account: stripe.platform }, 400)
@@ -273,7 +273,11 @@ test('A conciliação não sobrescreve o Pix manual ou as alterações da fatura
   account.ready = true
   await a(route + '/account', {})
   const invoice = student.invoices![0]
-  await a(route + '/receipt', { student: student.id, invoice: invoice.id })
+  await a(route + '/receipt', {
+    student: student.id,
+    invoice: invoice.id,
+    revision: (await a('workspace')).revision,
+  })
   const current = await a('workspace')
   const manual = '2026-04-14'
   current.data.students[0].invoices[0].paid = manual
@@ -294,7 +298,11 @@ async function directTest(t: import('node:test').TestContext) {
   const account = [...stripe.accounts.values()][0]
   account.ready = true
   await a(route + '/account', {})
-  const input = { student: student.id, invoice: student.invoices![0].id }
+  const input = {
+    student: student.id,
+    invoice: student.invoices![0].id,
+    revision: (await a('workspace')).revision,
+  }
   const checkout = await a(route + '/receipt', input)
   return { ...app, account, input, checkout, session: [...stripe.sessions.values()][0] }
 }
@@ -333,7 +341,7 @@ test('Fatura editada não é liquidada pelo link antigo e admite nova cobrança 
   session.state = 'refunded'
   await stripe.send(stripe.event(session, 'charge.refunded'), true)
   assert.equal((await a(route)).receipts[0].status, 'refunded')
-  const next = await a(route + '/receipt', input)
+  const next = await a(route + '/receipt', { ...input, revision: (await a('workspace')).revision })
   const latest = [...stripe.sessions.values()].at(-1)!
   assert.equal(latest.amount, 9500)
   latest.state = 'paid'
@@ -367,5 +375,151 @@ test('Pode cancelar uma reserva que falhou antes de emitir qualquer link', async
   assert.equal(stripe.sessions.size, 0)
   stripe.setAccount(stripe.platform)
   await a(route + '/subscription', { plan: 'pro' })
+  assert.equal(stripe.sessions.size, 1)
+})
+
+test('A versão da cobrança selecionada deve continuar atual após confirmar o vínculo', async (t) => {
+  const { stripe, a, route, student, workspaceId } = await setup(4024, t)
+  await a(route + '/connect', {})
+  const account = [...stripe.accounts.values()][0]
+  account.ready = true
+  await a(route + '/account', {})
+  const current = await a('workspace')
+  const wait = stripe.hold('/accounts/' + account.id)
+  const input = { student: student.id, invoice: student.invoices![0].id, revision: current.revision }
+  const request = a(route + '/receipt', input, 409)
+  try {
+    await Promise.race([wait.reached, request])
+    current.data.students[0].invoices[0].amount = 9500
+    await a('workspace', { data: current.data, workspaceId, revision: current.revision }, 200, 'PUT')
+  } finally {
+    wait.resume()
+  }
+  await request
+  assert.equal(stripe.sessions.size, 0)
+  await a(route + '/receipt', { student: input.student, invoice: input.invoice }, 400)
+})
+
+test('Estorno concorrente à primeira conferência prevalece sem depender de reentrega', async (t) => {
+  const { stripe, a, route, session, checkout } = await directTest(t)
+  session.state = 'paid'
+  const wait = stripe.hold('/payment_intents/' + session.intent)
+  const request = a(route + '/reconcile', { id: checkout.id }, [200, 409])
+  try {
+    await wait.reached
+    session.state = 'refunded'
+    assert.equal((await stripe.send(stripe.event(session, 'charge.refunded'), true)).status, 200)
+  } finally {
+    wait.resume()
+  }
+  await request
+  assert.equal((await a(route)).receipts[0].status, 'refunded')
+  assert.equal((await a('workspace')).data.students[0].invoices[0].paid, '')
+})
+
+test('Falha assíncrona do checkout concluído permite encerrar e tentar de novo com segurança', async (t) => {
+  const { stripe, a, route, input, session, checkout } = await directTest(t)
+  session.state = 'failed'
+  await stripe.send(stripe.event(session, 'checkout.session.async_payment_failed'), true)
+  assert.equal((await a(route)).receipts[0].status, 'failed')
+  await a(route + '/receipt', input, 409)
+  const closed = await a(route + '/cancel', { id: checkout.id })
+  assert.equal(closed.status, 'cancelled')
+  const next = await a(route + '/receipt', input)
+  assert.notEqual(next.id, checkout.id)
+  assert.equal(stripe.sessions.size, 2)
+  assert.equal([...stripe.sessions.values()].filter((s) => s.state === 'open').length, 1)
+  await stripe.send(stripe.event(session, 'checkout.session.async_payment_failed'), true)
+  assert.equal((await a(route)).receipts[0].status, 'pending')
+})
+
+test('Disputa anterior à baixa se resolve com um único recebimento e mantém o Pix manual', async (t) => {
+  const { stripe, a, route, session } = await directTest(t)
+  session.state = 'paid'
+  session.disputed = true
+  const before = await a('workspace')
+  await stripe.send(stripe.event(session), true)
+  assert.equal((await a('workspace')).revision, before.revision)
+  session.disputed = false
+  await stripe.send(stripe.event(session, 'charge.dispute.closed'), true)
+  await stripe.send(stripe.event(session, 'charge.dispute.closed'), true)
+  const after = await a('workspace')
+  assert.equal(after.revision, before.revision + 1)
+  assert.ok(after.data.students[0].invoices[0].paid)
+  assert.equal((await a(route)).receipts[0].status, 'paid')
+})
+
+test('A exportação de pagamentos separa dois alunos e a exclusão da conta elimina o perfil conectado', async (t) => {
+  const { stripe, a, route, url, db, workspaceId, student, session } = await directTest(t)
+  session.state = 'paid'
+  await stripe.send(stripe.event(session), true)
+  const current = await a('workspace')
+  const other = current.data.students[1]
+  const invoice = { id: crypto.randomUUID(), amount: 18900, plan: 'Pilates', due: '2030-06-30', paid: '' }
+  other.invoices = [invoice]
+  const { revision } = await a(
+    'workspace',
+    { workspaceId, data: current.data, revision: current.revision },
+    200,
+    'PUT',
+  )
+  await a(route + '/receipt', { student: other.id, invoice: invoice.id, revision })
+  const email = 'trainer@example.org'
+  const headers = { 'Content-Type': 'application/json', 'X-Personal-Max': '1' }
+  const login = await fetch(url + '/api/login', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ email, password }),
+  })
+  const cookie = login.headers.get('set-cookie')!.split(';')[0]
+  for (const scope of [
+    { scope: 'student', student: student.id },
+    { scope: 'student', student: other.id },
+    { scope: 'account' },
+  ]) {
+    const response = await fetch(url + '/api/privacy/' + workspaceId + '/export', {
+      method: 'POST',
+      headers: { ...headers, cookie },
+      body: JSON.stringify({ ...scope, current: password, revision, photos: false, files: false }),
+    })
+    assert.equal(response.status, 200)
+    const zip = unzipSync(new Uint8Array(await response.arrayBuffer()))
+    const payload = strFromU8(zip['pagamentos-teste.json'])
+    const rows = JSON.parse(payload)
+    assert.doesNotMatch(payload, /acct_|cs_test_|whsec_|sub_|pi_|sk_test_/)
+    assert.deepEqual(
+      rows.map((r: { amount: number }) => r.amount).sort((x: number, y: number) => x - y),
+      scope.scope === 'account' ? [7500, 18900] : [scope.student === student.id ? 7500 : 18900],
+    )
+    if (scope.scope === 'account')
+      assert.deepEqual(JSON.parse(strFromU8(zip['recebimento-teste.json'])), { status: 'ready' })
+    else assert.equal(zip['recebimento-teste.json'], undefined)
+  }
+  const privacy = 'privacy/' + workspaceId
+  await a(
+    privacy,
+    { current: password, email, confirmation: (await a(privacy)).confirmation, confirm: true },
+    200,
+    'DELETE',
+  )
+  for (const table of ['billing_orders', 'billing_events', 'billing_profiles'])
+    assert.equal(db.prepare('SELECT count(*) n FROM ' + table).get()?.n, 0)
+})
+
+test('Encerrar uma tentativa recusada exige nova leitura e conserva o pagamento confirmado no intervalo', async (t) => {
+  const { stripe, a, route, session, checkout } = await directTest(t)
+  session.state = 'failed'
+  await stripe.send(stripe.event(session, 'checkout.session.async_payment_failed'), true)
+  session.state = 'paid'
+  const result = await a(route + '/cancel', { id: checkout.id })
+  assert.equal(result.status, 'paid')
+  const state = await a('workspace')
+  const student = state.data.students[0]
+  assert.ok(student.invoices[0].paid)
+  await a(
+    route + '/receipt',
+    { student: student.id, invoice: student.invoices[0].id, revision: state.revision },
+    409,
+  )
   assert.equal(stripe.sessions.size, 1)
 })

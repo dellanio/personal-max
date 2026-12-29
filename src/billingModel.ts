@@ -8,6 +8,7 @@ export const paymentStates = {
   expired: 'Checkout vencido',
   paid: 'Recebida',
   conflict: 'Revisar conciliação',
+  review: 'Em análise no provedor',
 } as const
 export type PaymentState = keyof typeof paymentStates
 export type PaymentSummary = {

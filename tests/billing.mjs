@@ -43,9 +43,21 @@ try {
   const section = page.getByRole('region', { name: 'Assinatura de teste' })
   await section.waitFor()
   await fit(section)
+  const delayConfig = async () =>
+    page.route(
+      '**/api/billing/' + workspaceId,
+      async (route) => {
+        const response = await route.fetch()
+        await new Promise((resolve) => setTimeout(resolve, 150))
+        await route.fulfill({ response })
+      },
+      { times: 1 },
+    )
+  await delayConfig()
   await button('Testar Profissional', section).press('Enter')
   const link = section.getByRole('link', { name: 'Abrir checkout de teste' })
   await link.waitFor()
+  assert.ok(await link.evaluate((a) => a === document.activeElement), 'Foco no checkout da assinatura')
   const sub = [...stripe.sessions.values()][0]
   assert.equal(await link.getAttribute('href'), 'https://checkout.stripe.com/c/pay/' + sub.id)
   assert.equal((await call('pilot/' + workspaceId)).subscription.active, 'free')
@@ -77,9 +89,11 @@ try {
     label: await invoice.locator('option').filter({ hasText: 'Mensal' }).first().innerText(),
   })
   const action = button('Gerar link de teste', receipts)
+  await delayConfig()
   await action.press('Enter')
   const hosted = receipts.getByRole('link', { name: 'Abrir pagamento de teste' })
   await hosted.waitFor()
+  assert.ok(await hosted.evaluate((a) => a === document.activeElement), 'Foco no checkout do recebimento')
   const direct = [...stripe.sessions.values()].find((x) => x.mode === 'payment')
   assert.equal(direct.stripeAccount, account.id)
   assert.equal(await hosted.getAttribute('href'), 'https://checkout.stripe.com/c/pay/' + direct.id)
@@ -103,6 +117,15 @@ try {
   assert.equal(await hosted.isVisible(), false, 'Um checkout de valor antigo não pode ser copiado')
   await button('Cancelar link de teste', receipts).click()
   await receipts.getByText('Checkout vencido', { exact: true }).waitFor()
+  await button('Gerar link de teste', receipts).click()
+  await hosted.waitFor()
+  const retry = [...stripe.sessions.values()].at(-1)
+  assert.equal(retry.amount, 14500)
+  retry.state = 'failed'
+  await button('Conferir recebimento', receipts).click()
+  await button('Encerrar tentativa recusada', receipts).press('Enter')
+  await receipts.getByText('Cancelada', { exact: true }).waitFor()
+  await button('Gerar link de teste', receipts).waitFor()
   await button('Pausar recebimentos', receipts).click()
   await button('Retomar vínculo', receipts).waitFor()
   await button('Dados de pagamento').click()

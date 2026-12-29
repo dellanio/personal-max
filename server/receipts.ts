@@ -21,7 +21,11 @@ type Tools = {
   open: (req: Request, item: Order) => Promise<{ id: string; url: string }>
 }
 const empty = z.strictObject({})
-const receipt = z.strictObject({ student: z.string().min(1).max(70), invoice: z.uuid() })
+const receipt = z.strictObject({
+  student: z.string().min(1).max(70),
+  invoice: z.uuid(),
+  revision: z.int().positive(),
+})
 const digest = (invoice: Invoice) =>
   createHash('sha256')
     .update(JSON.stringify([invoice.id, invoice.amount, invoice.due, invoice.plan]))
@@ -90,7 +94,9 @@ export function directReceipts(db: DatabaseSync, tools: Tools, fail: Failure) {
     )
       fail(409, conflict)
   }
-  function reserve(p: Profile, student: string, invoice: string) {
+  function reserve(p: Profile, student: string, invoice: string, revision: number) {
+    if (db.prepare('SELECT revision FROM owners WHERE id=?').get(p.owner)?.revision !== revision)
+      fail(409, conflict)
     const bill = locate(read(p.owner), student, invoice)
     if (!bill) fail(404, 'Cobrança indisponível.')
     if (bill.paid || bill.amount > 99999999 || bill.amount < 100)
@@ -124,6 +130,7 @@ export function directReceipts(db: DatabaseSync, tools: Tools, fail: Failure) {
   // (e.g. Pix) or an edited invoice belongs to the trainer.
   function settle(o: Order, status: PaymentState): PaymentState {
     if (!o.student || !o.invoice || profile(o.owner)?.account !== o.account) return 'conflict'
+    if (status === 'conflict' && !o.settled && o.status !== 'conflict') return 'review'
     if (status !== 'paid' && status !== 'refunded') return o.settled ? 'conflict' : status
     // A full refund closes a conflicting attempt without touching a revised
     // or manually settled invoice. It can now be collected at its current value.
@@ -198,7 +205,7 @@ export function directReceipts(db: DatabaseSync, tools: Tools, fail: Failure) {
         fail(409, 'O provedor ainda não liberou os recebimentos.')
       }
       current(req, p)
-      const order = atomic(() => reserve(p, input.student, input.invoice))
+      const order = atomic(() => reserve(p, input.student, input.invoice, input.revision))
       res.json(await open(req, order))
     })
   }
