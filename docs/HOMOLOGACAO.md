@@ -39,10 +39,22 @@ Em uma cópia isolada, com Node 24 e os pré-requisitos do [projeto](../README.m
 npm ci
 npm run check
 npm run check:release
+npm run check:upgrade
 npm run opening
 ```
 
 Confira o resultado da seleção e a mediana das cinco aberturas. O limite de referência é de 2 segundos no cenário emulado. Registre separadamente o comportamento observado em aparelhos reais. Não distribua o pacote interno de revisão.
+
+### Atualização e restauração
+
+O comando `npm run check:upgrade` exige o histórico local das versões desde a 1.1, Git e OpenSSL no PATH, a porta 4156 livre e o pacote de produção compilado. Execute-o em um clone de teste isolado. Os códigos dos servidores de origem estão fixados em [tests/upgrade.mjs](../tests/upgrade.mjs). O ensaio usa as dependências instaladas e o catálogo de produção da versão de destino em todos os passos.
+
+- Criar uma base 1.1 com uma ficha publicada, um registro de séries e uma avaliação cifrada. Atualizar diretamente para a versão atual. Repetir o percurso em outra base, passando pelas versões intermediárias, com convite ao portal e reserva de aula.
+- Conferir em cada atualização o endereço e o conteúdo da ficha, a reentrega da mesma sessão, o registro cifrado, a exportação individual, a integridade e as chaves estrangeiras do SQLite.
+- Com o serviço parado, copiar a base fictícia e a chave para outro diretório temporário e testar a abertura. Conferir a aula, revogar o acesso ao portal, reiniciar e confirmar que a sessão antiga ficou inválida e a ficha continua disponível.
+- Repetir em infraestrutura autorizada o [procedimento de restauração da instalação](OPERACAO.md), incluindo mídia, armazenamento externo e permissões. O ensaio local cobre o aplicativo e o banco temporário.
+
+### Evidências e reversão
 
 Para cada ensaio, guarde em local restrito a versão ou commit, a data, o ambiente, o responsável, o resultado esperado, o observado e a decisão de liberar, repetir ou bloquear. Evite nomes de alunos, PDFs, endereços privados, códigos de convite e credenciais nas evidências.
 
