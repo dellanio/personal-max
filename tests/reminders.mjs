@@ -78,6 +78,7 @@ try {
     },
     { times: 1 },
   )
+  await page.clock.install()
   await page.goto(url + '/portal')
   await page.locator('.portalAppointments li').waitFor()
   const open = button('Lembretes')
@@ -165,15 +166,75 @@ try {
     .waitFor()
   await button('Recarregar lembretes').click()
   await page.waitForFunction(() => document.querySelector('.portalReminders select')?.value === 'UTC')
+  // A resposta dos lembretes pode levar mais que o intervalo de 15 s da agenda.
+  const delayed = '**/api/portal/reminders?*'
+  const slow = Promise.withResolvers()
+  const followUp = Promise.withResolvers()
+  const started = Promise.withResolvers()
+  let reads = 0
+  await page.route(delayed, async (route) => {
+    const index = ++reads
+    const response = await route.fetch()
+    if (index === 1) started.resolve()
+    await (index === 1 ? slow : followUp).promise
+    await route.fulfill({ response })
+  })
+  const changeZone = async (zone) =>
+    request(
+      path,
+      {
+        binding,
+        revision: (await request(query)).revision,
+        zone,
+        quietStart: '22:00',
+        quietEnd: '22:00',
+        lessons: true,
+        invoices: false,
+        internal: true,
+        subscription: null,
+      },
+      'PUT',
+    )
+  await changeZone('America/Fortaleza')
+  await button('Atualizar portal').click()
+  await started.promise
   await owner(
     'calendar/' + workspaceId + '/' + event.id,
     { action: 'cancel', scope: 'one', revision: event.revision },
     200,
     'PATCH',
   )
-  await button('Atualizar portal').click()
-  await page.getByText(/Sua aula começa/).waitFor({ state: 'detached' })
+  await changeZone('America/Recife')
+  await page.clock.fastForward(16000)
   await page.getByText('Nenhuma aula agendada.').waitFor()
+  assert.equal(await page.getByText(/Sua aula começa/).count(), 0, 'A agenda já recebeu o cancelamento')
+  assert.equal(reads, 1, 'A atualização da agenda não interrompe a consulta dos lembretes')
+  slow.resolve()
+  const zone = page.getByLabel('Fuso horário')
+  await page.waitForFunction(
+    () => document.querySelector('.portalReminders select')?.value === 'America/Fortaleza',
+  )
+  assert.equal(await page.getByText(/Sua aula começa/).count(), 0, 'A resposta atrasada não reativa a aula')
+  followUp.resolve()
+  await page.waitForFunction(
+    () => document.querySelector('.portalReminders select')?.value === 'America/Recife',
+  )
+  assert.equal(reads, 2)
+  await page.unroute(delayed)
+
+  // Uma leitura travada vence e o painel permite tentar novamente.
+  const stalled = Promise.withResolvers()
+  await page.route(delayed, () => stalled.promise, { times: 2 })
+  const waiting = page.waitForRequest((req) => req.url().includes(query))
+  await button('Atualizar portal').click()
+  await waiting
+  const retry = page.waitForRequest((req) => req.url().includes(query))
+  await page.clock.fastForward(31000)
+  await retry
+  await button('Recarregar lembretes').click()
+  stalled.resolve()
+  await zone.waitFor()
+  assert.equal(await zone.inputValue(), 'America/Recife')
   // Só criar uma inscrição simulada depois de cancelar o único evento.
   await page.evaluate(
     async (keys) => {
@@ -189,10 +250,19 @@ try {
     },
     { p256dh: generateVAPIDKeys().publicKey, auth: randomBytes(16).toString('base64url') },
   )
+  // Uma consulta anterior à gravação não pode restaurar as preferências antigas.
+  const previous = Promise.withResolvers()
+  await page.route(delayed, () => previous.promise, { times: 1 })
+  const pending = page.waitForRequest((req) => req.url().includes(query))
   await button('Atualizar portal').click()
+  const beforeSave = await pending
+  const cancelled = page.waitForEvent('requestfailed', (req) => req === beforeSave)
   await push.check()
   await submit.press('Enter')
   await page.getByText('Preferências salvas.').waitFor()
+  await cancelled
+  previous.resolve()
+  assert.equal(await push.isChecked(), true)
   assert.equal((await request(query)).push, true)
   await push.uncheck()
   await submit.press('Enter')

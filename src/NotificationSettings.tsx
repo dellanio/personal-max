@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Bell, ChevronDown } from 'lucide-react'
 import { api, errorMessage } from './common'
 import { browserZone } from './calendar'
@@ -57,20 +57,48 @@ export function NotificationSettings({ page }: { page: PortalPage }) {
       : Notification.permission === 'denied'
         ? 'Para ativar, permita as notificações nas configurações do navegador.'
         : ''
+  const reading = useRef<{ controller: AbortController; pending: boolean } | null>(null)
+  function cancelRead() {
+    reading.current?.controller.abort()
+    reading.current = null
+  }
+  useEffect(() => cancelRead, [page.id])
   useEffect(() => {
     if (busy) return
-    const controller = new AbortController()
-    api<ReminderPanel>(route + '?binding=' + page.id, undefined, 'GET', controller.signal)
-      .then(checked)
-      .then((value) => {
-        if (controller.signal.aborted) return
-        setData(value)
+    // A atualização da agenda pode chegar antes da resposta dos lembretes.
+    // Agrupe as atualizações do mesmo vínculo em uma única consulta posterior.
+    if (reading.current) {
+      reading.current.pending = true
+      return
+    }
+    async function read() {
+      const controller = new AbortController()
+      const current = { controller, pending: false }
+      reading.current = current
+      const timeout = window.setTimeout(() => controller.abort(), 30000)
+      try {
+        const result = await api<ReminderPanel>(
+          route + '?binding=' + page.id,
+          undefined,
+          'GET',
+          controller.signal,
+        )
+        if (reading.current !== current || controller.signal.aborted) return
+        setData(checked(result))
         setReadError('')
-      })
-      .catch((e) => {
-        if (!controller.signal.aborted) setReadError(errorMessage(e))
-      })
-    return () => controller.abort()
+      } catch (e) {
+        if (reading.current === current) setReadError(errorMessage(e))
+      } finally {
+        clearTimeout(timeout)
+        if (reading.current === current) {
+          if (controller.signal.aborted)
+            setReadError('A consulta dos lembretes demorou demais. Tente novamente.')
+          reading.current = null
+          if (current.pending) read()
+        }
+      }
+    }
+    read()
   }, [page, reload, busy])
 
   function edit(change: Partial<ReminderPanel>) {
@@ -88,6 +116,7 @@ export function NotificationSettings({ page }: { page: PortalPage }) {
       setFailure('Selecione aulas ou vencimentos para receber lembretes.')
       return
     }
+    cancelRead()
     setBusy(true)
     try {
       let subscription: PushSubscription | null = null
@@ -118,6 +147,7 @@ export function NotificationSettings({ page }: { page: PortalPage }) {
         ),
       )
       setData(result)
+      setReadError('')
       setDraft(undefined)
       setMessage(feedback)
     } catch (e) {
@@ -126,6 +156,14 @@ export function NotificationSettings({ page }: { page: PortalPage }) {
       setBusy(false)
     }
   }
+  const notices =
+    data?.notices.filter(
+      ({ kind, at }) =>
+        kind !== 'lesson' ||
+        page.appointments.some(
+          (item) => item.start === at && (item.status === 'scheduled' || item.status === 'confirmed'),
+        ),
+    ) ?? []
   return (
     <section className="portalReminders" aria-label="Lembretes">
       <button
@@ -137,9 +175,9 @@ export function NotificationSettings({ page }: { page: PortalPage }) {
         <Bell size={18} /> Lembretes
         <ChevronDown size={18} />
       </button>
-      {!readError && data && data.notices.length > 0 && (
+      {!readError && data && notices.length > 0 && (
         <ul aria-label="Avisos no portal" aria-live="polite">
-          {data.notices.map(({ kind, at }, i) => (
+          {notices.map(({ kind, at }, i) => (
             <li key={kind + at + '-' + i}>
               {kind === 'lesson'
                 ? 'Sua aula começa às ' +
@@ -258,6 +296,7 @@ export function NotificationSettings({ page }: { page: PortalPage }) {
               className="btn"
               disabled={busy}
               onClick={() => {
+                cancelRead()
                 setData(undefined)
                 setDraft(undefined)
                 setFailure('')
