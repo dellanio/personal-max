@@ -122,10 +122,15 @@ try {
       },
       { times: 1 },
     )
+  const trial = button('Ativar Profissional')
+  await trial.waitFor()
   await delayConfig()
   await button('Testar Profissional', section).press('Enter')
   const link = section.getByRole('link', { name: 'Abrir checkout de teste' })
   await link.waitFor()
+  assert.equal(await trial.isVisible(), false, 'Checkout em aberto bloqueia as ações do piloto')
+  assert.equal(await button('Ativar Estúdio').isVisible(), false)
+  await page.getByText('Checkout de teste iniciado').waitFor()
   assert.ok(await link.evaluate((a) => a === document.activeElement), 'Foco no checkout da assinatura')
   const sub = [...stripe.sessions.values()][0]
   assert.equal(await link.getAttribute('href'), 'https://checkout.stripe.com/c/pay/' + sub.id)
@@ -139,6 +144,8 @@ try {
   await button('Cancelar assinatura', section).press('Enter')
   await button('Confirmar cancelamento', section).click()
   await section.getByText('Cancelada', { exact: true }).waitFor()
+  await trial.waitFor()
+  await page.getByText(/Conciliação.*cancelada/i).waitFor()
   assert.equal((await call('pilot/' + workspaceId)).subscription.active, 'free')
   await button('Voltar aos treinos').click()
   await button('Gestão').click()

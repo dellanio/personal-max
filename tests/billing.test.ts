@@ -109,6 +109,7 @@ test('Assinatura de teste separada do piloto. Webhook autenticado, renovação e
   assert.equal((await a(pilot)).subscription.version, renewed.subscription.version)
   await a(route + '/cancel', order)
   assert.equal(session.state, 'cancelled')
+  assert.match((await a(pilot)).history[0].message, /Cancelada/i)
   assert.equal((await a(pilot)).subscription.active, 'free')
   session.state = 'paid'
   assert.equal(
@@ -166,6 +167,7 @@ test('Conciliação exige a conta e o valor originais e remove o acesso no estor
   s.state = 'refunded'
   assert.equal((await stripe.send(stripe.event(s, 'charge.refunded'))).status, 200)
   assert.equal((await a(route)).subscription.status, 'refunded')
+  assert.match((await a(pilot)).history[0].message, /Estornada/i)
   assert.equal((await a(pilot)).subscription.active, 'free')
 })
 test('Sem configuração o piloto continua gratuito e não cria checkouts', async (t) => {

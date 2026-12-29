@@ -13,7 +13,7 @@ import {
   Send,
   Activity,
 } from 'lucide-react'
-import { Billing } from './Billing'
+import { Billing, useBilling } from './Billing'
 import { FieldTest, FieldCard, FieldStats } from './FieldTest'
 import Papa from 'papaparse'
 import { api, errorMessage, HttpError, Modal } from './common'
@@ -204,6 +204,10 @@ export function Pilot({ home, flush, open, back }: Props) {
             <Plans
               report={report}
               reload={reload}
+              refreshPlan={async (signal) => {
+                const next = await api<Report>(base + query, undefined, 'GET', signal)
+                if (!signal.aborted) set(next)
+              }}
               uid={home.workspaceId}
               register={() => open('register')}
               confirm={confirm}
@@ -426,17 +430,23 @@ type Confirm = (action: PilotAction, title: string, text: string, save: string) 
 function Plans({
   report: r,
   reload,
+  refreshPlan,
   uid,
   register,
   confirm,
 }: {
   report: Report
   reload: () => void
+  refreshPlan: (signal: AbortSignal) => Promise<void>
   uid: string
   register: () => void
   confirm: Confirm
 }) {
   const s = r.subscription
+  const billing = useBilling(s ? uid : '')
+  const subscription = billing.config?.enabled && billing.config.subscription
+  const reserved =
+    s?.billing || billing.busy || (subscription && !['cancelled', 'expired'].includes(subscription.status))
   const expired = !!s?.ends && s.ends <= Date.now()
   const active = s?.active ?? 'free'
   const end = s?.ends ? pilotDate(s.ends) : ''
@@ -448,7 +458,7 @@ function Plans({
       'Solicitar renovação',
     )
   function choose(plan: Plan) {
-    if (s?.billing && plan !== active) return null
+    if (reserved && plan !== active) return null
     if (!s)
       return plan === 'free' ? null : (
         <button className="btn" onClick={register}>
@@ -487,8 +497,8 @@ function Plans({
   }
   return (
     <>
-      {s && <Billing uid={uid} refresh={reload} subscription={s} />}
-      {s?.ends && !s.billing && (
+      {s && <Billing billing={billing} refreshPlan={refreshPlan} refresh={reload} subscription={s} />}
+      {s?.ends && !reserved && (
         <div className="pilotStatus between">
           <div>
             <strong>

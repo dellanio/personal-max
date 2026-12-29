@@ -4,7 +4,7 @@ import type { DatabaseSync } from 'node:sqlite'
 import express, { type Express, type Request, type Response } from 'express'
 import { z } from 'zod'
 import { testPayments, type Failure, type Notice, type Order, type Snapshot } from './testPayments.ts'
-import type { BillingInfo, PaymentSummary } from '../src/billingModel.ts'
+import { paymentStates, type BillingInfo, type PaymentSummary } from '../src/billingModel.ts'
 
 type Actor = { id: string; email: string; data: string }
 const planInput = z.strictObject({ plan: z.enum(['pro', 'studio']) })
@@ -194,7 +194,7 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
           row.owner,
           status === 'active'
             ? 'Assinatura de teste confirmada'
-            : 'Conciliação da assinatura de teste • ' + status,
+            : 'Conciliação da assinatura de teste • ' + paymentStates[status],
         )
       return find(row.owner, row.id)!
     })

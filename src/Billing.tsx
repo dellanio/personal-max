@@ -14,11 +14,13 @@ export function useBilling(uid: string) {
   const path = 'billing/' + uid
   const pending = useRef(false)
   const request = useRef<AbortController | null>(null)
-  const reload = () => retry((x) => x + 1)
+  const reload = () => {
+    fail('')
+    retry((x) => x + 1)
+  }
   useEffect(() => {
     if (!uid) return
     const ctrl = new AbortController()
-    fail('')
     api<BillingInfo>(path, undefined, 'GET', ctrl.signal)
       .then((c) => {
         if (typeof c?.enabled !== 'boolean') throw Error('Resposta incompleta. Atualize o painel.')
@@ -51,15 +53,17 @@ export function useBilling(uid: string) {
   return { config, busy, error, run, reload, path }
 }
 export function Billing({
-  uid,
+  billing,
+  refreshPlan,
   refresh,
   subscription: s,
 }: {
-  uid: string
+  billing: ReturnType<typeof useBilling>
+  refreshPlan: (signal: AbortSignal) => Promise<void>
   refresh: () => void
   subscription: Subscription
 }) {
-  const { config, busy, error, run, reload, path } = useBilling(uid)
+  const { config, busy, error, run, reload, path } = billing
   const [checkout, link] = useState<HostedLink>()
   const [confirm, ask] = useState(false)
   const hosted = useRef<HTMLAnchorElement>(null)
@@ -72,12 +76,21 @@ export function Billing({
   const trial = s.requested || (!s.billing && s.active !== 'free')
   function start(plan: PaidPlan) {
     run(async (signal) => {
-      const next = await api<HostedLink>(path + '/subscription', { plan }, 'POST', signal)
-      if (!next?.id || !next.url || new URL(next.url).origin !== 'https://checkout.stripe.com')
-        throw Error('Confira o checkout antes de continuar.')
-      if (!signal.aborted) {
-        link(next)
-        reload()
+      try {
+        const next = await api<HostedLink>(path + '/subscription', { plan }, 'POST', signal)
+        if (!next?.id || !next.url || new URL(next.url).origin !== 'https://checkout.stripe.com')
+          throw Error('Confira o checkout antes de continuar.')
+        if (!signal.aborted) link(next)
+      } finally {
+        // A reservation can survive an interrupted checkout. Refresh the
+        // shared pilot revision without unmounting the hosted link.
+        if (!signal.aborted) {
+          try {
+            await refreshPlan(signal)
+          } finally {
+            if (!signal.aborted) reload()
+          }
+        }
       }
     })
   }
