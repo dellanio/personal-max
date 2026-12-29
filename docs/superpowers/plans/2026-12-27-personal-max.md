@@ -124,15 +124,19 @@ A integração F07 na versão 1.4 acrescentou as próximas atividades da agenda 
 
 ## F10 · Assinaturas e conciliação
 
-- [ ] Simular em `tests/billing.test.ts` evento duplicado, assinatura inválida, valor divergente, estorno e cancelamento seguido de evento atrasado. Separar conta comercial e conta do personal.
-- [ ] Criar `server/billing.ts` e adaptador do provedor com checkout hospedado e validação oficial de webhook. Guardar eventos únicos, reconciliar o estado com o provedor e aplicar a assinatura em `server/pilot.ts`. Adicionar a gestão do plano em `src/Pilot.tsx`.
-- [ ] Em segunda entrega, vincular recebimento direto à conta do personal em `src/Finance.tsx`. Preservar Pix manual. Testar `node --test tests/billing.test.ts tests/pilot.test.ts` contra o simulador e repetir no sandbox contratado antes de qualquer cobrança real.
+- [x] Simular em `tests/billing.test.ts` evento duplicado, assinatura inválida, valor divergente, estorno e cancelamento seguido de evento atrasado. Separar conta comercial e conta do personal.
+- [x] Criar `server/billing.ts` e adaptador do provedor com checkout hospedado e validação oficial de webhook. Guardar eventos únicos, reconciliar o estado com o provedor e aplicar a assinatura em `server/pilot.ts`. Adicionar a gestão do plano em `src/Pilot.tsx`.
+- [x] Em segunda entrega, vincular recebimento direto à conta do personal em `src/Finance.tsx`. Preservar Pix manual. Testar `node --test tests/billing.test.ts tests/pilot.test.ts` contra o simulador.
+
+- [ ] Validar com o titular o contrato, preços, cancelamento e carência. Repetir os cenários de [pagamentos](../../PAGAMENTOS.md) no sandbox autorizado, incluindo cancelamento de uma tentativa recusada, disputa e estorno. Manter cobranças reais desativadas.
 
 ## F11 · Domínios
 
-- [ ] Escrever `tests/domains.test.ts` com resolvedor e emissor de certificados simulados. Exercitar colisão, TXT incorreto, expiração e revogação concorrente.
-- [ ] Criar `server/domains.ts` com máquina de estados pendente, verificado, ativo, suspenso e revogado. Resolver apenas o host validado para o titular. Limitar hosts personalizados às rotas de entrega e aos recursos necessários. Separar cookies e cache por origem.
-- [ ] Expor instruções e teste de verificação em `src/BrandForm.tsx`. Rodar `node --test tests/domains.test.ts` e garantir que o endereço original segue válido após revogar o secundário.
+- [x] Escrever `tests/domains.test.ts` com resolvedor e emissor de certificados simulados. Exercitar colisão, TXT incorreto, expiração e revogação concorrente.
+- [x] Criar `server/domains.ts` com máquina de estados pendente, verificado, ativo, suspenso e revogado. Resolver apenas o host validado para o titular. Limitar hosts personalizados às rotas de entrega e aos recursos necessários. Separar cookies e cache por origem.
+- [x] Expor instruções e teste de verificação em `src/BrandForm.tsx`. Rodar `node --test tests/domains.test.ts` e garantir que o endereço original segue válido após revogar o secundário.
+
+- [ ] Validar um subdomínio de teste autorizado na borda da instalação, com DNS e TLS reais, revogação do endereço secundário e retorno ao oficial.
 
 ## F12 · Documentos alimentares
 

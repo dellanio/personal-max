@@ -1,4 +1,4 @@
-# PersonalMax 1.4
+# PersonalMax 1.5
 
 Aplicação web em português do Brasil para montar, entregar e acompanhar treinos. O fluxo principal é gratuito e sem anúncios. A instalação da página do aluno é opcional.
 
@@ -11,6 +11,12 @@ O ambiente interno reúne **1.014 exercícios**. O lote F05 chega a 600 cadastro
 Os dois lotes têm revisões independentes. O F05 inclui 330 novos cadastros e troca as fotos por vídeo em 60 exercícios anteriores. O filtro **Com vídeo** considera os vídeos gravados e as animações pré-renderizadas. O filtro **3D** seleciona os modelos que permitem girar a câmera.
 
 Consulte o [guia da biblioteca](docs/BIBLIOTECA.md), a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx) e as [instruções para revisar o piloto e os lotes](docs/biblioteca/REVISAO.md). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado continua com 270 exercícios e 124 vídeos.
+
+## Novidades da versão 1.5
+
+A [integração de pagamentos](docs/PAGAMENTOS.md) permite ensaiar assinaturas do PersonalMax e recebimentos diretos pelo profissional em contas separadas de teste da Stripe. O Pix e a baixa manual continuam disponíveis. O piloto gratuito continua independente da integração. A instalação padrão não movimenta dinheiro nem exige uma conta no provedor.
+
+Em **Gestão → Minha marca**, o titular pode configurar um [domínio próprio](docs/DOMINIOS.md) para compartilhar atalhos de fichas. Cada atalho leva ao endereço oficial, que conserva o PDF, o histórico e o modo offline. O operador deve configurar o proxy, o DNS e os certificados antes do uso. As duas integrações começam desligadas.
 
 ## Novidades da versão 1.4
 

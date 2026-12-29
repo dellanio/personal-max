@@ -77,3 +77,8 @@ Monitore espaço disponível, memória durante exportações e inferência local
 - A [agenda](AGENDA.md) usa os fusos IANA do ambiente. Mantenha o relógio do servidor sincronizado. Confira as reservas de duas contas ao restaurar o banco.
 - Os [lembretes](LEMBRETES.md) funcionam no portal com autorização do aluno. Para Web Push, configure as três variáveis VAPID do servidor, proteja a chave privada e teste primeiro com inscrições fictícias. Sem credenciais, o canal externo permanece desligado. Antes de habilitá-lo no piloto, confirme permissão, silêncio e retirada da inscrição em dispositivos compatíveis.
 - O [OCR](OCR.md) usa o worker e os arquivos de idioma da própria instalação. Preserve os cabeçalhos de segurança dos scripts e o suporte ao WebAssembly no worker. Avalie o limite de memória em aparelho de entrada antes de liberar para o piloto.
+
+## Pagamentos de teste e atalhos de domínio
+
+- Para [pagamentos de teste](PAGAMENTOS.md), use uma instalação isolada com a API oficial da Stripe em modo de teste. As assinaturas da plataforma e os recebimentos conectados têm destinos de eventos e segredos distintos. Preserve o corpo bruto no proxy. Confirme no sandbox as transições de falha, cancelamento, renovação, disputa e estorno antes de aprovar a operação. Nenhuma chave de produção é aceita.
+- Para [domínio próprio](DOMINIOS.md), habilite apenas o destino operado pela equipe. Preserve o Host e valide o SNI. O domínio de entrega serve somente atalhos de ficha. A área do titular, o portal, os eventos de pagamento e os recursos offline ficam no endereço oficial. Revogue os atalhos e confira o acesso oficial antes de desativar a configuração e remover os registros DNS.

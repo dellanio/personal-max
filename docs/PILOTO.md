@@ -16,7 +16,7 @@ Esta versão permite experimentar os relatórios por 30 dias, sem cartão, cobra
 | Profissional | Essencial, relatório por aluno com último registro no período e exportação CSV |
 | Estúdio | Profissional e contagens de edições e publicações por professor convidado |
 
-O servidor verifica os recursos a cada consulta. A primeira ativação inicia um ciclo de 30 dias corridos. Trocar de plano preserva o vencimento e retira pedidos pendentes. É possível voltar ao Essencial imediatamente e reativar os relatórios no tempo restante. Ao vencer, a conta volta ao Essencial. Não há integração de pagamento. A área financeira do personal mantém os próprios lançamentos de alunos, independentes do plano.
+O servidor verifica os recursos a cada consulta. A primeira ativação inicia um ciclo de 30 dias corridos. Trocar de plano preserva o vencimento e retira pedidos pendentes. É possível voltar ao Essencial imediatamente e reativar os relatórios no tempo restante. Ao vencer, a conta volta ao Essencial. O ciclo gratuito opera sem cobrança. A versão 1.5 acrescenta uma [integração de teste opcional](PAGAMENTOS.md) com conta comercial separada. A área financeira do personal mantém os próprios lançamentos de alunos, independentes do plano.
 
 ## Habilitar a administração
 

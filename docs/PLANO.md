@@ -155,9 +155,16 @@ A [evolução](EVOLUCAO.md) reúne histórico por exercício, metas e alertas pa
 | [Lembretes](LEMBRETES.md) | Respeitar escolhas, fuso e silêncio, descartar eventos alterados e limitar as tentativas por entrega simulada |
 | [OCR](OCR.md) | Preservar a ordem em PDF misto, cancelar o reconhecimento local e confirmar cada linha antes de salvar |
 
-## Desenvolvimento após a versão 1.4
+## Etapa 15 · Versão 1.5
 
-A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. A versão 1.1 inclui F01 e F02. A 1.2 acrescenta F03 e F04. A 1.3 reúne a revisão interna de F05 e o controle de restrições de F06. A 1.4 integra a agenda e os lembretes no portal (F07 e F08), com OCR local no editor (F09). A homologação dos lotes F05 e dos 414 movimentos interativos continua pendente.
+| Entrega | Critério verificado |
+| --- | --- |
+| [Assinaturas e recebimentos de teste](PAGAMENTOS.md) | Verificar eventos, separar as contas, reconciliar renovação, baixa, disputa e estorno e preservar Pix e acesso às fichas |
+| [Domínio de entrega](DOMINIOS.md) | Verificar controle, destino e TLS com simulador, revogar o atalho e manter o acesso oficial, inclusive ao PDF e ao modo offline |
+
+## Desenvolvimento após a versão 1.5
+
+A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. A versão 1.1 inclui F01 e F02. A 1.2 acrescenta F03 e F04. A 1.3 reúne a revisão interna de F05 e o controle de restrições de F06. A 1.4 integra a agenda e os lembretes no portal (F07 e F08), com OCR local no editor (F09). A 1.5 reúne conciliação de teste (F10) e endereços personalizados (F11). A homologação dos lotes F05 e dos 414 movimentos interativos continua pendente.
 
 ## Próximas etapas
 
