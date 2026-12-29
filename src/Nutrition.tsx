@@ -86,6 +86,11 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
         request.signal.throwIfAborted()
         const next = await api<T>(path, undefined, 'GET', request.signal)
         request.signal.throwIfAborted()
+        // The shared API returns an empty object when JSON cannot be read after the headers.
+        // Keep the draft hidden until this same grant is verified. A mismatched account or
+        // an access denial must still destroy it.
+        if (next && typeof next === 'object' && Object.keys(next).length === 0)
+          throw new HttpError(0, incomplete)
         if (!validArea(next, id, path.startsWith('portal/'))) throw Error(incomplete)
         authorized.current = true
         setReadError('')

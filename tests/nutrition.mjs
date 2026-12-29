@@ -61,8 +61,15 @@ const fits = async (page, title) => {
 }
 const focused = (target) => target.evaluate((el) => el === document.activeElement)
 const refresh = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
-async function interrupt(page, path, area) {
-  await page.route('**/api/' + path, (route) => route.abort(), { times: 1 })
+async function interrupt(page, path, area, truncated = false) {
+  await page.route(
+    '**/api/' + path,
+    (route) =>
+      truncated
+        ? route.fulfill({ status: 200, contentType: 'application/json', body: '{"enabled":' })
+        : route.abort(),
+    { times: 1 },
+  )
   await refresh(page)
   await area.getByRole('alert').waitFor()
   assert.equal(await area.locator('form, input').count(), 0, 'o rascunho deve sair do DOM')
@@ -126,11 +133,13 @@ try {
   await input.waitFor()
   const area = pupil.getByRole('region', { name: 'Plano alimentar' })
   await input.fill('A0B1')
-  await interrupt(pupil, f.portal, area)
-  await refresh(pupil)
-  await input.waitFor()
-  assert.equal(await input.inputValue(), 'A0B1')
-  assert.equal(await area.getByRole('alert').count(), 0)
+  for (const truncated of [false, true]) {
+    await interrupt(pupil, f.portal, area, truncated)
+    await refresh(pupil)
+    await input.waitFor()
+    assert.equal(await input.inputValue(), 'A0B1')
+    assert.equal(await area.getByRole('alert').count(), 0)
+  }
   await click(pupil, 'Fichas')
   await click(pupil, 'Alimentação')
   await input.waitFor()
@@ -182,15 +191,17 @@ try {
   await panel.getByRole('alert').waitFor({ state: 'hidden' })
   await author.clock.pauseAt(new Date(Date.now() + 1000))
   await fillDraft()
-  await interrupt(author, f.desk, panel)
-  assert.equal(await panel.getByText('rascunho.pdf').count(), 0)
-  assert.equal(await button(panel, 'Enviar plano').count(), 0)
-  await refresh(author)
-  await planFile.waitFor()
-  assert.equal(await planFile.evaluate((el) => el.files[0]?.name), 'rascunho.pdf')
-  assert.equal(await startDate.inputValue(), date(1))
-  assert.equal(await endDate.inputValue(), date(8))
-  assert.equal(await panel.getByRole('alert').count(), 0)
+  for (const truncated of [false, true]) {
+    await interrupt(author, f.desk, panel, truncated)
+    assert.equal(await panel.getByText('rascunho.pdf').count(), 0)
+    assert.equal(await button(panel, 'Enviar plano').count(), 0)
+    await refresh(author)
+    await planFile.waitFor()
+    assert.equal(await planFile.evaluate((el) => el.files[0]?.name), 'rascunho.pdf')
+    assert.equal(await startDate.inputValue(), date(1))
+    assert.equal(await endDate.inputValue(), date(8))
+    assert.equal(await panel.getByRole('alert').count(), 0)
+  }
   await startDate.fill(date())
   await click(panel, 'Enviar plano')
   await panel.getByText(/Versão 1/).waitFor()
