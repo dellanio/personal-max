@@ -47,7 +47,7 @@ function header(items: TextRun[]): Anchor[] {
   })
 }
 
-function withUnit(value: string, anchor: Anchor, scanned: boolean) {
+function withUnit(value: string, anchor: Anchor, needsUnit: boolean) {
   const numeric = /^\d+([,.]\d+)?$/.test(value)
   const unit = anchor.header
     .replace(measurement, '')
@@ -56,7 +56,7 @@ function withUnit(value: string, anchor: Anchor, scanned: boolean) {
     .replace(/[()[\]]/g, '')
     .trim()
     .toLowerCase()
-  if (!unit && (!scanned || !numeric)) return value
+  if (!unit && (!needsUnit || !numeric)) return value
   if (anchor.key === 'load') {
     if (/^(?:kg|kilos?|quilos?)$/.test(unit)) return value
   } else {
@@ -142,11 +142,13 @@ export function parsePdfPages(
         anchors = head
         lastIndex = -1
         own =
+          items[0].font !== 'ocr' &&
           anchors.length === 5 &&
           anchors.every((a, j) => a.header === ['Exercício', 'Séries', 'Reps', 'Carga (kg)', 'Descanso'][j])
         continue
       }
       let data = cells(line, anchors)
+      let inlineKg = false
       if (!data.exercise || !/^\d{1,2}(?:\s*[x×].+)?$/i.test(data.sets || '')) {
         const inline = own ? undefined : compact(text)
         if (!inline) {
@@ -166,12 +168,15 @@ export function parsePdfPages(
           continue
         }
         data = inline
-      } else {
-        for (const anchor of anchors) {
-          const key = anchor.key
-          if ((key === 'load' || key === 'rest') && data[key] && !/^[-–—]$/.test(data[key]))
-            data[key] = withUnit(data[key], anchor, items[0].font === 'ocr')
-        }
+        // The compact grammar only captures a load followed by “kg”.
+        inlineKg = !!inline.load
+      }
+      for (const key of ['load', 'rest'] as const) {
+        const value = data[key]
+        if (!value || /^[-–—]$/.test(value)) continue
+        const anchor = anchors.find((a) => a.key === key) ?? { key, x: 0, header: '' }
+        const needsUnit = items[0].font === 'ocr' && !(key === 'load' && inlineKg)
+        data[key] = withUnit(value, anchor, needsUnit)
       }
       const exercise = removeIndex(data.exercise || '')
       if (!exercise || !/[a-zá-ú]/i.test(exercise)) continue

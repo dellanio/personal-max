@@ -141,3 +141,38 @@ test('Uma unidade desconhecida unida ao título não desloca a carga para repeti
   assert.match(issues(row).join(' '), /Descanso/)
   assert.throws(() => materialize(drafts), /Corrija/)
 })
+test('A linha compacta sob um cabeçalho obedece à unidade de descanso tanto no texto nativo como no OCR', () => {
+  const drafts = (scan: boolean, rest: string, pause = '2', weight = 'Carga (kg)') => {
+    const font = scan ? 'ocr' : 'native'
+    const items = (values: string[], y: number, step: number) =>
+      values.map((text, i) => ({ x: i * step, y, size: 11, font, text }))
+    const runs = [
+      ...items(['Exercício', 'Séries', 'Reps', weight, rest], 300, 120),
+      ...items(
+        scan
+          ? ['Rosca', 'direta', '3', 'x', '12', '12,5', 'kg', pause]
+          : ['Rosca direta 3 x 12 12,5 kg ' + pause],
+        260,
+        14,
+      ),
+    ]
+    const table = scan
+      ? mergeScans(parsePdfPages([[]], { inspect: true }), [{ page: 1, confidence: 95, runs }])
+      : parsePdfPages([runs])
+    const draft = makeDrafts(table, 0, columns(table.rows[0]), [
+      { name: 'Rosca direta', id: '75' } as Exercise,
+    ])
+    draft[0].rows[0].checked = true
+    return draft
+  }
+  for (const scan of [false, true]) {
+    const saved = materialize(drafts(scan, 'Descanso (min)')).blocks[0].rows[0]
+    assert.equal(saved.load, '12,5')
+    assert.equal(saved.rest, '120')
+    assert.equal(materialize(drafts(scan, 'Descanso (min)', '60 s')).blocks[0].rows[0].rest, '60')
+    assert.equal(materialize(drafts(scan, 'Descanso (s)', '2 min', 'Carga')).blocks[0].rows[0].rest, '120')
+    assert.throws(() => materialize(drafts(scan, 'Descanso (h)')), /Corrija/)
+    assert.throws(() => materialize(drafts(scan, 'Descanso (s)', '60', 'Carga (lb)')), /Corrija/)
+  }
+  assert.throws(() => materialize(drafts(true, 'Descanso')), /Corrija/)
+})
