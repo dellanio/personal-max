@@ -88,10 +88,11 @@ export function testPayments(fail: Failure) {
         s.amount_total === o.amount,
     )
   }
-  async function checkout(o: Order) {
+  async function checkout(o: Order, authorize: () => void) {
     await merchant()
     expect(o.plan ? o.account === account : o.account !== account)
     const metadata = { order: o.id }
+    if (!o.session) authorize()
     const s = o.session
       ? await sdk.checkout.sessions.retrieve(o.session, {}, settings(o))
       : await sdk.checkout.sessions.create(
@@ -125,7 +126,7 @@ export function testPayments(fail: Failure) {
     expect(official(s.url, 'checkout.stripe.com'))
     return { session: s.id, url: s.url }
   }
-  async function payment(o: Order, id: string, closeFailure = false): Promise<PaymentState> {
+  async function payment(o: Order, id: string, closeFailure?: () => void): Promise<PaymentState> {
     const intent = await sdk.paymentIntents.retrieve(id, { expand: ['latest_charge'] }, settings(o))
     expect(intent.id === id && !intent.livemode && intent.currency === 'brl' && intent.amount === o.amount)
     if (!o.plan) expect(intent.metadata?.order === o.id)
@@ -138,6 +139,7 @@ export function testPayments(fail: Failure) {
         intent.amount_received === 0 &&
         (!intent.latest_charge || (typeof intent.latest_charge === 'object' && !intent.latest_charge.paid))
       ) {
+        closeFailure()
         const cancellation = await sdk.paymentIntents
           .cancel(
             id,
@@ -187,7 +189,7 @@ export function testPayments(fail: Failure) {
   }
   async function snapshot(
     o: Order,
-    cancel: boolean,
+    cancel: (() => void) | undefined,
     correlate: (kind: 'intent' | 'subscription', reference: string) => void,
   ): Promise<Snapshot> {
     await merchant()
@@ -195,6 +197,7 @@ export function testPayments(fail: Failure) {
     let s = await sdk.checkout.sessions.retrieve(o.session, {}, settings(o))
     checkSession(o, s)
     if (cancel && s.status === 'open') {
+      cancel()
       s = await sdk.checkout.sessions.expire(o.session, {}, settings(o))
       checkSession(o, s)
       expect(s.status === 'expired')
@@ -209,7 +212,7 @@ export function testPayments(fail: Failure) {
       const status = await payment(
         o,
         intent,
-        cancel && o.status === 'failed' && s.payment_status === 'unpaid' && !s.url,
+        o.status === 'failed' && s.payment_status === 'unpaid' && !s.url ? cancel : undefined,
       )
       if (status === 'paid') expect(s.payment_status === 'paid')
       return { status, intent }
@@ -227,6 +230,7 @@ export function testPayments(fail: Failure) {
         sub.currency === 'brl',
     )
     if (cancel && !['canceled', 'incomplete_expired'].includes(sub.status)) {
+      cancel()
       sub = await sdk.subscriptions.cancel(id)
       expect(sub.id === id && !sub.livemode && sub.status === 'canceled')
     }
@@ -339,8 +343,9 @@ export function testPayments(fail: Failure) {
   }
   const connectEnabled =
     !!e.STRIPE_TEST_CONNECT_SECRET?.startsWith('whsec_') && e.STRIPE_TEST_CONNECT_SECRET !== secret
-  async function connect(binding: string) {
+  async function connect(binding: string, authorize: () => void) {
     await merchant()
+    authorize()
     const connected = await sdk.accounts.create(
       { type: 'standard', country: 'BR', metadata: { binding } },
       { idempotencyKey: 'pm-profile-' + binding },
@@ -354,8 +359,9 @@ export function testPayments(fail: Failure) {
     expect(id !== account && record.id === id && record.metadata?.binding === binding)
     return !!record.details_submitted && !!record.charges_enabled
   }
-  async function onboarding(id: string) {
+  async function onboarding(id: string, authorize: () => void) {
     expect(id !== account)
+    authorize()
     const link = await sdk.accountLinks.create({
       type: 'account_onboarding',
       account: id,

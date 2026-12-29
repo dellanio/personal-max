@@ -81,6 +81,19 @@ export function directReceipts(db: DatabaseSync, tools: Tools, fail: Failure) {
           fail(404, 'Conta indisponível.'),
       ),
     ) as Workspace
+  function checkAccount(o: Order) {
+    const original = profile(o.owner)
+    return () => {
+      const current = profile(o.owner)
+      if (
+        !original ||
+        current?.account !== o.account ||
+        current.revision !== original.revision ||
+        current.binding !== original.binding
+      )
+        fail(409, conflict)
+    }
+  }
   function validate(o: Order) {
     if (!o.student || !o.invoice) fail(404, 'Cobrança indisponível.')
     const bill = locate(read(o.owner), o.student, o.invoice)
@@ -168,13 +181,15 @@ export function directReceipts(db: DatabaseSync, tools: Tools, fail: Failure) {
       )
       let item = profile(owner)!
       if (!item.account) {
-        const id = await external(() => service().connect(item.binding))
+        const id = await external(() => service().connect(item.binding, () => current(req, item)))
         item = update(req, item, id, 'pending')
       }
       const account = item.account!
       const ready = await external(() => service().ready(account, item.binding))
       item = update(req, item, account, ready ? 'ready' : 'pending')
-      const url = ready ? null : await external(() => service().onboarding(account))
+      const url = ready
+        ? null
+        : await external(() => service().onboarding(account, () => current(req, item)))
       current(req, item)
       res.json({ status: item.status, url })
     })
@@ -209,5 +224,5 @@ export function directReceipts(db: DatabaseSync, tools: Tools, fail: Failure) {
       res.json(await open(req, order))
     })
   }
-  return { summary, settle, guard, validate, install }
+  return { summary, settle, guard, validate, checkAccount, install }
 }

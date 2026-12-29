@@ -126,8 +126,31 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
       return fail(502, 'O provedor de testes não confirmou a operação. Atualize e tente novamente.')
     }
   }
+  // Call synchronously at the SDK mutation, after the last provider read.
+  function beforeWrite(req: Request, order: Order) {
+    const checkAccount = order.plan ? undefined : direct.checkAccount(order)
+    return () => {
+      const row = find(actor(req).id, order.id)
+      if (
+        !row ||
+        row.owner !== order.owner ||
+        row.account !== order.account ||
+        row.revision !== order.revision ||
+        row.session !== order.session ||
+        row.status !== order.status
+      )
+        fail(409, conflict)
+      checkAccount?.()
+    }
+  }
   async function open(req: Request, order: Order) {
-    const result = await external(() => service().checkout(order))
+    const authorize = beforeWrite(req, order)
+    const result = await external(() =>
+      service().checkout(order, () => {
+        authorize()
+        if (!order.plan) direct.validate(order)
+      }),
+    )
     const owner = actor(req).id
     const row = db
       .prepare(
@@ -193,7 +216,8 @@ export function billing(db: DatabaseSync, requireOwner: (req: Request) => Actor,
         'UPDATE billing_orders SET ' + column + '=? WHERE id=? AND account=? AND session=? AND revision=?',
       ).run(reference, order.id, order.account, order.session, order.revision)
     }
-    const result = await external(() => service().snapshot(order, cancel, correlate))
+    const authorizeCancel = cancel && req ? beforeWrite(req, order) : undefined
+    const result = await external(() => service().snapshot(order, authorizeCancel, correlate))
     if (req && actor(req).id !== order.owner) fail(403, 'A conta mudou.')
     return apply(order, result, n)
   }

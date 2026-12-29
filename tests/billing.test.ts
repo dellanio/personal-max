@@ -603,3 +603,97 @@ test('A baixa automática interrompe o aviso do aluno e um estorno integral reab
   assert.equal((await stripe.send(stripe.event(session, 'charge.refunded'), true)).status, 200)
   assert.deepEqual(notices(), due)
 })
+
+async function interrupt(
+  hold: { reached: Promise<void>; resume: () => void },
+  request: Promise<unknown>,
+  during: () => Promise<unknown>,
+) {
+  try {
+    await Promise.race([hold.reached, request])
+    await during()
+  } finally {
+    hold.resume()
+  }
+  await request
+}
+
+for (const operation of ['expirar checkout', 'cancelar assinatura', 'encerrar pagamento recusado']) {
+  test('Logout durante a consulta impede ' + operation, async (t) => {
+    const direct = operation === 'encerrar pagamento recusado'
+    const app = direct ? await directTest(t) : await setup(4025, t)
+    const { stripe, a, route, db } = app
+    if (!direct) await a(route + '/subscription', { plan: 'pro' })
+    const session = [...stripe.sessions.values()][0]
+    const open = operation === 'expirar checkout'
+    if (!open) {
+      session.state = direct ? 'failed' : 'paid'
+      assert.equal((await stripe.send(stripe.event(session), direct)).status, 200)
+    }
+    const path = open
+      ? '/checkout/sessions/' + session.id
+      : direct
+        ? '/payment_intents/' + session.intent
+        : '/subscriptions/' + session.sub
+    const before = stripe.requests.length
+    await interrupt(stripe.hold(path), a(route + '/cancel', { id: session.ref }, 401), () =>
+      a('logout', {}),
+    )
+    assert.equal(session.state, open ? 'open' : direct ? 'failed' : 'paid')
+    assert.ok(stripe.requests.slice(before).every((r) => r.method === 'GET'))
+    assert.equal(
+      db.prepare('SELECT status FROM billing_orders WHERE id=?').get(session.ref)?.status,
+      open ? 'pending' : direct ? 'failed' : 'active',
+    )
+    // An authenticated provider event remains independent of the trainer's session.
+    session.state = direct ? 'paid' : 'cancelled'
+    assert.equal((await stripe.send(stripe.event(session), direct)).status, 200)
+    assert.equal(
+      db.prepare('SELECT status FROM billing_orders WHERE id=?').get(session.ref)?.status,
+      direct ? 'paid' : 'cancelled',
+    )
+  })
+}
+
+for (const action of ['subscription', 'connect']) {
+  test(
+    'Logout durante a consulta da plataforma impede criar ' + (action === 'connect' ? 'conta' : 'checkout'),
+    async (t) => {
+      const { stripe, a, route } = await setup(4025, t)
+      await interrupt(
+        stripe.hold('/account'),
+        a(route + '/' + action, action === 'connect' ? {} : { plan: 'studio' }, 401),
+        () => a('logout', {}),
+      )
+      assert.equal(stripe.accounts.size, 0)
+      assert.equal(stripe.sessions.size, 0)
+    },
+  )
+}
+
+test('Nova revisão por evento assinado impede cancelamento com leitura antiga', async (t) => {
+  const { stripe, a, route } = await setup(4025, t)
+  const { id } = await a(route + '/subscription', { plan: 'pro' })
+  const session = [...stripe.sessions.values()][0]
+  session.state = 'paid'
+  await stripe.send(stripe.event(session))
+  await interrupt(
+    stripe.hold('/subscriptions/' + session.sub),
+    a(route + '/cancel', { id }, 409),
+    async () => assert.equal((await stripe.send(stripe.event(session, 'invoice.paid'))).status, 200),
+  )
+  assert.equal(session.state, 'paid')
+  assert.equal((await a(route)).subscription.status, 'active')
+})
+
+test('Alterar o vínculo durante a consulta exige conferir o pedido antes de expirar o checkout', async (t) => {
+  const { stripe, a, route, session, checkout } = await directTest(t)
+  await interrupt(
+    stripe.hold('/checkout/sessions/' + session.id),
+    a(route + '/cancel', { id: checkout.id }, 409),
+    () => a(route + '/disconnect', {}),
+  )
+  assert.equal(session.state, 'open')
+  await a(route + '/cancel', { id: checkout.id })
+  assert.equal(session.state, 'expired')
+})
