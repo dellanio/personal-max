@@ -176,6 +176,35 @@ test('Silêncio atravessa meia-noite local, respeita o fim e descarta lembretes 
   assert.equal(queue.deliver(sid, sent[0].tag), false)
 })
 
+test('O silêncio das 22h às 7h e a janela de 60 minutos valem no portal e na fila', async (t) => {
+  const { queue, save, lesson, clock, sent, sid, binding } = await simulation(t)
+  await lesson('2038-01-13T22:45')
+  await lesson('2038-01-14T00:30')
+  const morning = await lesson('2038-01-14T07:40')
+  const next = await lesson('2038-01-14T08:45')
+  save()
+  async function check(time: string, total: number, scheduled?: number) {
+    clock(Date.parse('2038-01-' + time + '-03:00'))
+    await queue.process()
+    assert.equal(sent.length, total, time)
+    assert.deepEqual(
+      queue.read(sid, binding).notices,
+      scheduled ? [{ kind: 'lesson', at: scheduled }] : [],
+      time,
+    )
+  }
+  await check('13T22:00:00', 0)
+  await check('14T00:00:00', 0)
+  await check('14T06:59:59', 0)
+  await check('14T07:00:00', 1, morning.start)
+  assert.equal(queue.deliver(sid, sent[0].tag), true)
+  await check('14T07:44:59', 1)
+  await check('14T07:45:00', 2, next.start)
+  assert.equal(queue.deliver(sid, sent[1].tag), true)
+  await check('14T08:44:59', 2, next.start)
+  await check('14T08:45:00', 2)
+})
+
 test('Apenas a fatura em aberto do vínculo, às 09h locais, sem dados financeiros na resposta', async (t) => {
   const { queue, invoice, save, sent, sid, binding, clock, data, owner, workspaceId } = await simulation(t)
   const { revision } = await invoice()
