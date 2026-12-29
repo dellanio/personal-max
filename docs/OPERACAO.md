@@ -63,6 +63,19 @@ Para retirar um movimento da expansão, siga as [instruções de suspensão e co
 
 Para desativar o e-mail, deixe todas as variáveis SMTP vazias. Em produção, use credenciais restritas, gerenciador de segredos e remetente autorizado. Revise SPF, DKIM, DMARC e o tratamento de mensagens devolvidas. O ambiente de teste usa um receptor SMTP efêmero na interface local com STARTTLS. Ele não comprova a entrega de um provedor externo.
 
+### Como separar falhas de serviço e de espaço
+
+No host de operação, com Node 24 e o código da instalação, defina `PUBLIC_ORIGIN` com a origem HTTPS exata, `DATA_DIR` com o caminho local montado para os dados e `PM_MIN_FREE_MIB` com o mínimo de MiB livres definido pela operação (inteiro positivo). Execute `npm run --silent check:operations` uma vez por verificação. Basta permissão de consulta ao sistema de arquivos. O teste não lê o conteúdo do banco ou dos uploads.
+
+| Sinal | O que o comando confere | Quando investigar |
+| --- | --- | --- |
+| `health` | GET de `/api/health` em até 5 s, com certificado confiável, HTTP 200, HSTS ativo, `no-store` e somente `{"ok":true}` em JSON | `failed` em erro, redirecionamento ou resposta inesperada. `invalid` se a origem for inválida ou se a validação TLS estiver desativada. |
+| `storage` | Espaço disponível ao processo nos volumes de `personal.sqlite` e `uploads` | `low` se qualquer volume estiver abaixo do limite, `unknown` se a medição falhar ou `invalid` se faltar configuração válida. |
+
+A saída contém apenas os dois sinais. O código de saída é 0 para dois sinais `ok`, 1 para problema de HTTPS ou serviço, 2 para espaço ou medição e 3 para ambos. Trate configuração inválida ou leitura ausente como falha de supervisão.
+
+Encaminhe cada sinal ao monitoramento da instalação. Em teste isolado, eleve o limite **só para uma chamada** para verificar o alerta de disco. Para o alerta de serviço, use uma interrupção controlada da instância descartável. Confira com o suporte o recebimento de cada alerta e da recuperação. O comando por si só não envia notificações nem comprova o acesso a partir da rede do aluno.
+
 ## Atualização, backup e restauração
 
 - Antes de atualizar, suspenda as gravações e pare a instância. No Compose, use `docker compose stop`. Preserve os volumes, o nome do projeto e a configuração de rede. Não use a opção de excluir volumes.
