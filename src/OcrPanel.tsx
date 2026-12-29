@@ -87,12 +87,17 @@ export function OcrPanel({ file, pdf, resolve, wait }: Props) {
           {progress ? (
             <>
               <strong role="status">{progress}</strong>
-              <button className="btn" onClick={() => request.current?.abort()}>
+              <button autoFocus className="btn" onClick={() => request.current?.abort()}>
                 Cancelar leitura
               </button>
             </>
           ) : (
-            <button className="btn" disabled={!selected.length} onClick={start}>
+            <button
+              autoFocus={!!message || !!pdf.scans.length}
+              className="btn"
+              disabled={!selected.length}
+              onClick={start}
+            >
               <ScanText size={18} />
               Ler páginas com OCR
             </button>

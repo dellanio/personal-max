@@ -795,6 +795,8 @@ app.get(/^\/assets\/([a-zA-Z0-9_.-]+\.(?:js|css|mjs))$/, (req, res, next) => {
   const file = req.params[0]
   res.type(file.endsWith('.css') ? 'css' : 'js').set('Content-Encoding', 'gzip')
   res.sendFile(resolve('dist/assets', file + '.gz'), { immutable: true, maxAge: '1y' }, (error) => {
+    // Cancelling OCR terminates its worker during the lazy engine download.
+    if (error && 'code' in error && error.code === 'ECONNABORTED') return
     if (error && !res.headersSent) {
       res.removeHeader('Content-Encoding')
       res.removeHeader('Content-Type')

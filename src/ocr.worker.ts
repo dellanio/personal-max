@@ -35,7 +35,7 @@ async function read({ core, language, image }: { core: string; language: string;
     api.SetVariable('tessedit_pageseg_mode', '6')
     if (api.SetImageFile(1, Number.isFinite(angle) && Math.abs(angle) < 0.25 ? angle : 0) !== 0)
       throw Error()
-    api.Recognize(null)
+    if (api.Recognize(null) !== 0) throw Error()
     return api.GetTSVText()
   } finally {
     api.End()

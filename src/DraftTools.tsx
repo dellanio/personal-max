@@ -483,7 +483,15 @@ export default function DraftTools({
     [error, fail] = useState(''),
     [busy, wait] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
+  const previewButton = useRef<HTMLButtonElement>(null)
   const review = drafts.length > 0
+  useEffect(() => {
+    const info = tables[tab]?.pdf
+    if (!review && info?.scans.length && info.empty.every((n) => info.scans.some((s) => s.page === n))) {
+      if (tables[tab].rows.length > 1) previewButton.current?.focus()
+      else ref.current?.querySelector<HTMLButtonElement>('.reviewFooter button')?.focus()
+    }
+  }, [tables, tab, review])
   const rows = drafts.flatMap((d) => d.rows.filter((r) => !r.skip)),
     problems = rows.filter(
       (r) => issues(r).length || blocked.has(r.exercise) || (blocked.size && r.exercise === createExercise),
@@ -791,6 +799,7 @@ export default function DraftTools({
                 <button
                   className="primary"
                   disabled={busy || !!(tables[tab]?.pdf && tables[tab].rows.length < 2)}
+                  ref={previewButton}
                   onClick={preview}
                 >
                   Revisar treinos

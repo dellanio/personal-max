@@ -2,7 +2,7 @@ import { getDocument, GlobalWorkerOptions, type PDFPageProxy } from 'pdfjs-dist'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import core from 'tesseract.js-core/tesseract-core-lstm.wasm.js?url'
 import language from '@tesseract.js-data/por/4.0.0_best_int/por.traineddata.gz?url'
-import { parsePdfPages, type TextRun } from './pdfTable'
+import { mergeScans, parsePdfPages, type TextRun } from './pdfTable'
 import { maxPixels, ocrScale, ocrWords, type Scan } from './ocr'
 GlobalWorkerOptions.workerSrc = workerUrl
 type Options = {
@@ -132,10 +132,9 @@ export async function readPdf(file: File, options: Options = {}) {
       signal.throwIfAborted()
       total += scan.runs.reduce((n, r) => n + r.text.length, 0)
       if (total > 150000) throw Error('PDF muito extenso. Divida a ficha em arquivos menores.')
-      pages[number - 1] = scan.runs
       scans.push(scan)
     }
-    return [parsePdfPages(pages, { inspect: true, scans })]
+    return [mergeScans(native, scans)]
   } catch (e) {
     if (options.signal?.aborted) throw options.signal.reason
     if (lifetime.signal.aborted)

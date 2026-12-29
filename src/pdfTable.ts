@@ -9,6 +9,7 @@ export type PdfSource = {
   pages: number
   empty: number[]
   lines: string[]
+  linePages: number[]
   origins: string[]
   rowPages: number[]
   scans: Scan[]
@@ -61,16 +62,18 @@ function compact(text: string): Partial<Record<Field, string>> | undefined {
 }
 export function parsePdfPages(
   pages: TextRun[][],
-  options: { scans?: Scan[]; inspect?: boolean } = {},
-): Table {
+  options: { inspect?: boolean } = {},
+  firstPage = 1,
+): Table & { pdf: PdfSource } {
   const rows: string[][] = [fields.map((k) => headers[k])]
   const pdf: PdfSource = {
     pages: pages.length,
     empty: [],
     lines: [],
+    linePages: [],
     origins: [],
     rowPages: [],
-    scans: options.scans ?? [],
+    scans: [],
   }
   let group = 'Treino importado',
     anchors: Anchor[] = []
@@ -80,18 +83,13 @@ export function parsePdfPages(
     lastPage = 0
   const column = (k: Field) => fields.indexOf(k)
   for (const [i, page] of pages.entries()) {
-    // A rasterized page uses its own coordinate system. Do not carry column
-    // boundaries from a neighbouring page across the format change.
-    if (pdf.scans.some((s) => s.page === i + 1 || s.page === i)) {
-      anchors = []
-      own = false
-    }
     const before = rows.length
     lastIndex = -1
-    for (const line of groupLines(page, i + 1)) {
+    for (const line of groupLines(page, i + firstPage)) {
       const { text, items } = line
       if (!text || text.length > 3000) continue
       if (pdf.lines.length > 3000) throw Error('PDF muito extenso. Importe menos páginas por vez.')
+      pdf.linePages.push(line.page)
       pdf.lines.push('Pág. ' + line.page + ' · ' + text)
       if (
         /^(?:p[áa]g(?:ina)?\.?\s*\d|feito com personalmax|observaç[õo]es do treino|semana\s+\d+\s*\/)/i.test(
@@ -174,4 +172,44 @@ export function parsePdfPages(
       'Nenhuma série reconhecida. Use uma tabela com Exercício, Séries e Repetições ou linhas como “Rosca direta 3 x 12”.',
     )
   return { name: 'Ficha em PDF', rows, pdf }
+}
+
+// Never reparse a native continuation with an OCR page's title, coordinates or
+// column anchors. A scanned page is parsed once and inserted in document order.
+export function mergeScans(native: Table & { pdf: PdfSource }, scans: Scan[]) {
+  const original = native.pdf
+  const pdf: PdfSource = {
+    pages: original.pages,
+    empty: [],
+    origins: [],
+    lines: [],
+    linePages: [],
+    rowPages: [],
+    scans: [],
+  }
+  const rows = [native.rows[0]]
+  for (let n = 1; n <= original.pages; n++) {
+    const scan = original.empty.includes(n) && scans.find((s) => s.page === n)
+    const source = scan ? parsePdfPages([scan.runs], { inspect: true }, n) : native
+    if (scan) pdf.scans.push(scan)
+    const before = rows.length
+    source.pdf.rowPages.forEach((page, i) => {
+      if (page !== n) return
+      pdf.rowPages.push(n)
+      rows.push(source.rows[i + 1])
+      pdf.origins.push(source.pdf.origins[i])
+    })
+    if (rows.length > 501) throw Error('Importe até 500 exercícios por arquivo.')
+    if (rows.length === before) pdf.empty.push(n)
+    for (const part of scan ? [original, source.pdf] : [original]) {
+      part.linePages.forEach((page, i) => {
+        if (page === n) {
+          pdf.linePages.push(n)
+          pdf.lines.push(part.lines[i])
+        }
+      })
+    }
+    if (pdf.lines.length > 3000) throw Error('PDF muito extenso. Importe menos páginas por vez.')
+  }
+  return { name: native.name, rows, pdf }
 }

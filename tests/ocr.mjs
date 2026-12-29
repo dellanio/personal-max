@@ -47,13 +47,11 @@ async function scan(doc, line, angle = 0) {
   doc.addImage(data, 'PNG', 0, 0, 210, 270)
 }
 const upload = async (doc) =>
-  modal
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'teste.pdf',
-      mimeType: 'application/pdf',
-      buffer: Buffer.from(doc.output('arraybuffer')),
-    })
+  modal.locator('input[type=file]').setInputFiles({
+    name: 'teste.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from(doc.output('arraybuffer')),
+  })
 const fit = async (name) => {
   for (const width of [320, 390, 768, 1440]) {
     await p.setViewportSize({ width, height: 900 })
@@ -111,9 +109,11 @@ try {
   await start.click()
   const worker = await ready
   const closed = new Promise((done) => worker.once('close', done))
-  await btn('Cancelar leitura').click()
+  assert.ok(await btn('Cancelar leitura').evaluate((el) => el === document.activeElement))
+  await p.keyboard.press('Enter')
   await closed
   await start.waitFor()
+  assert.ok(await start.evaluate((el) => el === document.activeElement))
   assert.equal(await modal.locator('.pdfRows').first().locator('p').count(), 1)
   assert.deepEqual((await state()).data, original.data)
   await check(4).uncheck()
@@ -131,6 +131,7 @@ try {
   assert.match(items[1], /Pág. 2.*12,5\s*kg/)
   assert.match(items[2], /Pág. 3.*Agachamento/i)
   await modal.getByText(/Páginas sem exercícios reconhecidos · 4/).waitFor()
+  assert.ok(await btn('Revisar treinos').evaluate((el) => el === document.activeElement))
   assert.equal(await check(2).count(), 0)
   await btn('Revisar treinos').click()
   await modal.getByText('3 exercícios', { exact: false }).first().waitFor()
