@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && node scripts/build.mjs",
     "build:release": "tsc --noEmit && node scripts/build.mjs --release",
     "check:release": "npm run build:release && node tests/release.mjs && node tests/productionPortal.mjs",
+    "check:pilot-media": "node scripts/pilotMedia.ts",
     "check:operations": "node scripts/check-operations.mjs",
     "check:upgrade": "node tests/upgrade.mjs",
     "check:clamav": "node tests/clamav.mjs",
