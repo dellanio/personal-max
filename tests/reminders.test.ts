@@ -519,3 +519,70 @@ test('Aluno com o mesmo identificador em outra conta não recebe nem expõe even
   )
   assert.throws(() => queue.read(sid, binding), { status: 401 })
 })
+
+test('Trocar o fuso não repete a mesma fatura, inclusive depois de terminar o dia no fuso anterior', async (t) => {
+  const { queue, invoice, save, sent, sid, clock } = await simulation(t)
+  await invoice()
+  save()
+  await queue.process()
+  assert.equal(queue.deliver(sid, sent[0].tag), true)
+  save({ revision: 1, zone: 'UTC' })
+  await queue.process()
+  assert.equal(sent.length, 1)
+  clock(Date.parse('2038-01-14T03:30Z'))
+  save({ revision: 2, zone: 'Pacific/Honolulu' })
+  await queue.process()
+  assert.equal(sent.length, 1)
+})
+test('Ao voltar ao fuso anterior, um envio antigo não pode confirmar uma segunda exibição', async (t) => {
+  const { queue, invoice, save, sent, sid } = await simulation(t)
+  await invoice()
+  save()
+  await queue.process()
+  save({ revision: 1, zone: 'UTC' })
+  await queue.process()
+  assert.equal(sent.length, 2)
+  assert.equal(queue.deliver(sid, sent[1].tag), true)
+  save({ revision: 2 })
+  assert.equal(queue.deliver(sid, sent[0].tag), false)
+})
+test('A renovação direta das chaves protege o mesmo endpoint de um 410 tardio', async (t) => {
+  const { queue, subscription, sid, binding, lesson, save, suspend, sent } = await simulation(t, [410])
+  await lesson()
+  save()
+  let release!: () => void
+  suspend(
+    new Promise<void>((resolve) => {
+      release = resolve
+    }),
+  )
+  const previous = queue.process()
+  assert.equal(sent.length, 1)
+  save({ revision: 1, subscription: { ...subscription, keys: device().keys } })
+  release()
+  await previous
+  assert.equal(queue.read(sid, binding).push, true)
+  assert.equal(queue.deliver(sid, sent[0].tag), false)
+  await queue.process()
+  assert.equal(sent.length, 2)
+  assert.notEqual(sent[0].tag, sent[1].tag)
+  assert.equal(queue.deliver(sid, sent[1].tag), true)
+})
+test('Excluir o aluno diretamente elimina inscrição, preferências e tentativas pendentes', async (t) => {
+  const { queue, invoice, save, owner, workspaceId, data, db } = await simulation(t, [503])
+  const { revision } = await invoice()
+  save()
+  await queue.process()
+  const counts = () =>
+    ['reminder_settings', 'reminder_devices', 'reminder_jobs'].map(
+      (table) => db.prepare('SELECT count(*) n FROM ' + table).get()?.n,
+    )
+  assert.deepEqual(counts(), [1, 1, 1])
+  await owner(
+    'workspace',
+    { workspaceId, revision, data: { ...data, students: data.students.slice(1) } },
+    200,
+    'PUT',
+  )
+  assert.deepEqual(counts(), [0, 0, 0])
+})

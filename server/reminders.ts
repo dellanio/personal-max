@@ -258,7 +258,19 @@ export function reminderQueue(
       if (!device) db.prepare('DELETE FROM reminder_devices WHERE session=?').run(sid)
       else {
         const fingerprint = digest(device.endpoint)
-        const content = vault.seal(Buffer.from(JSON.stringify(device)), ref(sid, fingerprint))
+        const data = Buffer.from(JSON.stringify(device))
+        let unchanged = false
+        if (row.content && fingerprint === row.fingerprint) {
+          try {
+            unchanged = vault.unseal(row.content, ref(sid, fingerprint)).equals(data)
+          } catch {
+            // A fresh opt-in can replace an unreadable subscription.
+          }
+        }
+        const content = unchanged ? row.content! : vault.seal(data, ref(sid, fingerprint))
+        // A new set of device keys invalidates pending tags, but not receipts for
+        // notifications already displayed on this device.
+        if (!unchanged) db.prepare('DELETE FROM reminder_jobs WHERE session=? AND shown IS NULL').run(sid)
         // Um endpoint só pode pertencer a uma sessão presente neste aparelho.
         db.prepare(
           `DELETE FROM reminder_devices WHERE (session=? AND fingerprint<>?)
@@ -274,27 +286,37 @@ export function reminderQueue(
   }
 
   const enqueue = db.prepare(`INSERT INTO reminder_jobs(tag,session,kind,event,version,due,expires,next)
-    SELECT :tag,:session,:kind,:event,:version,:due,:expires,:now WHERE NOT EXISTS (
-      SELECT 1 FROM reminder_jobs WHERE session=:session AND kind=:kind AND event=:event AND due=:due AND shown IS NOT NULL
-    ) ON CONFLICT(session,kind,event,version,due) DO NOTHING`)
+    VALUES(:tag,:session,:kind,:event,:version,:due,:expires,:now)
+    ON CONFLICT(session,kind,event,version,due) DO NOTHING`)
+  // A lesson is tied to an instant, an invoice to its local due date.
+  const shown =
+    db.prepare(`SELECT 1 FROM reminder_jobs WHERE session=? AND kind=? AND event=? AND shown IS NOT NULL
+    AND ((kind='invoice' AND version=?) OR (kind='lesson' AND due=?))`)
+  const displayed = (sid: string, item: Reminder) =>
+    !!shown.get(sid, item.kind, item.event, item.version, item.due)
   function schedule() {
     const now = clock()
     db.prepare('DELETE FROM portal_sessions WHERE expires<=?').run(now)
     db.prepare('DELETE FROM reminder_devices WHERE expires<=? OR vapid IS NOT ?').run(now, vapid)
-    db.prepare('DELETE FROM reminder_jobs WHERE expires<=?').run(now)
+    // Keep an invoice receipt until that date ends even in UTC−12.
+    db.prepare(
+      `DELETE FROM reminder_jobs WHERE expires<=? AND
+      (shown IS NULL OR kind<>'invoice' OR (unixepoch(version)+36*3600)*1000<=?)`,
+    ).run(now, now)
     for (const row of db.prepare('SELECT session FROM reminder_devices').all()) {
       const sid = String(row.session)
       atomic(() => {
         const active = session(sid, now)
         if (!active?.content) return
         for (const item of current(db, active, now))
-          enqueue.run({ ...item, session: sid, tag: randomBytes(16).toString('base64url'), now })
+          if (!displayed(sid, item))
+            enqueue.run({ ...item, session: sid, tag: randomBytes(16).toString('base64url'), now })
       })
     }
   }
   function valid(job: Job, now: number) {
     const active = session(job.session, now)
-    if (!active?.content || job.expires <= now) return
+    if (!active?.content || job.expires <= now || displayed(job.session, job)) return
     return current(db, active, now).some(
       (item) =>
         item.kind === job.kind &&
@@ -346,7 +368,12 @@ export function reminderQueue(
         now + (job.attempts === 0 ? 1 : 5) * minute,
         tag,
       )
-      return { target, fingerprint, ttl: Math.min(300, Math.ceil((job.expires - now) / 1000)) }
+      return {
+        target,
+        fingerprint,
+        content: active.content,
+        ttl: Math.min(300, Math.ceil((job.expires - now) / 1000)),
+      }
     })
   }
   async function process() {
@@ -371,11 +398,13 @@ export function reminderQueue(
         const code = Number((error as { statusCode?: number })?.statusCode)
         if (code === 404 || code === 410) {
           // Uma reinscrição pode ter ocorrido durante a chamada ao provedor.
-          db.prepare(
-            `DELETE FROM reminder_devices WHERE fingerprint=?
+          const removed = db
+            .prepare(
+              `DELETE FROM reminder_devices WHERE fingerprint=? AND content=?
             AND session=(SELECT session FROM reminder_jobs WHERE tag=?)`,
-          ).run(claim.fingerprint, tag)
-          counts.expired++
+            )
+            .run(claim.fingerprint, claim.content, tag)
+          if (removed.changes) counts.expired++
         } else {
           if (code >= 300 && code < 500 && code !== 408 && code !== 429)
             db.prepare('UPDATE reminder_jobs SET next=expires WHERE tag=?').run(tag)
