@@ -35,6 +35,7 @@ import { Menu } from './common'
 type Props = {
   b: Block
   library: Exercise[]
+  blocked?: ReadonlySet<string>
   update: (b: Block, key?: string) => void
   rowDetail: (r: Row) => void
   add: () => void
@@ -54,7 +55,7 @@ type Props = {
     }
 )
 export default function Editor(props: Props) {
-  const { b, library, update, rowDetail, dup, add, view, shared } = props
+  const { b, library, blocked = new Set<string>(), update, rowDetail, dup, add, view, shared } = props
   const [config, configure] = useState<{ start: number; editing?: Technique }>()
   const [authorizing, authorize] = useState<Row>()
   const [warning, warn] = useState('')
@@ -94,7 +95,7 @@ export default function Editor(props: Props) {
     dropOver(-1)
     const exerciseId = e.dataTransfer.getData('exercise')
     const exercise = library.find((i) => i.id === exerciseId)
-    if (!full && exercise && !exercise.suspended) {
+    if (!full && exercise && !exercise.suspended && !blocked.has(exercise.id)) {
       const rows = b.rows.slice()
       rows.splice(index, 0, exerciseRow(exercise))
       commit({ ...b, rows })
@@ -259,6 +260,7 @@ export default function Editor(props: Props) {
         </div>
         {authorizing && (
           <AlternativeEditor
+            blocked={blocked}
             row={authorizing}
             library={library}
             close={() => authorize(undefined)}

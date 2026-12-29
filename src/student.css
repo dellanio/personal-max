@@ -584,3 +584,32 @@
     height: 42px;
   }
 }
+.splash.suspension {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 430px;
+  gap: 16px;
+  padding: 22px;
+  overflow: auto;
+  align-content: safe center;
+}
+.suspension h1 {
+  font-size: 25px;
+  outline: none;
+}
+.suspension .primary {
+  min-height: 48px;
+  white-space: normal;
+}
+.suspension summary {
+  cursor: pointer;
+  font-size: 14px;
+  padding: 10px;
+}
+.suspension details p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.suspension details button {
+  min-height: 48px;
+}

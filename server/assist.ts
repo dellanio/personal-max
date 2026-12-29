@@ -2,6 +2,7 @@ import { suggestionCatalog as catalog } from '../src/catalog.ts'
 import { mainEquipment, requiredSupports } from '../src/assistEquipment.ts'
 import { newRow, exerciseRow, block, stats } from '../src/model.ts'
 import type { Brief, Suggestion } from '../src/assist.ts'
+import { blockedExercises, type Restriction } from '../src/restrictions.ts'
 import { similarities } from './encoder.ts'
 
 const lower = ['Quadríceps', 'Glúteos', 'Posteriores', 'Panturrilhas', 'Adutores', 'Pés']
@@ -98,7 +99,8 @@ const advanced = new Set([
   'pm303',
   'pm304',
 ])
-export async function suggest(q: Brief): Promise<Suggestion | undefined> {
+export async function suggest(q: Brief, rules: Restriction[] = []): Promise<Suggestion | undefined> {
+  const blocked = blockedExercises(catalog, rules)
   // Handle common explicit restrictions separately from semantic similarity.
   // A negative phrase should never boost the movement it excludes.
   const omitted: string[] = []
@@ -168,6 +170,7 @@ export async function suggest(q: Brief): Promise<Suggestion | undefined> {
     .map((ex, i) => ({ ex, score: scores[i] }))
     .filter(
       ({ ex }) =>
+        !blocked.has(ex.id) &&
         kinds.includes(ex.kind) &&
         allowed(ex) &&
         q.available.some((t) => mainEquipment(ex) === t) &&

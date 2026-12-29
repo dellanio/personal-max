@@ -1,4 +1,6 @@
 import { summaryFor, techniqueIssue } from './techniques'
+import { RestrictionReview } from './RestrictionDialog'
+import { conflicts } from './restrictions'
 import { TechniqueGuide } from './TechniqueGuide'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Plus, Save, Send, Trash2, Lock, Check } from 'lucide-react'
@@ -110,8 +112,10 @@ export function SharedWorkout({
   const weeks = draft || plan.weeks,
     w = weeks[wi] || weeks[0],
     b = w.blocks[bi] || w.blocks[0]
-  const available = [...plan.custom, ...catalog]
-  const library = [...available, ...archived]
+  const blocked = new Set(plan.blocked)
+  const pending = !!conflicts(b, blocked).length
+  const library = [...plan.custom, ...catalog, ...archived]
+  const available = library.filter((e) => !e.suspended && !blocked.has(e.id))
   const editable = plan.role !== 'view'
   const previous = plan.links.find((l) => l.block === b.id)?.version || 0
   function leave() {
@@ -149,7 +153,7 @@ export function SharedWorkout({
     }
   }
   async function publish() {
-    if (!plan || draft || busy) return
+    if (!plan || draft || busy || pending) return
     ++run.current
     lock(true)
     fail('')
@@ -222,9 +226,19 @@ export function SharedWorkout({
             </>
           )}
         </div>
+        {plan.links.some((l) => l.block === b.id && l.suspended) && (
+          <p className="notice">Link suspenso. Revise a ficha com o responsável antes de publicar.</p>
+        )}
+        <RestrictionReview
+          block={b}
+          library={library}
+          blocked={blocked}
+          update={editable && !busy ? update : undefined}
+        />
         {editable ? (
           <div className="stack" inert={busy}>
             <Editor
+              blocked={blocked}
               key={b.id}
               shared
               b={b}
@@ -309,7 +323,7 @@ export function SharedWorkout({
               )}
               {plan.role === 'publish' && (
                 <button
-                  disabled={!!draft || !b.rows.length || busy}
+                  disabled={!!draft || !b.rows.length || busy || pending}
                   className="primary"
                   onClick={() => open('publish')}
                 >

@@ -315,8 +315,8 @@ export function Privacy({ workspaceId, students, flush, close, open }: Props) {
                   {!subject
                     ? 'Escolha quais dados incluir na cópia.'
                     : individual
-                      ? 'Inclui apenas os dados deste aluno, com cadastro, fichas, avaliações, cobranças e sessões.'
-                      : 'Inclui o perfil, os alunos, as fichas, as avaliações, o financeiro e os vínculos de equipe.'}{' '}
+                      ? 'Inclui apenas os dados deste aluno, com cadastro, fichas, restrições, avaliações, cobranças e sessões.'
+                      : 'Inclui o perfil, os alunos, as fichas, as restrições, as avaliações, o financeiro e os vínculos de equipe.'}{' '}
                   O arquivo usa o formato JSON.
                 </p>
                 <label className="privacyCheck">
@@ -380,8 +380,9 @@ export function Privacy({ workspaceId, students, flush, close, open }: Props) {
                   <li>
                     {counts.assessments} avaliações e {counts.photos} fotos privadas
                   </li>
+                  <li>{counts.restrictions} alunos com restrições cadastradas</li>
                   <li>
-                    {counts.links} links ativos e {counts.uploads} arquivos enviados
+                    {counts.links} links publicados e {counts.uploads} arquivos enviados
                   </li>
                   <li>
                     {counts.members} professores ou convites e {counts.joined} vínculos externos

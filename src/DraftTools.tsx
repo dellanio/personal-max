@@ -16,6 +16,7 @@ import {
 import { type Block, type Student, type Exercise, stats } from './model'
 import { suggestionCatalog as catalog } from './catalog'
 import { Modal, api, errorMessage, Thumb } from './common'
+import { compatibleChoice } from './restrictions'
 import { goals, levels, type Brief, type Suggestion } from './assist'
 import { equipmentFor, mainEquipment, requiredSupports } from './assistEquipment'
 import {
@@ -38,6 +39,9 @@ const equipment = equipmentFor(catalog)
 
 type Props = {
   ai: boolean
+  blocked: ReadonlySet<string>
+  workspace: string
+  flush: () => Promise<number>
   student: Student
   week: number
   library: Exercise[]
@@ -68,10 +72,14 @@ function read(file: File) {
 const RowReview = memo(function RowReview({
   r,
   options,
+  conflict,
+  canCreate,
   onEdit,
 }: {
   r: DraftRow
   options: Exercise[]
+  conflict?: Exercise
+  canCreate: boolean
   onEdit: (id: string, patch: Partial<DraftRow>) => void
 }) {
   const update = (patch: Partial<DraftRow>) => onEdit(r.id, patch)
@@ -79,6 +87,8 @@ const RowReview = memo(function RowReview({
   const chosen = options.find((e) => e.id === r.exercise),
     hint = options.find((e) => e.id === r.hint)
   const warnings = issues(r)
+  const option = conflict ? compatibleChoice(conflict, options) : undefined
+  if (conflict) warnings.push('Exercício incompatível. Troque ou ignore esta linha.')
   const show = detail || r.note.length > 1200 || r.tempo.length > 30
   return (
     <div className={'reviewLine' + (r.skip ? ' skipped' : warnings.length ? ' pending' : '')}>
@@ -98,9 +108,17 @@ const RowReview = memo(function RowReview({
               onChange={(e) => update({ exercise: e.target.value })}
             >
               {!r.exercise && <option value="">Escolher exercício</option>}
-              {r.source && r.source.length <= 90 && !options.some((e) => e.name === r.source) && (
-                <option value={createExercise}>Cadastrar “{r.source}”</option>
+              {conflict && (
+                <option disabled value={conflict.id}>
+                  {conflict.name} · incompatível
+                </option>
               )}
+              {canCreate &&
+                r.source &&
+                r.source.length <= 90 &&
+                !options.some((e) => e.name === r.source) && (
+                  <option value={createExercise}>Cadastrar “{r.source}”</option>
+                )}
               {options.map((e) => (
                 <option key={e.id} value={e.id}>
                   {e.name}
@@ -138,6 +156,17 @@ const RowReview = memo(function RowReview({
       </div>
       {!r.skip && (
         <>
+          {conflict &&
+            (option ? (
+              <button
+                className="textBtn matchHint"
+                onClick={() => update({ exercise: option.exercise.id, load: '' })}
+              >
+                Usar {option.exercise.name} · {option.reason}
+              </button>
+            ) : (
+              <p className="notice">Sem alternativa compatível neste grupo. Revise a linha.</p>
+            ))}
           {!r.exercise && hint && (
             <button className="textBtn matchHint" onClick={() => update({ exercise: hint.id })}>
               <Check size={14} />
@@ -277,7 +306,9 @@ function BriefForm({
   update,
   onBusy,
   recording,
+  blocked,
 }: {
+  blocked: ReadonlySet<string>
   q: Brief
   update: (next: Partial<Brief>) => void
   onBusy: (busy: boolean) => void
@@ -369,7 +400,7 @@ function BriefForm({
             Selecione para excluir das sugestões
           </option>
           {catalog
-            .filter((e) => !q.exclude.includes(e.id))
+            .filter((e) => !blocked.has(e.id) && !q.exclude.includes(e.id))
             .sort((a, b) => a.name.localeCompare(b.name))
             .map((e) => (
               <option value={e.id} key={e.id}>
@@ -399,7 +430,17 @@ function BriefForm({
   )
 }
 
-export default function DraftTools({ ai, student, week, library, close, apply }: Props) {
+export default function DraftTools({
+  ai,
+  student,
+  week,
+  library,
+  close,
+  apply,
+  blocked,
+  workspace,
+  flush,
+}: Props) {
   const [q, setQ] = useState<Brief>(() => ({
     prompt: '',
     level: levels.find((x) => x === student.level) || 'Iniciante',
@@ -422,14 +463,16 @@ export default function DraftTools({ ai, student, week, library, close, apply }:
   const ref = useRef<HTMLDivElement>(null)
   const review = drafts.length > 0
   const rows = drafts.flatMap((d) => d.rows.filter((r) => !r.skip)),
-    problems = rows.filter((r) => issues(r).length).length
+    problems = rows.filter(
+      (r) => issues(r).length || blocked.has(r.exercise) || (blocked.size && r.exercise === createExercise),
+    ).length
   const files = drafts.filter((d) => d.rows.some((r) => !r.skip)).length
   const list = useMemo(
     () =>
-      (ai ? catalog.filter((e) => suggestion?.alternatives.includes(e.id)) : [...library]).sort((a, b) =>
-        a.name.localeCompare(b.name, 'pt-BR'),
-      ),
-    [ai, library, suggestion],
+      (ai ? catalog.filter((e) => suggestion?.alternatives.includes(e.id)) : library)
+        .filter((e) => !blocked.has(e.id))
+        .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
+    [ai, library, suggestion, blocked],
   )
   const editRow = useCallback((id: string, patch: Partial<DraftRow>) => {
     fail('')
@@ -469,7 +512,13 @@ export default function DraftTools({ ai, student, week, library, close, apply }:
     fail('')
     wait(true)
     try {
-      const result = await api<Suggestion>('assist', { ...q, variation })
+      await flush()
+      const result = await api<Suggestion>('assist', {
+        ...q,
+        variation,
+        student: student.id,
+        workspaceId: workspace,
+      })
       setQ({ ...q, variation })
       setSuggestion(result)
       setDrafts([result.block])
@@ -522,6 +571,12 @@ export default function DraftTools({ ai, student, week, library, close, apply }:
             </small>
           </div>
         </div>
+        {!!blocked.size && (
+          <p className="notice">
+            As exclusões deste aluno também valem para pedidos por voz. Confira as alternativas e as cargas.
+            {!ai && ' Vincule cada linha a um exercício compatível da biblioteca.'}
+          </p>
+        )}
         {review ? (
           <>
             <div className="reviewBrief">
@@ -561,7 +616,16 @@ export default function DraftTools({ ai, student, week, library, close, apply }:
                     <span>Desc. (s)</span>
                   </div>
                   {d.rows.map((r) => (
-                    <RowReview key={r.id} r={r} options={list} onEdit={editRow} />
+                    <RowReview
+                      key={r.id}
+                      r={r}
+                      options={list}
+                      canCreate={!blocked.size}
+                      conflict={
+                        blocked.has(r.exercise) ? library.find((e) => e.id === r.exercise) : undefined
+                      }
+                      onEdit={editRow}
+                    />
                   ))}
                 </section>
               )
@@ -573,6 +637,7 @@ export default function DraftTools({ ai, student, week, library, close, apply }:
           </>
         ) : ai ? (
           <BriefForm
+            blocked={blocked}
             q={q}
             onBusy={setRecording}
             recording={recording}

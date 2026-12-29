@@ -30,6 +30,7 @@ export function cycleRows(base: Week, logs: RecordLog[], day = today()): CycleRo
   for (const { id, points } of exerciseHistory(logs, day)) {
     const { discomfort, difficult } = signals(points, day)
     if (discomfort) blocked.set(id, 'Desconforto recente')
+    else if (points[0]?.partial) blocked.set(id, 'Registro parcial · revisar')
     else if (difficult) blocked.set(id, 'Dificuldade recorrente')
   }
   function reason(row: Row) {

@@ -1,3 +1,4 @@
+import type { restrictions } from './restrictions.ts'
 import { readSession } from './logs.ts'
 import type { Express, Request } from 'express'
 import { createHash } from 'node:crypto'
@@ -15,6 +16,7 @@ import { catalog } from '../src/catalog.ts'
 type User = { id: string; email: string; data: string; revision: number }
 type Fail = (status: number, message: string) => never
 type Services = {
+  limits: ReturnType<typeof restrictions>
   pilotData: (id: string) => unknown
   requireOwner: (req: Request) => User
   authorize: (req: Request, password: string) => Promise<User>
@@ -62,6 +64,7 @@ export function privacy(app: Express, db: DatabaseSync, services: Services) {
     const impact = {
       students: (JSON.parse(user.data) as Workspace).students.length,
       assessments: count('assessments WHERE owner=?'),
+      restrictions: count('restrictions WHERE owner=? AND data IS NOT NULL'),
       photos: count('assessment_photos WHERE owner=?'),
       links: count('links WHERE owner=?'),
       sessions: count('logs WHERE owner=?'),
@@ -184,7 +187,14 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
     'portal',
     db.prepare('SELECT student,email,created,verified,expires FROM portal_access' + where).all(...params),
   )
-  json('links-ativos', db.prepare('SELECT student,block,version,created FROM links' + where).all(...params))
+  json('restricoes', services.limits.records(uid, student?.id))
+  json(
+    'links-ativos',
+    db
+      .prepare('SELECT student,block,version,created FROM links' + where)
+      .all(...params)
+      .map((l) => ({ ...l, suspended: services.limits.isSuspended(Number(l.version)) })),
+  )
   // No session identifiers, publication tokens, invite codes, password or recovery material.
   let events = 0,
     logs = 0,
@@ -203,7 +213,11 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
           label: sheet.label,
         }
       : sheet
-    json('publicacoes/' + ++events, { ...row, sheet: value })
+    json('publicacoes/' + ++events, {
+      ...row,
+      suspended: services.limits.isSuspended(Number(row.version)),
+      sheet: value,
+    })
   }
   for (const row of db.prepare('SELECT data FROM logs' + where + ' ORDER BY rowid').iterate(...params)) {
     json('sessoes/' + ++logs, readSession(String(row.data), uid, vault))

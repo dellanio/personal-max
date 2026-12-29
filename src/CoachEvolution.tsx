@@ -5,7 +5,7 @@ import { exerciseHistory, kg, missedGoal, signals, activeDays, shift } from './e
 import { catalog } from './catalog'
 import { progression } from './progression'
 import { Avatar } from './common'
-import { type RecordLog, type Student, today } from './model'
+import { type RecordLog, type Student, type Home, today } from './model'
 import type { ManageProps } from './ManageShared'
 
 function analyze(student: Student, logs: RecordLog[]) {
@@ -21,12 +21,13 @@ function analyze(student: Student, logs: RecordLog[]) {
   return { student, logs, alerts }
 }
 type Props = ManageProps & {
+  incompatible: Home['incompatible']
   logs: RecordLog[]
   initial?: string
   choose: (s: Student) => void
   busy: boolean
 }
-export function CoachEvolution({ data, logs, save, initial, choose, busy }: Props) {
+export function CoachEvolution({ data, logs, save, initial, choose, busy, incompatible }: Props) {
   const [id, pick] = useState(initial || '')
   const [focus, setFocus] = useState('')
   const [revision, reset] = useState(0)
@@ -147,8 +148,10 @@ export function CoachEvolution({ data, logs, save, initial, choose, busy }: Prop
         }}
         insights={(series) => {
           const exercise = catalog.find((e) => e.id === series.id)
-          const suggestion =
-            exercise?.kind === 'Força' && exercise.equipment !== 'Peso corporal'
+          const blocked = incompatible?.some((x) => x.student === student.id && x.ids.includes(series.id))
+          const suggestion = blocked
+            ? { reason: 'Exercício incompatível. Revise a ficha com o aluno.' }
+            : exercise?.kind === 'Força' && exercise.equipment !== 'Peso corporal'
               ? progression(series.points)
               : {
                   reason:

@@ -261,7 +261,7 @@ export function studentPortal(app: Express, db: DatabaseSync, services: Services
       .prepare(
         `SELECT l.token,l.version,e.sheet FROM links l JOIN events e
     ON l.version=e.version AND l.token=e.token AND l.owner=e.owner AND l.student=e.student
-    WHERE l.owner=? AND l.student=? ORDER BY l.version DESC`,
+    WHERE l.owner=? AND l.student=? AND NOT EXISTS (SELECT 1 FROM suspended_versions s WHERE s.version=l.version) ORDER BY l.version DESC`,
       )
       .all(owner, student)
       .map((link) => {
@@ -280,7 +280,7 @@ export function studentPortal(app: Express, db: DatabaseSync, services: Services
       .prepare(
         `SELECT g.data FROM logs g JOIN links l
      ON g.owner=l.owner AND g.student=l.student AND g.token=l.token
-     WHERE g.owner=? AND g.student=? AND json_extract(g.data,'$.interrupted') IS NULL
+     WHERE g.owner=? AND g.student=? AND NOT EXISTS (SELECT 1 FROM suspended_versions s WHERE s.version=l.version) AND json_extract(g.data,'$.interrupted') IS NULL
      ORDER BY g.rowid DESC`,
       )
       .all(owner, student)

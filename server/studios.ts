@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { id, rowExercises, type Workspace, type Student, type Week } from '../src/model.ts'
 import { roles, type Grant, type Role } from '../src/studios.ts'
 import { archived, catalog } from '../src/catalog.ts'
+import type { restrictions } from './restrictions.ts'
 import { account, workspace } from './schema.ts'
 
 const student = workspace.shape.students.element.shape
@@ -24,6 +25,7 @@ export function studios(
   token: () => string,
   fail: Fail,
   onDraft: (owner: string) => void,
+  limits: ReturnType<typeof restrictions>,
 ) {
   db.exec(`
  CREATE TABLE IF NOT EXISTS studios(owner TEXT PRIMARY KEY REFERENCES owners(id),name TEXT NOT NULL);
@@ -200,6 +202,8 @@ export function studios(
     const { id, name, goal, level, weeks } = pupil,
       used = exercises(weeks)
     const links = db.prepare('SELECT block,version FROM links WHERE owner=? AND student=?').all(owner, id)
+    const custom = data.custom.filter((e) => used.has(e.id))
+    const visible = [...catalog, ...archived, ...custom].filter((e) => role !== 'view' || used.has(e.id))
     return {
       id,
       name,
@@ -208,8 +212,9 @@ export function studios(
       weeks,
       role,
       stamp: stamp(pupil),
-      links,
-      custom: data.custom.filter((e) => used.has(e.id)),
+      links: links.map((l) => ({ ...l, suspended: limits.isSuspended(Number(l.version)) })),
+      blocked: [...limits.incompatible(owner, id, visible)],
+      custom,
     }
   }
   function record({ owner, teacher, pupil }: Access, action: string) {

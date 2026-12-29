@@ -59,7 +59,17 @@ type Progress = {
   actual?: string
   feedback?: Feedback
 }
-type Local = { goal?: number; sheet?: Sheet; logs: RecordLog[]; queue: RecordLog[]; progress?: Progress }
+type Local = {
+  goal?: number
+  sheet?: Sheet
+  logs: RecordLog[]
+  queue: RecordLog[]
+  progress?: Progress
+  suspended?: boolean
+  held?: RecordLog[]
+  partialSent?: boolean
+  manualBlocked?: boolean
+}
 const blank: Local = { logs: [], queue: [] }
 const mmss = (s: number) =>
   String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
@@ -167,6 +177,12 @@ export default function Student({
   const progress = local.progress,
     sheet = progress?.sheet || local.sheet
   const scroll = useRef<HTMLDivElement>(null)
+  const suspension = useRef<HTMLHeadingElement>(null)
+  const sendingPartial = local.queue.some((l) => l.partial)
+  const stopped = !!(local.suspended || local.held?.length || sendingPartial)
+  useEffect(() => {
+    if (stopped) suspension.current?.focus()
+  }, [stopped])
   const saving = useRef(false)
   const cleared = useRef(false)
   const [localWarning, report] = useState('')
@@ -189,6 +205,38 @@ export default function Student({
     const p = current.current.progress
     if (p) write({ ...current.current, progress: { ...p, ...fields } })
   }
+  function releasePartial() {
+    const state = current.current
+    if (!state.held?.length) return
+    write({ ...state, held: [], queue: [...state.held, ...state.queue] })
+  }
+  function stopSession() {
+    const state = current.current
+    const held = [...(state.held ?? [])]
+    const p = state.progress
+    if (p?.sets.length) {
+      held.push(
+        asLog(
+          {
+            partial: true,
+            id: id(),
+            version: p.sheet.version,
+            sets: p.sets,
+            manual: false,
+            date: today(),
+            duration: Math.max(1, Math.round((Date.now() - p.started) / 1000)),
+          },
+          p.sheet,
+        ),
+      )
+    }
+    // Keep the exact completed sets for confirmation, without a runnable copy of the suspended sheet.
+    write({ ...state, held, suspended: true, sheet: undefined, progress: undefined, logs: [] })
+    setModal('')
+    setDone(undefined)
+    setOffline(false)
+    navigator.serviceWorker?.controller?.postMessage({ token, clear: true })
+  }
   async function sync() {
     if (!token || cleared.current) return
     if (syncing.current) {
@@ -198,13 +246,47 @@ export default function Student({
     syncing.current = true
     try {
       for (const entry of current.current.queue) {
-        await api(path, entry)
-        write({ ...current.current, queue: current.current.queue.filter((l) => l.id !== entry.id) })
+        try {
+          await api(path, entry)
+          write({
+            ...current.current,
+            queue: current.current.queue.filter((l) => l.id !== entry.id),
+            partialSent: entry.partial || current.current.partialSent,
+          })
+        } catch (e) {
+          if (!(e instanceof HttpError) || e.status !== 423 || entry.partial) throw e
+          // An offline session may have finished before the device learned of the suspension.
+          const state = current.current
+          const held = [...(state.held ?? [])]
+          if (!entry.manual) held.push({ ...entry, interrupted: undefined, partial: true })
+          write({
+            ...state,
+            held,
+            suspended: true,
+            manualBlocked: entry.manual || state.manualBlocked,
+            queue: state.queue.filter((l) => l.id !== entry.id),
+            logs: state.logs.filter((l) => l.id !== entry.id),
+          })
+          // The next GET may never arrive. Lock this copy as soon as the POST reports suspension.
+          // A different active version needs its own check before we convert its progress.
+          if (!state.progress || state.progress.sheet.version === entry.version) stopSession()
+          else {
+            setDone(undefined)
+            setModal('')
+          }
+        }
       }
-      const response = await api<{ sheet: Sheet; logs: RecordLog[]; mediaUpdates?: MediaChange[] }>(path)
+      const active = current.current.progress?.sheet.version
+      const response = await api<{ sheet: Sheet; logs: RecordLog[]; mediaUpdates?: MediaChange[] }>(
+        path + (active ? '&active=' + active : ''),
+      )
+      if (current.current.progress && current.current.progress.sheet.version !== active) {
+        resync.current = true
+        return
+      }
       const pending = current.current.queue
       const logs = [
-        ...pending.filter((l) => !l.interrupted).map(publicHistory),
+        ...pending.filter((l) => !l.interrupted && !l.partial).map(publicHistory),
         ...response.logs.filter((l) => !pending.some((p) => p.id === l.id)),
       ]
       const progress = current.current.progress
@@ -220,12 +302,22 @@ export default function Student({
               },
             }
           : progress
-      write({ ...current.current, logs, sheet: response.sheet, progress: nextProgress })
+      write({
+        ...current.current,
+        logs,
+        sheet: response.sheet,
+        progress: nextProgress,
+        suspended: false,
+        partialSent: false,
+        manualBlocked: false,
+      })
       setOffline(false)
       setError('')
       warm(response.sheet, token, current.current.progress?.sheet)
     } catch (e) {
-      if (e instanceof HttpError && e.status === 404) {
+      if (e instanceof HttpError && e.status === 423) {
+        stopSession()
+      } else if (e instanceof HttpError && e.status === 404) {
         write(blank)
         try {
           localStorage.removeItem(legacy)
@@ -238,7 +330,9 @@ export default function Student({
         navigator.serviceWorker?.controller?.postMessage({ token, clear: true })
       } else {
         setOffline(true)
-        if (!current.current.sheet)
+        if (current.current.suspended || current.current.queue.some((l) => l.partial)) {
+          if (e instanceof HttpError && e.status > 0) warn(e.message)
+        } else if (!current.current.sheet)
           setError('Conecte-se à internet para abrir esta ficha pela primeira vez.')
         else if (e instanceof HttpError && e.status > 0) warn(e.message)
       }
@@ -268,7 +362,11 @@ export default function Student({
     addEventListener('offline', disconnected)
     document.addEventListener('visibilitychange', resume)
     const retry = setInterval(() => {
-      if (navigator.onLine && current.current.queue.length) sync()
+      if (
+        navigator.onLine &&
+        (current.current.queue.length || (!document.hidden && current.current.progress))
+      )
+        sync()
     }, 12000)
     return () => {
       clearInterval(retry)
@@ -355,6 +453,51 @@ export default function Student({
     [sheet?.block, progress?.choices],
   )
   const statistics = useMemo(() => (sheet ? stats(sheet.block) : undefined), [sheet?.block])
+  if (stopped)
+    return (
+      <main className="splash suspension">
+        <Brand />
+        <h1 tabIndex={-1} ref={suspension}>
+          Ficha suspensa
+        </h1>
+        <p>Interrompa o treino e fale com seu personal antes de continuar.</p>
+        {local.manualBlocked && <p>Um registro manual não pôde ser enviado.</p>}
+        {!!local.held?.length ? (
+          <div className="stack">
+            <p>
+              Você pode enviar as séries já registradas ao personal. Elas ficam fora dos treinos concluídos.
+            </p>
+            <button className="primary" onClick={releasePartial}>
+              Enviar registro parcial
+            </button>
+            <details>
+              <summary>Não enviar este registro</summary>
+              <p>Ao descartar, as séries pendentes desta ficha serão apagadas deste aparelho.</p>
+              <button className="btn danger" onClick={() => write({ ...current.current, held: [] })}>
+                Descartar registro parcial
+              </button>
+            </details>
+          </div>
+        ) : (
+          <div className="stack">
+            {sendingPartial ? (
+              <p role="status">Registro parcial aguardando sincronização.</p>
+            ) : (
+              local.partialSent && <p role="status">Registro parcial enviado ao personal.</p>
+            )}
+            <button className="primary" onClick={sync}>
+              {sendingPartial ? 'Tentar novamente' : 'Verificar ficha'}
+            </button>
+          </div>
+        )}
+        {offline && <p role="status">Conecte-se à internet para sincronizar.</p>}
+        {warning && (
+          <p className="danger" role="alert">
+            {warning}
+          </p>
+        )}
+      </main>
+    )
   if (!sheet || !statistics)
     return (
       <div className="splash">
@@ -425,6 +568,7 @@ export default function Student({
       ...local,
       progress: { sheet: active, sets: [], started: Date.now(), until: 0, paused: 0, loads: {} },
     })
+    if (navigator.onLine) void sync()
   }
   function finish(sets: SetLog[], manual = false, interrupted?: true) {
     const log = asLog(

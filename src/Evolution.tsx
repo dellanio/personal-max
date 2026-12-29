@@ -234,11 +234,13 @@ function SessionRow({ point: p, trainer }: { point: Session; trainer: boolean })
           <b>{formatDate(p.date)}</b>
           <small>
             {p.title} ·{' '}
-            {p.interrupted
-              ? 'Sessão interrompida'
-              : p.advanced
-                ? p.sets.length + (p.sets.length === 1 ? ' etapa' : ' etapas')
-                : p.sets.length + (p.sets.length === 1 ? ' série' : ' séries')}
+            {p.partial
+              ? 'Registro parcial · ficha suspensa'
+              : p.interrupted
+                ? 'Sessão interrompida'
+                : p.advanced
+                  ? p.sets.length + (p.sets.length === 1 ? ' etapa' : ' etapas')
+                  : p.sets.length + (p.sets.length === 1 ? ' série' : ' séries')}
           </small>
         </span>
         <span>

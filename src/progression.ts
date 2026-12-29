@@ -12,6 +12,8 @@ export function progression(points: Session[], day = today()) {
   const latest = samples[0]
   if (!latest || latest.date < shift(day, -13))
     return { reason: 'Aguarde uma sessão recente antes de avaliar a carga.' }
+  if (latest.partial)
+    return { reason: 'Registro parcial. Revise a ficha com o aluno antes de alterar a carga.' }
   if (latest.advanced)
     return {
       reason: 'Esta sessão usa uma técnica de intensidade. Revise as cargas e as pausas com o aluno.',

@@ -1,0 +1,84 @@
+.restrictionDialog {
+  width: 534px;
+  overflow-wrap: anywhere;
+}
+.restrictionDialog .stack > *,
+.restrictionItem > div {
+  min-width: 0;
+}
+.restrictionDialog .primary,
+.restrictionDialog .btn,
+.restrictionReview button {
+  min-height: 48px;
+}
+.restrictionDialog .formLabel small,
+.restrictionItem small {
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--sub);
+}
+.restrictionStatus:empty {
+  display: none;
+}
+.restrictionStatus,
+.restrictionList,
+.restrictionItem > div:first-child {
+  display: grid;
+  gap: 6px;
+}
+.restrictionStatus:focus {
+  outline: none;
+}
+.restrictionItem {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--stroke);
+  padding-block: 6px 12px;
+  gap: 8px;
+}
+.restrictionItem > div:first-child {
+  flex: 1 1 156px;
+}
+.restrictionDialog input[type='date'] {
+  min-width: 0;
+}
+.restrictionReview,
+.suspensionNotice {
+  margin-block: 10px;
+  background: #fff6eb;
+  color: #724020;
+  border-color: #f1d7b7;
+  overflow-wrap: anywhere;
+}
+.restrictionReview > div {
+  margin-top: 8px;
+  border-top: 1px solid #f1d7b7;
+  padding-top: 8px;
+}
+.restrictionReview button {
+  text-align: left;
+  white-space: normal;
+}
+.restrictionReview .inline svg,
+.restrictionDialog .inline svg {
+  flex-shrink: 0;
+}
+.restrictionDialog summary {
+  cursor: pointer;
+}
+@media (max-width: 525px) {
+  .restrictionDialog .actions > * {
+    width: 100%;
+  }
+}
+@media (max-width: 525px) and (min-height: 700px) {
+  .restrictionDialog form > .actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--white);
+    padding-block: 10px;
+    border-top: 1px solid var(--stroke);
+  }
+}

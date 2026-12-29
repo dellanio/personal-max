@@ -27,9 +27,11 @@ export function sessionSteps(sheet: Sheet, log: Log): Step[] | undefined {
   )
     return
   if (
-    log.interrupted
-      ? log.manual || !log.sets.at(-1)?.feedback?.discomfort
-      : expected.length !== log.sets.length
+    log.partial
+      ? log.manual || !log.sets.length || !!log.interrupted
+      : log.interrupted
+        ? log.manual || !log.sets.at(-1)?.feedback?.discomfort
+        : expected.length !== log.sets.length
   )
     return
   return expected
@@ -62,6 +64,7 @@ export function storeSession(
   })
   return {
     ...log,
+    ...(log.partial ? { interrupted: true } : {}),
     sets,
     student,
     label: sheet.label,

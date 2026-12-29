@@ -167,6 +167,7 @@ export const log = z.object({
   version: z.int().positive(),
   duration: z.number().int().nonnegative(),
   interrupted: z.literal(true).optional(),
+  partial: z.literal(true).optional(),
   manual: z.boolean(),
   sets: z
     .array(
@@ -200,6 +201,7 @@ export const brief = z.strictObject({
   minutes: z.number().int().min(15).max(90),
   variation: z.number().int().nonnegative().max(10000),
 })
+export const assistRequest = brief.extend({ workspaceId: z.uuid(), student: key })
 const fields = Object.fromEntries(
   measureKeys.map((k) => [
     k,

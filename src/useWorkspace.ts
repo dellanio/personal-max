@@ -47,6 +47,7 @@ export function useWorkspace(initial: Home) {
         )
           .then((r) => {
             revision.current = r.revision
+            if (r.incompatible) setHome((h) => ({ ...h, incompatible: r.incompatible }))
             persisted.current = sent
             setError('')
           })
@@ -135,6 +136,7 @@ export function useWorkspace(initial: Home) {
     back.current = []
     forward.current = []
     revision.current = result.revision
+    if (result.incompatible) setHome((h) => ({ ...h, incompatible: result.incompatible }))
     latest.current = next
     persisted.current = next
     setData(next)

@@ -54,6 +54,7 @@ function measure(log: RecordLog, sets: SetLog[]) {
   }
   return {
     interrupted: log.interrupted,
+    partial: log.partial,
     id: log.id,
     date: log.date,
     title: log.title,

@@ -769,7 +769,7 @@
     font-size: 18px;
   }
 }
-@media (max-width: 1420px) {
+@media (max-width: 1620px) {
   .workTools span span {
     display: none;
   }
@@ -784,9 +784,6 @@
   }
   .workTools button:first-child {
     margin: 0;
-  }
-  .workTools button:last-child {
-    grid-column: 1 / -1;
   }
   .workTools button {
     font-size: 12px;

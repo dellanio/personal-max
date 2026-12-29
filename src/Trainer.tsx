@@ -76,6 +76,8 @@ import { useWorkspace } from './useWorkspace'
 import { FirstSteps } from './FirstSteps'
 import { Pilot } from './Pilot'
 import './pilot.css'
+import { Restrictions, RestrictionReview } from './RestrictionDialog'
+import { conflicts } from './restrictions'
 import { PortalAccess } from './PortalAccess'
 import { Privacy } from './Privacy'
 import { Account } from './Account'
@@ -149,8 +151,15 @@ export default function Trainer({ initial }: { initial: Home }) {
       sessionStorage.setItem('block', String(index))
     }
   }, [student?.id, weekIndex, index])
-  const available = useMemo(() => [...custom, ...catalog], [custom])
-  const library = useMemo(() => [...available, ...archived], [available])
+  const blocked = useMemo(
+    () => new Set(home.incompatible?.find((item) => item.student === student?.id)?.ids),
+    [home.incompatible, student?.id],
+  )
+  const all = useMemo(() => [...custom, ...catalog], [custom])
+  const available = useMemo(() => all.filter((e) => !blocked.has(e.id)), [all, blocked])
+  const library = useMemo(() => [...all, ...archived], [all])
+  const pending = !!b && !!conflicts(b, blocked).length
+  const partials = home.interruptions?.filter((l) => l.student === student?.id && l.partial) ?? []
   const sheet = student ? snapshot(data, student.id, b.id, library, 0) : undefined
   const link = home.links.find((l) => l.student === student?.id && l.block === b?.id)
   const records = home.logs
@@ -258,7 +267,7 @@ export default function Trainer({ initial }: { initial: Home }) {
     open('exercise')
   }
   function add(e: Exercise) {
-    if (e.suspended) return
+    if (e.suspended || blocked.has(e.id)) return
     if (!student) {
       open('newStudent')
       return
@@ -309,9 +318,11 @@ export default function Trainer({ initial }: { initial: Home }) {
     toast('Treino duplicado')
   }
   function download() {
+    if (pending) return toast('Revise as incompatibilidades antes de baixar a ficha.')
     if (sheet && b.rows.length) pdf(sheet).catch(() => toast('Falha ao gerar PDF. Verifique a conexão.'))
   }
   function confirmPublish() {
+    if (pending) return toast('Revise as incompatibilidades antes de publicar.')
     if (!b.rows.length) {
       toast('Adicione um exercício antes de publicar.')
       return
@@ -344,6 +355,7 @@ export default function Trainer({ initial }: { initial: Home }) {
       }
     } catch (e) {
       setAlert(errorMessage(e))
+      await refresh().catch(() => {})
     } finally {
       setBusy(false)
     }
@@ -600,7 +612,7 @@ export default function Trainer({ initial }: { initial: Home }) {
                     <div className="inline publishActions">
                       <button
                         className="btn"
-                        disabled={!b.rows.length}
+                        disabled={!b.rows.length || pending}
                         onClick={() =>
                           b.rows.every(validRow)
                             ? open('preview')
@@ -610,7 +622,7 @@ export default function Trainer({ initial }: { initial: Home }) {
                         <Eye />
                         Visualizar
                       </button>
-                      <button className="primary" onClick={confirmPublish}>
+                      <button className="primary" disabled={pending} onClick={confirmPublish}>
                         <Send size={16} />
                         Publicar treino
                       </button>
@@ -622,6 +634,10 @@ export default function Trainer({ initial }: { initial: Home }) {
                       <span>
                         Avaliação<span> física</span>
                       </span>
+                    </button>
+                    <button aria-label="Restrições" onClick={() => open('restrictions')}>
+                      <ShieldCheck size={16} />
+                      Restrições
                     </button>
                     <button onClick={() => manage('evolucao')}>
                       <ChartNoAxesCombined size={16} />
@@ -716,16 +732,28 @@ export default function Trainer({ initial }: { initial: Home }) {
                   {w.cycle && <CycleStampLabel cycle={w.cycle} />}
                   {link && (
                     <div className="published">
-                      <button onClick={() => shared(link.token, link.slug)}>
-                        <Link2 size={16} />
-                        Link publicado
-                      </button>
+                      {link.suspended ? (
+                        <strong>Link suspenso</strong>
+                      ) : (
+                        <button onClick={() => shared(link.token, link.slug)}>
+                          <Link2 size={16} />
+                          Link publicado
+                        </button>
+                      )}
                       <button onClick={() => open('history')}>
                         Gerenciar publicação <ChevronRight size={14} />
                       </button>
                     </div>
                   )}
+                  {link?.suspended && (
+                    <p className="notice suspensionNotice">
+                      Avise o aluno diretamente. Uma cópia offline pode continuar aberta. Revise esta ficha
+                      e publique novamente para liberar o link.
+                    </p>
+                  )}
+                  <RestrictionReview block={b} library={library} blocked={blocked} update={changeBlock} />
                   <Editor
+                    blocked={blocked}
                     key={b.id}
                     b={b}
                     library={library}
@@ -774,11 +802,23 @@ export default function Trainer({ initial }: { initial: Home }) {
           {notice}
         </div>
       )}
+      {modal === 'restrictions' && student && (
+        <Restrictions
+          key={student.id}
+          student={student}
+          workspace={home.workspaceId}
+          library={library}
+          close={close}
+          flush={flush}
+          refresh={refresh}
+        />
+      )}
       {modal === 'portal' && student && (
         <PortalAccess key={student.id} home={home} student={student} flush={flush} close={close} />
       )}
       {modal === 'cycle' && student && (
         <CyclePlanner
+          blocked={blocked}
           refresh={refreshForCycle}
           student={student}
           base={w}
@@ -827,9 +867,12 @@ export default function Trainer({ initial }: { initial: Home }) {
       {(modal === 'import' || modal === 'assist') && student && (
         <DraftTools
           ai={modal === 'assist'}
+          blocked={blocked}
+          workspace={home.workspaceId}
+          flush={flush}
           student={student}
           week={weekIndex + 1}
-          library={available}
+          library={all}
           close={close}
           apply={(blocks, created) => {
             const next = { ...w, blocks: [...w.blocks, ...blocks] }
@@ -1077,7 +1120,11 @@ export default function Trainer({ initial }: { initial: Home }) {
                 <Star color="var(--accent)" fill={favorites.includes(ex.id) ? 'var(--accent)' : 'none'} />
               </button>
             </div>
-            <button className="primary" disabled={ex.suspended} onClick={() => add(ex)}>
+            <button
+              className="primary"
+              disabled={ex.suspended || blocked.has(ex.id)}
+              onClick={() => add(ex)}
+            >
               <Plus />
               Adicionar ao treino
             </button>
@@ -1233,8 +1280,8 @@ export default function Trainer({ initial }: { initial: Home }) {
               <>
                 {modal === 'deleteStudent' && (
                   <p className="notice">
-                    Excluir o aluno também apaga suas avaliações físicas, suas cobranças e seu histórico de
-                    publicações e treinos concluídos. Esta ação é permanente.
+                    Excluir o aluno também apaga suas restrições, avaliações físicas, cobranças e seu
+                    histórico de publicações e treinos concluídos. Esta ação é permanente.
                   </p>
                 )}
                 <p>
@@ -1322,7 +1369,7 @@ export default function Trainer({ initial }: { initial: Home }) {
               <button className="btn" disabled={busy} onClick={close}>
                 Cancelar
               </button>
-              <button className="primary" disabled={busy} onClick={() => action('publish')}>
+              <button className="primary" disabled={busy || pending} onClick={() => action('publish')}>
                 <Send size={16} />
                 {busy ? 'Publicando…' : 'Confirmar publicação'}
               </button>
@@ -1373,12 +1420,16 @@ export default function Trainer({ initial }: { initial: Home }) {
             {messages}
             {link && (
               <div className="notice stack">
-                <button className="textBtn" onClick={() => shared(link.token, link.slug)}>
-                  <Link2 />
-                  Acessar link atual
-                </button>
+                {link.suspended ? (
+                  <b>Link suspenso · revise e publique novamente</b>
+                ) : (
+                  <button className="textBtn" onClick={() => shared(link.token, link.slug)}>
+                    <Link2 />
+                    Acessar link atual
+                  </button>
+                )}
                 <div className="between">
-                  <button onClick={() => open('undo')}>
+                  <button disabled={link.suspended} onClick={() => open('undo')}>
                     <Undo2 size={16} />
                     Desfazer publicação
                   </button>
@@ -1388,6 +1439,26 @@ export default function Trainer({ initial }: { initial: Home }) {
                   </button>
                 </div>
               </div>
+            )}
+            {!!partials.length && (
+              <>
+                <h3>Registros parciais</h3>
+                {partials.map((l) => (
+                  <details key={l.id}>
+                    <summary>
+                      Registro parcial · {formatDate(l.date)} · {l.title}
+                    </summary>
+                    <p>Interrompido por suspensão. Sem progressão de carga.</p>
+                    {l.sets.map((s, i) => (
+                      <p key={i}>
+                        <b>{l.names[s.row]}</b> · {describeStep(s)} · {s.actualReps ?? s.reps} ×{' '}
+                        {s.load || '0'} kg
+                        {s.set === 1 && <Prescribed log={l} row={s.row} />}
+                      </p>
+                    ))}
+                  </details>
+                ))}
+              </>
             )}
             <h3>Treinos concluídos</h3>
             {!records.length && <small>Ainda não há séries registradas pelo link.</small>}
@@ -1423,6 +1494,7 @@ export default function Trainer({ initial }: { initial: Home }) {
               <div key={e.version} className="twoLines">
                 <strong>
                   {e.kind} · {e.label} · {e.title}
+                  {e.suspended ? ' · Versão suspensa' : ''}
                 </strong>
                 <small>{new Date(e.created).toLocaleString('pt-BR')}</small>
               </div>

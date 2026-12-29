@@ -1,6 +1,7 @@
 export type Impact = {
   students: number
   assessments: number
+  restrictions: number
   photos: number
   links: number
   sessions: number

@@ -8,10 +8,11 @@ import './alternatives.css'
 type Props = {
   row: Row
   library: Exercise[]
+  blocked: ReadonlySet<string>
   save: (options?: Alternative[]) => void
   close: () => void
 }
-export function AlternativeEditor({ row, library, save, close }: Props) {
+export function AlternativeEditor({ row, library, blocked, save, close }: Props) {
   const [options, setOptions] = useState(row.alternatives ?? [])
   const [query, search] = useState('')
   const [selection, select] = useState('')
@@ -25,10 +26,12 @@ export function AlternativeEditor({ row, library, save, close }: Props) {
           clean([e.name, e.equipment, e.aliases].join(' ')).includes(words),
       )
     : alternatives(original, library)
-  const available = candidates.filter((e) => !options.some((a) => a.exercise === e.id))
+  const available = candidates.filter(
+    (e) => !blocked.has(e.id) && !options.some((a) => a.exercise === e.id),
+  )
   const full = options.length === 3
   function add() {
-    if (!selection || full) return
+    if (!selection || full || blocked.has(selection)) return
     setOptions([...options, { exercise: selection, reps: row.reps, load: '' }])
     select('')
     search('')
@@ -36,6 +39,7 @@ export function AlternativeEditor({ row, library, save, close }: Props) {
   function change(option: Alternative, patch: Partial<Alternative>) {
     setOptions(options.map((a) => (a === option ? { ...a, ...patch } : a)))
   }
+  const incompatible = options.some((a) => blocked.has(a.exercise))
   const invalid = options.some((a) => !validTarget(a))
   return (
     <Modal title="Substituições autorizadas" cls="alternativeEditor" close={close}>
@@ -100,7 +104,13 @@ export function AlternativeEditor({ row, library, save, close }: Props) {
                 <Thumb e={e} />
                 <span>
                   <strong>{e.name}</strong>
-                  <small>{e.suspended ? 'Suspenso · remova antes de publicar' : e.equipment}</small>
+                  <small>
+                    {blocked.has(e.id)
+                      ? 'Incompatível · remova esta alternativa'
+                      : e.suspended
+                        ? 'Suspenso · remova antes de publicar'
+                        : e.equipment}
+                  </small>
                 </span>
                 <button
                   className="icon danger"
@@ -146,7 +156,7 @@ export function AlternativeEditor({ row, library, save, close }: Props) {
           </button>
           <button
             className="primary"
-            disabled={invalid || !!selection}
+            disabled={invalid || !!selection || incompatible}
             onClick={() => save(options.length ? options : undefined)}
           >
             Salvar alternativas

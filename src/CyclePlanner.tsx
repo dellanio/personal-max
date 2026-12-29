@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowRight, CalendarDays, Check, ListChecks } from 'lucide-react'
 import { Modal, Avatar, errorMessage } from './common'
 import { label, type Student, type RecordLog, type Exercise, type Week, type CycleStamp } from './model'
+import { conflicts } from './restrictions'
 import { kg, loadOf } from './evolution'
 import { createWeeks, cycleRows, planCycle, increments, recoveries } from './periodization'
 import './cycle.css'
@@ -25,6 +26,7 @@ export function CycleStampLabel({ cycle }: { cycle: CycleStamp }) {
 type Props = {
   student: Student
   base: Week
+  blocked: ReadonlySet<string>
   library: Exercise[]
   logs: RecordLog[]
   close: () => void
@@ -45,6 +47,15 @@ export function CyclePlanner(props: Props) {
     return (
       <Modal title="Planejar ciclo" close={props.close}>
         <p role="status">{message}</p>
+      </Modal>
+    )
+  if (props.base.blocks.some((b) => conflicts(b, props.blocked).length))
+    return (
+      <Modal title="Planejar ciclo" close={props.close}>
+        <p role="alert" className="notice danger">
+          Revise os exercícios e as alternativas incompatíveis na semana de origem antes de planejar um
+          ciclo.
+        </p>
       </Modal>
     )
   return <CycleForm {...props} />

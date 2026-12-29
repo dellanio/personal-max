@@ -14,6 +14,7 @@ import { applyMediaChanges, mediaChanges } from '../src/libraryChanges.ts'
 import { checkProductionData, protectLibrary } from './libraryHistory.ts'
 import { snapshot, id, rowExercises, validRow, type Workspace, type Sheet, type Log } from '../src/model.ts'
 import { seed } from './seed.ts'
+import { restrictions } from './restrictions.ts'
 import { openVault } from './vault.ts'
 import { progressPhotos } from './progressPhotos.ts'
 import type { Photos, Pose } from '../src/photos.ts'
@@ -143,7 +144,8 @@ app.post('/api/logout', (req, res) => {
 })
 const attempts = new Map<string, number[]>()
 const trial = pilot(app, db, requireOwner, authorize, fail)
-const team = studios(app, db, requireOwner, token, fail, (uid) => trial.observe(uid, 'draft'))
+const limits = restrictions(app, db, vault, requireOwner, fail)
+const team = studios(app, db, requireOwner, token, fail, (uid) => trial.observe(uid, 'draft'), limits)
 function rateLimit(key: string) {
   const cutoff = Date.now() - 60000
   if (attempts.size > 5000) for (const [k, v] of attempts) if (v.at(-1)! < cutoff) attempts.delete(k)
@@ -196,7 +198,17 @@ function forget(user: { id: string; email: string }) {
 }
 const mail = mailService(app, db, { requireOwner, fail, limit: rateLimit, hashPassword, reset })
 const portal = studentPortal(app, db, { requireOwner, mail, fail, limit: rateLimit, production })
-privacy(app, db, { pilotData: trial.personal, requireOwner, authorize, fail, mail, vault, media, forget })
+privacy(app, db, {
+  limits,
+  pilotData: trial.personal,
+  requireOwner,
+  authorize,
+  fail,
+  mail,
+  vault,
+  media,
+  forget,
+})
 app.post('/api/security', async (req, res) => {
   const { current, password } = schema.security.parse(req.body)
   const user = await authorize(req, current)
@@ -264,28 +276,32 @@ app.get('/api/workspace', (req, res) => {
   }
   const links = db
     .prepare(
-      `SELECT l.student,l.block,l.token,l.version,l.created,json_extract(e.sheet,'$.branding.slug') AS slug
+      `SELECT l.student,l.block,l.token,l.version,l.created,EXISTS(SELECT 1 FROM suspended_versions s WHERE s.version=l.version) AS suspended,json_extract(e.sheet,'$.branding.slug') AS slug
       FROM links l JOIN events e ON e.version=l.version WHERE l.owner=?`,
     )
     .all(user.id)
   const events = db
     .prepare(
-      'SELECT student,block,version,created,kind,title,label FROM events WHERE owner=? ORDER BY version DESC',
+      `SELECT student,block,version,created,kind,title,label,
+         EXISTS(SELECT 1 FROM suspended_versions s WHERE s.version=e.version) AS suspended
+       FROM events e WHERE owner=? ORDER BY version DESC`,
     )
     .all(user.id)
   const logs = db
     .prepare('SELECT data FROM logs WHERE owner=? ORDER BY rowid DESC')
     .all(user.id)
     .map((l) => readSession(String(l.data), user.id, vault))
+  const data: Workspace = JSON.parse(user.data)
   res.json({
+    incompatible: limits.blocked(user.id, data.custom),
     guide: trial.guide(user.id),
     mailEnabled: mail.enabled,
     workspaceId: user.id,
-    data: JSON.parse(user.data),
+    data,
     revision: user.revision,
     email: user.email || '',
-    links,
-    events,
+    links: links.map((l) => ({ ...l, suspended: !!l.suspended })),
+    events: events.map((e) => ({ ...e, suspended: !!e.suspended })),
     logs: logs.filter((l) => !l.interrupted),
     interruptions: logs.filter((l) => l.interrupted),
   })
@@ -314,7 +330,9 @@ app.put('/api/workspace', (req, res) => {
     fail(409, 'Revogue o link publicado antes de excluir.')
   // Purge the student's private records in the same transaction as the roster update.
   const ids = new Set(data.students.map((s) => s.id))
-  const prior = (JSON.parse(user.data) as Workspace).students
+  const previous: Workspace = JSON.parse(user.data)
+  const prior = previous.students
+  const changedLibrary = JSON.stringify(previous.custom) !== JSON.stringify(data.custom)
   const removed = prior.filter((s) => !ids.has(s.id))
   const previousStudents = new Map(prior.map((s) => [s.id, s.weeks]))
   db.exec('BEGIN')
@@ -322,6 +340,7 @@ app.put('/api/workspace', (req, res) => {
     for (const s of removed) {
       team.removeStudent(user.id, s.id)
       portal.remove(user.id, s.id)
+      db.prepare('DELETE FROM restrictions WHERE owner=? AND student=?').run(user.id, s.id)
       db.prepare('DELETE FROM assessments WHERE owner=? AND student=?').run(user.id, s.id)
       db.prepare('DELETE FROM events WHERE owner=? AND student=?').run(user.id, s.id)
       db.prepare('DELETE FROM logs WHERE owner=? AND student=?').run(user.id, s.id)
@@ -348,7 +367,10 @@ app.put('/api/workspace', (req, res) => {
     throw e
   }
   if (removed.length) media.clean()
-  res.json({ revision: revision + 1 })
+  res.json({
+    revision: revision + 1,
+    incompatible: changedLibrary ? limits.blocked(user.id, data.custom) : undefined,
+  })
 })
 // Private records never enter the workout workspace, snapshots or offline cache.
 const records = '/api/assessments/:workspace/:student'
@@ -480,12 +502,25 @@ app.post(
 let pending = 0
 app.post('/api/assist', async (req, res) => {
   const personal = requireOwner(req)
-  const input = schema.brief.parse(req.body)
+  const { workspaceId, student, ...input } = schema.assistRequest.parse(req.body)
+  const validate = () => {
+    const user = requireOwner(req)
+    if (
+      user.id !== workspaceId ||
+      !(JSON.parse(user.data) as Workspace).students.some((s) => s.id === student)
+    )
+      fail(404, 'Aluno indisponível nesta conta.')
+    return limits.read(user.id, student)
+  }
+  const before = validate()
   if (pending >= 4) fail(429, 'O assistente está ocupado. Tente novamente em instantes.')
   pending++
   try {
     const { suggest } = await import('./assist.ts')
-    const result = await suggest(input)
+    const result = await suggest(input, before.rules)
+    // The model yields to the event loop. Check the session, roster and restrictions again.
+    if (validate().revision !== before.revision)
+      fail(409, 'As restrições mudaram durante a seleção. Revise e gere outra sugestão.')
     if (!result)
       fail(422, 'Nenhum exercício atende aos filtros. Revise o foco, os equipamentos e as exclusões.')
     trial.observe(personal.id, 'ai')
@@ -579,48 +614,56 @@ type Publication = {
   previous: number
   log?: () => void
 }
-app.post(team.path + '/publish', (req, res) => publish(res, team.publication(req), 'publish'))
+app.post(team.path + '/publish', (req, res) => publish(res, () => team.publication(req), 'publish'))
 app.post('/api/publication/:action', (req, res) => {
-  const user = requireOwner(req)
-  const { student, block, revision, workspaceId, previous } = schema.publication.parse(req.body)
-  if (workspaceId !== user.id || user.revision !== revision)
-    fail(409, 'Recarregue a página antes de publicar.')
-  publish(res, { owner: user.id, data: JSON.parse(user.data), student, block, previous }, req.params.action)
+  publish(
+    res,
+    () => {
+      const user = requireOwner(req)
+      const { student, block, revision, workspaceId, previous } = schema.publication.parse(req.body)
+      if (workspaceId !== user.id || user.revision !== revision)
+        fail(409, 'Recarregue a página antes de publicar.')
+      return { owner: user.id, data: JSON.parse(user.data), student, block, previous }
+    },
+    req.params.action,
+  )
 })
-function publish(
-  res: Response,
-  { owner, data, student, block, previous, log }: Publication,
-  action: string,
-) {
-  const current = db
-    .prepare('SELECT * FROM links WHERE owner=? AND student=? AND block=?')
-    .get(owner, student, block) as Link | undefined
-  if (previous !== (current?.version ?? 0))
-    fail(409, 'A publicação mudou. Atualize o histórico antes de continuar.')
-  let sheet =
-    snapshot(data, student, block, [...libraryWithHistory, ...data.custom], 0) ??
-    fail(404, 'Ficha não encontrada.')
-  const link = current?.token || token(),
-    created = new Date().toISOString()
-  let kind = 'Publicação'
-  if (action === 'publish') {
-    if (sheet.library.some((e) => e.suspended))
-      fail(409, 'A ficha inclui um exercício suspenso. Substitua o movimento antes de publicar.')
-    if (!sheet.block.rows.length || !sheet.block.rows.every(validRow))
-      fail(400, 'Complete os campos da ficha antes de publicar.')
-  } else if (current && (action === 'revoke' || action === 'undo')) {
-    const prev = db
-      .prepare(
-        "SELECT sheet FROM events WHERE owner=? AND token=? AND version<? AND kind<>'Revogação' ORDER BY version DESC LIMIT 1",
-      )
-      .get(owner, link, current.version)
-    if (action === 'undo' && prev) {
-      kind = 'Restauração'
-      sheet = JSON.parse(String(prev.sheet))
-    } else kind = 'Revogação'
-  } else fail(404, 'Link indisponível.')
-  db.exec('BEGIN')
+function publish(res: Response, authorizePublication: () => Publication, action: string) {
+  db.exec('BEGIN IMMEDIATE')
   try {
+    const { owner, data, student, block, previous, log } = authorizePublication()
+    const current = db
+      .prepare('SELECT * FROM links WHERE owner=? AND student=? AND block=?')
+      .get(owner, student, block) as Link | undefined
+    if (previous !== (current?.version ?? 0))
+      fail(409, 'A publicação mudou. Atualize o histórico antes de continuar.')
+    let sheet =
+      snapshot(data, student, block, [...libraryWithHistory, ...data.custom], 0) ??
+      fail(404, 'Ficha não encontrada.')
+    const link = current?.token || token(),
+      created = new Date().toISOString()
+    let kind = 'Publicação'
+    if (action === 'publish') {
+      if (sheet.library.some((e) => e.suspended))
+        fail(409, 'A ficha inclui um exercício suspenso. Substitua o movimento antes de publicar.')
+      if (!sheet.block.rows.length || !sheet.block.rows.every(validRow))
+        fail(400, 'Complete os campos da ficha antes de publicar.')
+    } else if (current && (action === 'revoke' || action === 'undo')) {
+      if (action === 'undo' && limits.isSuspended(current.version))
+        fail(409, 'Link suspenso. Revise e publique a ficha novamente.')
+      const prev = db
+        .prepare(
+          "SELECT version,sheet FROM events WHERE owner=? AND token=? AND version<? AND kind<>'Revogação' ORDER BY version DESC LIMIT 1",
+        )
+        .get(owner, link, current.version)
+      if (action === 'undo' && prev) {
+        if (limits.isSuspended(Number(prev.version)))
+          fail(409, 'Esta versão foi suspensa. Revise e publique uma nova ficha.')
+        kind = 'Restauração'
+        sheet = JSON.parse(String(prev.sheet))
+      } else kind = 'Revogação'
+    } else fail(404, 'Link indisponível.')
+    if (kind !== 'Revogação') limits.check(owner, student, sheet)
     const version = Number(
       db
         .prepare(
@@ -657,20 +700,38 @@ function publish(
     throw e
   }
 }
-function lookup(key: string, version?: number) {
+const suspended = 'Ficha suspensa. Interrompa o treino e fale com seu personal.'
+function lookup(key: string, version?: number, submission?: Log) {
   const link = db.prepare('SELECT * FROM links WHERE token=?').get(key) as Link | undefined
   if (!link) fail(404, 'Este link foi desativado ou não existe. Peça uma nova ficha ao seu personal.')
   const item = db
     .prepare("SELECT sheet FROM events WHERE version=? AND token=? AND kind<>'Revogação'")
     .get(version ?? link.version, key)
   if (!item) fail(409, 'Versão não encontrada.')
-  return { link, sheet: { ...JSON.parse(String(item.sheet)), version: version ?? link.version } as Sheet }
+  const locked = limits.isSuspended(link.version) || (version !== undefined && limits.isSuspended(version))
+  // A lost acknowledgement may cause a retry after the trainer suspended the link.
+  const prior =
+    locked && submission
+      ? db.prepare('SELECT data FROM logs WHERE token=? AND id=?').get(key, submission.id)
+      : undefined
+  if (locked && !submission?.partial && !prior) fail(423, suspended)
+  if (!locked && submission?.partial) fail(400, 'Esta ficha não aceita um registro parcial.')
+  return {
+    link,
+    prior,
+    sheet: { ...JSON.parse(String(item.sheet)), version: version ?? link.version } as Sheet,
+  }
 }
 function checkExecutor(sheet: Sheet, version: unknown) {
   if (sheet.block.techniques?.length && version !== executor)
     fail(409, 'Esta ficha usa técnicas de intensidade. Atualize a página com internet antes de treinar.')
 }
 app.get('/api/t/:key', (req, res) => {
+  if (req.query.active !== undefined) {
+    const active = Number(req.query.active)
+    if (!Number.isSafeInteger(active) || active <= 0) fail(400, 'Versão inválida.')
+    lookup(req.params.key, active)
+  }
   const { sheet } = lookup(req.params.key)
   checkExecutor(sheet, req.query.executor)
   const logs = db
@@ -687,15 +748,22 @@ app.get('/api/t/:key', (req, res) => {
 })
 app.post('/api/t/:key', (req, res) => {
   const log: Log = schema.log.parse(req.body)
-  const { link, sheet } = lookup(req.params.key, log.version)
+  const { link, sheet, prior } = lookup(req.params.key, log.version, log)
   checkExecutor(sheet, req.query.executor)
   const expected = sessionSteps(sheet, log)
   if (!expected) fail(400, 'Confira a data, as séries e as alternativas autorizadas nesta ficha.')
   const data = storeSession(vault, link.owner, link.student, sheet, log, expected)
+  if (prior) {
+    const existing = readSession(String(prior.data), link.owner, vault)
+    const repeated = readSession(JSON.stringify(data), link.owner, vault)
+    if (JSON.stringify(existing) !== JSON.stringify(repeated))
+      fail(409, 'Este registro já foi enviado com outros dados.')
+    return res.json({ ok: true })
+  }
   const saved = db
     .prepare('INSERT OR IGNORE INTO logs VALUES(?,?,?,?,?)')
     .run(log.id, link.owner, link.student, link.token, JSON.stringify(data))
-  if (saved.changes && !log.interrupted) trial.observe(link.owner, 'session')
+  if (saved.changes && !data.interrupted) trial.observe(link.owner, 'session')
   res.json({ ok: true })
 })
 app.use('/api', (_req, res) => res.sendStatus(404))

@@ -1,0 +1,335 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { chromium } from 'playwright'
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
+import { launch } from './fixture.ts'
+import { waitForAsync } from './waitForAsync.mjs'
+
+const { url, stop } = await launch(3986)
+const button = (root, name) => root.getByRole('button', { name, exact: true })
+const press = (root, name) => button(root, name).press('Enter')
+const errors = []
+const alternative = 'Supino reto com halteres'
+const privateReason = 'MOTIVO_PRIVADO_23'
+const privateHistory = 'ANAMNESE_PRIVADA_58'
+const checkPrivate = (value) =>
+  assert.doesNotMatch(value, /MOTIVO_PRIVADO|ANAMNESE_PRIVADA|America\/Sao_Paulo/)
+let browser
+try {
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
+  async function open(width) {
+    const p = await browser.newPage({
+      viewport: { width, height: 900 },
+      locale: 'pt-BR',
+      timezoneId: 'America/Sao_Paulo',
+    })
+    p.setDefaultTimeout(9000)
+    p.on('pageerror', (e) => errors.push(e.message))
+    return p
+  }
+  async function widths(p, loc, name) {
+    for (const width of [320, 390, 768, 1440]) {
+      await p.setViewportSize({ width, height: 900 })
+      assert.ok(await loc.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), name + ' · ' + width)
+      if (width === 320 || width === 1440)
+        await p.screenshot({ path: 'test-results/' + name + '-' + width + '.png', animations: 'disabled' })
+    }
+  }
+  const p = await open(1440)
+  const api = async (path, data, method = data ? 'POST' : 'GET') => {
+    const response = await p.request.fetch(url + '/api/' + path, {
+      method,
+      data,
+      headers: { 'X-Personal-Max': '1' },
+    })
+    assert.equal(response.status(), 200, path + ' ' + response.status())
+    return response.json()
+  }
+  await api('demo', {})
+  const home = await api('workspace')
+  const student = home.data.students[0]
+  const block = student.weeks[0].blocks[0]
+  block.rows = block.rows.slice(0, 1)
+  const [row] = block.rows
+  row.sets = '3'
+  row.rest = '0'
+  row.load = '22'
+  row.alternatives = [{ exercise: '75', reps: '8', load: '10' }]
+  const { revision } = await api('workspace', home, 'PUT')
+  const scope = home.workspaceId + '/' + student.id
+  await api('assessments/' + scope, {
+    date: '2020-01-01',
+    values: { weight: 70 },
+    method: '',
+    routine: privateHistory,
+    limits: '',
+    notes: '',
+  })
+  const publication = {
+    student: student.id,
+    block: block.id,
+    workspaceId: home.workspaceId,
+    revision,
+    previous: 0,
+  }
+  const link = await api('publication/publish', publication)
+  const address = url + '/t/' + link.token
+  await p.goto(url)
+  const opener = button(p, 'Restrições')
+  await p.getByText('Link publicado', { exact: true }).waitFor()
+  assert.ok(await opener.isVisible(), 'O titular pode revisar exclusões na ficha do aluno')
+  const other = await open(320)
+  await other.goto(address)
+  await press(other, 'Iniciar treino')
+  await press(other, 'Concluir série')
+  await other.context().setOffline(true)
+  const m = await open(390)
+  await m.goto(address)
+  await press(m, 'Iniciar treino')
+  await press(m, 'Trocar exercício')
+  await press(m, 'Ver ' + alternative)
+  await press(m, 'Usar alternativa')
+  await m.context().setOffline(true)
+  await press(m, 'Concluir série')
+  await m.waitForFunction(() =>
+    Object.entries(localStorage).some(
+      ([k, v]) => k.startsWith('personalmax:v') && JSON.parse(v).progress?.sets.length === 1,
+    ),
+  )
+  await opener.press('Enter')
+  const d = p.getByRole('dialog', { name: 'Restrições do aluno' })
+  await d.getByText(/nenhuma exclusão/i).waitFor()
+  const save = button(d, 'Salvar exclusão')
+  assert.ok(await save.isDisabled())
+  await d.getByLabel('Tipo de exclusão').selectOption('exercise')
+  await d.getByLabel('Exercício excluído').selectOption('75')
+  await d.getByLabel('Motivo privado').fill(privateReason)
+  await d.getByLabel('Validade').fill('2099-12-31')
+  assert.ok((await save.boundingBox()).height >= 48)
+  await widths(p, d, 'restricoes-titular')
+  await save.press('Enter')
+  await d
+    .getByText(/avise.*diretamente/i)
+    .first()
+    .waitFor()
+  await d.locator('button:enabled').filter({ hasText: 'Concluir' }).waitFor()
+  await p.keyboard.press('Escape')
+  await d.waitFor({ state: 'hidden' })
+  assert.ok(await opener.evaluate((el) => el === document.activeElement))
+  await p.getByText('Link suspenso', { exact: true }).waitFor()
+  await other.context().setOffline(false)
+  await button(other, 'Enviar registro parcial').waitFor()
+  assert.ok(await other.getByText('Não enviar este registro', { exact: true }).isVisible())
+  await other.getByText('Não enviar este registro', { exact: true }).click()
+  await press(other, 'Descartar registro parcial')
+  await button(other, 'Verificar ficha').waitFor()
+  assert.equal((await api('workspace')).interruptions.length, 0)
+  await other.close()
+  assert.ok(!(await button(p, 'Publicar treino').isEnabled()))
+  await p
+    .getByText(/Alternativa incompatível/)
+    .first()
+    .waitFor()
+  await widths(p, p.locator('main.middle'), 'restricoes-pendencia')
+  await p.locator('#librarySearch').fill('75')
+  assert.equal(
+    await p
+      .locator('.library')
+      .getByTitle('Ver ' + alternative, { exact: true })
+      .count(),
+    0,
+  )
+  await press(p, 'Importar planilha ou PDF')
+  const modal = p.getByRole('dialog')
+  await modal.getByLabel('Escolher arquivo').setInputFiles({
+    name: 'ficha.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('Exercício,Séries,Repetições\n' + alternative + ',3,8\n'),
+  })
+  await press(modal, 'Revisar treinos')
+  await modal
+    .getByRole('alert')
+    .filter({ hasText: /incompatível/i })
+    .waitFor()
+  assert.ok(await button(modal, 'Adicionar à semana').isDisabled())
+  assert.equal(await modal.locator('option[value="__new__"]').count(), 0)
+  await modal.getByLabel('Exercício do catálogo').selectOption('73')
+  assert.ok(await button(modal, 'Adicionar à semana').isEnabled())
+  await p.keyboard.press('Escape')
+  await press(p, 'Montar com IA')
+  // O adaptador de reconhecimento é a única fronteira simulada. A seleção da IA usa o modelo local.
+  await p.route('**/api/dictation', (route) => route.fulfill({ json: { text: alternative } }))
+  const wav = Buffer.alloc(32044)
+  wav.write('RIFF')
+  wav.writeUInt32LE(32036, 4)
+  wav.write('WAVEfmt ', 8)
+  wav.writeUInt32LE(16, 16)
+  wav.writeUInt16LE(1, 20)
+  wav.writeUInt16LE(1, 22)
+  wav.writeUInt32LE(16000, 24)
+  wav.writeUInt32LE(32000, 28)
+  wav.writeUInt16LE(2, 32)
+  wav.writeUInt16LE(16, 34)
+  wav.write('data', 36)
+  wav.writeUInt32LE(32000, 40)
+  await press(modal, 'Ditar pedido')
+  await modal
+    .getByLabel('Escolher áudio')
+    .setInputFiles({ name: 'ditado.wav', mimeType: 'audio/wav', buffer: wav })
+  await button(modal, 'Ditar pedido').waitFor()
+  assert.equal(await modal.locator('textarea').inputValue(), alternative)
+  await press(modal, 'Gerar rascunho')
+  await modal.getByText('Revisar sugestão').waitFor({ timeout: 60000 })
+  assert.equal(await modal.locator('option[value="75"]').count(), 0)
+  await p.keyboard.press('Escape')
+  await press(p, 'Opções de Supino reto com barra')
+  await press(p, 'Editar alternativas')
+  await modal.getByPlaceholder('Nome ou equipamento').fill(alternative)
+  assert.equal(await modal.locator('option[value="75"]').count(), 0)
+  await press(modal, 'Remover ' + alternative)
+  await press(modal, 'Salvar alternativas')
+  await p.locator('.editorFooter').getByText('Alterações salvas').waitFor()
+  const pdfDownload = p.waitForEvent('download')
+  await button(p, 'Baixar PDF').click()
+  const pdf = getDocument({
+    data: new Uint8Array(await readFile(await (await pdfDownload).path())),
+    useSystemFonts: true,
+  })
+  const doc = await pdf.promise
+  const text = (await (await doc.getPage(1)).getTextContent()).items.map((x) => x.str).join(' ')
+  assert.match(text, /Supino reto com barra/)
+  checkPrivate(text)
+  await pdf.destroy()
+  await press(p, 'Publicar treino')
+  await press(p, 'Confirmar publicação')
+  assert.equal(await p.locator('#shareUrl').inputValue(), address)
+  await p.keyboard.press('Escape')
+  checkPrivate(JSON.stringify(await api('t/' + link.token)))
+  // Ao reconectar, a publicação atual já está liberada. A sessão antiga deve parar mesmo assim.
+  await m.context().setOffline(false)
+  await m.getByRole('heading', { name: 'Ficha suspensa' }).waitFor()
+  assert.ok(!(await button(m, 'Concluir série').isVisible()))
+  checkPrivate(await m.locator('body').innerText())
+  assert.match(await m.locator('body').innerText(), /personal/i)
+  await widths(m, m.locator('.splash'), 'restricoes-aluno')
+  await m.reload()
+  await press(m, 'Enviar registro parcial')
+  await button(m, 'Iniciar treino').waitFor()
+  await waitForAsync(m, () =>
+    Object.entries(localStorage).some(
+      ([k, v]) => k.startsWith('personalmax:v') && !JSON.parse(v).queue.length,
+    ),
+  )
+  const state = await api('workspace')
+  assert.equal(state.logs.length, 0)
+  assert.equal(state.interruptions.length, 1)
+  assert.equal(state.interruptions[0].version, link.version)
+  assert.equal(state.interruptions[0].sets[0].alternative, '75')
+  await button(p.locator('.editorFooter'), 'Histórico').click()
+  await modal
+    .getByText(/registro parcial/i)
+    .first()
+    .waitFor()
+  await p.keyboard.press('Escape')
+  await opener.press('Enter')
+  await press(d, 'Editar ' + alternative)
+  const latest = await api('restrictions/' + scope)
+  await api('restrictions/' + scope, { revision: latest.revision, rules: [] }, 'PUT')
+  await d.getByLabel('Motivo privado').fill('Edição concorrente')
+  await press(d, 'Salvar alterações')
+  await d
+    .getByRole('alert')
+    .filter({ hasText: /outra aba/i })
+    .waitFor()
+  await press(d, 'Recarregar restrições')
+  await d.getByText(/nenhuma exclusão/i).waitFor()
+  await d.locator('button:enabled').filter({ hasText: 'Concluir' }).waitFor()
+  await p.keyboard.press('Escape')
+  // Fila já concluída sem conexão. Suspensão antes do envio e nova perda de rede durante a confirmação.
+  await m.context().setOffline(true)
+  await press(m, 'Iniciar treino')
+  for (let i = 0; i < 3; i++) {
+    if (i) await m.waitForTimeout(380)
+    await press(m, 'Concluir série')
+  }
+  await m.getByText('Aguardando sincronização').waitFor()
+  await opener.press('Enter')
+  await d.getByLabel('Tipo de exclusão').selectOption('movement')
+  await d.getByLabel('Exercício da família').selectOption('73')
+  await d.getByText(/Ver família/).click()
+  await d.getByText(alternative, { exact: true }).waitFor()
+  await press(d, 'Salvar exclusão')
+  await d
+    .getByText(/avise.*diretamente/i)
+    .first()
+    .waitFor()
+  await d.locator('button:enabled').filter({ hasText: 'Concluir' }).waitFor()
+  await p.keyboard.press('Escape')
+  await p
+    .getByText(/Exercício incompatível/)
+    .first()
+    .waitFor()
+  // O POST já informou a suspensão, mas a conexão cai antes da próxima consulta.
+  const player = '**/api/t/**'
+  await m.route(player, (route) => (route.request().method() === 'GET' ? route.abort() : route.continue()))
+  await m.context().setOffline(false)
+  await button(m, 'Enviar registro parcial').waitFor()
+  assert.ok(
+    await m.evaluate(() =>
+      Object.entries(localStorage).some(([key, value]) => {
+        if (!key.startsWith('personalmax:v')) return false
+        const local = JSON.parse(value)
+        return local.suspended && !local.sheet && local.held?.length === 1
+      }),
+    ),
+    'A suspensão conhecida bloqueia a cópia mesmo sem uma segunda consulta',
+  )
+  await m.context().setOffline(true)
+  await m.unroute(player)
+  await press(m, 'Enviar registro parcial')
+  await m.getByText(/aguardando sincronização/i).waitFor()
+  await m.context().setOffline(false)
+  await m.getByText('Registro parcial enviado ao personal.').waitFor()
+  const after = await api('workspace')
+  assert.equal(after.interruptions.length, 2)
+  assert.equal(after.interruptions[0].sets.length, 3)
+  assert.equal(after.logs.length, 0)
+  await p.getByText(/mesmo grupo muscular e categoria/i).waitFor()
+  await p.getByRole('button', { name: /^Trocar por / }).press('Enter')
+  await p.locator('.editorFooter').getByText('Alterações salvas').waitFor()
+  const revised = await api('workspace')
+  const updated = revised.data.students[0].weeks[0].blocks[0].rows[0]
+  assert.notEqual(updated.exercise, '73')
+  assert.ok(
+    !revised.incompatible.find((item) => item.student === student.id).ids.includes(updated.exercise),
+  )
+  assert.equal(updated.load, '')
+  assert.ok(revised.links[0].suspended)
+  await opener.press('Enter')
+  await press(d, 'Remover Supino reto com barra')
+  await press(d, 'Confirmar remoção')
+  await d.getByText(/nenhuma exclusão/i).waitFor()
+  await d.locator('button:enabled').filter({ hasText: 'Concluir' }).waitFor()
+  await p.keyboard.press('Escape')
+  await press(m, 'Verificar ficha')
+  await m.getByRole('heading', { name: 'Ficha suspensa' }).waitFor()
+  await p.getByText('Link suspenso', { exact: true }).waitFor()
+  await press(p, 'Publicar treino')
+  await press(p, 'Confirmar publicação')
+  assert.equal(await p.locator('#shareUrl').inputValue(), address)
+  await press(m, 'Verificar ficha')
+  await button(m, 'Iniciar treino').waitFor()
+  const final = await api('workspace')
+  await api('publication/revoke', {
+    ...publication,
+    revision: final.revision,
+    previous: final.links[0].version,
+  })
+  await m.reload()
+  await m.getByText(/link foi desativado/).waitFor()
+  assert.deepEqual(errors, [])
+  console.log('OK · restrições, teclado, importação, ditado, PDF, reconexão, envio parcial e revogação')
+} finally {
+  await browser?.close()
+  await stop()
+}

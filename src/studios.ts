@@ -22,5 +22,6 @@ export type SharedPlan = SharedStudent & {
   weeks: Student['weeks']
   stamp: string
   custom: Exercise[]
-  links: { block: string; version: number }[]
+  blocked: string[]
+  links: { block: string; version: number; suspended?: boolean }[]
 }

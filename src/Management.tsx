@@ -95,6 +95,7 @@ export function Management({
         )}
         {section === 'evolucao' && (
           <CoachEvolution
+            incompatible={home.incompatible}
             {...props}
             logs={[...(home.interruptions || []), ...home.logs]}
             initial={initialStudent}
