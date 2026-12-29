@@ -1,5 +1,6 @@
 import { test, type TestContext } from 'node:test'
 import assert from 'node:assert/strict'
+import { strFromU8, unzipSync } from 'fflate'
 import { DatabaseSync } from 'node:sqlite'
 import { mailbox } from './mailbox.mjs'
 import { client, launch } from './fixture.ts'
@@ -360,4 +361,130 @@ test('A mesma origem em dois vínculos isola as atividades, as sugestões e o di
   )
   await other(alternate + '/disconnect', key)
   assert.deepEqual((await user(root)).activities, first.activities)
+})
+test('Recusa atrasada invalida a mesma permissão após avanço do cursor, sem atingir a permissão seguinte', async (t) => {
+  const { user, root, db, verify, folder, connect } = await setup(t)
+  const { watchStore } = await import('../server/wearables.ts')
+  const { grant } = await connect()
+  const first = gate(),
+    late = gate()
+  let count = 0
+  const store = watchStore(
+    db,
+    openVault(db, folder),
+    {
+      async authorize() {
+        return 'token'
+      },
+      async revoke() {},
+      async read() {
+        const i = ++count
+        if (i === 1 || i === 2) {
+          await (i === 1 ? first : late).promise
+          return { denied: true }
+        }
+        return { items: [], cursor: '2', more: false }
+      },
+    },
+    reject,
+  )
+  const denied = store.sync(verify, grant)
+  const previous = store.sync(verify, grant)
+  assert.equal(await store.sync(verify, grant), 0)
+  first.resolve()
+  await assert.rejects(denied, { status: 403 })
+  assert.equal(db.prepare('SELECT secret FROM watch_consents').get()?.secret, null)
+  assert.equal((await user(root)).grant.lost, true)
+  const next = await user(root + '/authorize', { ...consent, previous: grant })
+  late.resolve()
+  await assert.rejects(previous, { status: 409 })
+  assert.equal((await user(root)).grant.lost, false)
+  assert.equal((await user(root + '/sync', { grant: next.grant.id })).added, 2)
+})
+
+test('O treino utilizado em uma associação sai das demais listas até desfazer', async (t) => {
+  const { user, root, connect } = await setup(t)
+  const key = await connect()
+  const {
+    activities: [first, second],
+  } = await user(root + '/sync', key)
+  const session = first.suggestions[0].id
+  const change = { ...key, activity: first.id, revision: 1, session }
+  const saved = await user(root + '/review', change)
+  const choices = (x: typeof saved) =>
+    x.activities.find((a: { id: string }) => a.id === second.id).suggestions
+  assert.equal(choices(saved).length, 0)
+  const reset = await user(root + '/review', { ...change, revision: 2, session: null })
+  assert.equal(choices(reset)[0].id, session)
+})
+
+test('O ZIP de gestão não contém dados do relógio. Excluir a conta apaga todas as atividades', async (t) => {
+  const { user, owner, root, connect, db, url, workspaceId } = await setup(t)
+  const key = await connect()
+  const page = await user(root + '/sync', key)
+  const email = 'coach@example.org',
+    current = 'teste ambiente privado'
+  const headers = { 'Content-Type': 'application/json', 'X-Personal-Max': '1' }
+  const login = await fetch(url + '/api/login', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ email, password: current }),
+  })
+  const cookie = login.headers.get('set-cookie')!.split(';')[0]
+  const path = 'privacy/' + workspaceId
+  const response = await fetch(url + '/api/' + path + '/export', {
+    method: 'POST',
+    headers: { ...headers, cookie },
+    body: JSON.stringify({
+      scope: 'account',
+      current,
+      files: false,
+      photos: false,
+      revision: (await owner('workspace')).revision,
+    }),
+  })
+  assert.equal(response.status, 200)
+  const archive = unzipSync(new Uint8Array(await response.arrayBuffer()))
+  const contents = Object.entries(archive)
+    .map(([k, v]) => k + ' ' + strFromU8(v))
+    .join(' ')
+  assert.doesNotMatch(contents, /simulator|sim-run|wearables|watch_activities|watch_consents/)
+  for (const id of [key.grant, page.activities[0].id]) assert.ok(!contents.includes(id))
+  await owner(
+    path,
+    { current, email, confirmation: (await owner(path)).confirmation, confirm: true },
+    200,
+    'DELETE',
+  )
+  await user(root, undefined, 401)
+  for (const table of ['watch_consents', 'watch_activities'])
+    assert.equal(db.prepare('SELECT count(*) n FROM ' + table).get()?.n, 0)
+})
+test('Falhas de revogação da origem são sinalizadas sem segredo nem referência pessoal', async (t) => {
+  const { db, verify, folder, connect } = await setup(t)
+  const { watchStore } = await import('../server/wearables.ts')
+  const { grant } = await connect()
+  const warn = t.mock.method(console, 'warn', () => {})
+  const secret = 'proibido-exibir'
+  const source = {
+    async authorize() {
+      return secret
+    },
+    async revoke() {
+      throw Error(secret)
+    },
+    async read() {
+      return { denied: true }
+    },
+  }
+  const store = watchStore(db, openVault(db, folder), source, reject)
+  assert.equal(await store.disconnect(verify, grant), false)
+  assert.equal(store.view(verify).grant, null)
+  let calls = 0
+  const active = () => (++calls === 1 ? verify() : reject(401, 'Sessão encerrada'))
+  await assert.rejects(store.authorize(active, consent), { status: 401 })
+  assert.equal(warn.mock.callCount(), 2)
+  const result = JSON.stringify(warn.mock.calls.map((c) => c.arguments))
+  assert.doesNotMatch(result, /proibido-exibir/)
+  assert.ok(!result.includes(grant) && !result.includes(verify().id))
 })

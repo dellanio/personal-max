@@ -158,8 +158,17 @@ try {
     await dialog.isVisible(),
     'O fim da sincronização preserva a confirmação de remoção do mesmo vínculo',
   )
+  await p.route(
+    '**/wearables/*/disconnect',
+    async (r) => {
+      const response = await r.fetch()
+      await r.fulfill({ response, json: { ...(await response.json()), revoked: false } })
+    },
+    { times: 1 },
+  )
   await enter('Desvincular e apagar', dialog)
   await consent.waitFor()
+  assert.match(await region.getByRole('status').innerText(), /origem não confirmou/i)
   assert.equal(await region.getByRole('article').count(), 0)
   assert.equal(await consent.isChecked(), false)
   await consent.check()

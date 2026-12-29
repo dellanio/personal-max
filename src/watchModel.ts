@@ -30,4 +30,5 @@ export type WatchPage = {
   }
   activities: WatchActivity[]
   added?: number
+  revoked?: boolean
 }

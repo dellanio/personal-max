@@ -145,6 +145,9 @@ export function watchStore(
       JSON.parse(vault.unseal(auth.secret, authRef(auth.binding, auth.grant_id)).toString()),
     )
   }
+  function alertRevocation() {
+    console.warn('PersonalMax: a origem do relógio não confirmou a revogação.')
+  }
   async function authorize(verify: Verify, raw: unknown) {
     const binding = verify().id
     const { previous, zone } = authorization.parse(raw)
@@ -170,9 +173,7 @@ export function watchStore(
         ).run(binding, sourceName, id, zone, now, now + 30 * day, content)
       })
     } catch (error) {
-      await provider()
-        .revoke(token)
-        .catch(() => {})
+      await provider().revoke(token).catch(alertRevocation)
       throw error
     }
   }
@@ -185,13 +186,19 @@ export function watchStore(
     for (let i = 0; i < 10; i++) {
       const { token, cursor } = unseal(auth)
       const reply = await adapter.read(token, cursor).catch(() => fail(502, sourceError))
-      checked(verify, auth)
       if (reply && typeof reply === 'object' && 'denied' in reply && reply.denied === true) {
-        db.prepare(
-          'UPDATE watch_consents SET secret=NULL,expires=?,revision=revision+1 WHERE grant_id=?',
-        ).run(clock(), grant)
+        // Refusal invalidates this grant across all cursors. A later grant is independent.
+        atomic(() => {
+          const current = expected(verify, grant)
+          const now = clock()
+          if (current.secret && current.expires > now)
+            db.prepare(
+              'UPDATE watch_consents SET secret=NULL,expires=?,revision=revision+1 WHERE binding=? AND grant_id=?',
+            ).run(now, current.binding, grant)
+        })
         fail(403, 'O relógio retirou a permissão. Autorize de novo para sincronizar.')
       }
+      checked(verify, auth)
       const parsed = batch.safeParse(reply)
       if (!parsed.success) fail(502, sourceError)
       const page = parsed.data
@@ -234,6 +241,7 @@ export function watchStore(
       try {
         await source.revoke(unseal(auth).token)
       } catch {
+        alertRevocation()
         return false
       }
     }
@@ -267,6 +275,7 @@ export function watchStore(
         'SELECT id,identity,content,revision,session,dismissed FROM watch_activities WHERE binding=? AND source=?',
       )
       .all(user.id, sourceName) as unknown as Item[]
+    const used = new Set(records.map((item) => item.session))
     return records
       .map((item) => {
         const payload = savedActivity.parse(
@@ -282,7 +291,9 @@ export function watchStore(
           })
         dates.set(payload.zone, date)
         const localDate = date.format(new Date(payload.started))
-        const suggestions = candidates.get(localDate) ?? []
+        const suggestions = (candidates.get(localDate) ?? []).filter(
+          (s) => s.id === item.session || !used.has(s.id),
+        )
         const confirmed = suggestions.find((s) => s.id === item.session)
         const view: WatchActivity = {
           id: item.id,
@@ -310,13 +321,13 @@ export function watchStore(
       if (view.revision !== input.revision) fail(409, conflict)
       const session = input.session === 'skip' ? null : input.session
       if (session) {
-        if (!view.suggestions.some((s) => s.id === session)) fail(409, conflict)
         if (
           db
             .prepare('SELECT 1 FROM watch_activities WHERE binding=? AND source=? AND session=? AND id<>?')
             .get(user.id, sourceName, session, view.id)
         )
           fail(409, 'Esse treino já foi associado a outra atividade.')
+        if (!view.suggestions.some((s) => s.id === session)) fail(409, conflict)
       }
       db.prepare(
         'UPDATE watch_activities SET session=?,dismissed=?,revision=revision+1 WHERE id=? AND binding=? AND revision=?',

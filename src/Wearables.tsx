@@ -174,7 +174,12 @@ export function Wearables({ page, expired }: { page: PortalPage; expired: () => 
             )
           if (action === 'review') say('Revisão salva. Os registros de treino permanecem iguais.')
           if (action === 'authorize') say('Permissão de leitura concedida por 30 dias.')
-          if (action === 'disconnect') say('Vínculo removido e atividades do relógio apagadas.')
+          if (action === 'disconnect')
+            say(
+              result.revoked === true
+                ? 'Vínculo removido e atividades do relógio apagadas.'
+                : 'Os dados locais foram apagados. A origem não confirmou a revogação. Confira a permissão no provedor.',
+            )
         }
       } catch (e) {
         if (request.current !== controller) return
