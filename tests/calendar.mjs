@@ -6,11 +6,12 @@ import { seed } from '../server/seed.ts'
 const smtp = await mailbox()
 const { url, stop } = await launch(4010, smtp.env)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
-const trainer = await browser.newPage({
+const trainerContext = await browser.newContext({
   locale: 'pt-BR',
   timezoneId: 'America/Sao_Paulo',
   viewport: { width: 1440, height: 930 },
 })
+const trainer = await trainerContext.newPage()
 const pupil = await browser.newPage({
   locale: 'pt-BR',
   timezoneId: 'America/Sao_Paulo',
@@ -180,9 +181,52 @@ try {
   assert.equal(updated.zone, special.zone)
   assert.equal(updated.start, special.start)
   assert.equal(updated.minutes, 35)
+  // Two tabs start from the same empty slot, for different students with the same name.
+  const second = await trainerContext.newPage()
+  second.on('pageerror', (error) => errors.push(error.message))
+  second.setDefaultTimeout(5500)
+  await second.goto(url)
+  await button(second, 'Gestão').click()
+  await button(second, 'Agenda').click()
+  const tabs = [trainer, second]
+  for (const [i, tab] of tabs.entries()) {
+    await button(tab, 'Nova aula').click()
+    const form = tab.getByRole('dialog')
+    await form.getByRole('combobox', { name: 'Aluno', exact: true }).selectOption(data.students[i].id)
+    await form.getByLabel('Data da aula').fill('2030-07-02')
+    await form.getByLabel('Hora de início').fill('11:00')
+    await form.getByLabel('Duração (min)').fill('45')
+  }
+  const statuses = await Promise.all(
+    tabs.map(async (tab) => {
+      const [response] = await Promise.all([
+        tab.waitForResponse(
+          (r) => r.url() === url + '/api/calendar/' + workspaceId && r.request().method() === 'POST',
+        ),
+        button(tab.getByRole('dialog'), 'Agendar aula').click(),
+      ])
+      return response.status()
+    }),
+  )
+  assert.deepEqual(statuses.toSorted(), [200, 409], 'Somente uma aba pode reservar a vaga')
+  const winner = statuses.indexOf(200)
+  await tabs[winner].getByRole('dialog').waitFor({ state: 'hidden' })
+  await tabs[1 - winner]
+    .getByRole('dialog')
+    .getByRole('alert')
+    .filter({ hasText: 'já tem uma aula nesse horário' })
+    .waitFor()
+  const saved = (await call(trainer, 'calendar/' + workspaceId)).events.filter(
+    (e) => e.local === '2030-07-02T11:00',
+  )
+  assert.deepEqual(
+    saved.map((event) => event.student),
+    [data.students[winner].id],
+  )
+  await second.close()
   assert.deepEqual(errors, [])
   console.log(
-    'OK · agenda, teclado, confirmação, série semanal, remarcação futura, cancelamento e portal de 320 a 1440 px',
+    'OK · agenda, disputa entre abas, teclado, confirmação, série semanal, remarcação futura, cancelamento e portal de 320 a 1440 px',
   )
 } finally {
   await browser.close()

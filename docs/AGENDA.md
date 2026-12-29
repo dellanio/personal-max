@@ -18,4 +18,4 @@ A exportação do aluno inclui apenas suas aulas em `agenda.json`. A da conta in
 
 ## Validação local
 
-Use `node --test tests/calendar.test.ts`, seguido de `npm run build && node tests/calendar.mjs`. Os testes usam professores e alunos fictícios, banco temporário e caixa de e-mail local. Cobrem sobreposição, troca de professor, alteração concorrente de série, visibilidade, exportação, exclusão e interface por teclado.
+Use `node --test tests/calendar.test.ts`, seguido de `npm run build && node tests/calendar.mjs`. Os testes usam professores e alunos fictícios, banco temporário e caixa de e-mail local. Em duas abas, tentam reservar o mesmo horário para alunos de mesmo nome. Uma aba recebe `200` e a outra, `409`. A agenda deve conservar uma única aula ligada ao aluno escolhido na aba vencedora. Cobrem também sobreposição, troca de professor, alteração concorrente de série, visibilidade, exportação, exclusão e interface por teclado.
