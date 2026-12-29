@@ -4,6 +4,8 @@ A aplicação usa uma instância Node.js com SQLite em disco persistente. Os mod
 
 ## Subir uma instalação nova
 
+**A distribuição da seleção inicial está bloqueada em [B03](#catálogo-de-produção).** Para conferir a configuração atual, use um ambiente de teste isolado com dados fictícios e proxy restrito à equipe autorizada. Não exponha o serviço a terceiros. A abertura depende da resolução dos direitos das mídias e da [decisão do titular](HOMOLOGACAO.md).
+
 1. Instale Docker com BuildKit e Compose. Extraia o projeto em uma pasta privada. Se clonou o repositório, [baixe os modelos com Git LFS](../README.md#obter-o-projeto) antes da compilação.
 2. Crie `.env` a partir de `.env.example`, preserve arquivos já existentes e restrinja o acesso. Defina `PUBLIC_ORIGIN` com a origem HTTPS real, sem caminho ou barra final. Exemplo de valor válido para documentação — `https://treinos.example.com`.
 3. Na pasta do projeto, valide, compile e inicie o serviço.
@@ -40,7 +42,7 @@ O processo de produção usa o mesmo catálogo compilado que a interface. Preser
 
 A compilação valida a integridade dos arquivos e inclui os lotes completos em ordem de aprovação. O histórico da 1.1 fica disponível para as fichas antigas. O [procedimento de revisão](biblioteca/REVISAO.md) descreve como tratar mudanças de conteúdo e autorizações. Execute `npm run check:release` para verificar a seleção, as URLs, os créditos e a API em uma base temporária. Essa verificação requer Chromium.
 
-Use dados e diretórios separados para testar o catálogo de candidatos. O comando `npm run check` refaz o build de teste em `dist/` quando `NODE_ENV` está ausente. Gere o build de produção por último, antes do envio.
+Use dados e diretórios separados para testar o catálogo de candidatos. O comando `npm run check` refaz o build de teste em `dist/` quando `NODE_ENV` está ausente. Gere o build de produção por último e confira a seleção antes de qualquer decisão de distribuição.
 
 ### Disponibilidade das mídias
 

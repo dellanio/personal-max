@@ -135,31 +135,37 @@ Os três arquivos ONNX ocupam aproximadamente 195 MB. As listas de integridade e
 
 ## Executar
 
+**Use a seleção atual somente em ambiente isolado.** A [pendência B03](docs/BIBLIOTECA.md#direitos-das-fotos-da-seleção-inicial) impede distribuir o pacote ou dar acesso a alunos. Os arquivos em questão também fazem parte da compilação de produção e da imagem Docker.
+
 Use Node.js 24 atualizado, npm, FFmpeg com H.264 e WebP e FFprobe disponíveis no PATH. A conversão de mídia usa FFmpeg. A auditoria e o build de produção conferem todos os vídeos com FFprobe e FFmpeg. O catálogo, o modelo de recomendação e o modelo de ditado em português já vêm no pacote. Mantenha `models/minilm/` e `models/whisper-base/` no servidor. A instalação abaixo usa os binários de CPU incluídos no ONNX Runtime e dispensa o download do CUDA. Não é necessário configurar chaves de API ou serviços externos.
 
 ```sh
 ONNXRUNTIME_NODE_INSTALL=skip npm ci
 npm run build
-npm start
+PM_BIND_HOST=127.0.0.1 npm start
 ```
 
 Esse fluxo local, sem `NODE_ENV=production`, inclui as demonstrações em revisão. Use dados de teste. Para gerar o painel offline, execute `npm run library:review`.
 
-Para servir alunos, execute `npm run build:release`, defina `NODE_ENV=production` e configure `PUBLIC_ORIGIN` conforme o [guia de operação](docs/OPERACAO.md). O Dockerfile já usa esse build. Apenas os lotes completos aprovados são incluídos. O comando `npm run check:release` recompila e testa a mesma seleção no navegador e na API.
+Para testar a seleção de produção em ambiente isolado, use `npm run check:release`. O comando recompila e testa a seleção no navegador e na API. A [conferência de mídias](docs/piloto/VERIFICACAO-TECNICA.md#conferência-das-mídias-iniciais) com `npm run --silent check:pilot-media` sinaliza o bloqueio atual com código 2.
 
-No PowerShell, defina `$env:ONNXRUNTIME_NODE_INSTALL = "skip"` antes de executar `npm ci`.
+Após resolver B03 e obter autorização de abertura para a versão e o ambiente, siga o [guia de operação](docs/OPERACAO.md). A instalação direta usa `npm run build:release`, `NODE_ENV=production` e `PUBLIC_ORIGIN`. O Dockerfile já usa essa compilação. A aprovação dos lotes da expansão é independente dos direitos da seleção inicial.
 
-Abra [localhost na porta 3000](http://localhost:3000). Por padrão o processo atende em todas as interfaces. Para restringir uma execução direta à própria máquina, use `PM_BIND_HOST=127.0.0.1 npm start`. A variável PORT altera a porta e DATA_DIR define onde gravar o SQLite e os uploads. Por padrão esses dados ficam em `data/`. Preserve a pasta entre reinicializações e faça cópia segura da chave de avaliações e relatos de esforço. Para produção, separe a chave do banco com `ASSESSMENT_KEY_FILE`. Use uma instância com disco persistente. Para desenvolvimento, mantenha a API na porta 3000 e execute `npm run dev` em outro terminal. O Vite encaminha API e uploads. Teste o modo offline com o build servido por `npm start`.
+No PowerShell, defina `$env:ONNXRUNTIME_NODE_INSTALL = "skip"` antes de `npm ci` e `$env:PM_BIND_HOST = "127.0.0.1"` antes de `npm start`.
+
+Abra [localhost na porta 3000](http://localhost:3000). O exemplo restringe a API à própria máquina. Sem `PM_BIND_HOST`, o processo atende em todas as interfaces IPv4. A variável PORT altera a porta e DATA_DIR define onde gravar o SQLite e os uploads. Por padrão esses dados ficam em `data/`. Preserve a pasta entre reinicializações e faça cópia segura da chave de avaliações e relatos de esforço. Para produção, separe a chave do banco com `ASSESSMENT_KEY_FILE`. Use uma instância com disco persistente. Para desenvolvimento, mantenha a API na porta 3000 e execute `npm run dev` em outro terminal. O Vite encaminha API e uploads. Teste o modo offline com o build servido por `npm start`.
 
 ## Experimentar em cinco minutos
+
+Use apenas dados fictícios no [ambiente local isolado](#executar). Faça os dois papéis na mesma máquina, sem enviar links ou arquivos a terceiros.
 
 1. A área do personal abre uma demonstração isolada, com 12 alunos fictícios. Para ter uma conta com senha, clique no nome do personal, depois em **Criar conta gratuita**. A conta começa sem alunos e não importa a demonstração.
 2. Selecione um aluno e edite a ficha. A busca da biblioteca aceita nomes alternativos e erros de digitação. Clique em **+** ou arraste o exercício. Clique no nome da linha para registrar cadência e instruções. A biblioteca também permite criar um exercício com mídia própria.
 3. Clique no título para renomear o treino. Use o seletor de semana para duplicar a semana inteira. Abra **Modelos** para reaproveitar uma ficha. A estimativa de duração considera 45 segundos por série mais o descanso cadastrado, arredondando para cima em intervalos de cinco minutos.
-4. **Visualizar** abre uma simulação sem registrar atividade. O ícone de documento baixa o PDF do rascunho. Em **Publicar treino**, confira o nome e confirme. Copie o link ou abra o WhatsApp com o texto preparado. O envio é manual. Cada link corresponde a uma ficha de uma semana.
-5. Abra o link no navegador do aluno. Ao tocar em **Iniciar treino**, ajuste a carga, conclua a primeira série e teste o cronômetro. A contagem usa um horário de término e sobrevive à troca de aba. O aviso por vibração depende do aparelho. O histórico recebe a sessão ao concluir todas as séries. Para lançar uma sessão passada, use **Registrar treino anterior** na página inicial da ficha. O lançamento usa as cargas prescritas.
+4. **Visualizar** abre uma simulação sem registrar atividade. O ícone de documento baixa o PDF do rascunho. Em **Publicar treino**, confira o nome e confirme. Copie o link para testar em outra janela. Cada link corresponde a uma ficha de uma semana.
+5. Abra o link em uma janela privada para simular o aluno. Ao tocar em **Iniciar treino**, ajuste a carga, conclua a primeira série e teste o cronômetro. A contagem usa um horário de término e sobrevive à troca de aba. O aviso por vibração depende do aparelho. O histórico recebe a sessão ao concluir todas as séries. Para lançar uma sessão passada, use **Registrar treino anterior** na página inicial da ficha. O lançamento usa as cargas prescritas.
 6. No editor, abra **Histórico** para consultar registros ou gerenciar a publicação. Republicar preserva a URL. Desfazer restaura a versão imediatamente anterior ou desativa a primeira publicação. Revogar desativa o endereço e uma nova publicação gera outro token. Nenhuma dessas operações altera o rascunho.
-7. Após concluir uma sessão pelo link, compare **Minha evolução** no celular com **Gestão → Evolução** na conta do personal. A [progressão de carga](docs/EVOLUCAO.md) requer pelo menos quatro dias com registros comparáveis.
+7. Após concluir uma sessão pelo link, compare **Minha evolução** na janela privada com **Gestão → Evolução** na conta do personal. A [progressão de carga](docs/EVOLUCAO.md) requer pelo menos quatro dias com registros comparáveis.
 
 O vencimento é um lembrete para o personal. Ele não interrompe o acesso do aluno. O sino aponta alertas ativos de acompanhamento e cobranças em atraso. Em telas pequenas, use a barra inferior para acessar alunos, modelos e biblioteca.
 
@@ -184,7 +190,7 @@ O vencimento é um lembrete para o personal. Ele não interrompe o acesso do alu
 - **Link** — Funciona como credencial. Quem tiver a URL pode ver a ficha e seu histórico e registrar treinos. A API não expõe a lista de alunos ao portador do link. Use apenas canais privados. Revogar impede novos acessos ao servidor. Quando o navegador recebe a revogação, ele limpa o estado local da ficha. PDFs, arquivos já baixados e cópias offline não podem ser recolhidos remotamente.
 - **Offline** — Requer HTTPS ou localhost, armazenamento disponível e uma primeira visita com rede. O service worker guarda a aplicação e as mídias da ficha progressivamente. O navegador pode descartar o cache. O progresso, a carga e a fila de sessões ficam no aparelho. Mantenha a página aberta ou reabra o link ao recuperar a conexão para sincronizar. Cada sessão tem um identificador único. O personal precisa de rede para salvar. Em aparelhos compartilhados, apague os dados do site após sincronizar.
 - **Mídia** — Cada exercício tem vídeo local silencioso com miniatura ou duas posições em WebP. Créditos, adaptações e links das licenças em [creditos.txt](public/creditos.txt) e [retratos](docs/RETRATOS.md). Vídeos próprios aceitam MP4, WebM e MOV. O servidor aceita até 30 MB e mantém até 30 segundos sem áudio. A entrada JSON da API tem limite técnico de 8 MB e cada ficha admite até 120 exercícios.
-- **Operação** — A prévia privada do ambiente depende da autenticação do proprietário. Para enviar links a alunos externos, hospede o serviço com HTTPS em domínio acessível a eles. Não use dados reais na demonstração. A recuperação aceita o código de uso único do cadastro ou um código enviado ao e-mail previamente confirmado, quando há SMTP. Antes da operação com clientes, revisar LGPD e termos, políticas de retenção e descarte dos arquivos enviados e sessões de demonstração, licenças, backups, limites de uso, isolamento do conversor de mídia, monitoramento e TLS. Excluir um aluno exige revogar os links ativos e apaga as fichas e registros do banco. A remoção dos arquivos de mídia órfãos exige uma política separada.
+- **Operação** — A prévia privada do ambiente depende da autenticação do proprietário. A distribuição permanece bloqueada em [B03](docs/BIBLIOTECA.md#direitos-das-fotos-da-seleção-inicial). O acesso externo exige autorização de abertura e uma instalação HTTPS homologada. Não use dados reais na demonstração. A recuperação aceita o código de uso único do cadastro ou um código enviado ao e-mail previamente confirmado, quando há SMTP. Antes da operação com clientes, revisar LGPD e termos, políticas de retenção e descarte dos arquivos enviados e sessões de demonstração, licenças, backups, limites de uso, isolamento do conversor de mídia, monitoramento e TLS. Excluir um aluno exige revogar os links ativos e apaga as fichas e registros do banco. A remoção dos arquivos de mídia órfãos exige uma política separada.
 
 ## Verificar
 
