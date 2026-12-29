@@ -490,7 +490,7 @@ try {
     await page.close()
   }
   // Se a gravação ou a leitura subsequente perder a resposta, não liberar o editor desatualizado.
-  const failures = ['consulta do editor', 'resposta da gravação']
+  const failures = ['consulta do editor', 'resposta da gravação', 'revisão em outra aba']
   const protectedEditor = []
   let submissions = 0
   p.on('request', (request) => {
@@ -512,7 +512,14 @@ try {
     await d.getByText(/nenhuma exclusão/i).waitFor()
     await d.getByLabel('Exercício excluído').selectOption('73')
     await d.locator('button:enabled').filter({ hasText: 'Salvar exclusão' }).waitFor()
-    if (failure === 'consulta do editor') {
+    if (failure === 'revisão em outra aba') {
+      const concurrent = await api('workspace')
+      await api(
+        'workspace',
+        { revision: concurrent.revision, workspaceId: concurrent.workspaceId, data: concurrent.data },
+        'PUT',
+      )
+    } else if (failure === 'consulta do editor') {
       await p.route('**/api/workspace', (route) => route.abort(), { times: 1 })
     } else {
       await p.route(
@@ -544,9 +551,17 @@ try {
       await p.keyboard.press('Escape')
       assert.ok(await d.isVisible())
     }
-    await press(d, 'Recarregar restrições')
-    await d.locator('button:enabled').filter({ hasText: 'Concluir' }).waitFor()
-    await p.keyboard.press('Escape')
+    if (failure === 'revisão em outra aba') {
+      assert.ok(
+        await button(d, 'Recarregar página').isVisible(),
+        'O conflito do editor precisa oferecer uma saída segura',
+      )
+      await press(d, 'Recarregar página')
+    } else {
+      await press(d, 'Recarregar restrições')
+      await d.locator('button:enabled').filter({ hasText: 'Concluir' }).waitFor()
+      await p.keyboard.press('Escape')
+    }
     await p.getByText('Link suspenso', { exact: true }).waitFor()
     assert.ok(await button(p, 'Publicar treino').isDisabled())
     await p.locator('#librarySearch').fill('Supino reto com barra')

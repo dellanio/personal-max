@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import type { Home, Workspace } from './model'
 import { api, errorMessage } from './common'
 
+export class WorkspaceChanged extends Error {}
 type Selection = { student: string; before: [number, number]; after: [number, number] }
 type HistoryEntry = { data: Workspace; selection?: Selection }
 
@@ -92,7 +93,7 @@ export function useWorkspace(initial: Home) {
   async function loadWorkspace(requireCurrent: boolean) {
     function stale(message: string) {
       setError(message)
-      if (requireCurrent) throw new Error(message)
+      if (requireCurrent) throw new WorkspaceChanged(message)
     }
     const updated = await api<Home | null>('workspace')
     if (updated?.workspaceId === initial.workspaceId) {

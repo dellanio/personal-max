@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { WorkspaceChanged } from './useWorkspace'
 import { AlertCircle, LockKeyhole, Pencil, ShieldCheck, Trash2 } from 'lucide-react'
 import { api, errorMessage, HttpError, Modal } from './common'
 import { formatDate, rowExercises, type Block, type Exercise, type Student } from './model'
@@ -45,9 +46,17 @@ export function Restrictions({ student, workspace, library, close, flush, refres
   const [busy, wait] = useState(false)
   const [error, fail] = useState('')
   const [stale, conflict] = useState(false)
+  const [reload, requireReload] = useState(false)
+  const returnToNotice = useRef(false)
   const [message, notify] = useState('')
   const field = useRef<HTMLSelectElement>(null)
   const feedback = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (!busy && returnToNotice.current) {
+      returnToNotice.current = false
+      feedback.current?.focus()
+    }
+  }, [busy])
   const path = 'restrictions/' + workspace + '/' + student.id
   const exercises = useMemo(
     () => [...library].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')),
@@ -81,6 +90,10 @@ export function Restrictions({ student, workspace, library, close, flush, refres
       conflict(false)
     } catch (e) {
       setList(undefined)
+      if (e instanceof WorkspaceChanged) {
+        conflict(true)
+        requireReload(true)
+      }
       fail(errorMessage(e))
     } finally {
       wait(false)
@@ -110,6 +123,13 @@ export function Restrictions({ student, workspace, library, close, flush, refres
     } catch (e) {
       // The server may have committed even when the PUT response was lost. Never resend it
       // or expose the old search, PDF and links before both reads succeed.
+      if (e instanceof WorkspaceChanged) {
+        conflict(true)
+        requireReload(true)
+        notify('')
+        fail(e.message)
+        return
+      }
       if (saved || !(e instanceof HttpError) || e.status === 0 || e.status >= 500) {
         conflict(true)
         notify('')
@@ -127,8 +147,8 @@ export function Restrictions({ student, workspace, library, close, flush, refres
       }
       fail(errorMessage(e))
     } finally {
+      returnToNotice.current = true
       wait(false)
-      requestAnimationFrame(() => feedback.current?.focus())
     }
   }
   return (
@@ -150,7 +170,12 @@ export function Restrictions({ student, workspace, library, close, flush, refres
               {error}
             </p>
           )}
-          {(stale || (!list && error)) && (
+          {reload && (
+            <button className="btn" disabled={busy} onClick={() => window.location.reload()}>
+              Recarregar página
+            </button>
+          )}
+          {!reload && (stale || (!list && error)) && (
             <button className="btn" disabled={busy} onClick={load}>
               Recarregar restrições
             </button>
