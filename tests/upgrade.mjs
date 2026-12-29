@@ -15,7 +15,7 @@ const history = {
   1.2: '5cf63048106d6c58a7fb7a855e54353fe1ded9e7',
   1.3: '1b4bfad151817bdf208b832a3839f8de4e148e80',
   1.4: '2193f043ca8774ee12ca6c81c0dcaa441a30f173',
-  1.5: 'b35c0b9d32d46a8a1d67d4091f5fd3ed8c3fb274',
+  1.5: '082c513146f19a7d91c1b73a08af4647e92c7571',
 }
 assert.ok(existsSync('dist/.vite/library.json'), 'Execute npm run check:release antes do ensaio.')
 const temp = mkdtempSync(resolve('test-results/upgrade-'))
