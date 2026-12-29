@@ -74,6 +74,12 @@ try {
   }
   const link = await api('publication/publish', publication)
   const address = url + '/t/' + link.token
+  await p.addInitScript(() => {
+    window.blockedScripts = []
+    document.addEventListener('securitypolicyviolation', (event) => {
+      if (event.violatedDirective.startsWith('script-src')) window.blockedScripts.push(event.blockedURI)
+    })
+  })
   await p.goto(url)
   const opener = button(p, 'Restrições')
   await p.getByText('Link publicado', { exact: true }).waitFor()
@@ -113,6 +119,7 @@ try {
   }
   await press(d, 'Recarregar restrições')
   await d.getByText(/nenhuma exclusão/i).waitFor()
+  assert.deepEqual(await p.evaluate(() => window.blockedScripts), [], 'O validador deve respeitar a CSP')
   const save = button(d, 'Salvar exclusão')
   assert.ok(await save.isDisabled())
   await d.getByLabel('Tipo de exclusão').selectOption('exercise')

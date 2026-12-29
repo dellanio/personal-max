@@ -1,5 +1,8 @@
 import { z } from 'zod'
 
+// The browser CSP forbids dynamic code generation, including the validator's feature probe.
+if (typeof window !== 'undefined') z.config({ jitless: true })
+
 const rule = z.strictObject({
   kind: z.enum(['exercise', 'equipment', 'movement']),
   target: z.string().trim().min(1).max(90),
