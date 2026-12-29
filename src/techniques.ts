@@ -21,9 +21,10 @@ const seconds = (value: number) => Number.isInteger(value) && value >= 0 && valu
 // The editor and both write APIs use the same constraints, including the expanded step limit.
 export function techniqueIssue(block: Block): string | undefined {
   const groups = block.techniques
-  if (!groups?.length) return
+  if (!groups?.length && !block.rows.some((r) => r.alternatives?.length)) return
   const positions = new Map(block.rows.map((r, i) => [r.id, i]))
   if (positions.size !== block.rows.length) return 'Há identificadores repetidos na ficha.'
+  if (!groups?.length) return
   const used = new Set<string>()
   let count = block.rows.reduce((sum, r) => sum + Number(r.sets), 0)
   for (const group of groups) {
@@ -45,6 +46,8 @@ export function techniqueIssue(block: Block): string | undefined {
       const row = block.rows[start + i]
       if (row?.id !== key)
         return 'Mantenha as linhas consecutivas na ordem da técnica. Desfaça o vínculo para separá-las.'
+      if (row.alternatives?.length)
+        return 'Remova as alternativas da linha ' + (start + i + 1) + ' antes de aplicar uma técnica.'
       if (+row.sets !== +first.sets)
         return (
           'As linhas ' +
@@ -71,7 +74,7 @@ export function techniqueIssue(block: Block): string | undefined {
 }
 
 // A normal set keeps its old identity. A technique adds the round and the step within that round.
-export function compileSteps(block: Block): Step[] {
+export function compileSteps(block: Block, choices?: ReadonlyMap<string, string | undefined>): Step[] {
   const issue = techniqueIssue(block)
   if (issue) throw new Error(issue)
   const steps: Step[] = []
@@ -84,8 +87,10 @@ export function compileSteps(block: Block): Step[] {
     for (let set = 1; set <= Number(first.sets); set++) {
       for (let j = 0; j < stages; j++) {
         const r = block.rows[i + (group?.drops ? 0 : j)]
-        const { load, reps } = group?.drops?.[j - 1] ?? r
+        const selected = r.alternatives?.find((a) => a.exercise === choices?.get(r.id))
+        const { load, reps } = selected ?? group?.drops?.[j - 1] ?? r
         const step: Step = { row: r.id, set, load, reps, rest: Number(r.rest) }
+        if (selected) step.alternative = selected.exercise
         if (group) {
           step.technique = group.kind
           step.round = set

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import type { DatabaseSync } from 'node:sqlite'
 import type { Express, Request } from 'express'
 import { z } from 'zod'
-import { id, type Workspace, type Student, type Week } from '../src/model.ts'
+import { id, rowExercises, type Workspace, type Student, type Week } from '../src/model.ts'
 import { roles, type Grant, type Role } from '../src/studios.ts'
 import { archived, catalog } from '../src/catalog.ts'
 import { account, workspace } from './schema.ts'
@@ -14,7 +14,7 @@ const digest = (s: string) => createHash('sha256').update(s).digest('hex')
 const stamp = ({ id, name, goal, level, weeks }: Student) =>
   digest(JSON.stringify({ id, name, goal, level, weeks }))
 const exercises = (weeks: Week[]) =>
-  new Set(weeks.flatMap((w) => w.blocks.flatMap((b) => b.rows.map((r) => r.exercise))))
+  new Set(weeks.flatMap((w) => w.blocks.flatMap((b) => b.rows.flatMap(rowExercises))))
 type User = { id: string; email: string; data: string }
 type Fail = (code: number, message: string) => never
 export function studios(

@@ -15,7 +15,9 @@ export type Exercise = {
   motion?: string[]
   suspended?: boolean
 }
+export type Alternative = { exercise: string; reps: string; load: string }
 export type Row = {
+  alternatives?: Alternative[]
   id: string
   exercise: string
   sets: string
@@ -82,6 +84,7 @@ export type Feedback = {
   discomfort?: boolean
 }
 export type SetLog = {
+  alternative?: string
   technique?: Kind
   round?: number
   stage?: number
@@ -107,6 +110,7 @@ export type RecordLog = Log & {
   label: string
   names: Record<string, string>
   exercises?: Record<string, string>
+  prescribed?: Record<string, Alternative & { name: string }>
 }
 export type Home = {
   guide?: boolean
@@ -157,8 +161,14 @@ export const block = (title = 'Novo treino', rows: Row[] = []): Block => ({
   note: '',
 })
 export const week = (blocks: Block[] = [block()]): Week => ({ id: id(), blocks })
+export const rowExercises = (r: Row) => [r.exercise, ...(r.alternatives?.map((a) => a.exercise) ?? [])]
+export function cloneRow(r: Row): Row {
+  const copy = { ...r, id: id() }
+  if (r.alternatives) copy.alternatives = r.alternatives.map((a) => ({ ...a }))
+  return copy
+}
 export function cloneBlock(b: Block): Block {
-  const rows = b.rows.map((r) => ({ ...r, id: id() }))
+  const rows = b.rows.map(cloneRow)
   const copy = { ...b, id: id(), rows }
   if (b.techniques) {
     const ids = new Map(b.rows.map((r, i) => [r.id, rows[i].id]))
@@ -180,11 +190,13 @@ export function stats(b: Block) {
   const seconds = b.rows.reduce((n, r) => n + (Number(r.rest) + 45) * Number(r.sets || 0), 0)
   return { sets, minutes: Math.ceil(seconds / 300) * 5 }
 }
+export const validTarget = (r: Alternative) =>
+  r.reps.trim().length > 0 && (!r.load || /^\d{1,4}([,.]\d{1,2})?$/.test(r.load))
 export const validRow = (r: Row) =>
   Number(r.sets) > 0 &&
   Number(r.sets) <= 99 &&
-  r.reps.trim().length > 0 &&
-  (!r.load || /^\d{1,4}([,.]\d{1,2})?$/.test(r.load)) &&
+  validTarget(r) &&
+  (!r.alternatives || r.alternatives.every(validTarget)) &&
   r.rest !== '' &&
   Number(r.rest) <= 3600
 export function snapshot(
@@ -201,6 +213,7 @@ export function snapshot(
   const blocks = s.weeks[wi].blocks,
     bi = blocks.findIndex((b) => b.id === blockId),
     b = blocks[bi]
+  const used = new Set(b.rows.flatMap(rowExercises))
   return {
     trainer: { name: w.trainer.name, photo: w.trainer.photo },
     branding: w.branding?.enabled ? w.branding : undefined,
@@ -208,7 +221,24 @@ export function snapshot(
     label: label(bi),
     week: wi + 1,
     block: b,
-    library: library.filter((e) => b.rows.some((r) => r.exercise === e.id)),
+    library: library.filter((e) => used.has(e.id)),
     version,
+  }
+}
+
+// Both the offline history and the persisted session use the publication's own names.
+export function movements(sheet: Sheet, sets: SetLog[]) {
+  const selected = new Map(sets.map((s) => [s.row, s.alternative]))
+  const names = new Map(sheet.library.map((e) => [e.id, e.name]))
+  const prescribed = new Map<string, Alternative & { name: string }>()
+  const exercises = sheet.block.rows.map(({ id, exercise, reps, load }) => {
+    const replacement = selected.get(id)
+    if (replacement) prescribed.set(id, { exercise, name: names.get(exercise)!, reps, load })
+    return [id, replacement ?? exercise] as const
+  })
+  return {
+    exercises: Object.fromEntries(exercises),
+    names: Object.fromEntries(exercises.map(([id, exercise]) => [id, names.get(exercise)!])),
+    ...(prescribed.size ? { prescribed: Object.fromEntries(prescribed) } : {}),
   }
 }

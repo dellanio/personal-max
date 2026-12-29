@@ -140,6 +140,11 @@ small {
   font-size: 12px;
   line-height: 1.45;
 }
+.prescribed {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
 strong,
 b {
   font-weight: 650;

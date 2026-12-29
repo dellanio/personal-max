@@ -530,3 +530,57 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+.approvedList,
+.choiceList {
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.approvedList {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+.sessionChoice,
+.noChoice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  flex-wrap: wrap;
+  margin: -6px 0 14px;
+  overflow-wrap: anywhere;
+}
+.sessionChoice .aux {
+  flex-shrink: 0;
+}
+.choiceList > button {
+  text-align: left;
+  justify-content: start;
+  gap: 10px;
+  background: var(--soft);
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 10px;
+}
+.choiceList small {
+  display: block;
+  margin-top: 4px;
+}
+.choiceList button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.choiceList button > svg {
+  color: var(--accent);
+  margin-left: auto;
+}
+.alternativeChooser .media {
+  max-height: 25dvh;
+}
+@media (max-width: 400px) {
+  .choiceList .thumb {
+    width: 48px;
+    height: 42px;
+  }
+}

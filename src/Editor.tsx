@@ -1,8 +1,10 @@
 import { TechniqueEditor } from './TechniqueEditor'
+import { AlternativeEditor } from './AlternativeEditor'
 import { techniqueIssue, techniqueFor, describeGroup, reductions, type Technique } from './techniques'
 import { useState, type KeyboardEvent, type DragEvent } from 'react'
 import {
   GripVertical,
+  ArrowLeftRight,
   Zap,
   Ellipsis,
   ArrowUp,
@@ -27,7 +29,7 @@ import {
   Undo2,
   Redo2,
 } from 'lucide-react'
-import { exerciseRow, stats, id, type Block, type Row, type Exercise } from './model'
+import { exerciseRow, cloneRow, stats, type Block, type Row, type Exercise } from './model'
 import { Menu } from './common'
 
 type Props = {
@@ -54,6 +56,7 @@ type Props = {
 export default function Editor(props: Props) {
   const { b, library, update, rowDetail, dup, add, view, shared } = props
   const [config, configure] = useState<{ start: number; editing?: Technique }>()
+  const [authorizing, authorize] = useState<Row>()
   const [warning, warn] = useState('')
   const free = b.rows.findIndex((r) => !techniqueFor(b, r.id))
   function commit(next: Block, key?: string) {
@@ -82,7 +85,7 @@ export default function Editor(props: Props) {
   function duplicate(index: number) {
     if (full || linked(index)) return
     const rows = b.rows.slice()
-    rows.splice(index + 1, 0, { ...rows[index], id: id() })
+    rows.splice(index + 1, 0, cloneRow(rows[index]))
     commit({ ...b, rows })
   }
   function drop(e: DragEvent, index: number) {
@@ -254,6 +257,20 @@ export default function Editor(props: Props) {
             )}{' '}
           </div>
         </div>
+        {authorizing && (
+          <AlternativeEditor
+            row={authorizing}
+            library={library}
+            close={() => authorize(undefined)}
+            save={(alternatives) => {
+              changeRow(
+                b.rows.findIndex((r) => r.id === authorizing.id),
+                { alternatives },
+              )
+              authorize(undefined)
+            }}
+          />
+        )}
         {config && (
           <TechniqueEditor
             {...config}
@@ -338,6 +355,14 @@ export default function Editor(props: Props) {
                         ? 'Suspenso · substitua antes de publicar'
                         : ex.muscle + ' · ' + ex.equipment}
                     </small>
+                    {!!r.alternatives?.length && (
+                      <small className="alternativeCount">
+                        <ArrowLeftRight size={13} />
+                        {r.alternatives.length === 1
+                          ? '1 alternativa'
+                          : r.alternatives.length + ' alternativas'}
+                      </small>
+                    )}
                   </button>
                 </div>
                 {fields.map(([k, s]) => (
@@ -388,6 +413,12 @@ export default function Editor(props: Props) {
                     },
                     ...(dup
                       ? [
+                          {
+                            label: r.alternatives?.length ? 'Editar alternativas' : 'Autorizar trocas',
+                            icon: <ArrowLeftRight />,
+                            action: () => authorize(r),
+                            disabled: !!group,
+                          },
                           {
                             label: group ? 'Editar técnica' : 'Aplicar técnica',
                             icon: <Zap />,

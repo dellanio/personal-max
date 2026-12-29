@@ -3,7 +3,7 @@ import { siteKeys, estimate, type Protocol } from '../src/skinfolds.ts'
 import { z } from 'zod'
 import { equipment, goals, levels } from '../src/assist.ts'
 import { measureKeys, measures, type Measure } from '../src/assessment.ts'
-import { today } from '../src/model.ts'
+import { rowExercises, today, validTarget } from '../src/model.ts'
 import { increments, recoveries } from '../src/periodization.ts'
 const name = z.string().trim().min(1).max(90)
 const key = z.string().regex(/^[a-zA-Z0-9_-]{1,70}$/)
@@ -12,16 +12,20 @@ const media = z.string().regex(/^($|\/people\/\d+\.jpg|\/uploads\/[a-f\d-]+\.(we
 const person = z.object({ name, photo: media })
 const load = z.string().regex(/^\d{0,4}([,.]\d{0,2})?$/)
 const reps = z.string().max(12)
-const row = z.object({
-  id: key,
-  exercise: key,
-  sets: z.string().regex(/^\d{0,2}$/),
-  reps,
-  load,
-  rest: z.string().regex(/^\d{0,4}$/),
-  note: text,
-  tempo: z.string().max(30),
-})
+const alternative = z.strictObject({ exercise: key, reps, load }).refine(validTarget)
+const row = z
+  .object({
+    alternatives: z.array(alternative).max(3).optional(),
+    id: key,
+    exercise: key,
+    sets: z.string().regex(/^\d{0,2}$/),
+    reps,
+    load,
+    rest: z.string().regex(/^\d{0,4}$/),
+    note: text,
+    tempo: z.string().max(30),
+  })
+  .refine((r) => new Set(rowExercises(r)).size === (r.alternatives?.length ?? 0) + 1)
 const seconds = z.int().min(0).max(3600)
 const technique = z.strictObject({
   kind: z.enum(kinds),
@@ -168,6 +172,7 @@ export const log = z.object({
     .array(
       z.object({
         row: key,
+        alternative: key.optional(),
         set: z.int().min(1).max(99),
         round: z.int().min(1).max(99).optional(),
         stage: z.int().min(1).max(12).optional(),

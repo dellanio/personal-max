@@ -1,11 +1,39 @@
-import type { Step } from '../src/techniques.ts'
+import { compileSteps, type Step } from '../src/techniques.ts'
 import type { DatabaseSync } from 'node:sqlite'
-import { repTarget } from '../src/model.ts'
+import { movements, repTarget } from '../src/model.ts'
 import type { Feedback, Log, RecordLog, Sheet } from '../src/model.ts'
 import type { openVault } from './vault.ts'
 
 type Vault = ReturnType<typeof openVault>
 type Stored = RecordLog & { privateFeedback?: string }
+export function sessionSteps(sheet: Sheet, log: Log): Step[] | undefined {
+  if (log.version !== sheet.version || Date.parse(log.date) > Date.now() + 86400000) return
+  if (log.manual && log.sets.some((s) => s.alternative)) return
+  const choices = new Map(log.sets.map((s) => [s.row, s.alternative]))
+  const expected = compileSteps(sheet.block, choices)
+  // One published choice per row. Every set must match, including a shortened pain report.
+  if (
+    !log.sets.every((s, i) => {
+      const step = expected[i]
+      return (
+        step &&
+        step.row === s.row &&
+        step.set === s.set &&
+        step.round === s.round &&
+        step.stage === s.stage &&
+        step.alternative === s.alternative
+      )
+    })
+  )
+    return
+  if (
+    log.interrupted
+      ? log.manual || !log.sets.at(-1)?.feedback?.discomfort
+      : expected.length !== log.sets.length
+  )
+    return
+  return expected
+}
 function identity(owner: string, student: string, log: Log) {
   return { owner, student, id: 'session:' + log.id, revision: log.version }
 }
@@ -38,10 +66,7 @@ export function storeSession(
     student,
     label: sheet.label,
     title: sheet.block.title,
-    names: Object.fromEntries(
-      sheet.block.rows.map((r) => [r.id, sheet.library.find((e) => e.id === r.exercise)!.name]),
-    ),
-    exercises: Object.fromEntries(sheet.block.rows.map((r) => [r.id, r.exercise])),
+    ...movements(sheet, sets),
     privateFeedback: Object.keys(feedback).length
       ? vault.pack(feedback, identity(owner, student, log))
       : undefined,

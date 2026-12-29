@@ -40,13 +40,25 @@ import {
   LockKeyhole,
   Palette,
 } from 'lucide-react'
-import { Avatar, api, Brand, errorMessage, Media, Menu, Modal, SearchBox, clean } from './common'
+import {
+  Avatar,
+  api,
+  Brand,
+  errorMessage,
+  Media,
+  Menu,
+  Modal,
+  SearchBox,
+  clean,
+  Prescribed,
+} from './common'
 import {
   week,
   block,
   cloneBlock,
   label,
   exerciseRow,
+  rowExercises,
   snapshot,
   stats,
   validRow,
@@ -766,7 +778,7 @@ export default function Trainer({ initial }: { initial: Home }) {
           apply={(generated) => {
             if (
               archived.some((e) =>
-                w.blocks.some((block) => block.rows.some((row) => row.exercise === e.id)),
+                w.blocks.some((block) => block.rows.some((row) => rowExercises(row).includes(e.id))),
               )
             )
               return 'Substitua o exercício suspenso antes de criar o ciclo.'
@@ -1380,6 +1392,7 @@ export default function Trainer({ initial }: { initial: Home }) {
                       <p key={i}>
                         <b>{l.names[x.row]}</b> · {describeStep(x)} · {x.actualReps ?? x.reps} ×{' '}
                         {x.load || '0'} kg
+                        {x.set === 1 && <Prescribed log={l} row={x.row} />}
                       </p>
                     ))
                   : Array.from(new Set(l.sets.map((s) => s.row))).map((key) => (
@@ -1389,6 +1402,7 @@ export default function Trainer({ initial }: { initial: Home }) {
                           .filter((x) => x.row === key)
                           .map((x) => (x.actualReps ?? x.reps) + ' × ' + (x.load || '0') + ' kg')
                           .join(', ')}
+                        <Prescribed log={l} row={key} />
                       </p>
                     ))}
               </details>

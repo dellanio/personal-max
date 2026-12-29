@@ -1,0 +1,51 @@
+.rowName .alternativeCount {
+  color: #943508;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+.modal.alternativeEditor {
+  width: 510px;
+  overflow-wrap: anywhere;
+}
+.alternativePicker {
+  display: grid;
+  align-items: end;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 48px;
+}
+.alternativeEditor .btn,
+.alternativeEditor .primary,
+.alternativeEditor select {
+  min-height: 48px;
+}
+.alternativeCard {
+  background: var(--soft);
+  padding: 12px;
+  border-radius: 12px;
+  display: grid;
+  gap: 10px;
+}
+.alternativeCard .thumb {
+  width: 54px;
+  height: 44px;
+}
+.alternativeCard .icon {
+  margin-left: auto;
+}
+.alternativeCard small {
+  display: block;
+}
+@media (max-width: 500px) {
+  .alternativeEditor .stack {
+    gap: 12px;
+  }
+  .alternativeEditor .actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .alternativeEditor .formLabel input {
+    padding-inline: 8px;
+  }
+}

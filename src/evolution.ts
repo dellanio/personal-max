@@ -57,6 +57,7 @@ function measure(log: RecordLog, sets: SetLog[]) {
     id: log.id,
     date: log.date,
     title: log.title,
+    prescribed: log.prescribed,
     sets,
     advanced: sets.some((s) => !!s.technique),
     load: log.interrupted ? 0 : load,

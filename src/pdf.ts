@@ -138,6 +138,23 @@ export async function pdf(sheet: Sheet) {
       y += 5
     }
     if (group?.drops) writeNote(reductions(group)!)
+    for (const option of r.alternatives ?? []) {
+      const e = sheet.library.find((x) => x.id === option.exercise)!
+      writeNote(
+        'Alternativa ao exercício ' +
+          (i + 1) +
+          ' · ' +
+          e.name +
+          ' · ' +
+          e.equipment +
+          ' · ' +
+          r.sets +
+          ' × ' +
+          option.reps +
+          ' · ' +
+          (option.load ? option.load + ' kg' : 'Sem carga'),
+      )
+    }
     writeNote([r.tempo ? 'Cadência ' + r.tempo : '', r.note].filter(Boolean).join(' / '))
     doc.setDrawColor(225, 228, 232).line(15, y, 195, y)
     y += 8

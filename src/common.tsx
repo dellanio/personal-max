@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, type ReactNode } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { ChevronDown, Check, Search, X, Dumbbell, Play } from 'lucide-react'
-import type { Person, Exercise } from './model'
+import type { Person, Exercise, RecordLog } from './model'
 import { Interactive } from './motion/Interactive'
 export class HttpError extends Error {
   status: number
@@ -35,6 +35,15 @@ export const clean = (s: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
 export const errorMessage = (e: unknown) => (e instanceof Error ? e.message : 'Não foi possível continuar.')
+export function Prescribed({ log, row }: { log: Pick<RecordLog, 'prescribed'>; row: string }) {
+  const original = log.prescribed && Object.hasOwn(log.prescribed, row) && log.prescribed[row]
+  if (!original) return null
+  return (
+    <small className="prescribed">
+      No lugar de {original.name} · {original.reps} · {original.load ? original.load + ' kg' : 'Sem carga'}
+    </small>
+  )
+}
 export function Avatar({ person, size = 38 }: { person: Person; size?: number }) {
   const style = { height: size, width: size, fontSize: size * 0.34 }
   return person.photo ? (
@@ -169,7 +178,8 @@ export function Modal({
   cls?: string
 }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  // Close before detaching the dialog so the browser can restore the opener's focus.
+  useLayoutEffect(() => {
     const d = ref.current!
     d.showModal()
     return () => d.close()
@@ -326,6 +336,8 @@ export function Menu({
                 item.line ? 'line' : '',
               ].join(' ')}
               onClick={() => {
+                // Return focus to the persistent trigger before an action opens a dialog.
+                wrap.current?.querySelector('button')?.focus({ preventScroll: true })
                 set(null)
                 item.action()
               }}

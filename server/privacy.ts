@@ -8,7 +8,7 @@ import { photoKey, type openVault } from './vault.ts'
 import type { mailService } from './mail.ts'
 import { type mediaStore, mediaNames, sources } from './media.ts'
 import { account, workspace } from './schema.ts'
-import type { Workspace, Sheet } from '../src/model.ts'
+import { rowExercises, type Workspace, type Sheet } from '../src/model.ts'
 import type { PrivacyInfo } from '../src/privacy.ts'
 import { catalog } from '../src/catalog.ts'
 
@@ -149,7 +149,7 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
     add(name + '.json', strToU8(JSON.stringify(value, null, 2)))
   const selected = student ? [student] : w.students
   const used = new Set(
-    selected.flatMap((s) => s.weeks.flatMap((w) => w.blocks.flatMap((b) => b.rows.map((r) => r.exercise)))),
+    selected.flatMap((s) => s.weeks.flatMap((w) => w.blocks.flatMap((b) => b.rows.flatMap(rowExercises)))),
   )
   const custom = student ? w.custom.filter((e) => used.has(e.id)) : w.custom
   const selectedMedia = [...sources(custom), student?.photo || '']

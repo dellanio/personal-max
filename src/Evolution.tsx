@@ -1,4 +1,5 @@
 import { describeStep } from './techniques'
+import { Prescribed } from './common'
 import { useMemo, useState } from 'react'
 import {
   ArrowLeft,
@@ -239,6 +240,7 @@ function SessionRow({ point: p, trainer }: { point: Session; trainer: boolean })
           <b>{describeStep(s)}</b> ·{' '}
           {s.actualReps === undefined ? 'Meta ' + s.reps : s.actualReps + ' rep.'} ·{' '}
           {s.load ? s.load + ' kg' : 'Sem carga'}
+          {s.set === 1 && <Prescribed log={p} row={s.row} />}
           {trainer && s.feedback && (
             <div>
               {[

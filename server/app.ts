@@ -1,5 +1,5 @@
-import { compileSteps, executor } from '../src/techniques.ts'
-import { storeSession, readSession, indexLegacySessions } from './logs.ts'
+import { executor } from '../src/techniques.ts'
+import { sessionSteps, storeSession, readSession, indexLegacySessions } from './logs.ts'
 import express, { type Request, type Response, type NextFunction } from 'express'
 import multer from 'multer'
 import { DatabaseSync } from 'node:sqlite'
@@ -12,7 +12,7 @@ import { ZodError } from 'zod'
 import { archived, catalog } from '../src/catalog.ts'
 import { applyMediaChanges, mediaChanges } from '../src/libraryChanges.ts'
 import { checkProductionData, protectLibrary } from './libraryHistory.ts'
-import { snapshot, id, validRow, type Workspace, type Sheet, type Log } from '../src/model.ts'
+import { snapshot, id, rowExercises, validRow, type Workspace, type Sheet, type Log } from '../src/model.ts'
 import { seed } from './seed.ts'
 import { openVault } from './vault.ts'
 import { progressPhotos } from './progressPhotos.ts'
@@ -295,10 +295,10 @@ app.put('/api/workspace', (req, res) => {
     fail(409, 'Dados alterados em outra aba ou pela equipe. Recarregue a página para continuar.')
   if (!media.canUse(user.id, data)) fail(400, 'Mídia indisponível nesta conta. Envie o arquivo novamente.')
   const known = new Set([...libraryWithHistory, ...data.custom].map((e) => e.id))
-  const containsUnknown = data.students.some((s) =>
-    s.weeks.some((w) => w.blocks.some((b) => b.rows.some((r) => !known.has(r.exercise)))),
-  )
-  if (containsUnknown || data.templates.some((b) => b.rows.some((r) => !known.has(r.exercise))))
+  if (known.size !== libraryWithHistory.length + data.custom.length)
+    fail(400, 'Cada exercício precisa de um identificador único na biblioteca.')
+  const blocks = [...data.templates, ...data.students.flatMap((s) => s.weeks.flatMap((w) => w.blocks))]
+  if (blocks.some((b) => b.rows.some((r) => rowExercises(r).some((key) => !known.has(key)))))
     fail(400, 'Exercício desconhecido.')
   const existing = db.prepare('SELECT student,block FROM links WHERE owner=?').all(user.id)
   if (
@@ -686,20 +686,8 @@ app.post('/api/t/:key', (req, res) => {
   const log: Log = schema.log.parse(req.body)
   const { link, sheet } = lookup(req.params.key, log.version)
   checkExecutor(sheet, req.query.executor)
-  const expected = compileSteps(sheet.block)
-  const ordered = log.sets.every((s, i) => {
-    const step = expected[i]
-    return (
-      step && step.row === s.row && step.set === s.set && step.round === s.round && step.stage === s.stage
-    )
-  })
-  const valid =
-    ordered &&
-    (log.interrupted
-      ? !log.manual && log.sets.at(-1)?.feedback?.discomfort
-      : expected.length === log.sets.length)
-  if (!valid || Date.parse(log.date) > Date.now() + 86400000)
-    fail(400, 'Confira a data e as séries concluídas.')
+  const expected = sessionSteps(sheet, log)
+  if (!expected) fail(400, 'Confira a data, as séries e as alternativas autorizadas nesta ficha.')
   const data = storeSession(vault, link.owner, link.student, sheet, log, expected)
   const saved = db
     .prepare('INSERT OR IGNORE INTO logs VALUES(?,?,?,?,?)')

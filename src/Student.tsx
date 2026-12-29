@@ -1,9 +1,11 @@
 import { motionFiles } from './motion/files'
 import { summaryFor, executor, compileSteps, describeStep, techniqueFor } from './techniques'
 import { TechniqueGuide } from './TechniqueGuide'
+import { AlternativeChooser } from './AlternativeChooser'
 import { useEffect, useState, useRef, useMemo } from 'react'
 import {
   Moon,
+  ArrowLeftRight,
   TrendingUp,
   Sun,
   Download,
@@ -34,12 +36,13 @@ import {
   type RecordLog,
   type Row,
   repTarget,
+  movements,
   stats,
   id,
   today,
   formatDate,
 } from './model'
-import { Avatar, Media, api, HttpError, Modal, Brand, Thumb } from './common'
+import { Avatar, Media, api, HttpError, Modal, Brand, Thumb, Prescribed } from './common'
 import { themeColor } from './brand'
 import { applyMediaChanges, type MediaChange } from './libraryChanges'
 import { pdf } from './pdf'
@@ -52,6 +55,7 @@ type Progress = {
   until: number
   paused: number
   loads: Record<string, string>
+  choices?: Record<string, string>
   actual?: string
   feedback?: Feedback
 }
@@ -100,10 +104,7 @@ function asLog(log: Log, sheet: Sheet): RecordLog {
     student: '',
     label: sheet.label,
     title: sheet.block.title,
-    exercises: Object.fromEntries(sheet.block.rows.map((r) => [r.id, r.exercise])),
-    names: Object.fromEntries(
-      sheet.block.rows.map((r) => [r.id, sheet.library.find((e) => e.id === r.exercise)!.name]),
-    ),
+    ...movements(sheet, log.sets),
   }
 }
 function warm(sheet: Sheet, token: string, ongoing?: Sheet) {
@@ -349,7 +350,10 @@ export default function Student({
       report('Não foi possível limpar toda a cópia. Verifique os dados do site neste navegador.')
     }
   }
-  const all = useMemo(() => (sheet ? compileSteps(sheet.block) : []), [sheet?.block])
+  const all = useMemo(
+    () => (sheet ? compileSteps(sheet.block, new Map(Object.entries(progress?.choices ?? {}))) : []),
+    [sheet?.block, progress?.choices],
+  )
   const statistics = useMemo(() => (sheet ? stats(sheet.block) : undefined), [sheet?.block])
   if (!sheet || !statistics)
     return (
@@ -380,7 +384,9 @@ export default function Student({
     next = all[completed.length],
     r = rows.find((r) => r.id === next?.row) || rows[0],
     index = rows.indexOf(r)
-  const exercise = (row: Row) => active.library.find((e) => e.id === row.exercise)!
+  const exercise = (row: Row, choice?: string) =>
+    active.library.find((e) => e.id === (choice ?? row.exercise))!
+  const movement = r && exercise(r, next?.alternative)
   const plannedLoad = (s: SetLog) => progress?.loads[loadKey(s)] ?? s.load
   const load = next ? plannedLoad(next) : ''
   const countable = !!repTarget(next?.reps || '')
@@ -390,6 +396,19 @@ export default function Student({
   const transition = group && next.stage! < group.rows.length + (group.drops?.length ?? 0)
   const completeLabel = next?.technique === 'Drop-set' ? 'Concluir etapa' : 'Concluir série'
   const feedback = progress?.feedback || {}
+  const canChange =
+    !!progress && !!r.alternatives?.length && next.set === 1 && !group && !feedback.discomfort
+  function choose(exercise?: string) {
+    if (!canChange) return
+    const choices = { ...progress?.choices },
+      loads = { ...progress?.loads }
+    if (exercise) choices[r.id] = exercise
+    else delete choices[r.id]
+    delete loads[r.id]
+    patch({ choices, loads, actual: undefined, feedback: undefined })
+    close()
+    scroll.current?.scrollTo({ top: 0 })
+  }
   function reportSet(data: Feedback) {
     patch({ feedback: { ...feedback, ...data } })
   }
@@ -657,6 +676,20 @@ export default function Student({
                         <p>
                           {e.muscle} · {e.equipment}
                         </p>
+                        {!!item.alternatives?.length && (
+                          <div className="approvedList">
+                            <b>Alternativas autorizadas</b>
+                            {item.alternatives.map((option) => {
+                              const alternative = exercise(item, option.exercise)
+                              return (
+                                <small key={option.exercise}>
+                                  {alternative.name} · {alternative.equipment} · {option.reps} ·{' '}
+                                  {option.load ? option.load + ' kg' : 'Sem carga'}
+                                </small>
+                              )
+                            })}
+                          </div>
+                        )}
                         {item.tempo && <p>Cadência {item.tempo}</p>}
                         {item.note && <p>{item.note}</p>}
                       </div>
@@ -703,7 +736,22 @@ export default function Student({
               <span className="eyebrow">
                 {group ? describeStep(next) : 'Exercício ' + (index + 1) + ' de ' + rows.length}
               </span>
-              <h1>{exercise(r).name}</h1>
+              <h1 aria-live="polite">{movement.name}</h1>
+              {!!r.alternatives?.length ? (
+                <div className="sessionChoice">
+                  <small>
+                    {movement.equipment}
+                    {next.alternative && ' · No lugar de ' + exercise(r).name}
+                  </small>
+                  {canChange && (
+                    <button className="aux" onClick={() => setModal('substitute')}>
+                      <ArrowLeftRight size={17} /> Trocar exercício
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <small className="noChoice">Se precisar trocar, fale com o personal.</small>
+              )}
               {group && following && (
                 <p className="techNext">
                   A seguir ·{' '}
@@ -713,7 +761,7 @@ export default function Student({
                   {plannedLoad(following) && ' · ' + plannedLoad(following) + ' kg'}
                 </p>
               )}
-              <Media key={r.id} e={exercise(r)} />
+              <Media key={r.id + movement.id} e={movement} />
               <div className="metrics">
                 <div>
                   <small>{group && !group.drops ? 'Volta' : 'Série'}</small>
@@ -836,7 +884,7 @@ export default function Student({
                     .join('\n')}
                 </p>
               )}
-              <TechniqueGuide key={r.id} e={exercise(r)} />
+              <TechniqueGuide key={r.id + movement.id} e={movement} />
               <div className="setList">
                 {all.map((step, i) => {
                   if (step.row !== r.id) return null
@@ -911,6 +959,15 @@ export default function Student({
           )}
         </div>
       </div>
+      {modal === 'substitute' && canChange && (
+        <AlternativeChooser
+          row={r}
+          library={active.library}
+          current={next.alternative}
+          choose={choose}
+          close={close}
+        />
+      )}
       {modal === 'evolution' && (
         <Modal title="Minha evolução" cls="evoDialog" close={close}>
           <p className="muted">{sheet.label} · Apenas registros deste link</p>
@@ -929,11 +986,11 @@ export default function Student({
               Compartilhe o link apenas com quem você confia.
             </p>
             <p>
-              O navegador guarda a ficha, mídias, cargas e progresso para uso sem internet. Ao concluir o
-              treino ou registrar uma interrupção, as séries, a data, a duração e os relatos opcionais de
-              esforço, dificuldade e desconforto são enviados ao servidor quando houver conexão. Os relatos
-              ficam neste aparelho até a sincronização e são visíveis para o personal. O link não permite
-              consultar esses relatos no servidor.
+              O navegador guarda a ficha, mídias, substituições, cargas e progresso para uso sem internet.
+              Ao concluir o treino ou registrar uma interrupção, as séries, as trocas, a data, a duração e
+              os relatos opcionais de esforço, dificuldade e desconforto são enviados ao servidor quando
+              houver conexão. Os relatos ficam neste aparelho até a sincronização e são visíveis para o
+              personal. O link não permite consultar esses relatos no servidor.
             </p>
             <p>
               Para pedir uma cópia, corrigir ou excluir seus dados ou trocar o link, fale com{' '}
@@ -979,7 +1036,7 @@ export default function Student({
         <Modal title="Interromper e registrar relato?" close={close}>
           <div className="stack">
             <p>
-              O personal receberá as séries já realizadas e o relato de {exercise(r).name}. O treino não
+              O personal receberá as séries já realizadas e o relato de {movement.name}. O treino não
               contará na meta semanal.
             </p>
             <button
@@ -1043,6 +1100,7 @@ export default function Student({
                       <p key={i}>
                         <b>{l.names[x.row]}</b> · {describeStep(x)} · {x.actualReps ?? x.reps} ×{' '}
                         {x.load || '0'} kg
+                        {x.set === 1 && <Prescribed log={l} row={x.row} />}
                       </p>
                     ))
                   : Array.from(new Set(l.sets.map((s) => s.row))).map((key) => (
@@ -1056,6 +1114,7 @@ export default function Student({
                               (x.load ? x.load + ' kg' : 'Sem carga'),
                           )
                           .join(' / ')}
+                        <Prescribed log={l} row={key} />
                       </p>
                     ))}
               </details>
