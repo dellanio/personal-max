@@ -1,11 +1,30 @@
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
+import { setDefaultCACertificates } from 'node:tls'
+import { productionProxy, certificateArgs } from './productionProxy.mjs'
 import { mailbox } from './mailbox.mjs'
 import { launch } from './fixture.ts'
 import { seed } from '../server/seed.ts'
 const smtp = await mailbox()
-const { url, stop } = await launch(4010, smtp.env)
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
+const release = process.argv.includes('--release')
+// API requests in this standalone test process only use the local proxy.
+if (release) setDefaultCACertificates([smtp.tls.cert.toString()])
+const { url, stop } = await (release ? productionProxy(4010, smtp) : launch(4010, smtp.env)).catch(
+  async (error) => {
+    await smtp.stop()
+    throw error
+  },
+)
+const browser = await chromium
+  .launch({
+    executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+    args: release ? certificateArgs(smtp.tls.cert) : [],
+  })
+  .catch(async (error) => {
+    await stop()
+    await smtp.stop()
+    throw error
+  })
 const trainerContext = await browser.newContext({
   locale: 'pt-BR',
   timezoneId: 'America/Sao_Paulo',
@@ -31,6 +50,7 @@ const call = async (root, path, data, method = data ? 'POST' : 'GET') => {
     headers: { 'X-Personal-Max': '1' },
   })
   assert.equal(res.status(), 200)
+  if (release) assert.equal(res.headers()['strict-transport-security'], 'max-age=31536000')
   return res.json()
 }
 async function widths(p, el, key) {
@@ -225,6 +245,7 @@ try {
   )
   await second.close()
   assert.deepEqual(errors, [])
+  if (release) console.log('B04 · calendário na origem HTTPS local com a API de produção')
   console.log(
     'OK · agenda, disputa entre abas, teclado, confirmação, série semanal, remarcação futura, cancelamento e portal de 320 a 1440 px',
   )

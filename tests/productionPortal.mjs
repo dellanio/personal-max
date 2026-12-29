@@ -1,36 +1,14 @@
 // Production API behind a loopback-only TLS proxy. Only the disposable test certificate is trusted.
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { createServer, request as secure } from 'node:https'
-import { request as plain } from 'node:http'
-import { launch } from './fixture.ts'
+import { request as secure } from 'node:https'
+import { productionProxy } from './productionProxy.mjs'
 import { mailbox } from './mailbox.mjs'
 import { seed } from '../server/seed.ts'
 import { id, newRow, today } from '../src/model.ts'
 
 const port = 4158
 const smtp = await mailbox()
-const proxy = createServer(smtp.tls, (req, res) => {
-  const upstream = plain(
-    {
-      hostname: '127.0.0.1',
-      port,
-      method: req.method,
-      path: req.url,
-      headers: { ...req.headers, 'x-forwarded-proto': 'https', 'x-real-ip': req.socket.remoteAddress },
-    },
-    (reply) => {
-      res.writeHead(reply.statusCode, reply.headers)
-      reply.pipe(res)
-    },
-  )
-  upstream.on('error', () => {
-    res.writeHead(502)
-    res.end()
-  })
-  req.pipe(upstream)
-})
-
 function session(origin, kind) {
   let cookie = ''
   return async function call(path, body, status = 200, method = body ? 'POST' : 'GET') {
@@ -103,19 +81,8 @@ async function setup(send, email, mark) {
 
 let app
 try {
-  assert.ok(
-    smtp.tls?.cert && smtp.tls?.key,
-    'Use o certificado temporário da caixa de teste para o proxy local',
-  )
-  proxy.listen(0, '127.0.0.1')
-  await once(proxy, 'listening')
-  const origin = 'https://127.0.0.1:' + proxy.address().port
-  app = await launch(port, {
-    ...smtp.env,
-    NODE_ENV: 'production',
-    PUBLIC_ORIGIN: origin,
-    PORTAL_PROXY_IP: '127.0.0.1',
-  })
+  app = await productionProxy(port, smtp)
+  const origin = app.url
   const owner = session(origin, 'trainer'),
     other = session(origin, 'trainer'),
     guest = session(origin)
@@ -192,11 +159,25 @@ try {
     assert.equal(sheet.block.title, published.title)
   }
   await guest('portal/home', undefined, 401)
+  if (process.argv.includes('--journey')) {
+    const { studentJourney } = await import('./productionStudent.mjs')
+    await studentJourney({
+      origin,
+      cert: smtp.tls.cert,
+      owner: other,
+      device: peer,
+      guest,
+      publication: b,
+      unrelated: a,
+    })
+    await pupil('portal/home', undefined, 401)
+    await replacement('portal/home', undefined, 401)
+    await guest('portal/home', undefined, 401)
+  }
   console.log(
     'OK · HTTPS e STARTTLS locais, cookies seguros, cabeçalhos privados, históricos de homônimos, substituição de acesso e links independentes',
   )
 } finally {
   await app?.stop()
-  if (proxy.listening) await new Promise((resolve) => proxy.close(resolve))
   await smtp.stop()
 }
