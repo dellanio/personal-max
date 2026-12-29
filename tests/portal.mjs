@@ -162,6 +162,22 @@ try {
     data: { email, invite: link.split('#convite=')[1] },
   })
   assert.equal(rejected.status(), 410)
+  // A proxy can deliver HTTP 200 and close the connection midway through the JSON.
+  await aluno.route(
+    '**/api/portal/home*',
+    (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{"id":',
+      }),
+    { times: 1 },
+  )
+  await click(aluno, 'Atualizar portal')
+  await aluno.getByRole('button', { name: 'Tentar novamente' }).waitFor()
+  assert.equal(await aluno.locator('a[href^="/t/"]').count(), 0)
+  await click(aluno, 'Tentar novamente')
+  await aluno.getByText('Peito e tríceps', { exact: true }).waitFor()
   const same = await aluno.context().newPage()
   await same.goto(portalUrl)
   await same.getByText('Peito e tríceps', { exact: true }).waitFor()

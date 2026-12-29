@@ -257,6 +257,15 @@ export default function Portal() {
         active.signal,
       )
       if (active !== request.current) return
+      if (
+        active.signal.aborted ||
+        !result?.id ||
+        (binding && result.id !== binding) ||
+        !Array.isArray(result.links) ||
+        !Array.isArray(result.logs) ||
+        typeof result.student !== 'string'
+      )
+        throw new HttpError(502, 'A resposta do portal chegou incompleta. Tente novamente.')
       if (!binding) bind(result.id)
       setPage(result)
       setMode('home')
