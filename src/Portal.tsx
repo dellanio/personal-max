@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   Apple,
   ArrowRight,
@@ -201,6 +201,13 @@ function Upcoming({ appointments }: { appointments: PortalPage['appointments'] }
 }
 function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => void; leave: () => void }) {
   const [view, setView] = useState<'sheets' | 'evolution' | 'watch' | 'nutrition'>('sheets')
+  const sheets = useRef<HTMLButtonElement>(null)
+  useLayoutEffect(() => {
+    if ((view === 'watch' && !page.watchAvailable) || (view === 'nutrition' && !page.nutrition)) {
+      setView('sheets')
+      if (document.activeElement === document.body) sheets.current?.focus()
+    }
+  }, [page.nutrition, page.watchAvailable, view])
   return (
     <div className="studentPortal">
       <header>
@@ -221,7 +228,7 @@ function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => 
           </p>
         </div>
         <nav aria-label="Portal do aluno">
-          <button aria-pressed={view === 'sheets'} onClick={() => setView('sheets')}>
+          <button ref={sheets} aria-pressed={view === 'sheets'} onClick={() => setView('sheets')}>
             <Dumbbell size={18} />
             Fichas
           </button>

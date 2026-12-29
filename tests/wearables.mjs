@@ -103,6 +103,37 @@ try {
   await button('Lembretes').waitFor()
   await enter('Alimentação')
   await p.getByLabel('Código do profissional', { exact: true }).waitFor()
+  async function unavailable(area, field) {
+    await p.route(
+      '**/api/portal/home*',
+      async (route) => {
+        const response = await route.fetch()
+        await route.fulfill({ response, json: { ...(await response.json()), [field]: false } })
+      },
+      { times: 1 },
+    )
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+    await button(area).waitFor({ state: 'detached' })
+    await p.locator('.portalAppointments li').waitFor()
+    assert.equal(
+      await button('Fichas').getAttribute('aria-pressed'),
+      'true',
+      'A aba de retorno deve ficar selecionada',
+    )
+    assert.ok(await button('Fichas').evaluate((el) => el === document.activeElement))
+    await enter('Atualizar portal')
+    await button(area).waitFor()
+    assert.equal(
+      await button('Fichas').getAttribute('aria-pressed'),
+      'true',
+      'Reativar a opção não deve reabrir a área privada',
+    )
+    assert.ok(await button('Atualizar portal').evaluate((el) => el === document.activeElement))
+  }
+  await unavailable('Alimentação', 'nutrition')
+  await enter('Relógio')
+  await p.getByRole('region', { name: 'Atividades do relógio' }).waitFor()
+  await unavailable('Relógio', 'watchAvailable')
   await enter('Evolução')
   await enter('Fichas')
   await p.locator('.portalAppointments li').waitFor()
