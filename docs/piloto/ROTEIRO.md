@@ -9,7 +9,7 @@ Só faça convites após a decisão de abertura registrada pelo titular para aqu
 1. Prepare uma cópia privada da planilha fora do repositório. Reserve de 8 a 12 vagas para profissionais que usam planilhas, aplicativos ou trabalham em estúdios. Alterne a ferramenta inicial dentro de cada perfil, sempre que possível. Registre a ordem de fato usada.
 2. Abra uma área de testes vazia na ferramenta habitual e a tela **Minha conta → Planos e uso → Visão geral → Fazer teste** no PersonalMax. Entregue a mesma ficha de referência nas duas etapas. A destinatária é **Ana Carvalho** e as cargas ficam em branco.
 3. Para testar a conexão, prepare outro cenário com uma ficha fictícia já publicada em uma conta de teste. Use um aparelho de entrada e um link privado de teste. A simulação cronometrada não cria um link.
-4. Informe o objetivo da sessão, o que será registrado, quem terá acesso, o prazo de descarte e o canal de retirada. Confirme em separado a participação e a permissão para registrar resultados. Use o aviso aprovado na frente B03. Entregue ao participante uma referência privada para que ele possa pedir a retirada mais tarde. Evite gravações. Deixe a pesquisa e o envio do resultado a critério do profissional.
+4. Informe o objetivo da sessão, o que será registrado, quem terá acesso, o prazo de descarte e o canal de retirada. Confirme em separado a participação e a permissão para registrar resultados. Use a versão aprovada do [aviso preparado na frente B03](AVISO.md). Entregue ao participante uma referência privada para que ele possa pedir a retirada mais tarde. Evite gravações. Deixe a pesquisa e o envio do resultado a critério do profissional.
 
 ## Como conduzir
 

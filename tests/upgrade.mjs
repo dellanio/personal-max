@@ -9,6 +9,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { pathToFileURL } from 'node:url'
 import { strFromU8, unzipSync } from 'fflate'
 import { makeSnapshot } from './snapshot.ts'
+import { prepareWithdrawals } from './pilotRecovery.mjs'
 import { prepareRecovery } from './recovery.mjs'
 import { mailbox } from './mailbox.mjs'
 
@@ -224,6 +225,7 @@ async function rehearse(sequence, smtp) {
           url: 'http://127.0.0.1:' + port,
         })
       : null
+    const withdrawals = events ? await prepareWithdrawals(client, current, seed) : null
     await stop()
     snapshot = makeSnapshot(folder, destination ?? temp)
     if (events) {
@@ -232,6 +234,8 @@ async function rehearse(sequence, smtp) {
       await owner(portal, { previous: access.id }, 200, 'DELETE')
       await pupil('portal/home', undefined, 401)
       await events.check()
+      await withdrawals.apply()
+      await withdrawals.check()
       await stop()
     }
     const started = performance.now()
@@ -242,11 +246,15 @@ async function rehearse(sequence, smtp) {
     if (events) {
       // Still isolated. The snapshot predates the deletion, revocations and new session.
       await assert.rejects(events.check, /A exclusão precisa ser reaplicada/)
+      await assert.rejects(withdrawals.check, /A saída da pesquisa precisa ser reaplicada/)
+      await withdrawals.apply()
       await events.replay()
       await owner(portal, { previous: access.id }, 200, 'DELETE')
       await start()
       await pupil('portal/home', undefined, 401)
       await events.check()
+      await withdrawals.check()
+      console.log('OK · saída da pesquisa, retirada do resultado e encerramento de conta preservados')
       assert.deepEqual((await owner(calendar)).events, [appointment], 'Aula preservada após reiniciar')
       integrity(resolve(folder, 'data'))
       assert.equal((await owner(assessment))[0].notes, 'REGISTRO_RESTRITO')

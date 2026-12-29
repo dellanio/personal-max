@@ -6,6 +6,10 @@ Em **Minha conta → Privacidade e dados**, o responsável pode consultar os tot
 
 O teste de montagem usa uma ficha fictícia. Para apagar o último resultado compartilhado, abra **Minha conta → Planos e uso → Visão geral → Apagar resultado**. Esse controle é independente da pesquisa de uso na aba Planos. A exclusão da conta remove ambos do banco ativo.
 
+## Participação na homologação
+
+Prepare o [aviso da rodada e a verificação de retirada](piloto/AVISO.md) com o responsável por privacidade. Os controles da pesquisa e do teste de montagem são independentes. A entrevista e a permissão para manter anotações e arquivos locais exigem escolhas separadas. A planilha da equipe e os arquivos baixados ficam fora da exclusão automática do aplicativo.
+
 ## Atender ao pedido de um aluno
 
 1. Confirme a identidade do solicitante por um canal conhecido. Se houver homônimos, confira o cadastro e a posição do aluno na lista.

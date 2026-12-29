@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-import { readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { launch, client } from './fixture.ts'
 import { reference, recipient } from '../src/fieldTask.ts'
 
 const { url, stop, restart } = await launch(3930)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
+const notes = mkdtempSync('test-results/notes-')
 const p = await browser.newPage({ viewport: { width: 1360, height: 940 }, locale: 'pt-BR' })
 const errors = [],
   writes = []
@@ -112,7 +113,10 @@ try {
   await p.getByLabel('Maior dificuldade', { exact: false }).selectOption('editing')
   await fits()
   const [file] = await Promise.all([p.waitForEvent('download'), click('Baixar resultado')])
-  assert.ok(readFileSync(await file.path(), 'utf8').includes('312;Sim;Preencher a ficha'))
+  const csvPath = await file.path()
+  const notePath = notes + '/ensaio.txt'
+  writeFileSync(notePath, 'Observação fictícia de montagem')
+  assert.ok(readFileSync(csvPath, 'utf8').includes('312;Sim;Preencher a ficha'))
   await shot('teste-resultado')
   await click('Compartilhar resultado')
   assert.deepEqual(writes, [])
@@ -132,6 +136,14 @@ try {
   await click('Apagar resultado', dialog)
   await p.getByRole('button', { name: 'Fazer teste' }).waitFor()
   assert.deepEqual(writes, Array(2).fill('/api/pilot/' + initial.workspaceId))
+  assert.ok(
+    existsSync(csvPath) && existsSync(notePath),
+    'Uma retirada no servidor não recolhe cópias locais',
+  )
+  // The operator, not the application, handles the local copies.
+  await file.delete()
+  rmSync(notePath)
+  assert.ok(!existsSync(csvPath) && !existsSync(notePath), 'Conclua o descarte local do CSV e da nota')
   assert.deepEqual(await workspace(), initial)
   for (let i = 0; i < 3; i++) {
     const c = client(url)
@@ -165,12 +177,13 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log(
-    'OK · teste de montagem, destinatário, primeira série, comparação, CSV e compartilhamento opcional',
+    'OK · teste de montagem, destinatário, primeira série, comparação, compartilhamento opcional e descarte local de CSV e nota',
   )
 } catch (e) {
   await shot('erro-campo')
   throw e
 } finally {
+  rmSync(notes, { recursive: true, force: true })
   await browser.close()
   await stop()
 }
