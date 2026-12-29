@@ -258,11 +258,18 @@ export function reminderQueue(
       if (!device) db.prepare('DELETE FROM reminder_devices WHERE session=?').run(sid)
       else {
         const fingerprint = digest(device.endpoint)
-        const data = Buffer.from(JSON.stringify(device))
+        // Expiration metadata belongs to the row, not to the delivery identity.
+        const data = Buffer.from(JSON.stringify({ endpoint: device.endpoint, keys: device.keys }))
         let unchanged = false
         if (row.content && fingerprint === row.fingerprint) {
           try {
-            unchanged = vault.unseal(row.content, ref(sid, fingerprint)).equals(data)
+            const prior = subscription.parse(
+              JSON.parse(vault.unseal(row.content, ref(sid, fingerprint)).toString()),
+            )
+            unchanged =
+              prior.endpoint === device.endpoint &&
+              prior.keys.auth === device.keys.auth &&
+              prior.keys.p256dh === device.keys.p256dh
           } catch {
             // A fresh opt-in can replace an unreadable subscription.
           }

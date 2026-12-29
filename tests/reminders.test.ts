@@ -586,3 +586,25 @@ test('Excluir o aluno diretamente elimina inscrição, preferências e tentativa
   )
   assert.deepEqual(counts(), [0, 0, 0])
 })
+
+test('Normalizar a validade da mesma inscrição não renova o limite de tentativas', async (t) => {
+  const { save, queue, subscription, lesson, clock, sent } = await simulation(t, [503, 503, 503, 503])
+  await lesson()
+  save()
+  for (const elapsed of [0, 1, 6]) {
+    clock(moment + elapsed * minute)
+    await queue.process()
+  }
+  assert.equal(sent.length, 3)
+  const { endpoint, keys } = subscription
+  for (const [i, device] of [
+    { endpoint, keys },
+    { endpoint, keys, expirationTime: moment + 60 * minute },
+  ].entries()) {
+    clock(moment + (16 + i) * minute)
+    save({ revision: i + 1, subscription: device })
+    await queue.process()
+    assert.equal(sent.length, 3)
+    assert.equal(new Set(sent.map((item) => item.tag)).size, 1)
+  }
+})
