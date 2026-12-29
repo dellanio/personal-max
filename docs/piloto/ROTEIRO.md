@@ -53,6 +53,14 @@ Para um novo resultado da mesma pessoa, substitua a linha anterior conforme o av
 
 Preencha `A9:I14` e `K9:K14` com data, perfil genérico, navegador, rede, cinco aberturas em ms inteiros positivos e evidência. Reinicie o contexto entre medições. Cronometre da navegação até o botão **Iniciar treino** disponível. Compare as condições com o [ensaio emulado](../VALIDACAO.md#ensaio-reproduz%C3%ADvel-de-abertura). A mediana física fica em J. Registre travamentos ou aberturas incompletas na ficha e evite trocar esses casos por medições melhores. O método e o aparelho podem explicar diferenças.
 
+Para manter as condições comparáveis em cada perfil físico, siga esta ordem depois de liberar a instalação de teste para o escopo necessário.
+
+1. Use um aparelho autorizado. Anote o perfil genérico, o sistema, o navegador e a rede. Evite números de série e identificadores de rede. Escolha um método de cronometragem e registre a precisão.
+2. Abra um perfil de teste novo ou encerre todas as janelas privadas do ensaio antes de começar outro contexto. Não apague os dados de navegação pessoais. Confira que o perfil ainda não guardou essa ficha e que inicia com rede.
+3. Cronometre da navegação até **Iniciar treino** ficar visível e disponível. Use apenas o link de teste e confira os oito exercícios. Não guarde endereços, cabeçalhos ou capturas da sessão. Registre a leitura em ms, na ordem observada.
+4. Repita até completar cinco tentativas no perfil. Se uma delas falhar, deixe a leitura correspondente em branco e anote o impedimento na ficha. Uma nova rodada deve manter a referência à anterior.
+5. Em outro ensaio, mantenha o contexto no mesmo navegador durante o ciclo offline. Após a primeira abertura com rede, inicie o treino sem rede e conclua a primeira linha. Na linha seguinte, escolha a alternativa antes de concluir a primeira série dessa linha. Feche e reabra a página, termine o treino e reconecte. Confira no portal a alternativa e uma só sessão antes de limpar o perfil.
+
 Use as linhas 18 a 25 para retomada, avisos e OCR. Registre zero avisos quando confirmar silêncio. Deixe em branco o que não mediu. Para OCR, registre tempo em segundos, pico em MB e método na ficha. Se precisar de mais linhas, use a aba **Aparelhos** de outra cópia vazia, com um novo código de evidência. Mantenha uma única consolidação de participantes.
 
 ## Fechamento da conversa e retorno

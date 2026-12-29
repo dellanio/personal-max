@@ -60,11 +60,23 @@ npm run check:release
 npm run opening -- --release
 ```
 
-O ensaio publica a [ficha de referência](#ficha-de-refer%C3%AAncia) sem carga em banco temporário na porta 3931. Confere a destinatária, os oito exercícios e os parâmetros recebidos antes de medir. Abre o link cinco vezes, cada vez em um contexto novo, com tela de 390 × 844, densidade 2, CPU com desaceleração de 2×, latência de 100 ms e limites de 4 Mb/s para download e 1 Mb/s para upload. Mede da navegação até dois quadros de animação após a detecção do botão visível e habilitado. Confere a ficha carregada e grava apenas a configuração, a identificação do navegador e processador e os tempos em `test-results/opening.json`. A meta é mediana de até 2.000 ms. O comando retorna erro acima da meta. Execute sem outros testes concorrentes.
+O ensaio publica a [ficha de referência](#ficha-de-refer%C3%AAncia) sem carga em banco temporário na porta 3931. Confere a destinatária, os oito exercícios e os parâmetros recebidos antes de medir. Abre o link cinco vezes, cada vez em um contexto novo, com tela de 390 × 844, densidade 2, CPU com desaceleração de 2×, latência de 100 ms e limites de 4 Mb/s para download e 1 Mb/s para upload. Mede da navegação até dois quadros de animação após detectar o botão **Iniciar treino** visível, habilitado e com o centro acessível ao toque. Se o botão mudar ou ficar indisponível, a contagem dos quadros recomeça. Confere a ficha carregada e grava apenas a configuração, a identificação do navegador e processador e os tempos em `test-results/opening.json`. A meta é mediana de até 2.000 ms. O comando retorna erro acima da meta. Execute sem outros testes concorrentes.
 
 A opção `--release` exige o manifesto de produção. O ensaio confere o modo da API e identifica o cenário e a ficha nos campos `mode` e `fixture` do JSON. Para desenvolvimento, `npm run build` seguido de `npm run opening` permite medir o pacote interno. Não use esse resultado como medição de produção.
 
 O script usa um servidor local e emulação no Chromium. A medição exclui a abertura do WhatsApp, o tempo de toque do usuário e a reprodução completa dos vídeos. O resultado em uma academia depende do aparelho, conexão, servidor e volume do histórico de treinos.
+
+### Perfis complementares
+
+Para testar mais dois perfis no mesmo pacote de produção, rode `npm run opening -- --release --profiles`. Feche os outros ensaios antes da medição. O comando calibra o cronômetro com um botão incorreto, um botão desabilitado, um oculto e outro que desaparece. Depois mede os três perfis em sequência, cada um com cinco contextos independentes, densidade 2 e a mesma ficha.
+
+| Perfil emulado | Tela em px | CPU | Latência | Receber e enviar | Arquivo em `test-results/` |
+| --- | --- | --- | --- | --- | --- |
+| Referência | 390 × 844 | 2× | 100 ms | 4 e 1 Mb/s | `opening.json` |
+| Tela compacta | 320 × 640 | 2× | 100 ms | 4 e 1 Mb/s | `opening-compact.json` |
+| Rede e CPU limitadas | 360 × 740 | 4× | 180 ms | 2 e 0,5 Mb/s | `opening-limited.json` |
+
+O campo `measurement` deve indicar `emulated`. Confira que a execução terminou e que existem cinco tempos. Um perfil interrompido durante a medição fica sem mediana. Só a referência tem meta definida de 2.000 ms. Os outros perfis ajudam a localizar gargalos. Mantenha todos separados das [medições em aparelhos físicos](piloto/ROTEIRO.md#aparelhos).
 
 ### Medição de referência
 
