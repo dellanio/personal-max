@@ -1,6 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
+import { randomBytes } from 'node:crypto'
+import { generateVAPIDKeys } from 'web-push'
 import { unzipSync, strFromU8 } from 'fflate'
 import { client, launch } from './fixture.ts'
 import { seed } from '../server/seed.ts'
@@ -584,28 +586,67 @@ test('A baixa automática interrompe o aviso do aluno e um estorno integral reab
     new Date().toISOString(),
     expires,
   )
-  db.prepare('INSERT INTO portal_sessions(digest,binding,expires) VALUES(?,?,?)').run(sid, binding, expires)
-  const queue = reminderQueue(db, openVault(db, folder), undefined, () => now)
-  queue.save(sid, {
-    binding,
-    revision: 0,
-    internal: true,
-    lessons: false,
-    invoices: true,
-    zone: 'America/Sao_Paulo',
-    quietStart: '22:00',
-    quietEnd: '07:00',
-    subscription: null,
-  })
+  // Keep one notification pending and one already shown for the same due date.
+  const second = crypto.randomUUID()
+  const tags = new Map<string, string>()
+  let sent = 0
+  const queue = reminderQueue(
+    db,
+    openVault(db, folder),
+    {
+      publicKey: generateVAPIDKeys().publicKey,
+      async send(target, payload) {
+        const message = JSON.parse(payload)
+        assert.deepEqual(Object.keys(message), ['tag'])
+        tags.set(target.endpoint, message.tag)
+        sent++
+      },
+    },
+    () => now,
+  )
+  const endpoint = (id: string) => 'https://fcm.googleapis.com/fcm/send/' + id
+  for (const [revision, device] of [sid, second].entries()) {
+    db.prepare('INSERT INTO portal_sessions(digest,binding,expires) VALUES(?,?,?)').run(
+      device,
+      binding,
+      expires,
+    )
+    queue.save(device, {
+      binding,
+      revision,
+      internal: true,
+      lessons: false,
+      invoices: true,
+      zone: 'America/Sao_Paulo',
+      quietStart: '22:00',
+      quietEnd: '07:00',
+      subscription: {
+        endpoint: endpoint(device),
+        keys: { p256dh: generateVAPIDKeys().publicKey, auth: randomBytes(16).toString('base64url') },
+        expirationTime: null,
+      },
+    })
+  }
+  await queue.process()
+  assert.equal(sent, 2)
+  const pending = tags.get(endpoint(sid))!,
+    shown = tags.get(endpoint(second))!
+  assert.equal(queue.deliver(second, shown), true)
   const notices = () => queue.read(sid, binding).notices
   const due = [{ kind: 'invoice', at: now }]
   assert.deepEqual(notices(), due)
   session.state = 'paid'
   assert.equal((await stripe.send(stripe.event(session), true)).status, 200)
   assert.deepEqual(notices(), [])
+  assert.equal(queue.deliver(sid, pending), false, 'Revalidar a baixa no momento de exibir')
   session.state = 'refunded'
   assert.equal((await stripe.send(stripe.event(session, 'charge.refunded'), true)).status, 200)
   assert.deepEqual(notices(), due)
+  await queue.process()
+  assert.equal(sent, 2, 'O estorno não duplica lembretes para o mesmo aparelho e vencimento')
+  assert.equal(queue.deliver(second, shown), false)
+  assert.equal(queue.deliver(sid, pending), true)
+  assert.equal(queue.deliver(sid, pending), false)
 })
 
 async function interrupt(
