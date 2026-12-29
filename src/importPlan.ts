@@ -108,8 +108,11 @@ export function issues(r: DraftRow) {
   if (/^[-+]?\d+(?:[.,]\d+)?$/.test(r.reps.trim()) && Number(r.reps.replace(',', '.')) <= 0)
     problems.push('Repetições devem ser positivas')
   if (!r.reps.trim() || r.reps.length > 12) problems.push('Repetições de 1 a 12 caracteres')
-  if (r.load && !/^\d{1,4}([,.]\d{1,2})?$/.test(r.load)) problems.push('Carga de 0 a 9999,99 kg')
-  if (!/^\d{1,4}$/.test(r.rest) || Number(r.rest) > 3600) problems.push('Descanso de 0 a 3600 s')
+  if (r.ocr && /[a-z()?]/i.test(r.load)) problems.push('Carga com unidade incerta. Informe o valor em kg.')
+  else if (r.load && !/^\d{1,4}([,.]\d{1,2})?$/.test(r.load)) problems.push('Carga de 0 a 9999,99 kg')
+  if (r.ocr && /[a-z()?]/i.test(r.rest))
+    problems.push('Descanso com unidade incerta. Informe o valor em segundos.')
+  else if (!/^\d{1,4}$/.test(r.rest) || Number(r.rest) > 3600) problems.push('Descanso de 0 a 3600 s')
   if (r.tempo.length > 30 || r.note.length > 1200) problems.push('Reduza a cadência ou a observação')
   return problems
 }

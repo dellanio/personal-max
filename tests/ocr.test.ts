@@ -72,3 +72,72 @@ test('OCR intercala páginas sem perder cabeçalhos ou reclassificar a continua�
     if (runs.length) assert.equal(read.rows[2][1], 'Resistência')
   }
 })
+
+function scannedTable(load: string, rest: string, weight = '12,5', pause = '2', joined = false) {
+  const line = (n: number, words: string[], positions: number[]) =>
+    words
+      .map((word, i) => [5, 1, 1, 1, n, i + 1, positions[i], 100 * n, 76, 21, 95, word].join('\t'))
+      .join('\n')
+  const scan = ocrWords(
+    [
+      joined
+        ? line(
+            1,
+            ['Exercício', 'Séries', 'Reps', 'Carga' + load, 'Descanso' + rest],
+            [55, 435, 585, 750, 1000],
+          )
+        : line(
+            1,
+            ['Exercício', 'Séries', 'Reps', 'Carga', load, 'Descanso', rest],
+            [55, 435, 585, 750, 855, 1000, 1180],
+          ),
+      line(2, ['Rosca', 'direta', '3', '12', weight, pause], [55, 145, 435, 585, 750, 1000]),
+    ].join('\n'),
+    1,
+  )
+  const table = mergeScans(parsePdfPages([[]], { inspect: true }), [scan])
+  const drafts = makeDrafts(table, 0, columns(table.rows[0]), [
+    { name: 'Rosca direta', id: '75' } as Exercise,
+  ])
+  drafts[0].rows[0].checked = true
+  return drafts
+}
+
+test('OCR preserva as unidades separadas do título e converte minutos em segundos', () => {
+  const row = materialize(scannedTable('(kg)', '(min)')).blocks[0].rows[0]
+  assert.equal(row.load, '12,5')
+  assert.equal(row.rest, '120')
+  const decimal = materialize(scannedTable('(kg)', '(min)', '8', '1,5')).blocks[0].rows[0]
+  assert.equal(decimal.rest, '90')
+})
+
+test('Conferir uma leitura em libras não permite gravá-la em kg sem correção', () => {
+  const drafts = scannedTable('(lb)', '(s)')
+  const row = drafts[0].rows[0]
+  assert.match(issues(row).join(' '), /Carga/)
+  assert.throws(() => materialize(drafts), /Corrija/)
+  row.load = '5,67'
+  assert.equal(materialize(drafts).blocks[0].rows[0].load, '5,67')
+})
+
+test('OCR pede correção de números sem unidade identificável, mas aceita unidades na própria célula', () => {
+  for (const marker of ['', '(?)']) {
+    const drafts = scannedTable(marker, marker)
+    const warnings = issues(drafts[0].rows[0]).join(' ')
+    assert.match(warnings, /Carga.*em kg/)
+    assert.match(warnings, /Descanso.*em segundos/)
+    assert.throws(() => materialize(drafts), /Corrija/)
+  }
+  const inline = materialize(scannedTable('', '', '12,5 kg', '2 min')).blocks[0].rows[0]
+  assert.equal(inline.load, '12,5')
+  assert.equal(inline.rest, '120')
+})
+
+test('Uma unidade desconhecida unida ao título não desloca a carga para repetições', () => {
+  const drafts = scannedTable('(lb)', '(h)', '12,5', '2', true)
+  const row = drafts[0].rows[0]
+  assert.equal(row.reps, '12')
+  assert.match(row.load, /lb/)
+  assert.match(issues(row).join(' '), /Descanso/)
+  assert.throws(() => materialize(drafts), /Corrija/)
+})

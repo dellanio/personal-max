@@ -33,13 +33,40 @@ function groupLines(page: TextRun[], number: number): Line[] {
     }
   })
 }
+const measurement = /^(?:carga|peso|load|descanso|intervalo|pausa|recupera[çc][ãa]o|rest)\b/i
 function header(items: TextRun[]): Anchor[] {
-  const titles = items.map((r) => r.text),
-    match = columns(titles)
-  return fields
-    .filter((k) => match[k] >= 0)
-    .map((key) => ({ key, x: items[match[key]].x, header: titles[match[key]] }))
-    .sort((a, b) => a.x - b.x)
+  // A unidade pode ser outra palavra no TSV ou vir junto do título. Mantenha
+  // a coluna mesmo que a unidade não seja compatível com a ficha.
+  const titles = items.map((r) => r.text)
+  const match = columns(titles.map((title) => title.match(measurement)?.[0] ?? title))
+  const keys = fields.filter((k) => match[k] >= 0).sort((a, b) => match[a] - match[b])
+  return keys.map((key, i) => {
+    const start = match[key]
+    const end = i + 1 < keys.length ? match[keys[i + 1]] : titles.length
+    return { key, x: items[start].x, header: titles.slice(start, end).join(' ') }
+  })
+}
+
+function withUnit(value: string, anchor: Anchor, scanned: boolean) {
+  const numeric = /^\d+([,.]\d+)?$/.test(value)
+  const unit = anchor.header
+    .replace(measurement, '')
+    .trim()
+    .replace(/^em\s+/i, '')
+    .replace(/[()[\]]/g, '')
+    .trim()
+    .toLowerCase()
+  if (!unit && (!scanned || !numeric)) return value
+  if (anchor.key === 'load') {
+    if (/^(?:kg|kilos?|quilos?)$/.test(unit)) return value
+  } else {
+    if (/^(?:s|segs?\.?|segundos?)$/.test(unit)) return value
+    if (/^min(?:utos?)?\.?$/.test(unit)) return numeric ? value + ' min' : value
+    if (/^mm[: ]ss$/.test(unit) && value.includes(':')) return value
+  }
+  // A tabela de saída usa kg e segundos. Preserve a dúvida no campo editável
+  // para que a validação bloqueie a gravação até uma correção explícita.
+  return value + ' (' + (unit || '?') + ')'
 }
 function cells(line: Line, anchors: Anchor[]) {
   const row: Partial<Record<Field, string>> = {}
@@ -139,6 +166,12 @@ export function parsePdfPages(
           continue
         }
         data = inline
+      } else {
+        for (const anchor of anchors) {
+          const key = anchor.key
+          if ((key === 'load' || key === 'rest') && data[key] && !/^[-–—]$/.test(data[key]))
+            data[key] = withUnit(data[key], anchor, items[0].font === 'ocr')
+        }
       }
       const exercise = removeIndex(data.exercise || '')
       if (!exercise || !/[a-zá-ú]/i.test(exercise)) continue
@@ -146,12 +179,6 @@ export function parsePdfPages(
       data.exercise = exercise
       data.title = data.title || group
       if (data.load && /^[-–—]$/.test(data.load)) data.load = ''
-      if (
-        data.rest &&
-        /\bmin(?:utos?)?\b/i.test(anchors.find((a) => a.key === 'rest')?.header || '') &&
-        /^\d+([,.]\d+)?$/.test(data.rest)
-      )
-        data.rest += ' min'
       // Free notes and arbitrary page text must never travel into a published draft.
       data.note = ''
       rows.push(fields.map((k) => data[k] || ''))

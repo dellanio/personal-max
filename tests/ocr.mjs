@@ -189,16 +189,26 @@ try {
   await btn('Trocar arquivo').click()
   const table = new jsPDF({ compress: true })
   await scan(table, [
-    ['Exercício', 'Séries', 'Reps', 'Carga', 'Descanso'],
-    ['Rosca direta', '3', '12', '8,5 kg', '60 s'],
+    ['Exercício', 'Séries', 'Reps', 'Carga (kg)', 'Descanso (min)'],
+    ['Rosca direta', '3', '12', '8,5', '2'],
+  ])
+  table.addPage()
+  await scan(table, [
+    ['Exercício', 'Séries', 'Reps', 'Carga (lb)', 'Descanso (s)'],
+    ['Supino reto com barra', '3', '10', '12,5', '60'],
   ])
   await upload(table)
   await start.click()
   await modal.getByText(/OCR concluído/).waitFor({ timeout: 30000 })
-  assert.equal(await origins.count(), 1, await modal.innerText())
+  assert.equal(await origins.count(), 2, await modal.innerText())
   await btn('Revisar treinos').click()
-  assert.equal(await modal.getByLabel('Carga (kg)', { exact: true }).inputValue(), '8,5')
-  assert.equal(await modal.getByLabel('Descanso (s)', { exact: true }).inputValue(), '60')
+  assert.equal(await lines.first().getByLabel('Carga (kg)', { exact: true }).inputValue(), '8,5')
+  assert.equal(await lines.first().getByLabel('Descanso (s)', { exact: true }).inputValue(), '120')
+  const pounds = lines.nth(1)
+  const choice = pounds.getByLabel('Exercício do catálogo')
+  if (!(await choice.inputValue())) await choice.selectOption('73')
+  await pounds.getByRole('checkbox').check()
+  assert.match(await pounds.getByRole('alert').innerText(), /Carga.*em kg/)
   const confirmation = lines.first().getByRole('checkbox')
   await confirmation.check()
   assert.ok(await apply.isDisabled(), 'As exclusões continuam válidas depois de confirmar a leitura')
@@ -208,6 +218,10 @@ try {
   assert.equal(await confirmation.isChecked(), false)
   assert.ok(await apply.isDisabled())
   await confirmation.check()
+  assert.ok(await apply.isDisabled(), 'A carga em libras exige correção mesmo com a linha conferida')
+  await pounds.getByLabel('Carga (kg)', { exact: true }).fill('5,67')
+  assert.equal(await pounds.getByRole('checkbox').isChecked(), false)
+  await pounds.getByRole('checkbox').check()
   assert.ok(await apply.isEnabled())
   assert.deepEqual((await state()).data, current.data)
   assert.deepEqual(external, [])
