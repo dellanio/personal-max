@@ -541,6 +541,7 @@ export default function Student({
   const exercise = (row: Row, choice?: string) =>
     active.library.find((e) => e.id === (choice ?? row.exercise))!
   const movement = r && exercise(r, next?.alternative)
+  const movementKey = JSON.stringify([r?.id, movement?.id])
   const plannedLoad = (s: SetLog) => {
     const key = loadKey(s)
     return progress && Object.hasOwn(progress.loads, key) ? progress.loads[key] : s.load
@@ -918,7 +919,7 @@ export default function Student({
                   {plannedLoad(following) && ' · ' + plannedLoad(following) + ' kg'}
                 </p>
               )}
-              <Media key={r.id + movement.id} e={movement} />
+              <Media key={'media:' + movementKey} e={movement} />
               <div className="metrics">
                 <div>
                   <small>{group && !group.drops ? 'Volta' : 'Série'}</small>
@@ -1041,7 +1042,7 @@ export default function Student({
                     .join('\n')}
                 </p>
               )}
-              <TechniqueGuide key={r.id + movement.id} e={movement} />
+              <TechniqueGuide key={'guide:' + movementKey} e={movement} />
               <div className="setList">
                 {all.map((step, i) => {
                   if (step.row !== r.id) return null
