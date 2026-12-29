@@ -149,6 +149,42 @@ async function scenario(context, url, mode) {
   const started = a.waitForResponse((r) => new URL(r.url()).searchParams.get('active') === String(version))
   await click(a, 'Iniciar treino')
   await (await started).finished()
+  if (mode === 'recarregar durante uma edição') {
+    const other = await open()
+    await button(other, 'Concluir série').waitFor()
+    await context.setOffline(true)
+    await other.evaluate(
+      () =>
+        new Promise((resolve) => {
+          const key = Object.keys(localStorage).find((k) => k.startsWith('personalmax:v'))
+          const wait = Promise.withResolvers()
+          window.releaseEdit = wait.resolve
+          navigator.locks.request(key, () => {
+            resolve()
+            return wait.promise
+          })
+        }),
+    )
+    await a.getByLabel('Repetições feitas').fill('6')
+    await a.locator('#load').fill('15')
+    await a.getByLabel('Esforço (RPE)').selectOption('8')
+    await a.getByLabel('Dificuldade').selectOption('Difícil')
+    await a.getByLabel('Senti desconforto').check()
+    await a.reload({ waitUntil: 'domcontentloaded' })
+    await a.locator('#load').waitFor()
+    await other.evaluate(() => window.releaseEdit())
+    assert.ok(
+      await a.getByLabel('Senti desconforto').isChecked(),
+      'Recarregar durante a gravação deve preservar a indicação de desconforto',
+    )
+    assert.equal(await a.getByLabel('Dificuldade').inputValue(), 'Difícil')
+    assert.equal(await a.getByLabel('Esforço (RPE)').inputValue(), '8')
+    assert.equal(await a.locator('#load').inputValue(), '15')
+    assert.equal(await a.getByLabel('Repetições feitas').inputValue(), '6')
+    await other.getByRole('button', { name: 'Interromper e registrar relato' }).waitFor()
+    await a.waitForFunction(() => !JSON.stringify(sessionStorage).includes('discomfort'))
+    return
+  }
   if (mode === 'troca durante a conclusão') {
     const other = await open()
     await button(other, 'Concluir série').waitFor()
@@ -328,6 +364,7 @@ async function scenario(context, url, mode) {
 export async function restrictionTabs(browser, url) {
   const failures = []
   for (const mode of [
+    'recarregar durante uma edição',
     'suspensões consecutivas',
     'revogação concorrente',
     'troca durante a conclusão',

@@ -86,6 +86,34 @@ function sameStep(p: Progress, expected: Progress) {
     p.sets.length === expected.sets.length
   )
 }
+type Inputs = Pick<Progress, 'actual' | 'feedback' | 'loads'>
+const inputKey = (p: Progress, barrier?: string) =>
+  JSON.stringify([p.id, p.started, p.sheet.version, p.stepId, p.sets.length, barrier])
+function draftInputs({ actual, feedback, loads }: Inputs): Inputs {
+  return { actual, feedback, loads }
+}
+// Session storage is per tab. Keep only the current fields while their Web Lock
+// is pending, so an immediate reload cannot discard a report of discomfort.
+function restoreInputs(key: string, state: Local): Inputs | undefined {
+  try {
+    const raw = sessionStorage.getItem(key)
+    if (!raw) return
+    const edit = JSON.parse(raw)
+    const p = state.progress
+    if (
+      p &&
+      !state.revoked &&
+      !locked(state) &&
+      edit?.step === inputKey(p, state.barrier) &&
+      edit.fields?.loads
+    ) {
+      return draftInputs(edit.fields)
+    }
+    sessionStorage.removeItem(key)
+  } catch {
+    // The shared copy is still available when session storage is disabled.
+  }
+}
 const blank: Local = { logs: [], queue: [] }
 const mmss = (s: number) =>
   String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
@@ -167,11 +195,16 @@ export default function Student({
   const path = 't/' + token + '?executor=' + executor
   const migration = useRef<string | null>(null)
   const stored = useRef<string | null>(null)
+  const editKey = storage + ':inputs'
+  const resumed = useRef<Inputs | undefined>(undefined)
   const [local, setLocal] = useState<Local>(() => {
     if (preview) return { ...blank, sheet: preview }
     const { local, raw, migrated } = restore(storage, legacy)
     stored.current = raw
     migration.current = migrated
+    resumed.current = restoreInputs(editKey, local)
+    if (resumed.current && local.progress)
+      return { ...local, progress: { ...local.progress, ...resumed.current } }
     return local
   })
   const current = useRef(local),
@@ -272,7 +305,36 @@ export default function Student({
     // Reflect input, completion and undo immediately. The locked write reconciles
     // this optimistic view against any changes from another tab.
     setLocal((state) => apply(state) ?? state)
-    void write(apply)
+    let backup: string | undefined
+    if (
+      !preview &&
+      !fields.sets &&
+      !fields.choices &&
+      (fields.feedback || fields.loads || fields.actual !== undefined)
+    ) {
+      try {
+        backup = JSON.stringify({
+          step: inputKey(progress, local.barrier),
+          fields: draftInputs({ ...progress, ...fields }),
+        })
+        sessionStorage.setItem(editKey, backup)
+      } catch {
+        // Continue with the normal shared write when this optional fallback is disabled.
+      }
+    }
+    void write(apply).then((next) => {
+      if (!backup) return
+      try {
+        // A later keystroke owns its own copy. Discard obsolete edits on conflict.
+        if (
+          (!next || stored.current === JSON.stringify(next)) &&
+          sessionStorage.getItem(editKey) === backup
+        )
+          sessionStorage.removeItem(editKey)
+      } catch {
+        // Browsers can revoke storage access while waiting for the lock.
+      }
+    })
   }
   function decidePartial(send: boolean) {
     const shown = new Set(local.held?.map((entry) => entry.id))
@@ -457,6 +519,10 @@ export default function Student({
   }
   useEffect(() => {
     if (preview) return
+    if (resumed.current) {
+      patch(resumed.current)
+      resumed.current = undefined
+    }
 
     const changed = (event: StorageEvent) => {
       if (event.key === storage || !event.key) adoptLatest()
@@ -556,6 +622,11 @@ export default function Student({
         return
       }
       localStorage.removeItem(storage)
+      try {
+        sessionStorage.removeItem(editKey)
+      } catch {
+        /* Optional per-tab storage. */
+      }
       stored.current = null
       localStorage.removeItem(legacy)
       cleared.current = true
