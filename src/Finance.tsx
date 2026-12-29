@@ -27,6 +27,18 @@ type Target = { student: Student; invoice: Invoice }
 type Task =
   | { type: 'edit' | 'duplicate' | 'remove' | 'settle' | 'contact'; target: Target }
   | { type: 'new' | 'payment'; target?: undefined }
+// Match the roster number in the calendar, before sorting or filtering bills.
+// Put the number first so it remains visible on narrow screens.
+function studentNames(students: Student[]) {
+  const counts = new Map<string, number>()
+  for (const { name } of students) counts.set(clean(name), (counts.get(clean(name)) ?? 0) + 1)
+  return new Map(
+    students.map(({ id, name }, index) => [
+      id,
+      counts.get(clean(name)) === 1 ? name : 'Aluno ' + (index + 1) + ' · ' + name,
+    ]),
+  )
+}
 const formatPeriod = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' })
 export function Finance({
   data,
@@ -42,6 +54,7 @@ export function Finance({
     [period, setPeriod] = useState(''),
     [q, search] = useState('')
   const [method, setMethod] = useState(data.payment?.method || 'pix')
+  const names = studentNames(data.students)
   const bills = collectBills(data),
     target = task?.target
   const periods = [...new Set(bills.map(({ invoice }) => invoice.due.slice(0, 7)))].sort().reverse()
@@ -49,7 +62,7 @@ export function Finance({
   const visible = months.filter(
     (x) =>
       (filter === 'Todas' || x.status === filter) &&
-      clean(x.student.name + ' ' + x.invoice.plan).includes(clean(q)),
+      clean(names.get(x.student.id) + ' ' + x.invoice.plan).includes(clean(q)),
   )
   const close = () => open(undefined)
   function summary(name: string, icon: React.ReactNode) {
@@ -141,7 +154,9 @@ export function Finance({
           </button>
         </div>
       </div>
-      {uid && <DirectReceipts billing={billing} bills={bills} flush={flush} refresh={refresh} />}
+      {uid && (
+        <DirectReceipts billing={billing} names={names} bills={bills} flush={flush} refresh={refresh} />
+      )}
       <div className="between period">
         <label className="inline">
           <CalendarDays size={17} />
@@ -184,9 +199,10 @@ export function Finance({
         </div>
         {visible.map((t) => {
           const { student: s, invoice: i } = t
+          const name = names.get(s.id)!
           return (
-            <div className="financeGrid managementRow" key={i.id}>
-              <StudentLabel s={s} subtitle={i.plan} />
+            <div className="financeGrid managementRow" key={s.id + '/' + i.id}>
+              <StudentLabel s={s} name={name} subtitle={i.plan} />
               <div className="doubleInfo">
                 <small>Vencimento</small>
                 <b>{formatDate(i.due)}</b>
@@ -208,13 +224,17 @@ export function Finance({
               <div className="recordButtons">
                 {!i.paid && (
                   <>
-                    <button className="btn" onClick={() => open({ type: 'settle', target: t })}>
+                    <button
+                      className="btn"
+                      aria-label={name !== s.name ? 'Dar baixa de ' + name : undefined}
+                      onClick={() => open({ type: 'settle', target: t })}
+                    >
                       <Check />
                       Dar baixa
                     </button>
                     <button
                       className="icon"
-                      aria-label={'Lembrar ' + s.name}
+                      aria-label={'Lembrar ' + name}
                       title="Preparar lembrete"
                       onClick={() => open({ type: 'contact', target: t })}
                     >
@@ -222,7 +242,7 @@ export function Finance({
                     </button>
                   </>
                 )}
-                <Menu title={'Opções da cobrança de ' + s.name} items={options(t)}>
+                <Menu title={'Opções da cobrança de ' + name} items={options(t)}>
                   <Ellipsis />
                 </Menu>
               </div>
@@ -349,7 +369,7 @@ export function Finance({
             }}
           >
             {target ? (
-              <StudentLabel s={target.student} />
+              <StudentLabel s={target.student} name={names.get(target.student.id)} />
             ) : (
               <label className="formLabel">
                 Aluno
@@ -359,7 +379,7 @@ export function Finance({
                   </option>
                   {data.students.map((s) => (
                     <option value={s.id} key={s.id}>
-                      {s.name}
+                      {names.get(s.id)}
                     </option>
                   ))}
                 </select>
@@ -399,7 +419,13 @@ export function Finance({
         </Modal>
       )}
       {target && task.type === 'contact' && (
-        <Contact data={data} s={target.student} bill={target.invoice} close={close} />
+        <Contact
+          data={data}
+          s={target.student}
+          name={names.get(target.student.id)}
+          bill={target.invoice}
+          close={close}
+        />
       )}
       {target && (task.type === 'settle' || task.type === 'remove') && (
         <Modal
@@ -439,7 +465,7 @@ export function Finance({
               status('Todas')
             }}
           >
-            <StudentLabel s={target.student} subtitle={current!.plan} />
+            <StudentLabel s={target.student} name={names.get(target.student.id)} subtitle={current!.plan} />
             <div className="notice between">
               <span>Vencimento em {formatDate(current!.due)}</span>
               <strong>{money(current!.amount)}</strong>

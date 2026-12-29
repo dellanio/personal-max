@@ -9,6 +9,7 @@ import { paymentStates, type HostedLink, type Connection } from './billingModel'
 export type BillingSync = { flush: () => Promise<number>; refresh: () => Promise<void> }
 type Props = BillingSync & {
   billing: ReturnType<typeof useBilling>
+  names: Map<string, string>
   bills: ReturnType<typeof collectBills>
 }
 const title: Record<Connection, string> = {
@@ -19,7 +20,7 @@ const title: Record<Connection, string> = {
   pending: 'Cadastro pendente',
 }
 const refKey = (student: string, invoice: string) => JSON.stringify([student, invoice])
-export function DirectReceipts({ billing, bills, flush, refresh }: Props) {
+export function DirectReceipts({ billing, names, bills, flush, refresh }: Props) {
   const { config, busy, error, run, reload, path } = billing
   const [choice, pick] = useState('')
   const [checkout, link] = useState<HostedLink & { invoiceKey: string }>()
@@ -174,7 +175,8 @@ export function DirectReceipts({ billing, bills, flush, refresh }: Props) {
                 if (invoice.paid && !recent.has(k)) return null
                 return (
                   <option key={k} value={k}>
-                    {student.name} · {invoice.plan} · {formatDate(invoice.due)} · {money(invoice.amount)}
+                    {names.get(student.id)} · {invoice.plan} · {formatDate(invoice.due)} ·{' '}
+                    {money(invoice.amount)}
                   </option>
                 )
               })}
@@ -182,13 +184,14 @@ export function DirectReceipts({ billing, bills, flush, refresh }: Props) {
                 .filter((r) => !bills.some((b) => b.student.id === r.student && b.invoice.id === r.invoice))
                 .map((r) => (
                   <option key={r.id} value={refKey(r.student, r.invoice)}>
-                    Cobrança removida · {money(r.amount)} · {r.id.slice(0, 8)}
+                    {names.get(r.student)} · Cobrança removida · {money(r.amount)} · {r.id.slice(0, 8)}
                   </option>
                 ))}
             </select>
           </label>
           {order && (
             <div className="billingState" role="status">
+              <strong>{names.get(order.student)}</strong>
               <b>{money(order.amount)}</b>
               <span>{paymentStates[order.status]}</span>
             </div>

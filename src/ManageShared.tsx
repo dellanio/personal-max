@@ -4,12 +4,20 @@ import { Avatar, Modal } from './common'
 import { type Student, type Workspace } from './model'
 import { reminder, type Invoice } from './management'
 export type ManageProps = { data: Workspace; save: (data: Workspace, message: string) => Promise<void> }
-export function StudentLabel({ s, subtitle }: { s: Student; subtitle?: string }) {
+export function StudentLabel({
+  s,
+  subtitle,
+  name = s.name,
+}: {
+  s: Student
+  subtitle?: string
+  name?: string
+}) {
   return (
     <div className="inline nameCell">
       <Avatar person={s} size={38} />
       <div className="twoLines">
-        <strong>{s.name}</strong>
+        <strong>{name}</strong>
         <small>{subtitle || s.goal}</small>
       </div>
     </div>
@@ -20,11 +28,13 @@ export function Contact({
   close,
   data,
   bill,
+  name,
 }: {
   s: Student
   close: () => void
   data: Workspace
   bill?: Invoice
+  name?: string
 }) {
   const [text, message] = useState(reminder(s, bill, data.payment)),
     [copied, copy] = useState(false),
@@ -32,7 +42,7 @@ export function Contact({
   return (
     <Modal title={bill ? 'Lembrete de cobrança' : 'Contato com aluno'} close={close}>
       <div className="stack">
-        <StudentLabel s={s} subtitle={s.phone ? '+' + s.phone : 'WhatsApp não cadastrado'} />
+        <StudentLabel s={s} name={name} subtitle={s.phone ? '+' + s.phone : 'WhatsApp não cadastrado'} />
         <label className="formLabel">
           Mensagem
           <textarea
