@@ -8,6 +8,7 @@ import { dirname, resolve, sep } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { pathToFileURL } from 'node:url'
 import { strFromU8, unzipSync } from 'fflate'
+import { prepareRecovery } from './recovery.mjs'
 import { mailbox } from './mailbox.mjs'
 
 const history = {
@@ -41,9 +42,13 @@ function client() {
   let cookie = ''
   return async (path, body, status = 200, method = body ? 'POST' : 'GET') => {
     const res = await fetch('http://127.0.0.1:' + port + '/api/' + path, {
-      headers: { cookie, 'X-Personal-Max': '1', 'Content-Type': 'application/json' },
+      headers: {
+        cookie,
+        'X-Personal-Max': '1',
+        ...(body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
+      },
       method,
-      body: JSON.stringify(body),
+      body: body instanceof FormData ? body : JSON.stringify(body),
     })
     assert.equal(res.status, status, path.split('/')[0])
     if (res.headers.has('set-cookie')) cookie = res.headers.get('set-cookie').split(';')[0]
@@ -86,7 +91,7 @@ async function rehearse(sequence, smtp) {
         PORT: String(port),
         DATA_DIR: resolve(folder, 'data'),
         ASSESSMENT_KEY_FILE: resolve(folder, 'key'),
-        ...smtp.env,
+        ...(version === '1.2' ? smtp.env : {}),
       },
       stdio: ['ignore', 'pipe', 'inherit'],
     })
@@ -192,18 +197,45 @@ async function rehearse(sequence, smtp) {
         })
       await verify()
     }
+    const events = access
+      ? await prepareRecovery({
+          owner,
+          guest,
+          workspaceId,
+          current,
+          link,
+          workout,
+          lateId: id(),
+          url: 'http://127.0.0.1:' + port,
+        })
+      : null
     await stop()
     const restored = mkdtempSync(resolve(temp, 'restored-'))
     for (const target of ['key', 'data'])
       cpSync(resolve(folder, target), resolve(restored, target), { recursive: true })
+    if (events) {
+      await start()
+      await events.replay()
+      await owner(portal, { previous: access.id }, 200, 'DELETE')
+      await pupil('portal/home', undefined, 401)
+      await events.check()
+      await stop()
+    }
     folder = restored
     await start()
     await verify()
-    if (access) {
+    if (events) {
+      // Still isolated. The snapshot predates the deletion, revocations and new session.
+      await assert.rejects(events.check, /A exclusão precisa ser reaplicada/)
+      await events.replay()
       assert.match(JSON.stringify(await owner(calendar)), /America\/Sao_Paulo/)
       await owner(portal, { previous: access.id }, 200, 'DELETE')
       await start()
       await pupil('portal/home', undefined, 401)
+      await events.check()
+      integrity(resolve(folder, 'data'))
+      assert.equal((await owner(assessment))[0].notes, 'REGISTRO_RESTRITO')
+      console.log('OK · exclusão, mídias, revogações e nova sessão reconciliadas após restauração')
       assert.deepEqual((await guest(link)).sheet, original)
     }
     console.log(
