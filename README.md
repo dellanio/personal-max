@@ -10,7 +10,7 @@ O ambiente interno reúne **1.014 exercícios**. O lote F05 chega a 600 cadastro
 
 Os dois lotes têm revisões independentes. O F05 inclui 330 novos cadastros e troca as fotos por vídeo em 60 exercícios anteriores. O filtro **Com vídeo** considera os vídeos gravados e as animações pré-renderizadas. O filtro **3D** seleciona os modelos que permitem girar a câmera.
 
-Consulte o [guia da biblioteca](docs/BIBLIOTECA.md), a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx) e as [instruções para revisar o piloto e os lotes](docs/biblioteca/REVISAO.md). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado continua com 270 exercícios e 124 vídeos.
+Consulte o [guia da biblioteca](docs/BIBLIOTECA.md), a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx) e as [instruções para revisar o piloto e os lotes](docs/biblioteca/REVISAO.md). O uso com alunos depende de revisão profissional e de direitos. O catálogo compilado continua com 270 exercícios e 124 vídeos. **Não distribua a seleção inicial.** A [verificação B03](docs/BIBLIOTECA.md#direitos-das-fotos-da-seleção-inicial) exige comprovar os direitos ou substituir os 146 pares de fotos do Free Exercise DB.
 
 ## Novidades da versão 2.0
 

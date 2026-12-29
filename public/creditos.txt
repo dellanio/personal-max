@@ -4,7 +4,8 @@ Vídeos e miniaturas — trechos sem áudio de até oito segundos, redimensionad
 CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
 CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/
 
-Fotos — Free Exercise DB, Unlicense (https://github.com/yuhonas/free-exercise-db/blob/main/LICENSE). Para cada exercício usamos as imagens 0.jpg e 1.jpg do mesmo diretório, convertidas para WebP. O endereço indica a primeira foto.
+Fotos — Free Exercise DB. As fotos 0.jpg e 1.jpg de cada diretório foram convertidas para WebP. O endereço indica a primeira foto. A Unlicense do inventário JSON não comprova direitos sobre as fotos. Distribuição pendente de comprovação ou substituição.
+Referência — https://github.com/yuhonas/free-exercise-db/issues/13
 
 Agachamento livre — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/615/4a49b327-60a9-4e14-838f-42146a0f8c47.mp4
 Leg press 45° — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/371/ead7ed04-41e9-46f2-86c4-72694229ba72.mp4
@@ -67,33 +68,33 @@ Encolhimento — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/570
 Afundo no Smith — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1593/7a191c6a-5fa5-49d0-b62c-8e7d609a6e21.mp4
 Rosca martelo na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/275/aa8b1e86-f7ab-45c1-8bc7-19275b47cacb.mp4
 Crucifixo sentado — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/1922/ca41bcdc-e07b-40d3-a8c5-49cc59713710.MP4
-Cadeira extensora — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg
-Prancha isométrica — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg
-Flexão de braços — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg
-Abdominal tradicional — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/0.jpg
-Agachamento sem carga — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg
-Círculos com os braços — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arm_Circles/0.jpg
-Rotação de ombros — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Circles/0.jpg
-Mobilidade de tornozelo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_Circles/0.jpg
-Mobilidade de quadril — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Hip_Circles/0.jpg
-Gato e camelo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cat_Stretch/0.jpg
-Caminhada com as mãos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inchworm/0.jpg
-Círculos com os joelhos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Circles/0.jpg
-Alongamento de posterior — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hamstring_Stretch/0.jpg
-Alongamento de tríceps — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Stretch/0.jpg
-Alongamento de ombro — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Stretch/0.jpg
-Torção da coluna — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spinal_Stretch/0.jpg
-Alongamento de quadríceps — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Quad_Stretch/0.jpg
-Alongamento de panturrilha — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Stretch_Hands_Against_Wall/0.jpg
-Alongamento dorsal — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upper_Back_Stretch/0.jpg
-Alongamento global — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Worlds_Greatest_Stretch/0.jpg
-Inclinação lateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Lateral_Stretch/0.jpg
-Coice de glúteos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Glute_Kickback/0.jpg
-Prancha lateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/0.jpg
-Escalador — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg
-Giro russo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/0.jpg
-Bicicleta ergométrica — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/0.jpg
-Flexão aberta — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Up_Wide/0.jpg
+Cadeira extensora — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Extensions/0.jpg
+Prancha isométrica — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg
+Flexão de braços — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pushups/0.jpg
+Abdominal tradicional — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/0.jpg
+Agachamento sem carga — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Squat/0.jpg
+Círculos com os braços — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arm_Circles/0.jpg
+Rotação de ombros — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Circles/0.jpg
+Mobilidade de tornozelo — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_Circles/0.jpg
+Mobilidade de quadril — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Hip_Circles/0.jpg
+Gato e camelo — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cat_Stretch/0.jpg
+Caminhada com as mãos — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inchworm/0.jpg
+Círculos com os joelhos — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Circles/0.jpg
+Alongamento de posterior — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hamstring_Stretch/0.jpg
+Alongamento de tríceps — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Triceps_Stretch/0.jpg
+Alongamento de ombro — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Stretch/0.jpg
+Torção da coluna — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spinal_Stretch/0.jpg
+Alongamento de quadríceps — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Quad_Stretch/0.jpg
+Alongamento de panturrilha — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Stretch_Hands_Against_Wall/0.jpg
+Alongamento dorsal — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upper_Back_Stretch/0.jpg
+Alongamento global — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Worlds_Greatest_Stretch/0.jpg
+Inclinação lateral — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Lateral_Stretch/0.jpg
+Coice de glúteos — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Glute_Kickback/0.jpg
+Prancha lateral — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/0.jpg
+Escalador — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg
+Giro russo — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/0.jpg
+Bicicleta ergométrica — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bicycling_Stationary/0.jpg
+Flexão aberta — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Up_Wide/0.jpg
 Rosca simultânea com halteres — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/92/4b2bd6aa-6104-48c1-a7db-4a333dc2aff0.mp4
 Elevação lateral unilateral na polia — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/349/c4f0a4e3-fac5-427e-952e-32f68f759730.mp4
 Flexora em pé unilateral — Goulart (CC BY-SA 4.0) https://wger.de/media/exercise-video/367/514f8af8-876e-43c5-9b44-54c984d94f88.mp4
@@ -137,125 +138,125 @@ Caminhada unilateral com kettlebell — Taco fleur (CC BY-SA 4.0) Kettlebell Far
 Afundo com rotação e kettlebell — Taco fleur (CC BY-SA 4.0) Kettlebell Lunge and Twist.webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Lunge_and_Twist.webm
 Agachamento com kettlebells nos ombros — Taco fleur (CC BY-SA 4.0) Kettlebell Racked Squats (side view).webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Racked_Squats_(side_view).webm
 Moinho com kettlebell — Taco Fleur (CC BY-SA 4.0) Kettlebell Windmill.webm — https://commons.wikimedia.org/wiki/File:Kettlebell_Windmill.webm
-Elíptico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elliptical_Trainer/0.jpg
-Remo ergométrico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rowing_Stationary/0.jpg
-Caminhada na esteira — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Walking_Treadmill/0.jpg
-Corrida na esteira — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Running_Treadmill/0.jpg
-Bicicleta horizontal — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Recumbent_Bike/0.jpg
-Escada ergométrica — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Step_Mill/0.jpg
-Skipping alto — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Fast_Skipping/0.jpg
-Passada carioca — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Carioca_Quick_Step/0.jpg
-Empurrar trenó — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Prowler_Sprint/0.jpg
-Salto do sapo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Frog_Hops/0.jpg
-Salto na caixa — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Box_Jump/0.jpg
-Salto lateral na caixa — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Box_Jump/0.jpg
-Salto com joelhos ao peito — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Tuck_Jump/0.jpg
-Salto do patinador — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Bound/0.jpg
-Flexão explosiva — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Push-up/0.jpg
-Agachamento com salto — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Freehand_Jump_Squat/0.jpg
-Salto horizontal — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Long_Jump/0.jpg
-Afundo com salto — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Jump/0.jpg
-Salto estrela — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Star_Jump/0.jpg
-Arremesso de bola ao chão — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Slam/0.jpg
-Passe de peito com bola — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Medicine_Ball_Chest_Pass/0.jpg
-Rotação em dupla com bola — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Medicine_Ball_Full_Twist/0.jpg
-Caminhada do fazendeiro com barras — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/0.jpg
-Subida com elevação do joelho — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Step-up_with_Knee_Raise/0.jpg
-Deslocamento aranha — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spider_Crawl/0.jpg
-Flexão com rotação lateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg
-Passada sem carga — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Walking_Lunge/0.jpg
-Remada em suspensão — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Row/0.jpg
-Agachamento dividido em suspensão — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Split_Squat/0.jpg
-Abdominal invertido em suspensão — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Reverse_Crunch/0.jpg
-Abdominal bicicleta — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/0.jpg
-Toque alternado nos calcanhares — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Heel_Touchers/0.jpg
-Inseto morto — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg
-Abdominal cruzado — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross-Body_Crunch/0.jpg
-Tesoura vertical — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flutter_Kicks/0.jpg
-Abdominal canivete — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Jackknife_Sit-Up/0.jpg
-Abdominal reverso — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/0.jpg
-Canivete lateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Jackknife/0.jpg
-Abdominal com recolhimento de pernas — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Pull-In/0.jpg
-Abdominal com pernas flexionadas — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Tuck_Crunch/0.jpg
-Pallof press — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/0.jpg
-Lenhador na polia — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Wood_Chop/0.jpg
-Abdominal na polia alta — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/0.jpg
-Giro russo na polia com bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Russian_Twists/0.jpg
-Abdominal na máquina — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg
-Abdominal com pernas na bola — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunch_-_Legs_On_Exercise_Ball/0.jpg
-Abdominal sobre a bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Crunch/0.jpg
-Flexão de quadril na bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Pull-In/0.jpg
-Flexão de joelhos na bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ball_Leg_Curl/0.jpg
-Ponte na bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Physioball_Hip_Bridge/0.jpg
-Flexão com pés na bola suíça — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_With_Feet_On_An_Exercise_Ball/0.jpg
-Ponte unilateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single_Leg_Glute_Bridge/0.jpg
-Ponte de glúteos no solo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt_Lift_Bridge/0.jpg
-Abertura com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Pull_Apart/0.jpg
-Adução de quadril com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Hip_Adductions/0.jpg
-Rotação externa com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation_with_Band/0.jpg
-Rotação interna com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Internal_Rotation_with_Band/0.jpg
-Extensão de quadril com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hip_Extension_with_Bands/0.jpg
-Flexão de quadril com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hip_Flexion_with_Band/0.jpg
-Caminhada com miniband — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Monster_Walk/0.jpg
-Desenvolvimento com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Press_-_With_Bands/0.jpg
-Agachamento com barra e elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Squats_-_With_Bands/0.jpg
-Elevação lateral com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Raise_-_With_Bands/0.jpg
-Supino com barra e elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Press_-_With_Bands/0.jpg
-Bom dia com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Good_Morning/0.jpg
-Flexão de joelho sentada com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Band_Hamstring_Curl/0.jpg
-Panturrilha com elástico — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Raises_-_With_Bands/0.jpg
-Liberação de panturrilha — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calves-SMR/0.jpg
-Liberação de posterior — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hamstring-SMR/0.jpg
-Liberação de quadríceps — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Quadriceps-SMR/0.jpg
-Liberação de glúteos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Piriformis-SMR/0.jpg
-Liberação dorsal — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Latissimus_Dorsi-SMR/0.jpg
-Liberação da região escapular — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rhomboids-SMR/0.jpg
-Mobilidade dinâmica de costas — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dynamic_Back_Stretch/0.jpg
-Abertura dinâmica de peito — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dynamic_Chest_Stretch/0.jpg
-Círculos com os cotovelos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbow_Circles/0.jpg
-Balanço frontal de perna — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Leg_Raises/0.jpg
-Círculos com os punhos — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wrist_Circles/0.jpg
-Rotação do tronco em pé com bola — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Torso_Rotation/0.jpg
-Círculos de quadril em quatro apoios — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hip_Circles_prone/0.jpg
-Alongamento do flexor de quadril — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Hip_Flexor/0.jpg
-Postura da criança — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Childs_Pose/0.jpg
-Alongamento de peitoral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Behind_Head_Chest_Stretch/0.jpg
-Joelhos ao peito — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hug_Knees_To_Chest/0.jpg
-Alongamento de antebraços — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Forearm_Stretch/0.jpg
-Alongamento de bíceps — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Stretch/0.jpg
-Alongamento assistido de glúteo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Glute/0.jpg
-Alongamento de adutores — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Intermediate_Groin_Stretch/0.jpg
-Alongamento de sóleo — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Soleus_And_Achilles_Stretch/0.jpg
-Remada unilateral com kettlebell — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Row/0.jpg
-Terra unilateral com kettlebell — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_One-Legged_Deadlift/0.jpg
-Oito com kettlebell — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Figure_8/0.jpg
-Thruster com kettlebell — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Thruster/0.jpg
-Desenvolvimento sentado com kettlebell — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Seated_Press/0.jpg
-Agachamento com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Squat/0.jpg
-Afundo reverso com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Rear_Lunge/0.jpg
-Subida no banco com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg
-Agachamento sumô com halter — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/0.jpg
-Cadeira extensora unilateral — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/0.jpg
-Panturrilha no leg press — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/0.jpg
-Coice na polia — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Legged_Cable_Kickback/0.jpg
-Rosca concentrada — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Concentration_Curls/0.jpg
-Desenvolvimento Arnold — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg
-Rosca Zottman — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zottman_Curl/0.jpg
-Rosca inversa com barra — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/0.jpg
-Flexão de punho na polia — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Wrist_Curl/0.jpg
-Extensão de punho com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench/0.jpg
-Remada com halteres no banco inclinado — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg
-Crucifixo inclinado com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Flyes/0.jpg
-Supino no chão com halteres — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/0.jpg
-Supino fechado — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg
-Remada invertida — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg
-Barra fixa supinada — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/0.jpg
-Retração escapular na barra — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Scapular_Pull-Up/0.jpg
-Flexão inclinada — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/0.jpg
-Flexão declinada — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Push-Up/0.jpg
-Flexão fechada — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_-_Close_Triceps_Position/0.jpg
-Tríceps no banco — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/0.jpg
-Pular corda — Free Exercise DB (Unlicense) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rope_Jumping/0.jpg
+Elíptico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elliptical_Trainer/0.jpg
+Remo ergométrico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rowing_Stationary/0.jpg
+Caminhada na esteira — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Walking_Treadmill/0.jpg
+Corrida na esteira — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Running_Treadmill/0.jpg
+Bicicleta horizontal — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Recumbent_Bike/0.jpg
+Escada ergométrica — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Step_Mill/0.jpg
+Skipping alto — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Fast_Skipping/0.jpg
+Passada carioca — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Carioca_Quick_Step/0.jpg
+Empurrar trenó — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Prowler_Sprint/0.jpg
+Salto do sapo — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Frog_Hops/0.jpg
+Salto na caixa — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Box_Jump/0.jpg
+Salto lateral na caixa — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Box_Jump/0.jpg
+Salto com joelhos ao peito — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Tuck_Jump/0.jpg
+Salto do patinador — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Bound/0.jpg
+Flexão explosiva — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plyo_Push-up/0.jpg
+Agachamento com salto — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Freehand_Jump_Squat/0.jpg
+Salto horizontal — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Long_Jump/0.jpg
+Afundo com salto — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Split_Jump/0.jpg
+Salto estrela — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Star_Jump/0.jpg
+Arremesso de bola ao chão — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Overhead_Slam/0.jpg
+Passe de peito com bola — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Medicine_Ball_Chest_Pass/0.jpg
+Rotação em dupla com bola — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Medicine_Ball_Full_Twist/0.jpg
+Caminhada do fazendeiro com barras — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/0.jpg
+Subida com elevação do joelho — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Step-up_with_Knee_Raise/0.jpg
+Deslocamento aranha — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spider_Crawl/0.jpg
+Flexão com rotação lateral — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push_Up_to_Side_Plank/0.jpg
+Passada sem carga — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bodyweight_Walking_Lunge/0.jpg
+Remada em suspensão — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Row/0.jpg
+Agachamento dividido em suspensão — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Split_Squat/0.jpg
+Abdominal invertido em suspensão — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Reverse_Crunch/0.jpg
+Abdominal bicicleta — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/0.jpg
+Toque alternado nos calcanhares — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternate_Heel_Touchers/0.jpg
+Inseto morto — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg
+Abdominal cruzado — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cross-Body_Crunch/0.jpg
+Tesoura vertical — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flutter_Kicks/0.jpg
+Abdominal canivete — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Jackknife_Sit-Up/0.jpg
+Abdominal reverso — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/0.jpg
+Canivete lateral — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Jackknife/0.jpg
+Abdominal com recolhimento de pernas — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Pull-In/0.jpg
+Abdominal com pernas flexionadas — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Tuck_Crunch/0.jpg
+Pallof press — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/0.jpg
+Lenhador na polia — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Wood_Chop/0.jpg
+Abdominal na polia alta — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/0.jpg
+Giro russo na polia com bola suíça — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Russian_Twists/0.jpg
+Abdominal na máquina — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Crunch_Machine/0.jpg
+Abdominal com pernas na bola — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunch_-_Legs_On_Exercise_Ball/0.jpg
+Abdominal sobre a bola suíça — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Crunch/0.jpg
+Flexão de quadril na bola suíça — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Pull-In/0.jpg
+Flexão de joelhos na bola suíça — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ball_Leg_Curl/0.jpg
+Ponte na bola suíça — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Physioball_Hip_Bridge/0.jpg
+Flexão com pés na bola suíça — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_With_Feet_On_An_Exercise_Ball/0.jpg
+Ponte unilateral — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single_Leg_Glute_Bridge/0.jpg
+Ponte de glúteos no solo — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt_Lift_Bridge/0.jpg
+Abertura com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Pull_Apart/0.jpg
+Adução de quadril com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Hip_Adductions/0.jpg
+Rotação externa com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation_with_Band/0.jpg
+Rotação interna com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Internal_Rotation_with_Band/0.jpg
+Extensão de quadril com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hip_Extension_with_Bands/0.jpg
+Flexão de quadril com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hip_Flexion_with_Band/0.jpg
+Caminhada com miniband — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Monster_Walk/0.jpg
+Desenvolvimento com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Shoulder_Press_-_With_Bands/0.jpg
+Agachamento com barra e elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Squats_-_With_Bands/0.jpg
+Elevação lateral com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lateral_Raise_-_With_Bands/0.jpg
+Supino com barra e elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Press_-_With_Bands/0.jpg
+Bom dia com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Good_Morning/0.jpg
+Flexão de joelho sentada com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Band_Hamstring_Curl/0.jpg
+Panturrilha com elástico — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Raises_-_With_Bands/0.jpg
+Liberação de panturrilha — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calves-SMR/0.jpg
+Liberação de posterior — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hamstring-SMR/0.jpg
+Liberação de quadríceps — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Quadriceps-SMR/0.jpg
+Liberação de glúteos — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Piriformis-SMR/0.jpg
+Liberação dorsal — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Latissimus_Dorsi-SMR/0.jpg
+Liberação da região escapular — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rhomboids-SMR/0.jpg
+Mobilidade dinâmica de costas — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dynamic_Back_Stretch/0.jpg
+Abertura dinâmica de peito — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dynamic_Chest_Stretch/0.jpg
+Círculos com os cotovelos — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbow_Circles/0.jpg
+Balanço frontal de perna — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Front_Leg_Raises/0.jpg
+Círculos com os punhos — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wrist_Circles/0.jpg
+Rotação do tronco em pé com bola — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Torso_Rotation/0.jpg
+Círculos de quadril em quatro apoios — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hip_Circles_prone/0.jpg
+Alongamento do flexor de quadril — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Hip_Flexor/0.jpg
+Postura da criança — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Childs_Pose/0.jpg
+Alongamento de peitoral — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Behind_Head_Chest_Stretch/0.jpg
+Joelhos ao peito — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hug_Knees_To_Chest/0.jpg
+Alongamento de antebraços — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Forearm_Stretch/0.jpg
+Alongamento de bíceps — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Stretch/0.jpg
+Alongamento assistido de glúteo — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Glute/0.jpg
+Alongamento de adutores — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Intermediate_Groin_Stretch/0.jpg
+Alongamento de sóleo — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Soleus_And_Achilles_Stretch/0.jpg
+Remada unilateral com kettlebell — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Row/0.jpg
+Terra unilateral com kettlebell — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_One-Legged_Deadlift/0.jpg
+Oito com kettlebell — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Figure_8/0.jpg
+Thruster com kettlebell — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Thruster/0.jpg
+Desenvolvimento sentado com kettlebell — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kettlebell_Seated_Press/0.jpg
+Agachamento com halteres — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Squat/0.jpg
+Afundo reverso com halteres — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Rear_Lunge/0.jpg
+Subida no banco com halteres — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Step_Ups/0.jpg
+Agachamento sumô com halter — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plie_Dumbbell_Squat/0.jpg
+Cadeira extensora unilateral — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Single-Leg_Leg_Extension/0.jpg
+Panturrilha no leg press — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Press_On_The_Leg_Press_Machine/0.jpg
+Coice na polia — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Legged_Cable_Kickback/0.jpg
+Rosca concentrada — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Concentration_Curls/0.jpg
+Desenvolvimento Arnold — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Arnold_Dumbbell_Press/0.jpg
+Rosca Zottman — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zottman_Curl/0.jpg
+Rosca inversa com barra — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Barbell_Curl/0.jpg
+Flexão de punho na polia — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Wrist_Curl/0.jpg
+Extensão de punho com halteres — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench/0.jpg
+Remada com halteres no banco inclinado — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg
+Crucifixo inclinado com halteres — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Flyes/0.jpg
+Supino no chão com halteres — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Floor_Press/0.jpg
+Supino fechado — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Close-Grip_Barbell_Bench_Press/0.jpg
+Remada invertida — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg
+Barra fixa supinada — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/0.jpg
+Retração escapular na barra — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Scapular_Pull-Up/0.jpg
+Flexão inclinada — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Push-Up/0.jpg
+Flexão declinada — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Push-Up/0.jpg
+Flexão fechada — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Push-Ups_-_Close_Triceps_Position/0.jpg
+Tríceps no banco — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bench_Dips/0.jpg
+Pular corda — Free Exercise DB (direitos das fotos pendentes) https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rope_Jumping/0.jpg
 Flexão na parede — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Push-ups.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Push-ups.webm (trecho a partir de 25,5 s)
 Flexão com joelhos no chão — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Push-ups.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Push-ups.webm (trecho a partir de 52 s)
 Elevação de panturrilhas no solo — Centers for Disease Control and Prevention (domínio público) Muscle Strengthening at Home - Toe Lift.webm — https://commons.wikimedia.org/wiki/File:Muscle_Strengthening_at_Home_-_Toe_Lift.webm (trecho a partir de 10 s)

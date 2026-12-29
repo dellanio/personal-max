@@ -9,7 +9,7 @@ import { test } from 'node:test'
 import { catalog } from '../scripts/libraryCandidates.ts'
 import { technique, alternatives } from '../src/technique.ts'
 import type { Inventory } from '../scripts/libraryAudit.ts'
-import { signature } from '../scripts/libraryAudit.ts'
+import { publishedCredit, signature } from '../scripts/libraryAudit.ts'
 import { releaseSelection } from '../scripts/libraryRelease.ts'
 
 const inventory: Inventory = JSON.parse(readFileSync('docs/biblioteca/revisoes.json', 'utf8'))
@@ -30,6 +30,24 @@ function fixture(batches: number) {
   return copy
 }
 
+test('B03 não transfere a licença do JSON para as fotos nem reescreve a evidência de 1.1', () => {
+  assert.ok(inventory.base.f148.credit.includes('Free Exercise DB (Unlicense)'))
+  for (const batches of [0, 1, 3]) {
+    const released = releaseSelection(catalog, fixture(batches), credits)
+    assert.doesNotMatch(released.credits, /Free Exercise DB [(]Unlicense[)]|Free Exercise DB, Unlicense/)
+    assert.equal(released.credits.match(/Free Exercise DB \(direitos das fotos pendentes\)/g)?.length, 146)
+    assert.match(released.credits, /free-exercise-db\/issues\/13/)
+  }
+})
+
+test('B03 exige o crédito na seção efetivamente publicada e rejeita a licença antiga em duplicidade', () => {
+  const old = inventory.base.f148.credit
+  const current = publishedCredit(old)
+  const moved = credits.replace(current, '') + '\n' + current
+  assert.throws(() => releaseSelection(catalog, fixture(0), moved), /f148: crédito de origem ausente/)
+  assert.throws(() => releaseSelection(catalog, fixture(0), credits + '\n' + old), /licença do JSON/)
+})
+
 test('Antes da revisão a produção preserva integralmente os 270 exercícios da 1.1', () => {
   const selection = releaseSelection(catalog, fixture(0), credits)
   assert.equal(selection.batches, 0)
@@ -42,7 +60,7 @@ test('Antes da revisão a produção preserva integralmente os 270 exercícios d
   for (const e of selection.catalog) {
     const base = inventory.base[e.id]
     assert.equal(signature(e, technique(e.id), base.credit, 'public'), base.signature, e.id)
-    assert.ok(selection.credits.includes(base.credit))
+    assert.ok(selection.credits.includes(publishedCredit(base.credit)))
     for (const path of Object.keys(base.files)) assert.ok(selection.media.has(path))
   }
 })

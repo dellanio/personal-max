@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { hash } from 'node:crypto'
 import { lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import type { Inventory } from './libraryAudit.ts'
+import { publishedCredit, type Inventory } from './libraryAudit.ts'
 import { catalog } from './libraryCandidates.ts'
 import { releaseSelection } from './libraryRelease.ts'
 
@@ -30,7 +30,8 @@ export function pilotMedia(dist: string, inventory: Inventory) {
   assert.equal(credits, expected.credits, 'Divergência nos créditos da distribuição')
   const lines = new Set(credits.split(/\r?\n/))
   const exercises = expected.catalog.map(({ id, name, image, video, secondImage }) => {
-    const { credit, files } = inventory.base[id]
+    const { files } = inventory.base[id]
+    const credit = publishedCredit(inventory.base[id].credit)
     assert.ok(lines.has(credit) && credit.startsWith(name + ' — '), 'Crédito ausente em ' + id)
     const source = credit.match(/https:\/\/\S+/)?.[0]
     assert.ok(source, 'Origem ausente em ' + id)
@@ -51,6 +52,7 @@ export function pilotMedia(dist: string, inventory: Inventory) {
       id,
       name,
       kind: video ? 'video' : 'photos',
+      rights: video ? 'pending' : 'blocked',
       historicalPair: Object.hasOwn(inventory.changes, id),
       credit,
       sources: video ? [source] : [source, source.replace(/0\.jpg$/, '1.jpg')],
@@ -65,7 +67,7 @@ export function pilotMedia(dist: string, inventory: Inventory) {
       const file = '/people/' + name
       const sha256 = checksum(join(dist, file))
       assert.equal(sha256, checksum(join('public', file)), file)
-      return { file, source, sha256 }
+      return { file, source, sha256, rights: 'pending' }
     },
   )
   assert.deepEqual(
@@ -75,10 +77,23 @@ export function pilotMedia(dist: string, inventory: Inventory) {
       .sort(),
     'Confira as origens dos retratos',
   )
-  return { scope: 'PersonalMax 2.0', rights: 'pending', exercises, portraits }
+  const blocked = exercises.filter((e) => e.rights === 'blocked').length
+  return {
+    scope: 'PersonalMax 2.0',
+    rights: blocked ? 'blocked' : 'pending',
+    blocked,
+    exercises,
+    portraits,
+  }
 }
 
-if (import.meta.main)
-  console.log(
-    JSON.stringify(pilotMedia('dist', JSON.parse(read('docs/biblioteca/revisoes.json'))), null, 2),
-  )
+if (import.meta.main) {
+  const result = pilotMedia('dist', JSON.parse(read('docs/biblioteca/revisoes.json')))
+  console.log(JSON.stringify(result, null, 2))
+  if (result.blocked) {
+    console.error(
+      'B03 bloqueada · faltam direitos das fotos de ' + result.blocked + ' exercícios. Não distribuir.',
+    )
+    process.exitCode = 2
+  }
+}

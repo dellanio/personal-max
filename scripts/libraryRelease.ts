@@ -1,5 +1,5 @@
 import { libraryData as candidates, type LibraryData } from '../src/libraryData.ts'
-import { isApproved, signature, type Inventory } from './libraryAudit.ts'
+import { isApproved, publishedCredit, signature, type Inventory } from './libraryAudit.ts'
 import { technique } from './libraryCandidates.ts'
 import type { Exercise } from '../src/model.ts'
 
@@ -95,12 +95,17 @@ export function releaseSelection(entries: Exercise[], inventory: Inventory, cred
     // substitution in 1.1 until the first batch has actually been released.
     specificGroups: batches ? candidates.specificGroups.map(members).filter(Boolean) : [],
   }
-  const lines = new Set(credits.split(/\r?\n/))
-  for (const id of approved) if (!lines.has(changes[id].credit)) throw Error(id + ': crédito ausente')
+  if (credits.includes('Free Exercise DB (Unlicense)') || credits.includes('Free Exercise DB, Unlicense'))
+    throw Error('A licença do JSON não cobre os direitos das fotos.')
   const separator = 'Expansão ·'
   const pos = credits.indexOf(separator)
   if (pos === -1) throw Error('Seção de créditos ausente.')
   const baseCredits = credits.slice(0, pos).trimEnd() + '\n'
+  const originals = new Set(baseCredits.split(/\r?\n/))
+  for (const [id, old] of Object.entries(base))
+    if (!originals.has(publishedCredit(old.credit))) throw Error(id + ': crédito de origem ausente')
+  const added = new Set(credits.slice(pos).split(/\r?\n/))
+  for (const id of approved) if (!added.has(changes[id].credit)) throw Error(id + ': crédito ausente')
   const expanded = [
     credits.slice(pos).split('\n')[0],
     '',

@@ -24,6 +24,16 @@ Use um clone isolado, com histórico desde a 1.1 e os [pré-requisitos de instal
 | B03 · Privacidade | O [teste da exportação integral](../../tests/privacy.test.ts) verifica as duas ordens de retirada. Sair da pesquisa apaga marcações e opinião. Apagar o resultado da montagem preserva a pesquisa. Excluir a conta remove os dois conjuntos. | Validar os direitos das mídias, o aviso, as finalidades, os prazos e o canal de retirada. Recolher também as cópias locais autorizadas. |
 | B04 · Treino e portal | Os testes verificam portais ativos de homônimos e a separação do histórico após renovar um convite. Cobrem também alternativa autorizada, recarga offline, reconexão, suspensão e envio parcial. A [agenda em duas abas](../../tests/calendar.mjs) exige uma única reserva para o aluno correto. | Repetir em aparelhos de entrada e na rede prevista. Registrar cinco aberturas por perfil e conferir o histórico após voltar à rede. |
 
+### Conferência das mídias iniciais
+
+Depois de `npm run check:release`, execute `npm run --silent check:pilot-media` na raiz do clone de teste. Redirecione a saída padrão para um arquivo JSON **novo**, com acesso restrito e fora do Git. O comando confere somente a seleção inicial da 2.0. Exige zero lotes, o catálogo e os créditos esperados, as somas SHA-256 de cada par ou vídeo e miniatura e o vínculo entre os retratos de demonstração e suas origens documentadas. A verificação é local e não baixa mídia.
+
+- Código 1 indica falha técnica. Confira o pacote antes de usar o inventário.
+- Código 2 indica que o inventário foi gerado e existe [bloqueio de direitos](../BIBLIOTECA.md#direitos-das-fotos-da-seleção-inicial). Preserve esse retorno no registro de B03. Não distribua o pacote.
+- A situação `blocked` exige comprovação de direitos ou substituição. A situação `pending` exige o parecer do responsável. Nenhum retorno concede permissão de uso.
+
+Confira a página de cada origem, autoria, licença específica, adaptações, autorizações de imagem, crédito e alcance do uso previsto. Para fotos, confira ambos os endereços. Marque separadamente os pares históricos com `historicalPair`. Registre a versão da fonte e a decisão por item na área privada. Em caso de mudança de seleção ou mídia, refaça a conferência e os ensaios afetados.
+
 ## Complementos e limites
 
 | Frente | Como repetir e interpretar |

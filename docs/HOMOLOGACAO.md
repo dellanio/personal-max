@@ -4,6 +4,8 @@ O [plano por versão](superpowers/plans/2026-12-27-personal-max.md) distingue o 
 
 O [plano de execução da rodada](superpowers/plans/2026-12-29-homologacao-piloto.md) separa as quatro verificações da base (B01 a B04) das oito decisões opcionais (H01 a H08). A [especificação](superpowers/specs/2026-12-29-homologacao-piloto-design.md) descreve os responsáveis, o que medir e quando interromper. Use o [roteiro de campo](piloto/ROTEIRO.md), a [ficha de evidência](piloto/REGISTRO.md) e uma cópia privada da [planilha em branco](superpowers/plans/2026-12-29-homologacao-piloto.xlsx).
 
+**B03 bloqueia a abertura.** A licença dos dados do Free Exercise DB não comprova os direitos dos [146 pares de fotos](BIBLIOTECA.md#direitos-das-fotos-da-seleção-inicial). A seleção técnica continua disponível para verificação isolada. Não distribua o pacote enquanto essa pendência e os demais pareceres da base estiverem em aberto.
+
 ## O que pode entrar em cada ambiente
 
 | Ambiente | Conteúdo e acesso |

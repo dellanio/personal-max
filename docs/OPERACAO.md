@@ -34,6 +34,8 @@ Sem a variável, ou quando a conexão vem de outro IP, vale o endereço da conex
 
 ## Catálogo de produção
 
+**Atenção à distribuição.** O [bloqueio das fotos de origem externa](BIBLIOTECA.md#direitos-das-fotos-da-seleção-inicial) impede compartilhar a seleção inicial. A compilação técnica ainda inclui os arquivos. Mantenha o ambiente de verificação isolado e confira a [frente B03](piloto/VERIFICACAO-TECNICA.md#conferência-das-mídias-iniciais) antes de conceder acesso.
+
 O processo de produção usa o mesmo catálogo compilado que a interface. Preserve o diretório `dist/.vite/` ao copiar o build. Se faltar o arquivo de seleção da biblioteca, a inicialização com `NODE_ENV=production` é interrompida. Refaça o build na raiz com as dependências de desenvolvimento, FFmpeg e FFprobe disponíveis.
 
 A compilação valida a integridade dos arquivos e inclui os lotes completos em ordem de aprovação. O histórico da 1.1 fica disponível para as fichas antigas. O [procedimento de revisão](biblioteca/REVISAO.md) descreve como tratar mudanças de conteúdo e autorizações. Execute `npm run check:release` para verificar a seleção, as URLs, os créditos e a API em uma base temporária. Essa verificação requer Chromium.

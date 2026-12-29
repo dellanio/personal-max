@@ -32,6 +32,14 @@ export type Inventory = {
   base: Record<string, { name: string; files: Record<string, string>; signature: string; credit: string }>
   changes: Record<string, Review>
 }
+// The v1.1 signature covers the exact historical credit. The upstream license
+// applies to the JSON only. Correct the published notice without re-signing history.
+export function publishedCredit(historical: string) {
+  return historical.replace(
+    'Free Exercise DB (Unlicense)',
+    'Free Exercise DB (direitos das fotos pendentes)',
+  )
+}
 const paths = (e: Exercise) => [e.image, e.video || e.secondImage || '']
 const media = (dir: string, p: string) => {
   if (!/^\/media\/[\w-]+\.(webp|mp4)$/.test(p)) throw Error('caminho inválido')
@@ -215,7 +223,7 @@ export async function auditLibrary(
         missing.add(id)
       }
     }
-    if (!credits.has(old.credit)) issues.push(id + ': crédito original ausente')
+    if (!credits.has(publishedCredit(old.credit))) issues.push(id + ': crédito original ausente')
     if (issues.length > before) damagedHistory.add(id)
   }
   for (const id of Object.keys(reviews.changes))

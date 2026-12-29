@@ -68,6 +68,14 @@ Quando uma demonstração é suspensa, o aplicativo preserva o registro dos trei
 
 ## Origem das demonstrações
 
-Os arquivos são servidos pelo próprio PersonalMax. [Créditos de mídia](../public/creditos.txt) identifica a origem de cada exercício. Os vídeos do wger e do Wikimedia Commons foram recortados, redimensionados e convertidos para MP4 sem áudio, com miniatura WebP. As adaptações mantêm a licença de cada original. As fotos do Free Exercise DB estão sob Unlicense. Ao redistribuir o catálogo, mantenha os créditos e observe as condições de cada licença.
+Os arquivos são servidos pelo próprio PersonalMax. [Créditos de mídia](../public/creditos.txt) identifica a origem de cada exercício. Os vídeos do wger e do Wikimedia Commons foram recortados, redimensionados e convertidos para MP4 sem áudio, com miniatura WebP. As adaptações mantêm a licença de cada original. Conserve os créditos e confira os direitos de autoria, adaptação, imagem e distribuição antes de compartilhar qualquer arquivo.
+
+### Direitos das fotos da seleção inicial
+
+**O uso externo do pacote está bloqueado em B03.** O [Free Exercise DB](https://github.com/yuhonas/free-exercise-db/blob/a304abf2afcf2d2e89db658431f2a1ae52b5ebf1/README.md#L5-L8) aplica a Unlicense aos dados JSON e alerta para a necessidade de verificar os direitos das imagens. A [discussão do projeto de origem](https://github.com/yuhonas/free-exercise-db/issues/13) acompanha essa questão. A indicação antiga em `base.credit` no inventário de 1.1 foi preservada apenas para conferir a assinatura histórica. Os créditos atuais registram a pendência.
+
+A seleção inicial contém 146 pares dessa origem, num total de 292 imagens. Dos pares, 60 pertencem a IDs com demonstrações alternativas em revisão na F05. Aprovar uma substituição futura ainda deixaria a mídia antiga nas fichas publicadas. Não basta evitar esses exercícios durante a entrevista, pois os arquivos continuam acessíveis no pacote.
+
+O responsável por direitos deve obter prova de uso para cada arquivo ou aprovar sua substituição. Em uma mudança de mídia, verifique endereços versionados, fichas anteriores, caches e cópias offline. Preserve os dados de treino e as regras de [histórico de mídias](OPERACAO.md#disponibilidade-das-mídias). Repita a homologação do pacote resultante antes de qualquer distribuição. A conferência alcança também os 124 vídeos, suas miniaturas e os [retratos de demonstração](RETRATOS.md).
 
 [Guia de revisão dos lotes, piloto e pareceres](biblioteca/REVISAO.md)

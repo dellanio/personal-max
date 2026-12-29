@@ -194,7 +194,7 @@ test('Um vídeo com revisão não libera um crédito ausente nem um link antigo 
   mkdirSync(tmp + '/media')
   const e = catalog.find((x) => x.id === 'f148')!
   const { base, changes } = JSON.parse(readFileSync('docs/biblioteca/revisoes.json', 'utf8'))
-  const { signature } = await import('../scripts/libraryAudit.ts')
+  const { publishedCredit, signature } = await import('../scripts/libraryAudit.ts')
   const version = signature(e, technique(e.id), changes.f148, 'public', [e])
   const proof = { by: 'Equipe de teste', signature: version, date: '2025-03-21' }
   const entry = { ...changes.f148, signature: version, rights: proof, coach: proof }
@@ -202,14 +202,21 @@ test('Um vídeo com revisão não libera um crédito ausente nem um link antigo 
   const credits = tmp + '/creditos.txt'
   const run = () => auditLibrary([e], inv, tmp)
   for (const path of [e.image, e.video, '/media/f148.webp']) copyFileSync('public' + path, tmp + path)
-  writeFileSync(credits, [base.f148.credit, entry.credit].join('\n'))
+  const original = publishedCredit(base.f148.credit)
+  writeFileSync(credits, [original, entry.credit].join('\n'))
   const missing = await run()
   assert.match(missing.issues.join('\n'), /original ausente .*f148-2.webp/)
   assert.equal(missing.approved, 0)
   assert.equal(missing.missing, 1)
   copyFileSync('public/media/f148-2.webp', tmp + '/media/f148-2.webp')
   assert.equal((await run()).approved, 1)
-  for (const loneCredit of [base.f148.credit, entry.credit]) {
+  writeFileSync(credits, [base.f148.credit, entry.credit].join('\n'))
+  assert.equal(
+    (await run()).approved,
+    0,
+    'O crédito histórico com licença incorreta não serve para publicação',
+  )
+  for (const loneCredit of [original, entry.credit]) {
     writeFileSync(credits, loneCredit)
     const rejected = await run()
     assert.match(rejected.issues.join('\n'), /crédito/)
