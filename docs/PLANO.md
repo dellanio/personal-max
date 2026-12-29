@@ -131,9 +131,17 @@ A [evolução](EVOLUCAO.md) reúne histórico por exercício, metas e alertas pa
 | Continuidade | Retomar uma sessão linear, usar a nova publicação, desfazer offline e sincronizar sem duplicar etapas |
 | Evolução | Somar cada etapa com dados realizados e suspender sugestões de carga em séries sem histórico comparável |
 
-## Desenvolvimento após a versão 1.1
+## Etapa 12 · Versão 1.2
 
-A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. Os itens F01 e F02 foram entregues na versão 1.1. As versões futuras são propostas de trabalho.
+| Entrega | Critério verificado |
+| --- | --- |
+| [Substituições](SUBSTITUICOES.md) | Autorizar até três opções em linhas simples, recusar alternativas de outra ficha, retomar offline e distinguir prescrição de execução |
+| [Portal do aluno](PORTAL.md) | Confirmar o e-mail, reunir links por vínculo, contar dias distintos, revogar sessões e preservar os links individuais |
+| Privacidade | Remover convites, limitar o acesso entre titulares e exportar por aluno sem credenciais |
+
+## Desenvolvimento após a versão 1.2
+
+A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. A versão 1.1 inclui F01 e F02. A 1.2 acrescenta F03 e F04. A visualização de próximas aulas no portal depende da agenda de F07. A homologação dos lotes F05 e dos 414 movimentos interativos continua pendente.
 
 ## Próximas etapas
 

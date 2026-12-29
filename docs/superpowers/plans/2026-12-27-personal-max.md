@@ -69,17 +69,19 @@ Conferir especialmente cinco riscos que atravessam as entregas.
 
 ## F03 · Substituição autorizada
 
-- [ ] Criar `tests/substitutions.test.ts`. Publicar fichas A e B para o mesmo aluno. Aceitar a alternativa de A em A, rejeitar a de B com 400 e uma versão revogada com 404.
-- [ ] Adicionar `Row.alternatives?` em `src/model.ts`, limitar a lista a três alternativas únicas por linha simples em `server/schema.ts` e revisar permissões de mídia em `server/app.ts`. Montar a seleção em `src/Editor.tsx` com `src/technique.ts`.
-- [ ] Incluir alternativas na biblioteca da publicação e no cache do aluno. Salvar a escolha no progresso em `src/Student.tsx`. Validar a mesma opção em todas as séries da linha e guardar prescrição e execução em `server/logs.ts`.
-- [ ] Rodar `node --test tests/substitutions.test.ts` e reproduzir a troca offline em `tests/substitutions.mjs`. Comparar volume do exercício escolhido e do original após um segundo envio.
+- [x] Criar `tests/substitutions.test.ts`. Publicar fichas A e B para o mesmo aluno. Aceitar a alternativa de A em A, rejeitar a de B com 400 e uma versão revogada com 404.
+- [x] Adicionar `Row.alternatives?` em `src/model.ts`, limitar a lista a três alternativas únicas por linha simples em `server/schema.ts` e revisar permissões de mídia em `server/app.ts`. Montar a seleção em `src/Editor.tsx` com `src/technique.ts`.
+- [x] Incluir alternativas na biblioteca da publicação e no cache do aluno. Salvar a escolha no progresso em `src/Student.tsx`. Validar a mesma opção em todas as séries da linha e guardar prescrição e execução em `server/logs.ts`.
+- [x] Rodar `node --test tests/substitutions.test.ts` e reproduzir a troca offline em `tests/substitutions.mjs`. Comparar volume do exercício escolhido e do original após um segundo envio.
 
 ## F04 · Portal
 
-- [ ] Criar `tests/portal.test.ts` para dois titulares, homônimos, convite de uso único, expiração, revogação e três links com apenas dois dias distintos de atividade.
-- [ ] Criar `server/portal.ts` com convites de 24 h, verificação via `server/mail.ts`, sessão própria e rotas de convite, troca, consulta e revogação. Guardar somente resumo do segredo. Cadastrar e-mail no vínculo, confirmar por código e reemitir em novos acessos. Trocar endereço invalida sessões e exige novo convite. Vínculo inclui conta, aluno e versão de acesso. Revalidar a sessão em cada requisição e limpar dados em `server/privacy.ts`.
-- [ ] Montar rota `/portal` em `src/main.tsx` e `src/Portal.tsx`. Reutilizar `src/Evolution.tsx` e o player. Separar namespace de cache por vínculo. Incluir a ação de convite em `src/Trainer.tsx`.
-- [ ] Rodar `node --test tests/portal.test.ts`. Testar em dois contextos de navegador o logout, a revogação durante a navegação e o acesso individual preservado.
+- [x] Criar `tests/portal.test.ts` para dois titulares, homônimos, convite de uso único, expiração, revogação e três links com apenas dois dias distintos de atividade.
+- [x] Criar `server/portal.ts` com convites de 24 h, verificação via `server/mail.ts`, sessão própria e rotas de convite, troca, consulta e revogação. Guardar somente resumo do segredo. Cadastrar e-mail no vínculo, confirmar por código e reemitir em novos acessos. Trocar endereço invalida sessões e exige novo convite. Vínculo inclui conta, aluno e versão de acesso. Revalidar a sessão em cada requisição e limpar dados em `server/privacy.ts`.
+- [x] Montar rota `/portal` em `src/main.tsx` e `src/Portal.tsx`. Reutilizar `src/Evolution.tsx` e o player. Separar namespace de cache por vínculo. Incluir a ação de convite em `src/Trainer.tsx`.
+- [x] Rodar `node --test tests/portal.test.ts`. Testar em dois contextos de navegador o logout, a revogação durante a navegação e o acesso individual preservado.
+
+A integração F07 na versão 1.4 acrescenta as próximas atividades da agenda ao portal. A versão 1.2 usa somente fichas publicadas e registros já existentes.
 
 ## F05 · Lotes da biblioteca
 

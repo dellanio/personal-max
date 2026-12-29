@@ -1,4 +1,4 @@
-# PersonalMax 1.1
+# PersonalMax 1.2
 
 Aplicação web em português do Brasil para montar, entregar e acompanhar treinos. O fluxo principal é gratuito e sem anúncios. A instalação da página do aluno é opcional.
 
@@ -11,6 +11,12 @@ O ambiente interno reúne **1.014 exercícios**. O lote F05 chega a 600 cadastro
 Os dois lotes têm revisões independentes. O F05 inclui 330 novos cadastros e troca as fotos por vídeo em 60 exercícios anteriores. O filtro **Com vídeo** considera os vídeos gravados e as animações pré-renderizadas. O filtro **3D** seleciona os modelos que permitem girar a câmera.
 
 Consulte o [guia da biblioteca](docs/BIBLIOTECA.md), a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx) e as [instruções para revisar o piloto e os lotes](docs/biblioteca/REVISAO.md). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado da versão 1.1 continua com 270 exercícios e 124 vídeos.
+
+## Novidades da versão 1.2
+
+Em **Treinos → Opções da linha → Autorizar trocas**, defina até três alternativas por exercício simples. Cada opção guarda carga e repetições. Antes da primeira série, o aluno pode escolher uma delas, inclusive offline. A evolução mostra o movimento executado e a prescrição original. Consulte o [guia de substituições](docs/SUBSTITUICOES.md).
+
+Em **Portal do aluno**, gere um convite pessoal com validade de 24 horas. O aluno confirma o e-mail para reunir as fichas ativas e consultar a evolução por dia. A sessão do portal é independente da conta do personal e dos links de treino. Consulte o [guia de acesso e revogação](docs/PORTAL.md) e a [configuração de e-mail](docs/OPERACAO.md).
 
 ## Novidades da versão 1.1
 
@@ -143,7 +149,7 @@ O vencimento é um lembrete para o personal. Ele não interrompe o acesso do alu
 ## Arquitetura e limites
 
 - **Interface** — React, TypeScript, Vite, ícones Lucide e fontes locais. O aluno recebe uma página separada do editor. O PDF usa jsPDF no navegador. O cliente espera ser servido na raiz do domínio.
-- **API** — Node, Express, Zod, SQLite em WAL e sessões com cookie HttpOnly por 30 dias. As senhas usam scrypt com sal aleatório. O editor envia o estado por conta com controle de revisão. Uma aba desatualizada precisa recarregar em caso de conflito. A API verifica o vínculo entre personal, aluno e ficha antes de publicar. As versões publicadas, sessões e registros ficam em tabelas separadas.
+- **API** — Node, Express, Zod, SQLite em WAL e sessões com cookie HttpOnly por 30 dias para o personal e sete dias para o portal. As senhas usam scrypt com sal aleatório. O editor envia o estado por conta com controle de revisão. Uma aba desatualizada precisa recarregar em caso de conflito. A API verifica o vínculo entre personal, aluno e ficha antes de publicar. As versões publicadas, sessões e registros ficam em tabelas separadas.
 - **Link** — Funciona como credencial. Quem tiver a URL pode ver a ficha e seu histórico e registrar treinos. A API não expõe a lista de alunos ao portador do link. Use apenas canais privados. Revogar impede novos acessos ao servidor. Quando o navegador recebe a revogação, ele limpa o estado local da ficha. PDFs, arquivos já baixados e cópias offline não podem ser recolhidos remotamente.
 - **Offline** — Requer HTTPS ou localhost, armazenamento disponível e uma primeira visita com rede. O service worker guarda a aplicação e as mídias da ficha progressivamente. O navegador pode descartar o cache. O progresso, a carga e a fila de sessões ficam no aparelho. Mantenha a página aberta ou reabra o link ao recuperar a conexão para sincronizar. Cada sessão tem um identificador único. O personal precisa de rede para salvar. Em aparelhos compartilhados, apague os dados do site após sincronizar.
 - **Mídia** — Cada exercício tem vídeo local silencioso com miniatura ou duas posições em WebP. Créditos, adaptações e links das licenças em [creditos.txt](public/creditos.txt) e [retratos](docs/RETRATOS.md). Vídeos próprios aceitam MP4, WebM e MOV. O servidor aceita até 30 MB e mantém até 30 segundos sem áudio. A entrada JSON da API tem limite técnico de 8 MB e cada ficha admite até 120 exercícios.
@@ -151,7 +157,7 @@ O vencimento é um lembrete para o personal. Ele não interrompe o acesso do alu
 
 ## Verificar
 
-Os testes usam bancos temporários e portas 3917 a 3939. Para o teste de e-mail local, instale o OpenSSL 3 no PATH. A automação usa Chromium local em `/usr/bin/chromium`. Defina CHROMIUM com o caminho do executável em outros sistemas.
+Os testes usam bancos temporários e portas locais definidas em cada arquivo de teste. Para o teste de e-mail local, instale o OpenSSL 3 no PATH. A automação usa Chromium local em `/usr/bin/chromium`. Defina CHROMIUM com o caminho do executável em outros sistemas.
 
 ```sh
 npm run check
