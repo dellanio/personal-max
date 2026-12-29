@@ -64,23 +64,42 @@ try {
   })
   const { workspaceId, revision } = await call(trainer, 'workspace')
   const data = seed(true)
+  data.students[1].name = data.students[0].name
   await call(trainer, 'workspace', { data, workspaceId, revision }, 'PUT')
+  const other = await browser.newPage()
+  const homonym = 'homonima@example.org'
+  const first = await call(trainer, 'student-access/' + workspaceId + '/' + data.students[0].id, {
+    email: homonym,
+    previous: null,
+  })
+  await call(other, 'portal/code', { email: homonym, invite: first.invite })
+  await call(other, 'portal/confirm', {
+    email: homonym,
+    invite: first.invite,
+    code: await smtp.code(0, homonym),
+  })
   const email = 'ana@example.org'
-  const access = await call(trainer, 'student-access/' + workspaceId + '/' + data.students[0].id, {
+  const access = await call(trainer, 'student-access/' + workspaceId + '/' + data.students[1].id, {
     email,
     previous: null,
   })
   const address = { email, invite: access.invite }
   await call(pupil, 'portal/code', address)
-  await call(pupil, 'portal/confirm', { ...address, code: await smtp.code(0, email) })
+  await call(pupil, 'portal/confirm', { ...address, code: await smtp.code(1, email) })
   await pupil.goto(url + '/portal')
   await pupil.getByText('Nenhuma aula agendada.').waitFor()
   await trainer.goto(url)
   await button(trainer, 'Gestão').click()
   await button(trainer, 'Agenda').press('Enter')
   const opener = button(trainer, 'Nova aula')
+  const filter = trainer.getByLabel('Filtrar por aluno')
+  const names = ['Ana Carvalho · aluno 1', 'Ana Carvalho · aluno 2']
+  await filter.selectOption(data.students[1].id)
   await opener.press('Enter')
-  await modal.getByRole('combobox', { name: 'Aluno', exact: true }).selectOption(data.students[0].id)
+  const student = modal.getByRole('combobox', { name: 'Aluno', exact: true })
+  assert.equal(await student.inputValue(), data.students[1].id, 'A nova aula deve usar o aluno filtrado')
+  assert.deepEqual((await filter.locator('option').allTextContents()).slice(1, 3), names)
+  assert.deepEqual((await student.locator('option').allTextContents()).slice(0, 2), names)
   await modal.getByLabel('Data da aula').fill('2030-06-10')
   await modal.getByLabel('Hora de início').fill('09:30')
   await modal.getByLabel('Duração (min)').fill('45')
@@ -93,6 +112,14 @@ try {
   const events = board.locator('.dayLessons')
   await events.getByText('09:30 – 10:15', { exact: true }).waitFor()
   assert.ok(await opener.evaluate((el) => el === document.activeElement))
+  assert.equal(
+    await filter.inputValue(),
+    data.students[1].id,
+    'O filtro continua ativo para a próxima aula',
+  )
+  assert.equal(await events.locator('h4').innerText(), names[1])
+  assert.equal(await board.locator('.calendarNext strong').first().innerText(), names[1])
+  assert.deepEqual((await call(other, 'portal/home')).appointments, [])
   await widths(trainer, trainer.locator('.managementBounds'), 'semana')
   await button(pupil, 'Atualizar portal').click()
   await pupil.getByRole('heading', { name: 'Próximas aulas' }).waitFor()
@@ -122,6 +149,7 @@ try {
   await modal.waitFor({ state: 'hidden' })
   await events.getByText('10:30 – 11:15', { exact: true }).waitFor()
   await button(events, 'Cancelar aula').click()
+  assert.equal(await modal.locator('p b').innerText(), names[1])
   await button(modal, 'Confirmar cancelamento').click()
   await events.getByText('Cancelada', { exact: true }).waitFor()
   await button(pupil, 'Atualizar portal').click()
@@ -131,7 +159,7 @@ try {
   assert.equal((await call(trainer, 'workspace')).logs.length, 0)
   const special = (
     await call(trainer, 'calendar/' + workspaceId, {
-      student: data.students[0].id,
+      student: data.students[1].id,
       member: null,
       local: '2030-06-17T09:00',
       zone: 'Etc/GMT+5',

@@ -60,12 +60,13 @@ function LessonForm({
 }: {
   edit: Edit
   selected: string
+  students: Pick<Student, 'id' | 'name'>[]
   schedule: Schedule
   submit: (body: object) => void
   busy: boolean
   error: string
   close: () => void
-} & Pick<Props, 'students' | 'trainer' | 'initial'>) {
+} & Pick<Props, 'trainer' | 'initial'>) {
   const item = edit.item
   const options = item && !zones.includes(item.zone) ? [item.zone, ...zones] : zones
   const [student, pick] = useState(
@@ -225,7 +226,7 @@ function LessonForm({
 function active(e: Occurrence) {
   return e.status !== 'cancelled' && e.status !== 'absent' && e.status !== 'attended'
 }
-export function Calendar({ workspace, students, initial, trainer, flush, create }: Props) {
+export function Calendar({ workspace, students: roster, initial, trainer, flush, create }: Props) {
   const path = 'calendar/' + workspace
   const [schedule, set] = useState<Schedule>()
   const [editing, open] = useState<Edit>()
@@ -305,7 +306,7 @@ export function Calendar({ workspace, students, initial, trainer, flush, create 
       const first = result.events[0]
       if (first.status !== 'cancelled') {
         choose(first.local.slice(0, 10))
-        filterBy('')
+        if (filter && filter !== first.student) filterBy('')
       }
       close()
       inform(
@@ -349,6 +350,7 @@ export function Calendar({ workspace, students, initial, trainer, flush, create 
     )
   const first = monday(selected)
   const week = names.map((name, i) => ({ name, date: shift(first, i) }))
+  const students = roster.map(({ id, name }, i) => ({ id, name: name + ' · aluno ' + (i + 1) }))
   const lookup = new Map(students.map((s) => [s.id, s.name]))
   const own = schedule.events.filter((e) => !filter || filter === e.student)
   const rows = [
@@ -571,7 +573,7 @@ export function Calendar({ workspace, students, initial, trainer, flush, create 
           selected={selected}
           students={students}
           trainer={trainer}
-          initial={initial}
+          initial={filter || initial}
           schedule={schedule}
           submit={(data) => save(data, editing.item)}
           close={close}
