@@ -68,6 +68,9 @@ export function privacy(app: Express, db: DatabaseSync, services: Services) {
       photos: count('assessment_photos WHERE owner=?'),
       links: count('links WHERE owner=?'),
       sessions: count('logs WHERE owner=?'),
+      lessons: count('calendar_events WHERE owner=?'),
+      assigned: count(`calendar_events WHERE teacher=? AND owner<>teacher AND member IS NOT NULL
+        AND finish>unixepoch('subsec')*1000 AND status IN ('scheduled','confirmed')`),
       members: count('members WHERE owner=?'),
       joined: count('members WHERE teacher=?'),
       uploads: count('media_owners WHERE owner=?'),

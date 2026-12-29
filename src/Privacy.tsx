@@ -316,9 +316,16 @@ export function Privacy({ workspaceId, students, flush, close, open }: Props) {
                     ? 'Escolha quais dados incluir na cópia.'
                     : individual
                       ? 'Inclui apenas os dados deste aluno, com cadastro, fichas, restrições, avaliações, cobranças e sessões.'
-                      : 'Inclui o perfil, os alunos, as fichas, as restrições, as avaliações, o financeiro e os vínculos de equipe.'}{' '}
-                  O arquivo usa o formato JSON.
+                      : 'Inclui o perfil, os alunos, as fichas, as restrições, as avaliações, o financeiro e os vínculos de equipe.'}
                 </p>
+                {subject && (
+                  <p>
+                    O ZIP inclui os horários e o histórico de aulas em agenda.json e as preferências e
+                    entregas de avisos em lembretes.json.{' '}
+                    {!individual &&
+                      'Apenas a conta inteira inclui seus horários em outros estúdios em agenda-professor.json.'}
+                  </p>
+                )}
                 <label className="privacyCheck">
                   <input type="checkbox" name="files" />
                   <span>
@@ -380,6 +387,15 @@ export function Privacy({ workspaceId, students, flush, close, open }: Props) {
                   <li>
                     {counts.assessments} avaliações e {counts.photos} fotos privadas
                   </li>
+                  <li>
+                    {counts.lessons} {counts.lessons === 1 ? 'aula' : 'aulas'} da sua agenda, incluindo o
+                    histórico
+                  </li>
+                  <li>
+                    {counts.assigned}{' '}
+                    {counts.assigned === 1 ? 'aula em aberto atribuída' : 'aulas em aberto atribuídas'} a
+                    você em outros estúdios
+                  </li>
                   <li>{counts.restrictions} alunos com restrições cadastradas</li>
                   <li>
                     {counts.links} links publicados e {counts.uploads} arquivos enviados
@@ -389,8 +405,9 @@ export function Privacy({ workspaceId, students, flush, close, open }: Props) {
                   </li>
                 </ul>
                 <p>
-                  As fichas de outros estúdios serão preservadas. Cópias offline, downloads e backups podem
-                  permanecer.
+                  Sua agenda e os lembretes dos seus alunos serão apagados, incluindo preferências e
+                  inscrições. Os outros estúdios manterão as fichas e o histórico, mas suas aulas em aberto
+                  nesses estúdios serão canceladas. Cópias offline, downloads e backups podem permanecer.
                 </p>
                 <button
                   className="textBtn"

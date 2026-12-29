@@ -5,6 +5,8 @@ export type Impact = {
   photos: number
   links: number
   sessions: number
+  lessons: number
+  assigned: number
   members: number
   joined: number
   uploads: number

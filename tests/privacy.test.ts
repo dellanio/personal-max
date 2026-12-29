@@ -288,3 +288,78 @@ test('Privacidade, arquivos e exclusão de contas', async (t) => {
     },
   )
 })
+
+test('Aulas novas invalidam a confirmação de exclusão do titular e do professor', async (t) => {
+  const { url, stop } = await launch(3926)
+  t.after(stop)
+  const owner = client(url)
+  const teacher = client(url)
+  const current = 'senha da agenda de teste'
+  const register = async (user: ReturnType<typeof client>, email: string) => {
+    await user('register', { name: 'Professor', email, password: current })
+    const { workspaceId, revision } = await user('workspace')
+    const path = 'privacy/' + workspaceId
+    return {
+      workspaceId,
+      revision,
+      details: () => user(path),
+      remove: (confirmation: string, status: number) =>
+        user(path, { current, email, confirm: true, confirmation }, status, 'DELETE'),
+    }
+  }
+  const studio = await register(owner, 'studio@example.org')
+  const email = 'professor@example.org'
+  const external = await register(teacher, email)
+  const data = seed(true)
+  const student = data.students[0].id
+  const { workspaceId, revision } = studio
+  const calendar = 'calendar/' + workspaceId
+  await owner('workspace', { workspaceId, revision, data }, 200, 'PUT')
+  await owner('studios', { name: 'Estúdio de teste' })
+  const { code } = await owner('studios/invites', { email, grants: [{ student, role: 'edit' }] })
+  await teacher('studios/join', { code })
+  const member = (await owner('studios')).members[0].id
+  const slot = { student, local: '2038-01-01T15:00', zone: 'UTC', minutes: 45 }
+  const before = await studio.details()
+  const outside = await external.details()
+  await owner(calendar, { ...slot, member: null })
+  await studio.remove(before.confirmation, 409)
+  assert.equal((await studio.details()).impact.lessons, 1)
+  assert.equal((await external.details()).confirmation, outside.confirmation)
+  const series = await owner(calendar, { ...slot, member, local: '2038-01-01T16:00', until: '2038-01-15' })
+  await external.remove(outside.confirmation, 409)
+  assert.equal((await external.details()).impact.assigned, 3)
+  for (const [i, action] of ['cancel', 'confirm'].entries()) {
+    const lesson = series.events[i]
+    await owner(
+      calendar + '/' + lesson.id,
+      { revision: lesson.revision, action, scope: 'one' },
+      200,
+      'PATCH',
+    )
+  }
+  const after = await external.details()
+  assert.equal(after.impact.assigned, 2)
+  assert.equal(after.impact.lessons, 0)
+  const zip = await teacher('privacy/' + external.workspaceId + '/export', {
+    scope: 'account',
+    current,
+    revision: after.revision,
+    files: false,
+    photos: false,
+  })
+  assert.deepEqual(JSON.parse(strFromU8(zip['agenda.json'])), [])
+  assert.ok(zip['lembretes.json'])
+  const assignments = JSON.parse(strFromU8(zip['agenda-professor.json']))
+  assert.equal(assignments.length, 3)
+  for (const lesson of assignments)
+    assert.deepEqual(Object.keys(lesson).sort(), ['finish', 'start', 'status', 'zone'])
+  const own = await studio.details()
+  assert.equal(own.impact.lessons, 4)
+  assert.equal(own.impact.assigned, 0)
+  await external.remove(after.confirmation, 200)
+  assert.deepEqual(
+    (await owner(calendar)).events.map((lesson: { status: string }) => lesson.status),
+    ['scheduled', 'cancelled', 'cancelled', 'cancelled'],
+  )
+})

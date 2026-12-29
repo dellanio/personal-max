@@ -49,6 +49,14 @@ try {
     data: { workspaceId: owner, revision: 1, data },
   })
   assert.equal(result.status(), 200)
+  const lesson = await request('calendar/' + owner, {
+    student: data.students[0].id,
+    member: null,
+    local: '2038-01-01T15:00',
+    minutes: 45,
+    zone: 'UTC',
+  })
+  assert.equal(lesson.status(), 200)
   await request('assessments/' + owner + '/' + data.students[0].id, {
     date: '2026-01-14',
     values: { weight: 66 },
@@ -110,7 +118,12 @@ try {
   await view(390)
   await shot('privacidade-celular')
   await modal.getByText('Exportar dados', { exact: true }).click()
+  await modal.locator('select').selectOption('@account')
+  assert.match(await modal.innerText(), /agenda-professor\.json/)
   await modal.locator('select').selectOption(data.students[0].id)
+  assert.match(await modal.innerText(), /agenda\.json/)
+  assert.match(await modal.innerText(), /lembretes\.json/)
+  assert.doesNotMatch(await modal.innerText(), /agenda-professor\.json/)
   await fit()
   await shot('exportar')
   await fill('current', password)
@@ -118,6 +131,9 @@ try {
   const zip = unzipSync(readFileSync(await download.path()))
   assert.equal(JSON.parse(strFromU8(zip['aluno.json'])).name, 'Ana Carvalho')
   assert.ok(!zip['conta.json'])
+  assert.equal(JSON.parse(strFromU8(zip['agenda.json'])).length, 1)
+  assert.ok(zip['lembretes.json'])
+  assert.ok(!zip['agenda-professor.json'])
   await modal.getByText(/Download iniciado/).waitFor()
   await click('Fechar', modal)
   await click('Minha conta')
@@ -141,6 +157,8 @@ try {
   assert.equal((await request('recover', { email, code: original, password })).status(), 401)
   await privacy()
   await click('Excluir conta')
+  assert.match(await modal.locator('.privacyTotals').innerText(), /1 aula da sua agenda/)
+  assert.match(await modal.innerText(), /outros estúdios/)
   await fit()
   await click('Cancelar')
   await click('Excluir conta')
