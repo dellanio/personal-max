@@ -43,6 +43,7 @@ export async function studentJourney({ origin, cert, owner, device, guest, publi
       isMobile: true,
       hasTouch: true,
       locale: 'pt-BR',
+      timezoneId: 'America/Sao_Paulo',
     })
     context.setDefaultTimeout(10000)
     const failures = []
@@ -62,6 +63,14 @@ export async function studentJourney({ origin, cert, owner, device, guest, publi
       assert.equal(await page.evaluate(() => window.isSecureContext), true)
     }
     await open()
+    // The pilot report groups the student's local session date by the day in Brasília.
+    assert.deepEqual(
+      await page.evaluate(() =>
+        ['2026-12-30T02:59:59Z', '2026-12-30T03:00:00Z'].map((iso) => new Date(iso).getDate()),
+      ),
+      [29, 30],
+      'A virada de dia do aluno de teste deve coincidir com a do painel em Brasília',
+    )
     await button('Iniciar treino').waitFor()
     await page.getByText(publication.title, { exact: true }).first().waitFor()
     await waitForAsync(
