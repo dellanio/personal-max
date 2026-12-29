@@ -129,6 +129,24 @@ try {
   assert.equal(await pupil.locator('.portalAppointments li').count(), 2)
   await pupil.locator('.portalAppointments').getByText(/10:30/).waitFor()
   assert.equal((await call(trainer, 'workspace')).logs.length, 0)
+  const special = (
+    await call(trainer, 'calendar/' + workspaceId, {
+      student: data.students[0].id,
+      member: null,
+      local: '2030-06-17T09:00',
+      zone: 'Etc/GMT+5',
+      minutes: 25,
+    })
+  ).events[0]
+  await button(trainer, 'Atualizar agenda').click()
+  await button(events, 'Remarcar').click()
+  await modal.getByLabel('Duração (min)').fill('35')
+  await button(modal, 'Salvar alterações').click()
+  await modal.waitFor({ state: 'hidden' })
+  const updated = (await call(trainer, 'calendar/' + workspaceId)).events.find((e) => e.id === special.id)
+  assert.equal(updated.zone, special.zone)
+  assert.equal(updated.start, special.start)
+  assert.equal(updated.minutes, 35)
   assert.deepEqual(errors, [])
   console.log(
     'OK · agenda, teclado, confirmação, série semanal, remarcação futura, cancelamento e portal de 320 a 1440 px',

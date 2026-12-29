@@ -218,9 +218,9 @@ export function calendar(
   })
 
   app.post(route, (req, res) => {
-    const actor = authorize(req)
-    const slot = booking.parse(req.body)
     const events = transaction(() => {
+      const actor = authorize(req)
+      const slot = booking.parse(req.body)
       const person = teacher(actor, slot)
       const first = startFor(slot, 0)
       const localDay = slot.local.slice(0, 10)
@@ -249,9 +249,9 @@ export function calendar(
     res.json({ events })
   })
   app.patch(route + '/:id', (req, res) => {
-    const actor = authorize(req)
-    const update = change.parse(req.body)
     const events = transaction(() => {
+      const actor = authorize(req)
+      const update = change.parse(req.body)
       const focus = db
         .prepare('SELECT * FROM calendar_events WHERE id=? AND owner=?')
         .get(String(req.params.id), actor.owner) as Row | undefined

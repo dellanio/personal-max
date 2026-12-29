@@ -67,6 +67,7 @@ function LessonForm({
   close: () => void
 } & Pick<Props, 'students' | 'trainer' | 'initial'>) {
   const item = edit.item
+  const options = item && !zones.includes(item.zone) ? [item.zone, ...zones] : zones
   const [student, pick] = useState(
     item?.student ?? students.find((s) => s.id === initial)?.id ?? students[0]?.id,
   )
@@ -174,7 +175,7 @@ function LessonForm({
             <label>
               Fuso da aula
               <select name="zone" defaultValue={item?.zone ?? browserZone()}>
-                {zones.map((zone) => (
+                {options.map((zone) => (
                   <option key={zone} value={zone}>
                     {zoneName(zone)}
                   </option>

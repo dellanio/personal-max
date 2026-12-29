@@ -1,4 +1,7 @@
 import { test } from 'node:test'
+import express from 'express'
+import { once } from 'node:events'
+import { calendar } from '../server/calendar.ts'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { unzipSync, strFromU8 } from 'fflate'
@@ -212,5 +215,60 @@ test('Professor autorizado, conflito entre contas, revogação, portal, exporta�
     200,
     'DELETE',
   )
+  assert.equal(db.prepare('SELECT count(*) n FROM calendar_events').get()?.n, 0)
+})
+
+test('A leitura do vínculo deve observar a exclusão confirmada por outra conexão antes de BEGIN', async (t) => {
+  const { url, stop, folder } = await launch(4011)
+  t.after(stop)
+  const { workspaceId, student, route } = await account(client(url), 'personal@example.org', 'Juliana')
+  const file = folder + '/personal.sqlite'
+  const db = new DatabaseSync(file)
+  const other = new DatabaseSync(file)
+  t.after(() => {
+    db.close()
+    other.close()
+  })
+  const app = express()
+  app.use(express.json())
+  calendar(
+    app,
+    db,
+    () =>
+      db.prepare('SELECT id,data FROM owners WHERE id=?').get(workspaceId) as { id: string; data: string },
+    (status, message) => {
+      throw Object.assign(new Error(message), { status })
+    },
+  )
+  const onError: import('express').ErrorRequestHandler = (e, _req, res, _next) => {
+    res.sendStatus(e.status || 500)
+  }
+  app.use(onError)
+  const server = app.listen(0, '127.0.0.1')
+  t.after(() => {
+    server.close()
+  })
+  await once(server, 'listening')
+  const address = server.address()
+  assert.ok(address && typeof address === 'object')
+  // Commit the second connection's change exactly before the writer takes the lock.
+  const raw = db.exec.bind(db)
+  let deleted = false
+  db.exec = (sql: string) => {
+    if (sql === 'BEGIN IMMEDIATE' && !deleted) {
+      other
+        .prepare("UPDATE owners SET data=json_set(data,'$.students',json('[]')) WHERE id=?")
+        .run(workspaceId)
+      deleted = true
+    }
+    raw(sql)
+  }
+  const response = await fetch('http://127.0.0.1:' + address.port + '/api/' + route, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ student, member: null, local: '2030-09-20T08:00', minutes: 45, zone: 'UTC' }),
+  })
+  assert.equal(deleted, true)
+  assert.equal(response.status, 404)
   assert.equal(db.prepare('SELECT count(*) n FROM calendar_events').get()?.n, 0)
 })
