@@ -4,6 +4,7 @@ import { chromium } from 'playwright'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { launch } from './fixture.ts'
 import { waitForAsync } from './waitForAsync.mjs'
+import { restrictionTabs } from './restrictionTabs.mjs'
 
 const { url, stop } = await launch(3986)
 const button = (root, name) => root.getByRole('button', { name, exact: true })
@@ -630,6 +631,7 @@ try {
   assert.equal(submissions, failures.length, 'A recuperação não deve repetir a gravação')
   assert.deepEqual(errors, [])
   console.log('OK · restrições, teclado, importação, ditado, PDF, reconexão, envio parcial e revogação')
+  await restrictionTabs(browser, url)
 } finally {
   await browser?.close()
   await stop()

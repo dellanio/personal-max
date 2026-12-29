@@ -49,6 +49,7 @@ import { pdf } from './pdf'
 import { Evolution } from './Evolution'
 import './student.css'
 type Progress = {
+  id?: string // Older offline sessions acquire an ID on their next write.
   sheet: Sheet
   sets: SetLog[]
   started: number
@@ -71,6 +72,16 @@ type Local = {
   manualBlocked?: boolean
 }
 const localVersion = (state: Local) => state.progress?.sheet.version ?? state.sheet?.version
+const locked = (state: Local) =>
+  !!(state.suspended || state.held?.length || state.queue.some((entry) => entry.partial))
+function sameStep(p: Progress, expected: Progress) {
+  return (
+    (!p.id || !expected.id || p.id === expected.id) &&
+    p.sheet.version === expected.sheet.version &&
+    p.started === expected.started &&
+    p.sets.length === expected.sets.length
+  )
+}
 const blank: Local = { logs: [], queue: [] }
 const mmss = (s: number) =>
   String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
@@ -88,8 +99,8 @@ function read(key: string): { local: Local; raw: string | null } {
 function restore(storage: string, legacy: string) {
   const latest = read(storage)
   const prior = read(legacy)
-  if (!prior.raw) return { local: latest.local, migrated: null }
-  if (!latest.raw) return { local: prior.local, migrated: prior.raw }
+  if (!prior.raw) return { ...latest, migrated: null }
+  if (!latest.raw) return { local: prior.local, raw: null, migrated: prior.raw }
   // A tab running 1.0 can finish offline after a newer tab has saved a copy.
   const current = latest.local,
     old = prior.local
@@ -104,7 +115,7 @@ function restore(storage: string, legacy: string) {
   }
   // If both tabs started different sessions, keep the second draft for the next load.
   const competing = current.progress && old.progress && current.progress.started !== old.progress.started
-  return { local, migrated: competing ? null : prior.raw }
+  return { local, raw: latest.raw, migrated: competing ? null : prior.raw }
 }
 function publicHistory(log: RecordLog): RecordLog {
   return { ...log, sets: log.sets.map(({ feedback, ...set }) => set) }
@@ -151,9 +162,11 @@ export default function Student({
   const storage = 'personalmax:v' + executor + ':' + token
   const path = 't/' + token + '?executor=' + executor
   const migration = useRef<string | null>(null)
+  const stored = useRef<string | null>(null)
   const [local, setLocal] = useState<Local>(() => {
     if (preview) return { ...blank, sheet: preview }
-    const { local, migrated } = restore(storage, legacy)
+    const { local, raw, migrated } = restore(storage, legacy)
+    stored.current = raw
     migration.current = migrated
     return local
   })
@@ -180,72 +193,161 @@ export default function Student({
   const scroll = useRef<HTMLDivElement>(null)
   const suspension = useRef<HTMLHeadingElement>(null)
   const sendingPartial = local.queue.some((l) => l.partial)
-  const stopped = !!(local.suspended || local.held?.length || sendingPartial)
+  const stopped = locked(local)
   const verifying = local.suspended && !!sheet && !local.held?.length && !sendingPartial
   useEffect(() => {
-    if (stopped) suspension.current?.focus()
+    if (stopped) {
+      setModal('')
+      setDone(undefined)
+      suspension.current?.focus()
+    }
   }, [stopped])
   const saving = useRef(false)
   const cleared = useRef(false)
   const [localWarning, report] = useState('')
-  function write(next: Local) {
-    current.current = next
-    setLocal(next)
-    if (!preview) {
-      try {
-        localStorage.setItem(storage, JSON.stringify(next))
-        // Only remove the exact copy we imported. Another tab may have written since load.
-        if (migration.current && localStorage.getItem(legacy) === migration.current)
-          localStorage.removeItem(legacy)
-        migration.current = null
-      } catch {
-        warn('Sem espaço no aparelho. Mantenha esta tela aberta até sincronizar.')
+  function adoptLatest() {
+    if (preview || cleared.current) return
+    try {
+      const raw = localStorage.getItem(storage)
+      if (raw === stored.current) return
+      const state: Local = raw ? JSON.parse(raw) : blank
+      stored.current = raw
+      current.current = state
+      setLocal(state)
+      if (!raw) {
+        cleared.current = true
+        setError('A cópia da ficha foi removida deste aparelho. Você pode fechar a página.')
       }
+    } catch {
+      // Preserve the in-memory copy when storage is inaccessible.
     }
+  }
+  function write(change: (state: Local) => Local | undefined) {
+    // Serialize only the read/modify/write, never the network request. A background tab
+    // can receive an old response before its storage event has been delivered.
+    const commit = () => {
+      adoptLatest()
+      if (cleared.current) return
+      const next = change(current.current)
+      if (!next) {
+        setLocal(current.current)
+        return
+      }
+      if (next.progress && !next.progress.id) next.progress = { ...next.progress, id: id() }
+      current.current = next
+      setLocal(next)
+      if (!preview) {
+        try {
+          const raw = JSON.stringify(next)
+          localStorage.setItem(storage, raw)
+          stored.current = raw
+          // Only remove the exact copy we imported. Another tab may have written since load.
+          if (migration.current && localStorage.getItem(legacy) === migration.current)
+            localStorage.removeItem(legacy)
+          migration.current = null
+        } catch {
+          warn('Sem espaço no aparelho. Mantenha esta tela aberta até sincronizar.')
+        }
+      }
+      return next
+    }
+    return !preview && navigator.locks ? navigator.locks.request(storage, commit) : Promise.resolve(commit())
   }
   function patch(fields: Partial<Progress>) {
-    const p = current.current.progress
-    if (p) write({ ...current.current, progress: { ...p, ...fields } })
-  }
-  function releasePartial() {
-    const state = current.current
-    if (!state.held?.length) return
-    write({ ...state, held: [], queue: [...state.held, ...state.queue] })
-  }
-  function stopSession(requested: number | undefined) {
-    const state = current.current
-    setModal('')
-    setDone(undefined)
-    // Starting or discarding a session can leave the same cached version on screen.
-    // A different version must stay locked with its progress intact until checked.
-    const displayed = localVersion(state)
-    if (displayed !== undefined && displayed !== requested) {
-      write({ ...state, suspended: true })
-      return false
+    if (!progress) return
+    const apply = (state: Local) => {
+      const p = state.progress
+      if (p && sameStep(p, progress) && !locked(state))
+        return { ...state, progress: { ...p, ...fields } }
     }
-    const held = [...(state.held ?? [])]
-    const p = state.progress
-    if (p?.sets.length) {
-      held.push(
-        asLog(
-          {
-            partial: true,
-            id: id(),
-            version: p.sheet.version,
-            sets: p.sets,
-            manual: false,
-            date: today(),
-            duration: Math.max(1, Math.round((Date.now() - p.started) / 1000)),
-          },
-          p.sheet,
-        ),
-      )
-    }
-    // Keep the exact completed sets for confirmation, without a runnable copy of the suspended sheet.
-    write({ ...state, held, suspended: true, sheet: undefined, progress: undefined, logs: [] })
+    // Controlled inputs must reflect keystrokes immediately, even while waiting for the lock.
+    if (!fields.sets) setLocal((state) => apply(state) ?? state)
+    void write(apply)
+  }
+  function decidePartial(send: boolean) {
+    const shown = new Set(local.held?.map((entry) => entry.id))
+    void write((state) => {
+      const selected = state.held?.filter((entry) => shown.has(entry.id))
+      if (!selected?.length) return
+      return {
+        ...state,
+        held: state.held?.filter((entry) => !shown.has(entry.id)),
+        queue: send ? [...selected, ...state.queue] : state.queue,
+      }
+    })
+  }
+  async function stopSession(requested: number | undefined, rejected?: RecordLog) {
+    const next = await write((state) => {
+      const held = [...(state.held ?? [])]
+      if (rejected) {
+        // Another tab may have converted this same offline submission and already
+        // received consent or a discard. A delayed 423 must not recreate it.
+        if (!state.queue.some((entry) => entry.id === rejected.id && !entry.partial)) return
+        if (!rejected.manual) held.push({ ...rejected, interrupted: undefined, partial: true })
+        state = {
+          ...state,
+          held,
+          manualBlocked: rejected.manual || state.manualBlocked,
+          queue: state.queue.filter((entry) => entry.id !== rejected.id),
+          logs: state.logs.filter((entry) => entry.id !== rejected.id),
+        }
+      }
+      // Another version must stay locked with its progress intact until checked.
+      const displayed = localVersion(state)
+      if (displayed !== undefined && displayed !== requested) return { ...state, suspended: true }
+      const p = state.progress
+      if (p?.sets.length) {
+        held.push(
+          asLog(
+            {
+              partial: true,
+              id: p.id ?? id(),
+              version: p.sheet.version,
+              sets: p.sets,
+              manual: false,
+              date: today(),
+              duration: Math.max(1, Math.round((Date.now() - p.started) / 1000)),
+            },
+            p.sheet,
+          ),
+        )
+      }
+      // Keep the exact completed sets for confirmation without a runnable copy of the sheet.
+      return { ...state, held, suspended: true, sheet: undefined, progress: undefined, logs: [] }
+    })
+    if (!next) return true
+    if (localVersion(next) !== undefined) return false
     setOffline(false)
     navigator.serviceWorker?.controller?.postMessage({ token, clear: true })
     return true
+  }
+  async function submit(entry: RecordLog) {
+    const pending = (l: RecordLog) => l.id === entry.id && l.partial === entry.partial
+    const send = async () => {
+      adoptLatest()
+      if (cleared.current || !current.current.queue.some(pending)) return
+      try {
+        await api(path, entry)
+        await write((state) => {
+          if (!state.queue.some(pending)) return
+          return {
+            ...state,
+            queue: state.queue.filter((l) => l.id !== entry.id),
+            partialSent: entry.partial || state.partialSent,
+          }
+        })
+      } catch (e) {
+        if (!(e instanceof HttpError) || e.status !== 423 || entry.partial) throw e
+        // Lock immediately even if the following GET never arrives.
+        await stopSession(entry.version, entry)
+      }
+    }
+    // A separate lock keeps just this POST in one tab. Other tabs can still check
+    // for suspension, change progress or retry after a lost acknowledgement.
+    if (!navigator.locks) return send()
+    await navigator.locks.request(storage + ':send:' + entry.id, { ifAvailable: true }, (lock) => {
+      if (lock) return send()
+    })
   }
   async function sync() {
     if (!token || cleared.current) return
@@ -256,76 +358,59 @@ export default function Student({
     syncing.current = true
     let requested: number | undefined
     try {
-      for (const entry of current.current.queue) {
-        try {
-          await api(path, entry)
-          write({
-            ...current.current,
-            queue: current.current.queue.filter((l) => l.id !== entry.id),
-            partialSent: entry.partial || current.current.partialSent,
-          })
-        } catch (e) {
-          if (!(e instanceof HttpError) || e.status !== 423 || entry.partial) throw e
-          // An offline session may have finished before the device learned of the suspension.
-          const state = current.current
-          const held = [...(state.held ?? [])]
-          if (!entry.manual) held.push({ ...entry, interrupted: undefined, partial: true })
-          write({
-            ...state,
-            held,
-            suspended: true,
-            manualBlocked: entry.manual || state.manualBlocked,
-            queue: state.queue.filter((l) => l.id !== entry.id),
-            logs: state.logs.filter((l) => l.id !== entry.id),
-          })
-          // Lock immediately even if the following GET never arrives.
-          stopSession(entry.version)
-        }
-      }
-      const active = current.current.progress?.sheet.version
-      requested = localVersion(current.current)
+      for (const entry of current.current.queue) await submit(entry)
+      const before = current.current
+      const active = before.progress?.sheet.version
+      requested = localVersion(before)
       const response = await api<{ sheet: Sheet; logs: RecordLog[]; mediaUpdates?: MediaChange[] }>(
         path + (active ? '&active=' + active : ''),
       )
-      if (current.current.progress && current.current.progress.sheet.version !== active) {
-        resync.current = true
-        return
-      }
-      const pending = current.current.queue
-      const logs = [
-        ...pending.filter((l) => !l.interrupted && !l.partial).map(publicHistory),
-        ...response.logs.filter((l) => !pending.some((p) => p.id === l.id)),
-      ]
-      const progress = current.current.progress
-      // Keep the original prescription, set progress and unsent logs. Only
-      // replace media whose use has been withdrawn, even during an older session.
-      const nextProgress =
-        progress && response.mediaUpdates?.length
-          ? {
-              ...progress,
-              sheet: {
-                ...progress.sheet,
-                library: applyMediaChanges(progress.sheet.library, response.mediaUpdates),
-              },
-            }
-          : progress
-      write({
-        ...current.current,
-        logs,
-        sheet: response.sheet,
-        progress: nextProgress,
-        suspended: false,
-        partialSent: false,
-        manualBlocked: false,
+      const updated = await write((state) => {
+        // Another tab may have learned of a suspension or revocation while this GET was in flight.
+        if (state.suspended && !before.suspended) return
+        if (!state.sheet && before.sheet && !state.suspended) return
+        if (state.sheet && state.sheet.version > response.sheet.version) return
+        const progress = state.progress
+        if (progress && progress.sheet.version !== active) {
+          resync.current = true
+          return
+        }
+        const pending = state.queue
+        const logs = [
+          ...pending.filter((l) => !l.interrupted && !l.partial).map(publicHistory),
+          ...response.logs.filter((l) => !pending.some((p) => p.id === l.id)),
+        ]
+        // Keep the original prescription, set progress and unsent logs. Only
+        // replace media whose use has been withdrawn, even during an older session.
+        const nextProgress =
+          progress && response.mediaUpdates?.length
+            ? {
+                ...progress,
+                sheet: {
+                  ...progress.sheet,
+                  library: applyMediaChanges(progress.sheet.library, response.mediaUpdates),
+                },
+              }
+            : progress
+        return {
+          ...state,
+          logs,
+          sheet: response.sheet,
+          progress: nextProgress,
+          suspended: false,
+          partialSent: false,
+          manualBlocked: false,
+        }
       })
+      if (!updated) return
       setOffline(false)
       setError('')
       warm(response.sheet, token, current.current.progress?.sheet)
     } catch (e) {
       if (e instanceof HttpError && e.status === 423) {
-        if (!stopSession(requested)) resync.current = true
+        if (!(await stopSession(requested))) resync.current = true
       } else if (e instanceof HttpError && e.status === 404) {
-        write(blank)
+        await write(() => blank)
         try {
           localStorage.removeItem(legacy)
         } catch {
@@ -354,6 +439,9 @@ export default function Student({
   useEffect(() => {
     if (preview) return
 
+    const changed = (event: StorageEvent) => {
+      if (event.key === storage || !event.key) adoptLatest()
+    }
     const disconnected = () => setOffline(true),
       resume = () => {
         if (!document.hidden) sync()
@@ -364,6 +452,8 @@ export default function Student({
       if (token && sheet && !cleared.current) warm(sheet, token, progress?.sheet)
     }
     navigator.serviceWorker?.addEventListener('controllerchange', refreshOfflineCopy)
+    addEventListener('storage', changed)
+    adoptLatest()
     sync()
     addEventListener('online', sync)
     addEventListener('offline', disconnected)
@@ -378,6 +468,7 @@ export default function Student({
     return () => {
       clearInterval(retry)
       navigator.serviceWorker?.removeEventListener('controllerchange', refreshOfflineCopy)
+      removeEventListener('storage', changed)
       removeEventListener('online', sync)
       removeEventListener('offline', disconnected)
       document.removeEventListener('visibilitychange', resume)
@@ -432,19 +523,28 @@ export default function Student({
       }
   }
   async function forgetDevice() {
-    const old = read(legacy).local
-    if (old.queue.length || old.progress) {
-      report('Há uma sessão anterior neste aparelho. Reabra a ficha para concluir a sincronização.')
-      return
-    }
-    if (!token || preview || current.current.queue.length || current.current.progress || syncing.current) {
-      report('Aguarde a sincronização antes de remover esta cópia.')
-      return
-    }
-    cleared.current = true
-    try {
+    if (!token || preview) return
+    const remove = () => {
+      adoptLatest()
+      const old = read(legacy).local
+      if (old.queue.length || old.progress) {
+        report('Há uma sessão anterior neste aparelho. Reabra a ficha para concluir a sincronização.')
+        return
+      }
+      const state = current.current
+      if (state.queue.length || state.progress || locked(state) || syncing.current) {
+        report('Aguarde a sincronização antes de remover esta cópia.')
+        return
+      }
       localStorage.removeItem(storage)
+      stored.current = null
       localStorage.removeItem(legacy)
+      cleared.current = true
+      return true
+    }
+    try {
+      const removed = navigator.locks ? await navigator.locks.request(storage, remove) : remove()
+      if (!removed) return
       if ('caches' in window) await caches.delete('pm-sheet-' + token)
       current.current = blank
       setLocal(blank)
@@ -478,13 +578,13 @@ export default function Student({
             <p>
               Você pode enviar as séries já registradas ao personal. Elas ficam fora dos treinos concluídos.
             </p>
-            <button className="primary" onClick={releasePartial}>
+            <button className="primary" onClick={() => decidePartial(true)}>
               Enviar registro parcial
             </button>
             <details>
               <summary>Não enviar este registro</summary>
               <p>Ao descartar, as séries pendentes desta ficha serão apagadas deste aparelho.</p>
-              <button className="btn danger" onClick={() => write({ ...current.current, held: [] })}>
+              <button className="btn danger" onClick={() => decidePartial(false)}>
                 Descartar registro parcial
               </button>
             </details>
@@ -575,17 +675,20 @@ export default function Student({
     if (!/^\d{0,4}([,.]\d{0,2})?$/.test(value)) return
     patch({ loads: { ...progress?.loads, [loadKey(next)]: value } })
   }
-  function start() {
-    write({
-      ...local,
-      progress: { sheet: active, sets: [], started: Date.now(), until: 0, paused: 0, loads: {} },
+  async function start() {
+    const started = await write((state) => {
+      if (locked(state) || state.progress || state.sheet?.version !== active.version) return
+      return {
+        ...state,
+        progress: { id: id(), sheet: active, sets: [], started: Date.now(), until: 0, paused: 0, loads: {} },
+      }
     })
-    if (navigator.onLine) void sync()
+    if (started && navigator.onLine) void sync()
   }
-  function finish(sets: SetLog[], manual = false, interrupted?: true) {
+  async function finish(sets: SetLog[], manual = false, interrupted?: true) {
     const log = asLog(
       {
-        id: id(),
+        id: progress?.id ?? id(),
         version: active.version,
         sets,
         manual,
@@ -597,13 +700,18 @@ export default function Student({
       },
       active,
     )
-    write({
-      ...local,
-      progress: undefined,
-      logs: interrupted ? local.logs : [publicHistory(log), ...local.logs],
-      queue: preview ? [] : [log, ...local.queue],
+    const saved = await write((state) => {
+      if (locked(state) || localVersion(state) !== active.version) return
+      if (manual ? state.progress : !progress || !state.progress || !sameStep(state.progress, progress))
+        return
+      return {
+        ...state,
+        progress: undefined,
+        logs: interrupted ? state.logs : [publicHistory(log), ...state.logs],
+        queue: preview ? [] : [log, ...state.queue],
+      }
     })
-    setDone(log)
+    if (saved) setDone(log)
     close()
   }
   function complete() {
@@ -1132,7 +1240,7 @@ export default function Student({
           <Evolution
             logs={local.logs}
             goal={local.goal || 1}
-            changeGoal={(goal) => write({ ...current.current, goal })}
+            changeGoal={(goal) => void write((state) => ({ ...state, goal }))}
           />
         </Modal>
       )}
@@ -1231,7 +1339,10 @@ export default function Student({
             <button
               className="aux danger"
               onClick={() => {
-                write({ ...local, progress: undefined })
+                void write((state) => {
+                  if (progress && state.progress && sameStep(state.progress, progress) && !locked(state))
+                    return { ...state, progress: undefined }
+                })
                 close()
               }}
             >
