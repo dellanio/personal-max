@@ -13,6 +13,7 @@ export type PortalPage = {
   id: string
   student: string
   trainer: string
+  appointments: import('./calendar').Occurrence[]
   goal?: number
   days: number
   links: { title: string; label: string; token: string; week: number; count: number; version: number }[]

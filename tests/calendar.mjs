@@ -1,0 +1,140 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import { mailbox } from './mailbox.mjs'
+import { launch } from './fixture.ts'
+import { seed } from '../server/seed.ts'
+const smtp = await mailbox()
+const { url, stop } = await launch(4010, smtp.env)
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
+const trainer = await browser.newPage({
+  locale: 'pt-BR',
+  timezoneId: 'America/Sao_Paulo',
+  viewport: { width: 1440, height: 930 },
+})
+const pupil = await browser.newPage({
+  locale: 'pt-BR',
+  timezoneId: 'America/Sao_Paulo',
+  viewport: { width: 390, height: 844 },
+})
+const errors = []
+for (const page of [trainer, pupil]) {
+  page.setDefaultTimeout(5500)
+  page.on('pageerror', (e) => errors.push(e.message))
+}
+const button = (root, name) => root.getByRole('button', { name, exact: true })
+const modal = trainer.getByRole('dialog')
+const call = async (root, path, data, method = data ? 'POST' : 'GET') => {
+  const res = await root.request.fetch(url + '/api/' + path, {
+    method,
+    data,
+    headers: { 'X-Personal-Max': '1' },
+  })
+  assert.equal(res.status(), 200)
+  return res.json()
+}
+async function widths(p, el, key) {
+  for (const width of [320, 365, 390, 571, 620, 770, 850, 920, 991, 1024, 1440]) {
+    await p.setViewportSize({ width, height: 860 })
+    await p.evaluate(() => document.fonts.ready)
+    assert.ok(await el.evaluate((node) => node.scrollWidth <= node.clientWidth + 1), key + ' ' + width)
+    if (key === 'semana') {
+      assert.ok(
+        await p
+          .locator('.managementHead nav button')
+          .evaluateAll((nodes) => nodes.every((n) => n.scrollWidth <= n.clientWidth + 1)),
+        'Guias em ' + width,
+      )
+      assert.ok(
+        await button(p, 'Nova aula').evaluate((n) => n.getBoundingClientRect().height >= 48),
+        'Botão em ' + width,
+      )
+    }
+    if (width === 320 || width === 1440)
+      await p.screenshot({
+        path: 'test-results/calendar-' + key + '-' + width + '.png',
+        animations: 'disabled',
+      })
+  }
+}
+try {
+  await call(trainer, 'register', {
+    name: 'Roberto',
+    email: 'professor@example.org',
+    password: 'teste local agenda',
+  })
+  const { workspaceId, revision } = await call(trainer, 'workspace')
+  const data = seed(true)
+  await call(trainer, 'workspace', { data, workspaceId, revision }, 'PUT')
+  const email = 'ana@example.org'
+  const access = await call(trainer, 'student-access/' + workspaceId + '/' + data.students[0].id, {
+    email,
+    previous: null,
+  })
+  const address = { email, invite: access.invite }
+  await call(pupil, 'portal/code', address)
+  await call(pupil, 'portal/confirm', { ...address, code: await smtp.code(0, email) })
+  await pupil.goto(url + '/portal')
+  await pupil.getByText('Nenhuma aula agendada.').waitFor()
+  await trainer.goto(url)
+  await button(trainer, 'Gestão').click()
+  await button(trainer, 'Agenda').press('Enter')
+  const opener = button(trainer, 'Nova aula')
+  await opener.press('Enter')
+  await modal.getByRole('combobox', { name: 'Aluno', exact: true }).selectOption(data.students[0].id)
+  await modal.getByLabel('Data da aula').fill('2030-06-10')
+  await modal.getByLabel('Hora de início').fill('09:30')
+  await modal.getByLabel('Duração (min)').fill('45')
+  await modal.getByLabel('Repetir semanalmente').check()
+  await modal.getByLabel('Última data').fill('2030-06-24')
+  await widths(trainer, modal, 'editar')
+  await button(modal, 'Agendar aula').press('Enter')
+  await modal.waitFor({ state: 'hidden' })
+  const board = trainer.locator('.calendarBoard')
+  const events = board.locator('.dayLessons')
+  await events.getByText('09:30 – 10:15', { exact: true }).waitFor()
+  assert.ok(await opener.evaluate((el) => el === document.activeElement))
+  await widths(trainer, trainer.locator('.managementBounds'), 'semana')
+  await button(pupil, 'Atualizar portal').click()
+  await pupil.getByRole('heading', { name: 'Próximas aulas' }).waitFor()
+  await pupil.locator('.portalAppointments li').nth(2).waitFor()
+  assert.equal(await pupil.locator('.portalAppointments li').count(), 3)
+  await widths(pupil, pupil.locator('.studentPortal'), 'aluno')
+  await button(events, 'Confirmar aula').click()
+  await events.getByText('Confirmada', { exact: true }).waitFor()
+  await button(trainer, 'Próxima semana').click()
+  await button(events, 'Remarcar').click()
+  await modal.getByLabel('Hora de início').fill('10:30')
+  await modal.getByLabel('Esta aula e as próximas').check()
+  const items = (await call(trainer, 'calendar/' + workspaceId)).events
+  await call(
+    trainer,
+    'calendar/' + workspaceId + '/' + items[2].id,
+    { action: 'confirm', scope: 'one', revision: items[2].revision },
+    'PATCH',
+  )
+  await button(modal, 'Salvar alterações').click()
+  await modal.getByRole('alert').filter({ hasText: 'A aula foi alterada' }).waitFor()
+  await button(modal, 'Voltar').click()
+  await button(events, 'Remarcar').click()
+  await modal.getByLabel('Hora de início').fill('10:30')
+  await modal.getByLabel('Esta aula e as próximas').check()
+  await button(modal, 'Salvar alterações').click()
+  await modal.waitFor({ state: 'hidden' })
+  await events.getByText('10:30 – 11:15', { exact: true }).waitFor()
+  await button(events, 'Cancelar aula').click()
+  await button(modal, 'Confirmar cancelamento').click()
+  await events.getByText('Cancelada', { exact: true }).waitFor()
+  await button(pupil, 'Atualizar portal').click()
+  await pupil.locator('.portalAppointments li').nth(2).waitFor({ state: 'detached' })
+  assert.equal(await pupil.locator('.portalAppointments li').count(), 2)
+  await pupil.locator('.portalAppointments').getByText(/10:30/).waitFor()
+  assert.equal((await call(trainer, 'workspace')).logs.length, 0)
+  assert.deepEqual(errors, [])
+  console.log(
+    'OK · agenda, teclado, confirmação, série semanal, remarcação futura, cancelamento e portal de 320 a 1440 px',
+  )
+} finally {
+  await browser.close()
+  await stop()
+  await smtp.stop()
+}

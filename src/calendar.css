@@ -1,0 +1,342 @@
+.calendarBoard,
+.calendarFrame,
+.lessonForm,
+.lessonForm label,
+.calendarNext button div,
+.dayLessons {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+.calendarBoard {
+  overflow-wrap: anywhere;
+}
+.calendarActions,
+.lessonButtons,
+.calendarBar,
+.calendarBar > div,
+.dayBar,
+.lessonHead,
+.calendarNext h3,
+.lessonHead strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.calendarBoard .intro .calendarActions button,
+.calendarActions button,
+.lessonButtons button,
+.lessonForm input:not([type='checkbox']),
+.lessonForm select,
+.calendarBar button,
+.dayBar select {
+  min-height: 48px;
+}
+.calendarBoard [role='alert'],
+.lessonForm [role='alert'] {
+  color: #ae3521;
+}
+.calendarNotice {
+  font-weight: 600;
+  color: #11614a;
+  background: #e2f6ed;
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+.calendarFrame {
+  grid-template-columns: minmax(0, 1.9fr) minmax(265px, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.calendarMain,
+.calendarNext {
+  min-width: 0;
+  padding: clamp(15px, 2vw, 23px);
+  border: 1px solid var(--stroke);
+  background: white;
+  border-radius: 15px;
+}
+.calendarBar,
+.dayBar,
+.lessonHead {
+  justify-content: space-between;
+}
+.calendarBar > div {
+  gap: 4px;
+}
+.calendarBar input,
+.calendarBar button {
+  border-radius: 9px;
+  font-size: 13px;
+  min-width: 42px;
+}
+.calendarBar button:hover,
+.calendarNext button:hover,
+.calendarWeek button:hover {
+  background: var(--soft);
+}
+.calendarToday {
+  color: #b3360a;
+}
+.calendarWeek {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin: 14px 0 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--stroke);
+}
+.calendarWeek button {
+  background: var(--soft);
+  color: #525c6a;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 0;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.calendarWeek b {
+  font: 750 19px var(--title);
+}
+.calendarWeek i {
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+}
+.calendarWeek .hasLesson {
+  background: var(--accent);
+}
+.calendarWeek button[aria-current] {
+  box-shadow: inset 0 0 0 1.5px #ff8349;
+}
+.calendarWeek button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.dayBar {
+  margin-bottom: 14px;
+}
+.dayBar h3:first-letter {
+  text-transform: uppercase;
+}
+.dayBar select {
+  font-size: 13px;
+  max-width: min(200px, 100%);
+}
+.calendarEmpty {
+  display: grid;
+  justify-items: center;
+  padding: 40px 10px;
+  text-align: center;
+  gap: 10px;
+}
+.calendarEmpty svg,
+.calendarNext h3 svg {
+  color: var(--deep);
+}
+.calendarEmpty p,
+.calendarNext p,
+.lesson p {
+  color: #596574;
+  font-size: 13px;
+}
+.lesson {
+  min-width: 0;
+  padding: 16px 18px 10px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+}
+.lesson.confirmed,
+.lesson.attended {
+  border-left-color: #20836a;
+}
+.lesson.cancelled,
+.lesson.absent {
+  border-left-color: #a6aeba;
+  background: var(--soft);
+}
+.lessonHead strong {
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.lessonHead span {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  color: #a73912;
+  background: var(--tint);
+  font-weight: 650;
+}
+.lesson.confirmed span,
+.lesson.attended span {
+  background: #e2f6ed;
+  color: #11614a;
+}
+.lesson.cancelled span,
+.lesson.absent span {
+  background: #ebedf2;
+  color: #586471;
+}
+.lesson h4 {
+  font-size: 17px;
+  margin: 11px 0 4px;
+}
+.lesson .calendarActions {
+  gap: 0 16px;
+  margin-top: 8px;
+}
+.lesson button {
+  font-size: 12px;
+  color: #495461;
+}
+.lesson .lessonConfirm {
+  color: #b5370c;
+}
+.calendarNext h3 {
+  margin-bottom: 14px;
+}
+.calendarNext button {
+  text-align: left;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 3px;
+  border-top: 1px solid var(--stroke);
+}
+.calendarNext button div {
+  gap: 4px;
+}
+.calendarNext > small {
+  display: block;
+  border-top: 1px solid var(--stroke);
+  padding-top: 15px;
+  margin-top: 16px;
+}
+.lessonForm {
+  margin-top: 16px;
+  gap: 13px;
+}
+.lessonForm label {
+  gap: 6px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.lessonForm label small {
+  font-weight: 450;
+}
+.lessonForm input:not([type='checkbox']),
+.lessonForm select {
+  max-width: 100%;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 450;
+  min-width: 0;
+}
+.lessonForm .lessonOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.lessonOption input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.lessonPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  min-width: 0;
+}
+.lessonButtons {
+  justify-content: flex-end;
+  padding: 9px 0;
+  position: sticky;
+  bottom: 0;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+.lessonForm {
+  scroll-margin-bottom: 85px;
+}
+.lessonForm input,
+.lessonForm select {
+  scroll-margin-bottom: 85px;
+}
+@media (max-width: 1040px) {
+  .calendarFrame {
+    grid-template-columns: minmax(0, 1fr) minmax(235px, 0.54fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 835px) {
+  .calendarFrame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 575px) {
+  .calendarBoard .intro {
+    align-items: flex-start;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .calendarBoard .intro .calendarActions {
+    width: 100%;
+  }
+  .calendarBoard .intro .primary {
+    flex: 1;
+  }
+  .calendarWeek {
+    gap: 3px;
+  }
+  .calendarWeek button {
+    border-radius: 8px;
+    font-size: 11px;
+  }
+  .calendarWeek b {
+    font-size: 16px;
+  }
+  .calendarBar > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .calendarBar .calendarToday {
+    min-width: 52px;
+  }
+  .dayBar select {
+    max-width: 100%;
+    width: 100%;
+  }
+  .lesson {
+    padding: 12px;
+  }
+  .lesson .calendarActions {
+    gap: 0 8px;
+    justify-content: space-between;
+  }
+  .calendarMain {
+    padding: 12px;
+  }
+  .lessonButtons button {
+    flex: auto;
+  }
+}
+@media (max-width: 380px) {
+  .lessonPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lessonButtons button {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .lessonForm {
+    gap: 9px;
+  }
+  .lessonForm label {
+    gap: 4px;
+  }
+}

@@ -1,3 +1,4 @@
+import { reconcileCalendar } from './calendar.ts'
 import { createHash } from 'node:crypto'
 import type { DatabaseSync } from 'node:sqlite'
 import type { Express, Request } from 'express'
@@ -113,6 +114,7 @@ export function studios(
     db.prepare('DELETE FROM permissions WHERE member=?').run(member)
     const set = db.prepare('INSERT INTO permissions VALUES(?,?,?)')
     for (const g of grants) set.run(member, g.student, g.role)
+    reconcileCalendar(db, member)
   }
   app.post('/api/studios/invites', (req, res) => {
     const user = signed(req)

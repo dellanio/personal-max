@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
+  CalendarClock,
   ChartNoAxesCombined,
   ChevronRight,
   Dumbbell,
@@ -12,6 +13,7 @@ import {
 } from 'lucide-react'
 import { api, Brand, errorMessage, HttpError } from './common'
 import { isBinding, type PortalPage } from './portalModel'
+import { appointmentTime, statuses } from './calendar'
 import { Evolution } from './Evolution'
 import './portal.css'
 
@@ -165,6 +167,33 @@ function Login({ message, enter }: { message: string; enter: (id: string) => voi
   )
 }
 
+function Upcoming({ appointments }: { appointments: PortalPage['appointments'] }) {
+  return (
+    <section className="portalAppointments">
+      <h2>
+        <CalendarClock size={18} />
+        Próximas aulas
+      </h2>
+      {appointments.length === 0 ? (
+        <p>Nenhuma aula agendada.</p>
+      ) : (
+        <ul>
+          {appointments.map((item, i) => (
+            <li key={item.start + '-' + i}>
+              <div>
+                <strong>{appointmentTime(item)}</strong>
+                <small>
+                  {item.teacher} · {item.zone.replaceAll('_', ' ')}
+                </small>
+              </div>
+              <span>{statuses[item.status]}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
 function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => void; leave: () => void }) {
   const [view, setView] = useState<'sheets' | 'evolution'>('sheets')
   return (
@@ -197,30 +226,34 @@ function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => 
           </button>
         </nav>
         {view === 'sheets' ? (
-          <section className="portalSheets">
-            <h2>
-              Meus treinos <span>{page.links.length}</span>
-            </h2>
-            {page.links.length === 0 && (
-              <p className="muted">
-                Ainda não há fichas publicadas. Quando seu personal publicar um treino, ele aparecerá aqui.
-              </p>
-            )}
-            {page.links.map((link) => (
-              <a key={link.token} href={'/t/' + link.token}>
-                <span className="portalLetter" aria-label={link.label}>
-                  {link.label.replace(/^Treino /, '')}
-                </span>
-                <div>
-                  <h3>{link.title || link.label}</h3>
-                  <p>
-                    Semana {link.week} · {link.count} {link.count === 1 ? 'exercício' : 'exercícios'}
-                  </p>
-                </div>
-                <ChevronRight size={20} />
-              </a>
-            ))}
-          </section>
+          <>
+            <Upcoming appointments={page.appointments} />
+            <section className="portalSheets">
+              <h2>
+                Meus treinos <span>{page.links.length}</span>
+              </h2>
+              {page.links.length === 0 && (
+                <p className="muted">
+                  Ainda não há fichas publicadas. Quando seu personal publicar um treino, ele aparecerá
+                  aqui.
+                </p>
+              )}
+              {page.links.map((link) => (
+                <a key={link.token} href={'/t/' + link.token}>
+                  <span className="portalLetter" aria-label={link.label}>
+                    {link.label.replace(/^Treino /, '')}
+                  </span>
+                  <div>
+                    <h3>{link.title || link.label}</h3>
+                    <p>
+                      Semana {link.week} · {link.count} {link.count === 1 ? 'exercício' : 'exercícios'}
+                    </p>
+                  </div>
+                  <ChevronRight size={20} />
+                </a>
+              ))}
+            </section>
+          </>
         ) : (
           <Evolution logs={page.logs} goal={page.goal} />
         )}
@@ -273,6 +306,7 @@ export default function Portal() {
         active.signal.aborted ||
         !isBinding(result?.id) ||
         (binding && result.id !== binding) ||
+        !Array.isArray(result.appointments) ||
         !Array.isArray(result.links) ||
         !Array.isArray(result.logs) ||
         typeof result.student !== 'string'

@@ -159,6 +159,14 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
   if (student) json('aluno', student)
   else {
     json('piloto', services.pilotData(uid))
+    json(
+      'agenda-professor',
+      db
+        .prepare(
+          'SELECT start,finish,zone,status FROM calendar_events WHERE teacher=? AND owner<>? ORDER BY start',
+        )
+        .all(uid, uid),
+    )
     json('conta', { email: user.email, emailVerifiedAt: mail.verified(uid) || null, ...w })
     const members = db
       .prepare('SELECT id,email,expires,teacher IS NOT NULL AS active FROM members WHERE owner=?')
@@ -194,6 +202,16 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
       .prepare('SELECT student,block,version,created FROM links' + where)
       .all(...params)
       .map((l) => ({ ...l, suspended: services.limits.isSuspended(Number(l.version)) })),
+  )
+  json(
+    'agenda',
+    db
+      .prepare(
+        'SELECT id,student,member,series,step,start,finish,zone,status,revision FROM calendar_events' +
+          where +
+          ' ORDER BY start',
+      )
+      .all(...params),
   )
   // No session identifiers, publication tokens, invite codes, password or recovery material.
   let events = 0,

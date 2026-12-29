@@ -1,5 +1,5 @@
 import { formatDate, today, type Home, type Student, type Workspace } from './model.ts'
-export type Section = 'evolucao' | 'acompanhamento' | 'financeiro' | 'marca' | 'equipe'
+export type Section = 'agenda' | 'evolucao' | 'acompanhamento' | 'financeiro' | 'marca' | 'equipe'
 export type BrandSettings = {
   name: string
   logo: string

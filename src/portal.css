@@ -224,3 +224,57 @@ body:has(.studentPortal, .portalLogin) {
     height: 42px;
   }
 }
+.portalAppointments {
+  background: white;
+  padding: 16px 18px;
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+.portalAppointments h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+}
+.portalAppointments svg {
+  color: #c33a0b;
+}
+.portalAppointments p {
+  font-size: 13px;
+  color: #555f6d;
+  margin-top: 8px;
+}
+.portalAppointments ul {
+  margin: 8px 0 0;
+  list-style: none;
+  display: grid;
+  padding: 0;
+}
+.portalAppointments li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px 0;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.portalAppointments li + li {
+  border-top: 1px solid var(--line);
+}
+.portalAppointments li:last-child {
+  padding-bottom: 0;
+}
+.portalAppointments small {
+  display: block;
+  margin-top: 4px;
+}
+.portalAppointments li span {
+  color: #126343;
+  background: #e8f7ef;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 5px 8px;
+}

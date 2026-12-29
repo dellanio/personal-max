@@ -18,6 +18,7 @@ import { restrictions } from './restrictions.ts'
 import { openVault } from './vault.ts'
 import { progressPhotos } from './progressPhotos.ts'
 import type { Photos, Pose } from '../src/photos.ts'
+import { calendar } from './calendar.ts'
 import { studios } from './studios.ts'
 import { pilot } from './pilot.ts'
 import { privacy } from './privacy.ts'
@@ -196,6 +197,7 @@ function forget(user: { id: string; email: string }) {
   attempts.delete('security:' + user.id)
   attempts.delete('verify:' + user.id)
 }
+calendar(app, db, requireOwner, fail)
 const mail = mailService(app, db, { requireOwner, fail, limit: rateLimit, hashPassword, reset })
 const portal = studentPortal(app, db, { requireOwner, mail, fail, limit: rateLimit, production })
 privacy(app, db, {
@@ -341,6 +343,7 @@ app.put('/api/workspace', (req, res) => {
       team.removeStudent(user.id, s.id)
       portal.remove(user.id, s.id)
       db.prepare('DELETE FROM restrictions WHERE owner=? AND student=?').run(user.id, s.id)
+      db.prepare('DELETE FROM calendar_events WHERE owner=? AND student=?').run(user.id, s.id)
       db.prepare('DELETE FROM assessments WHERE owner=? AND student=?').run(user.id, s.id)
       db.prepare('DELETE FROM events WHERE owner=? AND student=?').run(user.id, s.id)
       db.prepare('DELETE FROM logs WHERE owner=? AND student=?').run(user.id, s.id)

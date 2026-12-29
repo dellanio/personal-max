@@ -1,3 +1,4 @@
+import { upcoming } from './calendar.ts'
 import type { Express, Request, Response } from 'express'
 import type { DatabaseSync } from 'node:sqlite'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
@@ -317,6 +318,7 @@ export function studentPortal(app: Express, db: DatabaseSync, services: Services
       student: pupil.name,
       trainer: data.trainer.name,
       goal: pupil.weeklyGoal,
+      appointments: upcoming(db, owner, student),
       links,
       logs,
       days: new Set(logs.map((l) => l.date)).size,

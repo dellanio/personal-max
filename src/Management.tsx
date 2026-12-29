@@ -1,3 +1,4 @@
+import { Calendar } from './Calendar'
 import { CoachEvolution } from './CoachEvolution'
 import { useState } from 'react'
 import {
@@ -65,6 +66,7 @@ export function Management({
             {(
               [
                 ['acompanhamento', 'Acompanhamento', <BellRing />],
+                ['agenda', 'Agenda', <CalendarClock />],
                 ['evolucao', 'Evolução', <TrendingUp />],
                 ['financeiro', 'Financeiro', <Wallet />],
                 ['marca', 'Minha marca', <Palette />],
@@ -91,6 +93,16 @@ export function Management({
             choose={choose}
             create={create}
             goFinance={() => switchTo('financeiro')}
+          />
+        )}
+        {section === 'agenda' && (
+          <Calendar
+            workspace={home.workspaceId}
+            students={data.students}
+            initial={initialStudent}
+            trainer={data.trainer.name}
+            flush={flush}
+            create={create}
           />
         )}
         {section === 'evolucao' && (
