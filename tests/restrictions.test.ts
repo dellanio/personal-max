@@ -448,3 +448,39 @@ test('Material principal, apoio, movimento sem classificação e cadastro própr
   const other = await owner('restrictions/' + workspaceId + '/' + home.data.students[1].id)
   assert.deepEqual(other.rules, [])
 })
+
+test('Desfazer dois cadastros permite manter ou remover suas exclusões e suspender outra ficha', async (t) => {
+  const { owner, home, save, ref, path, put } = await setup(t)
+  const { token } = await owner('publication/publish', ref())
+  const removed = ['A', 'B'].map((name) => ({
+    id: id(),
+    name: 'Exercício próprio ' + name,
+    muscle: 'Peito',
+    kind: 'Força',
+    equipment: 'Máquina',
+    image: '',
+    video: '',
+  }))
+  home.data.custom.push(...removed)
+  await save()
+  const [a, b] = removed.map((e) => rule(e.id))
+  await put([a, b])
+  home.data.custom.splice(-2)
+  await save()
+
+  const urgent = rule('73')
+  await put([a, b, urgent], 1)
+  await owner('t/' + token, undefined, 423)
+  assert.deepEqual((await owner(path)).rules, [a, b, urgent])
+  await put([a, b, urgent, rule(id())], 2, 400)
+  await put([a, b, b, urgent], 2, 400)
+  await put([{ ...a, reason: 'Alterado' }, b, urgent], 2, 400)
+  await put([a, { ...b, until: '2099-01-01' }, urgent], 2, 400)
+  await put([a, { ...b, timeZone: 'UTC' }, urgent], 2, 400)
+  await put([a, { ...b, kind: 'movement' }, urgent], 2, 400)
+  await put([a, b, urgent], 1, 409)
+  await put([b, urgent], 2)
+  await put([a, b, urgent], 3, 400)
+  await put([urgent], 3)
+  assert.deepEqual((await owner(path)).rules, [urgent])
+})

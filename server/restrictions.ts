@@ -1,5 +1,6 @@
 import type { Express, Request } from 'express'
 import type { DatabaseSync } from 'node:sqlite'
+import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
 import { archived, catalog } from '../src/catalog.ts'
 import type { Exercise, Sheet, Workspace } from '../src/model.ts'
@@ -153,13 +154,17 @@ export function restrictions(
       const entries = [...library, ...workspace.custom]
       const equipment = new Set(entries.flatMap(equipmentOf))
       const seen = new Set<string>()
-      for (const { kind, target } of rules) {
+      for (const candidate of rules) {
+        const { kind, target } = candidate
         const valid =
           kind === 'equipment'
             ? equipment.has(target)
             : entries.some((e) => e.id === target) && (kind !== 'movement' || !!technique(target))
         const key = kind + ':' + (kind === 'movement' ? technique(target)?.family : target)
-        if (!valid || seen.has(key)) fail(400, 'Selecione uma exclusão válida, sem repetir.')
+        // Undo in the editor can remove a custom target. Keep an existing rule verbatim
+        // while reviewing other exclusions, without allowing unknown or altered targets.
+        if (seen.has(key) || (!valid && !before.rules.some((r) => isDeepStrictEqual(r, candidate))))
+          fail(400, 'Selecione uma exclusão válida, sem repetir.')
         seen.add(key)
       }
       const revision = base + 1
