@@ -815,6 +815,12 @@ app.get(/^\/assets\/([a-zA-Z0-9_.-]+\.(?:js|css|mjs))$/, (req, res, next) => {
     } else if (error) next(error)
   })
 })
+// Previously issued student checkout links shared these return URLs
+// with subscriptions. Keep both outcomes out of the trainer bootstrap.
+app.get('/', (req, res, next) => {
+  if (req.query.checkout !== 'retorno' && req.query.checkout !== 'cancelado') return next()
+  res.set('Cache-Control', 'no-store').redirect('/pagamento.html')
+})
 app.use(express.static('dist'))
 app.get('/portal', (_req, res) => res.set('Cache-Control', 'no-store').sendFile(resolve('dist/index.html')))
 // A slug labels a link. Its random token remains mandatory, including for old publications.

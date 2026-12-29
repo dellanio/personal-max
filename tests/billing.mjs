@@ -1,10 +1,12 @@
+import { createHash, randomBytes } from 'node:crypto'
+import { DatabaseSync } from 'node:sqlite'
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import { launch } from './fixture.ts'
 import { stripeFixture } from './stripeFixture.ts'
 import { seed } from '../server/seed.ts'
 const stripe = await stripeFixture(4021)
-const { url, stop } = await launch(4021, stripe.env)
+const { url, stop, folder } = await launch(4021, stripe.env)
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
 const page = await browser.newPage({ locale: 'pt-BR', viewport: { width: 1440, height: 960 } })
 page.setDefaultTimeout(6500)
@@ -25,6 +27,73 @@ const fit = async (node) => {
     await page.setViewportSize({ width, height: 900 })
     await page.evaluate(() => document.fonts.ready)
     assert.ok(await node.evaluate((el) => el.scrollWidth <= el.clientWidth + 2), 'Largura ' + width)
+  }
+}
+async function studentReturn(workspaceId, student) {
+  const db = new DatabaseSync(folder + '/personal.sqlite')
+  try {
+    const session = randomBytes(32).toString('base64url'),
+      binding = crypto.randomUUID()
+    const stamp = new Date().toISOString()
+    db.prepare(
+      'INSERT INTO portal_access(id,owner,student,email,created,verified,expires) VALUES(?,?,?,?,?,?,?)',
+    ).run(binding, workspaceId, student, 'aluno@example.org', stamp, stamp, Date.now() + 3600000)
+    db.prepare('INSERT INTO portal_sessions(digest,binding,expires) VALUES(?,?,?)').run(
+      createHash('sha256').update(session).digest('hex'),
+      binding,
+      Date.now() + 3600000,
+    )
+    const request = stripe.requests.find(
+      (r) => r.path === '/checkout/sessions' && r.account !== stripe.platform,
+    )
+    const params = new URLSearchParams(request.data)
+    const owners = () => db.prepare('SELECT count(*) n FROM owners').get().n
+    const before = owners()
+    for (const portal of [false, true]) {
+      const pupil = await browser.newPage({ viewport: { width: portal ? 1440 : 320, height: 820 } })
+      const context = pupil.context()
+      if (portal) {
+        await context.addCookies([
+          {
+            name: 'pm_portal',
+            value: session,
+            domain: 'localhost',
+            path: '/api/portal',
+            httpOnly: true,
+            sameSite: 'Strict',
+          },
+        ])
+        assert.equal((await pupil.request.get(url + '/api/portal/home')).status(), 200)
+      }
+      const api = []
+      pupil.on('request', (r) => {
+        if (new URL(r.url()).pathname.startsWith('/api/')) api.push(r.url())
+      })
+      for (const target of [
+        params.get('success_url'),
+        params.get('cancel_url'),
+        '/?checkout=retorno',
+        '/?checkout=cancelado',
+      ]) {
+        const destination = new URL(target, stripe.env.PUBLIC_ORIGIN)
+        assert.equal(destination.origin, stripe.env.PUBLIC_ORIGIN)
+        await pupil.goto(url + destination.pathname + destination.search, { waitUntil: 'networkidle' })
+        assert.deepEqual(api, [], 'O retorno do aluno deve permanecer fora da área administrativa')
+        assert.equal(owners(), before)
+        assert.equal(
+          (await context.cookies()).some((c) => c.name === 'pm_session'),
+          false,
+        )
+        const text = await pupil.locator('body').innerText()
+        assert.match(text, /confira.*profissional/i)
+        assert.doesNotMatch(text, /pagamento (confirmado|cancelado)|editor|demonstração/i)
+        assert.ok(await pupil.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      }
+      if (portal) assert.equal((await pupil.request.get(url + '/api/portal/home')).status(), 200)
+      await pupil.close()
+    }
+  } finally {
+    db.close()
   }
 }
 try {
@@ -98,6 +167,7 @@ try {
   assert.equal(direct.stripeAccount, account.id)
   assert.equal(await hosted.getAttribute('href'), 'https://checkout.stripe.com/c/pay/' + direct.id)
   await fit(receipts)
+  await studentReturn(workspaceId, data.students[0].id)
   direct.state = 'paid'
   await button('Conferir recebimento', receipts).click()
   await receipts.getByText('Recebida', { exact: true }).waitFor()

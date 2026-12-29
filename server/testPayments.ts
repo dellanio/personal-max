@@ -100,8 +100,8 @@ export function testPayments(fail: Failure) {
             mode: o.plan ? 'subscription' : 'payment',
             client_reference_id: o.id,
             metadata,
-            success_url: origin + '/?checkout=retorno',
-            cancel_url: origin + '/?checkout=cancelado',
+            success_url: origin + (o.plan ? '/?assinatura=retorno' : '/pagamento.html'),
+            cancel_url: origin + (o.plan ? '/?assinatura=cancelado' : '/pagamento.html'),
             line_items: [
               {
                 quantity: 1,
