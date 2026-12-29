@@ -42,6 +42,8 @@ Em **Visão geral**, abra **Fazer teste** para montar uma ficha fictícia, confe
 
 ## Validação em campo proposta
 
+Para conduzir a rodada da 2.0, consulte o [roteiro da equipe](piloto/ROTEIRO.md) e a [ficha de decisão](piloto/REGISTRO.md). A abertura depende dos quatro pareceres da base e da decisão do titular.
+
 Convidar de 8 a 12 profissionais com rotinas diferentes. Começar com uma ficha fictícia de oito exercícios, medir o tempo até a publicação e a primeira série e registrar dificuldades de busca, seleção do aluno e conexão. Ao fim do ciclo, comparar uso dos relatórios, pedidos de renovação e entrevistas. Tratar a intenção de pagamento como hipótese. A amostra é pequena e a participação na pesquisa é voluntária.
 
 Antes de compartilhar uma instalação com terceiros, validar HTTPS, restauração do backup, privacidade, direitos de uso das mídias e suporte. Siga o [guia de operação](OPERACAO.md).

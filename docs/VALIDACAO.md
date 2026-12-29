@@ -39,6 +39,8 @@ Destinatária fictícia **Ana Carvalho**. Deixe todas as cargas em branco. A fic
 
 ## Roteiro de entrevista proposto
 
+O [roteiro da equipe](piloto/ROTEIRO.md) detalha a condução e o uso da [planilha de campo](superpowers/plans/2026-12-29-homologacao-piloto.xlsx). A planilha aceita as cinco colunas de `teste-personalmax.csv`. Use uma cópia privada e cole somente os valores da linha de resultado.
+
 Convidar de 8 a 12 profissionais com rotinas diferentes. Incluir pessoas que usam planilhas, aplicativos e equipes de estúdio. Explicar o propósito e combinar a forma de registro antes de iniciar. Não guardar dados de alunos, credenciais, links privados ou gravações sem autorização.
 
 1. Como você montou e entregou a última ficha? Qual parte ocupou mais tempo?

@@ -175,7 +175,7 @@ A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-de
 
 ## Próximas etapas
 
-O [roteiro de homologação](HOMOLOGACAO.md) organiza as validações de campo, a operação e as autorizações externas.
+O [plano de homologação e piloto da 2.0](superpowers/plans/2026-12-29-homologacao-piloto.md) organiza os ensaios, o registro das evidências e a decisão de abertura. O [guia de homologação](HOMOLOGACAO.md) indica o que cada ambiente pode oferecer. O resultado da rodada orientará a prioridade da próxima versão.
 
 Entrevistar de 8 a 12 profissionais com diferentes rotinas, conforme a recomendação do anexo. Cronometrar a montagem da mesma ficha de oito exercícios na ferramenta atual e no PersonalMax, registrar erros de destinatário, tempo até a primeira série, dificuldades de busca e perdas de progresso. Testar em academias com sinal intermitente e em aparelhos de entrada. Repetir a medição de abertura em aparelhos físicos e comparar com o ensaio automatizado de 2 s. O projeto não recebeu dados detalhados de entrevistas ou de medição em campo.
 

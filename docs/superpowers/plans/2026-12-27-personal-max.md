@@ -10,6 +10,8 @@
 
 **Especificação** · [Regras e critérios dos 13 itens](../specs/2026-12-27-personal-max-design.md) · [Plano original](../../PLANO.md)
 
+O [plano de homologação e piloto](2026-12-29-homologacao-piloto.md) retoma as oito pendências deste plano. Mantenha cada caixa aberta até que os critérios da entrega correspondente sejam cumpridos.
+
 ## Sequência e dependências
 
 | Marco | Ordem de execução | Condição para liberar |
