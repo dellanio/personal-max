@@ -45,6 +45,9 @@ try {
     block = student.weeks[0].blocks[0]
   block.rows = block.rows.slice(0, 2)
   const [a, b] = block.rows
+  // Imported row IDs may overlap Object.prototype. The chosen option and load
+  // must still survive a reload with no network.
+  a.id = '__proto__'
   a.sets = b.sets = '2'
   a.rest = b.rest = '0'
   await call('workspace', initial, 'PUT')

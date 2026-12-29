@@ -387,7 +387,10 @@ export default function Student({
   const exercise = (row: Row, choice?: string) =>
     active.library.find((e) => e.id === (choice ?? row.exercise))!
   const movement = r && exercise(r, next?.alternative)
-  const plannedLoad = (s: SetLog) => progress?.loads[loadKey(s)] ?? s.load
+  const plannedLoad = (s: SetLog) => {
+    const key = loadKey(s)
+    return progress && Object.hasOwn(progress.loads, key) ? progress.loads[key] : s.load
+  }
   const load = next ? plannedLoad(next) : ''
   const countable = !!repTarget(next?.reps || '')
   const actual = progress?.actual ?? (/^\d{1,3}$/.test(next?.reps.trim()) ? next.reps.trim() : '')
@@ -400,10 +403,9 @@ export default function Student({
     !!progress && !!r.alternatives?.length && next.set === 1 && !group && !feedback.discomfort
   function choose(exercise?: string) {
     if (!canChange) return
-    const choices = { ...progress?.choices },
+    const choices = exercise ? { ...progress?.choices, [r.id]: exercise } : { ...progress?.choices },
       loads = { ...progress?.loads }
-    if (exercise) choices[r.id] = exercise
-    else delete choices[r.id]
+    if (!exercise) delete choices[r.id]
     delete loads[r.id]
     patch({ choices, loads, actual: undefined, feedback: undefined })
     close()
