@@ -174,7 +174,10 @@ export function studentPortal(app: Express, db: DatabaseSync, services: Services
     limit('portal-ip:' + req.ip)
     const binding = identify(input)
     res.json({ ok: true })
-    if (binding) void mail.sendPortal(binding, input.email).catch(() => {})
+    if (binding)
+      void mail.sendPortal(binding, input.email).catch(() => {
+        console.warn('PersonalMax: falha na solicitação do código do portal.')
+      })
   })
   const sid = (req: Request) =>
     digest(req.headers.cookie?.match(/(?:^|;\s*)pm_portal=([\w-]{43})(?:;|$)/)?.[1] || '')
@@ -272,10 +275,32 @@ export function studentPortal(app: Express, db: DatabaseSync, services: Services
       )
       .all(owner, student)
       .map((row) => {
-        const { privateFeedback, ...log } = JSON.parse(String(row.data)) as RecordLog & {
-          privateFeedback?: string
+        const { id, date, version, duration, manual, title, label, names, exercises, prescribed, sets } =
+          JSON.parse(String(row.data)) as RecordLog
+        return {
+          id,
+          date,
+          version,
+          duration,
+          manual,
+          title,
+          label,
+          names,
+          exercises,
+          prescribed,
+          student: '',
+          sets: sets.map(({ row, set, load, reps, actualReps, alternative, technique, round, stage }) => ({
+            row,
+            set,
+            load,
+            reps,
+            actualReps,
+            alternative,
+            technique,
+            round,
+            stage,
+          })),
         }
-        return { ...log, student: '', sets: log.sets.map(({ feedback, ...set }) => set) }
       })
     res.json({
       id,

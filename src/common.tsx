@@ -13,12 +13,14 @@ export async function api<T = any>(
   path: string,
   body?: unknown,
   method = body ? 'POST' : 'GET',
+  signal?: AbortSignal,
 ): Promise<T> {
   const file = body instanceof FormData
   let response: Response
   try {
     response = await fetch('/api/' + path, {
       method,
+      signal,
       headers: { 'X-Personal-Max': '1', ...(!file && body ? { 'Content-Type': 'application/json' } : {}) },
       body: file ? body : JSON.stringify(body),
     })

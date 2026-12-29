@@ -135,7 +135,12 @@ test('Convite pessoal, confirmação, revogação e histórico por dia entre ví
   await pupil('portal/home')
   const update = await issue(access.id, 'nova@example.org')
   await noAccess()
+  const changing = { email: 'nova@example.org', invite: update.invite }
+  await pupil('portal/code', changing)
+  const waiting = await smtp.code(3, changing.email)
   await owner(path, { previous: update.id }, 200, 'DELETE')
+  await pupil('portal/confirm', { ...changing, code: waiting }, 410)
+  await noAccess()
   await pupil('portal/code', { email: 'nova@example.org', invite: update.invite }, 410)
   assert.equal((await pupil('t/' + links[1].token)).sheet.block.title, 'Cardio')
   await other(
@@ -147,7 +152,7 @@ test('Convite pessoal, confirmação, revogação e histórico por dia entre ví
   assert.ok(!db.prepare('SELECT id FROM portal_access WHERE id=?').get(foreign.id))
   const final = await issue(null)
   await pupil('portal/code', { email, invite: final.invite })
-  await pupil('portal/confirm', { email, invite: final.invite, code: await smtp.code(3, email) })
+  await pupil('portal/confirm', { email, invite: final.invite, code: await smtp.code(4, email) })
   const privacy = 'privacy/' + workspaceId
   const { confirmation } = await owner(privacy)
   await owner(

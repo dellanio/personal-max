@@ -230,38 +230,57 @@ export default function Portal() {
   const [page, setPage] = useState<PortalPage>()
   const [mode, setMode] = useState<'loading' | 'login' | 'home' | 'retry' | 'logout'>('loading')
   const [notice, setNotice] = useState('')
-  const generation = useRef(0)
+  const request = useRef<AbortController | null>(null)
+  const cancel = useCallback(() => {
+    request.current?.abort()
+    request.current = null
+  }, [])
   const leaving = useRef<string | undefined>(undefined)
   const load = useCallback(async () => {
-    if (leaving.current) return
-    const g = ++generation.current
+    // Manual, background and visibility refreshes share a single query.
+    // A slow response must still be able to revoke the visible session.
+    if (leaving.current || request.current) return
     const { invite, binding } = context()
     if (invite !== undefined) {
       setPage(undefined)
       setMode('login')
       return
     }
+    const active = new AbortController()
+    request.current = active
+    const timeout = window.setTimeout(() => active.abort(), 30000)
     try {
       const result = await api<PortalPage>(
         'portal/home' + (binding !== undefined ? '?binding=' + encodeURIComponent(binding) : ''),
+        undefined,
+        'GET',
+        active.signal,
       )
-      if (g !== generation.current) return
+      if (active !== request.current) return
       if (!binding) bind(result.id)
       setPage(result)
       setMode('home')
       setNotice('')
     } catch (e) {
-      if (g !== generation.current) return
+      if (active !== request.current) return
       setPage(undefined)
       const login = e instanceof HttpError && [400, 401, 403, 404].includes(e.status)
       setNotice(login && !binding ? '' : errorMessage(e))
       setMode(login ? 'login' : 'retry')
+    } finally {
+      clearTimeout(timeout)
+      if (active === request.current) request.current = null
     }
   }, [])
   useEffect(() => {
     document.title = 'Portal do aluno · Personal Max'
     const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('pm-portal') : null
-    if (channel) channel.onmessage = load
+    if (channel)
+      channel.onmessage = () => {
+        cancel()
+        setPage(undefined)
+        load()
+      }
     const timer = setInterval(() => {
       if (!document.hidden && mode === 'home') load()
     }, 15000)
@@ -269,7 +288,7 @@ export default function Portal() {
       if (!document.hidden && mode !== 'login') load()
     }
     const hide = () => {
-      ++generation.current
+      cancel()
       setPage(undefined)
     }
     const show = (e: PageTransitionEvent) => {
@@ -291,12 +310,12 @@ export default function Portal() {
       window.removeEventListener('online', resume)
       document.removeEventListener('visibilitychange', resume)
     }
-  }, [load, mode])
+  }, [load, mode, cancel])
   async function leave() {
     const id = page?.id || leaving.current
     if (!id) return
     leaving.current = id
-    ++generation.current
+    cancel()
     setPage(undefined)
     setMode('loading')
     try {
@@ -318,6 +337,7 @@ export default function Portal() {
       <Login
         message={notice}
         enter={(id) => {
+          cancel()
           bind(id)
           signal()
           setMode('loading')
