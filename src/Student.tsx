@@ -70,6 +70,7 @@ type Local = {
   partialSent?: boolean
   manualBlocked?: boolean
 }
+const localVersion = (state: Local) => state.progress?.sheet.version ?? state.sheet?.version
 const blank: Local = { logs: [], queue: [] }
 const mmss = (s: number) =>
   String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
@@ -180,6 +181,7 @@ export default function Student({
   const suspension = useRef<HTMLHeadingElement>(null)
   const sendingPartial = local.queue.some((l) => l.partial)
   const stopped = !!(local.suspended || local.held?.length || sendingPartial)
+  const verifying = local.suspended && !!sheet && !local.held?.length && !sendingPartial
   useEffect(() => {
     if (stopped) suspension.current?.focus()
   }, [stopped])
@@ -210,8 +212,17 @@ export default function Student({
     if (!state.held?.length) return
     write({ ...state, held: [], queue: [...state.held, ...state.queue] })
   }
-  function stopSession() {
+  function stopSession(requested: number | undefined) {
     const state = current.current
+    setModal('')
+    setDone(undefined)
+    // Starting or discarding a session can leave the same cached version on screen.
+    // A different version must stay locked with its progress intact until checked.
+    const displayed = localVersion(state)
+    if (displayed !== undefined && displayed !== requested) {
+      write({ ...state, suspended: true })
+      return false
+    }
     const held = [...(state.held ?? [])]
     const p = state.progress
     if (p?.sets.length) {
@@ -232,10 +243,9 @@ export default function Student({
     }
     // Keep the exact completed sets for confirmation, without a runnable copy of the suspended sheet.
     write({ ...state, held, suspended: true, sheet: undefined, progress: undefined, logs: [] })
-    setModal('')
-    setDone(undefined)
     setOffline(false)
     navigator.serviceWorker?.controller?.postMessage({ token, clear: true })
+    return true
   }
   async function sync() {
     if (!token || cleared.current) return
@@ -244,7 +254,7 @@ export default function Student({
       return
     }
     syncing.current = true
-    let active: number | undefined
+    let requested: number | undefined
     try {
       for (const entry of current.current.queue) {
         try {
@@ -268,16 +278,12 @@ export default function Student({
             queue: state.queue.filter((l) => l.id !== entry.id),
             logs: state.logs.filter((l) => l.id !== entry.id),
           })
-          // The next GET may never arrive. Lock this copy as soon as the POST reports suspension.
-          // A different active version needs its own check before we convert its progress.
-          if (!state.progress || state.progress.sheet.version === entry.version) stopSession()
-          else {
-            setDone(undefined)
-            setModal('')
-          }
+          // Lock immediately even if the following GET never arrives.
+          stopSession(entry.version)
         }
       }
-      active = current.current.progress?.sheet.version
+      const active = current.current.progress?.sheet.version
+      requested = localVersion(current.current)
       const response = await api<{ sheet: Sheet; logs: RecordLog[]; mediaUpdates?: MediaChange[] }>(
         path + (active ? '&active=' + active : ''),
       )
@@ -317,9 +323,7 @@ export default function Student({
       warm(response.sheet, token, current.current.progress?.sheet)
     } catch (e) {
       if (e instanceof HttpError && e.status === 423) {
-        // A delayed response about an older version must not convert a new session to a partial.
-        if (current.current.progress?.sheet.version !== active) resync.current = true
-        else stopSession()
+        if (!stopSession(requested)) resync.current = true
       } else if (e instanceof HttpError && e.status === 404) {
         write(blank)
         try {
@@ -461,9 +465,13 @@ export default function Student({
       <main className="splash suspension">
         <Brand />
         <h1 tabIndex={-1} ref={suspension}>
-          Ficha suspensa
+          {verifying ? 'Verifique a ficha' : 'Ficha suspensa'}
         </h1>
-        <p>Interrompa o treino e fale com seu personal antes de continuar.</p>
+        <p>
+          {verifying
+            ? 'Outra versão foi suspensa. Fale com seu personal e verifique a ficha atual antes de continuar.'
+            : 'Interrompa o treino e fale com seu personal antes de continuar.'}
+        </p>
         {local.manualBlocked && <p>Um registro manual não pôde ser enviado.</p>}
         {!!local.held?.length ? (
           <div className="stack">

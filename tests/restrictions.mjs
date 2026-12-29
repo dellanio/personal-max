@@ -363,40 +363,132 @@ try {
   const previousRules = await api('restrictions/' + scope)
   const exclusion = { kind: 'exercise', target: '75', reason: '', until: '', timeZone: 'America/Sao_Paulo' }
   await api('restrictions/' + scope, { revision: previousRules.revision, rules: [exclusion] }, 'PUT')
-  const gate = Promise.withResolvers()
-  const release = Promise.withResolvers()
-  await race.route(
-    player,
-    async (route) => {
-      const response = await route.fetch()
-      gate.resolve(response.status())
-      await release.promise
-      await route.fulfill({ response })
-    },
-    { times: 1 },
-  )
-  const request = race.waitForRequest(
-    (r) => new URL(r.url()).searchParams.get('active') === String(first.version),
-  )
-  await reconnect()
-  await request
-  assert.equal(await gate.promise, 423)
+  // Reter um 423 real e cortar a rede nas consultas seguintes.
+  async function delaySuspension(page, active) {
+    const gate = Promise.withResolvers()
+    const release = Promise.withResolvers()
+    await page.route(
+      player,
+      async (route) => {
+        const response = await route.fetch()
+        gate.resolve(response.status())
+        await release.promise
+        await route.fulfill({ response })
+      },
+      { times: 1 },
+    )
+    const request = page.waitForRequest(
+      (r) => r.url().includes('/api/t/') && new URL(r.url()).searchParams.get('active') === active,
+    )
+    await page.evaluate(() => window.dispatchEvent(new Event('online')))
+    await request
+    assert.equal(await gate.promise, 423)
+    return async () => {
+      await page.route(player, (route) => route.abort())
+      const delivered = page.waitForResponse((r) => r.status() === 423)
+      release.resolve()
+      await delivered
+      // Também provocar uma nova leitura quando o 423 já tiver interrompido a versão local.
+      await page.evaluate(() => window.dispatchEvent(new Event('online')))
+      await page.getByText(/Modo offline|Conecte-se à internet para sincronizar/).waitFor()
+    }
+  }
+  async function stored(page) {
+    return page.evaluate(() => {
+      const [, value] = Object.entries(localStorage).find(([k]) => k.startsWith('personalmax:v'))
+      const { sheet, progress, held, queue } = JSON.parse(value)
+      return {
+        cached: sheet?.version,
+        version: progress?.sheet.version,
+        sets: progress?.sets.length,
+        partials: held?.map((l) => [l.version, l.sets.length]) ?? [],
+        queue: queue.length,
+        playable: !!document.querySelector('.player'),
+      }
+    })
+  }
+  const interrupted = []
+  const releaseOld = await delaySuspension(race, String(first.version))
   await press(race, 'Sair do treino')
   await press(race, 'Descartar sessão')
   await press(race, 'Iniciar treino')
   await press(race, 'Concluir série')
+  await releaseOld()
+  const retained = await stored(race)
+  interrupted.push(retained.playable)
+  assert.deepEqual(
+    [retained.version, retained.sets, retained.partials, retained.queue],
+    [second.version, 1, [], 0],
+    'O 423 de V1 não converte a série de V2 em parcial',
+  )
+  await race.reload()
+  await race.getByRole('heading', { name: 'Verifique a ficha' }).waitFor()
+  await race.getByText('Conecte-se à internet para sincronizar.').waitFor()
+  assert.deepEqual(await stored(race), retained, 'Reabrir sem conexão preserva o bloqueio e a série de V2')
+  await race.unroute(player)
   const next = race.waitForResponse((r) => r.url().includes('/api/t/') && r.status() === 200)
-  release.resolve()
+  await reconnect()
   const checked = await next
-  const retained = await race.evaluate(() => {
-    const [, value] = Object.entries(localStorage).find(([k]) => k.startsWith('personalmax:v'))
-    const { progress, held, queue } = JSON.parse(value)
-    return [progress?.sheet.version, progress?.sets.length, held?.length ?? 0, queue.length]
-  })
-  assert.deepEqual(retained, [second.version, 1, 0, 0], 'O 423 de V1 não converte a série de V2 em parcial')
   assert.equal(new URL(checked.url()).searchParams.get('active'), String(second.version))
-  assert.ok(await button(race, 'Concluir série').isVisible())
+  await button(race, 'Concluir série').waitFor()
+  assert.equal((await stored(race)).sets, 1)
   await race.close()
+
+  // Uma cópia sem progresso pode iniciar a própria versão durante um GET sem active.
+  // Outra cópia pode descartar a sessão e voltar para a mesma versão em cache.
+  const idle = await open(390)
+  const running = await open(390)
+  for (const page of [idle, running]) {
+    await page.goto(url + '/t/' + first.token)
+    await button(page, 'Iniciar treino').waitFor()
+  }
+  const started = running.waitForResponse(
+    (r) => new URL(r.url()).searchParams.get('active') === String(second.version),
+  )
+  await press(running, 'Iniciar treino')
+  await started
+  await press(running, 'Concluir série')
+  await api(
+    'restrictions/' + scope,
+    {
+      revision: (await api('restrictions/' + scope)).revision,
+      rules: [{ ...exclusion, target: '73' }],
+    },
+    'PUT',
+  )
+  const releaseIdle = await delaySuspension(idle, null)
+  await press(idle, 'Iniciar treino')
+  await press(idle, 'Concluir série')
+  await releaseIdle()
+  const afterStart = await stored(idle)
+  interrupted.push(afterStart.playable)
+  const releaseRunning = await delaySuspension(running, String(second.version))
+  await press(running, 'Sair do treino')
+  await press(running, 'Descartar sessão')
+  await releaseRunning()
+  const afterDiscard = await stored(running)
+  interrupted.push(afterDiscard.playable)
+  assert.deepEqual(
+    interrupted,
+    [false, false, false],
+    'Após o 423, troca, início e descarte ficam bloqueados se a nova leitura falha',
+  )
+  assert.deepEqual(
+    afterStart.partials,
+    [[second.version, 1]],
+    'A série anterior ao aviso continua disponível para confirmação',
+  )
+  assert.deepEqual(afterDiscard.partials, [], 'A sessão descartada não deve reaparecer')
+  for (const page of [idle, running]) {
+    const local = await stored(page)
+    assert.equal(local.cached, undefined)
+    assert.equal(local.version, undefined)
+    assert.equal(local.queue, 0)
+    await page.reload()
+    await page.getByRole('heading', { name: 'Ficha suspensa' }).waitFor()
+    assert.ok(!(await button(page, 'Iniciar treino').isVisible()))
+    await page.close()
+  }
   // Se a gravação ou a leitura subsequente perder a resposta, não liberar o editor desatualizado.
   const failures = ['consulta do editor', 'resposta da gravação']
   const protectedEditor = []
