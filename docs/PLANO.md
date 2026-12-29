@@ -147,12 +147,20 @@ A [evolução](EVOLUCAO.md) reúne histórico por exercício, metas e alertas pa
 | [Restrições](RESTRICOES.md) | Aplicar exclusões por aluno e data local, incluindo alternativas, importação, IA e publicação por membros autorizados |
 | Suspensão | Interromper ao reconectar, oferecer registro parcial e exigir nova publicação compatível para retomar o link |
 
-## Desenvolvimento após a versão 1.3
+## Etapa 14 · Versão 1.4
 
-A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. A versão 1.1 inclui F01 e F02. A 1.2 acrescenta F03 e F04. A 1.3 reúne a revisão interna de F05 e o controle de restrições de F06. A visualização de próximas aulas no portal depende da agenda de F07. A homologação dos lotes F05 e dos 414 movimentos interativos continua pendente.
+| Entrega | Critério verificado |
+| --- | --- |
+| [Agenda](AGENDA.md) | Reservar sem sobreposição, preservar horários locais em séries e permitir consulta individual no portal |
+| [Lembretes](LEMBRETES.md) | Respeitar escolhas, fuso e silêncio, descartar eventos alterados e limitar as tentativas por entrega simulada |
+| [OCR](OCR.md) | Preservar a ordem em PDF misto, cancelar o reconhecimento local e confirmar cada linha antes de salvar |
+
+## Desenvolvimento após a versão 1.4
+
+A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. A versão 1.1 inclui F01 e F02. A 1.2 acrescenta F03 e F04. A 1.3 reúne a revisão interna de F05 e o controle de restrições de F06. A 1.4 integra a agenda e os lembretes no portal (F07 e F08), com OCR local no editor (F09). A homologação dos lotes F05 e dos 414 movimentos interativos continua pendente.
 
 ## Próximas etapas
 
 Entrevistar de 8 a 12 profissionais com diferentes rotinas, conforme a recomendação do anexo. Cronometrar a montagem da mesma ficha de oito exercícios na ferramenta atual e no PersonalMax, registrar erros de destinatário, tempo até a primeira série, dificuldades de busca e perdas de progresso. Testar em academias com sinal intermitente e em aparelhos de entrada. Repetir a medição de abertura em aparelhos físicos e comparar com o ensaio automatizado de 2 s. O projeto não recebeu dados detalhados de entrevistas ou de medição em campo.
 
-Validar interesse antes de definir preços. Avaliar a adoção das seções de gestão. Conduzir um piloto controlado e medir o fluxo de montagem e entrega. Configurar e validar domínio, TLS, entregabilidade do remetente, monitoramento e backups externos em infraestrutura autorizada. Avaliar OCR para fichas digitalizadas conforme demanda. Garantir continuidade das fichas já entregues após qualquer mudança de plano. Não operar carteira. Antes da operação comercial, revisar LGPD, base legal, retenção, exclusão de dados, direitos das mídias, backups e segurança operacional.
+Validar interesse antes de definir preços. Avaliar a adoção das seções de gestão. Conduzir um piloto controlado e medir o fluxo de montagem e entrega. Configurar e validar domínio, TLS, entregabilidade do remetente, monitoramento e backups externos em infraestrutura autorizada. Homologar OCR em celular de entrada e Web Push em aparelhos autorizados. Garantir continuidade das fichas já entregues após qualquer mudança de plano. Não operar carteira. Antes da operação comercial, revisar LGPD, base legal, retenção, exclusão de dados, direitos das mídias, backups e segurança operacional.

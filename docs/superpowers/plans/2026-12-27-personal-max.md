@@ -81,7 +81,7 @@ Conferir especialmente cinco riscos que atravessam as entregas.
 - [x] Montar rota `/portal` em `src/main.tsx` e `src/Portal.tsx`. Reutilizar `src/Evolution.tsx` e o player. Separar namespace de cache por vínculo. Incluir a ação de convite em `src/Trainer.tsx`.
 - [x] Rodar `node --test tests/portal.test.ts`. Testar em dois contextos de navegador o logout, a revogação durante a navegação e o acesso individual preservado.
 
-A integração F07 na versão 1.4 acrescenta as próximas atividades da agenda ao portal. A versão 1.2 usa somente fichas publicadas e registros já existentes.
+A integração F07 na versão 1.4 acrescentou as próximas atividades da agenda ao portal. A versão 1.2 usa somente fichas publicadas e registros já existentes.
 
 ## F05 · Lotes da biblioteca
 
@@ -102,21 +102,25 @@ A integração F07 na versão 1.4 acrescenta as próximas atividades da agenda a
 
 ## F07 · Agenda
 
-- [ ] Criar `tests/calendar.test.ts` com reservas simultâneas, limites adjacentes, horário inválido, calendário recorrente e exceções.
-- [ ] Criar `server/calendar.ts` para ocorrências com versão, membro, aluno, fuso, início, fim e estado. Conferir vínculo e sobreposição em transação com a condição `inicio < novoFim && fim > novoInicio`. Expandir recorrência semanal com data final explícita e preservar o horário local.
-- [ ] Adicionar `src/Calendar.tsx` em `src/Management.tsx` e leitura autorizada no portal. Rodar `node --test tests/calendar.test.ts`. Exigir 409 para a segunda reserva e confirmar que marcar presença não incrementa treinos concluídos.
+- [x] Criar `tests/calendar.test.ts` com reservas simultâneas, limites adjacentes, horário inválido, calendário recorrente e exceções.
+- [x] Criar `server/calendar.ts` para ocorrências com versão, membro, aluno, fuso, início, fim e estado. Conferir vínculo e sobreposição em transação com a condição `inicio < novoFim && fim > novoInicio`. Expandir recorrência semanal com data final explícita e preservar o horário local.
+- [x] Adicionar `src/Calendar.tsx` em `src/Management.tsx` e leitura autorizada no portal. Rodar `node --test tests/calendar.test.ts`. Exigir 409 para a segunda reserva e confirmar que marcar presença não incrementa treinos concluídos.
 
 ## F08 · Lembretes
 
-- [ ] Fixar relógio e transporte falso em `tests/reminders.test.ts`. Simular silêncio, recusa, inscrição expirada, erro temporário, evento remarcado e entrega duplicada.
-- [ ] Criar `server/reminders.ts` com preferências e fila por evento e versão. Conferir consentimento e versão antes do envio. Limitar a três tentativas antes de descartar ou vencer. Usar identificador estável de notificação para coalescer reentregas.
-- [ ] Integrar `src/NotificationSettings.tsx`, portal e worker gerado em `scripts/offline.mjs`. Rodar `node --test tests/reminders.test.ts`. Verificar recusa sem perda da agenda e término de sessão sem disparos posteriores.
+- [x] Fixar relógio e transporte falso em `tests/reminders.test.ts`. Simular silêncio, recusa, inscrição expirada, erro temporário, evento remarcado e entrega duplicada.
+- [x] Criar `server/reminders.ts` com preferências e fila por evento e versão. Conferir consentimento e versão antes do envio. Limitar a três tentativas antes de descartar ou vencer. Usar identificador estável de notificação para coalescer reentregas.
+- [x] Integrar `src/NotificationSettings.tsx`, portal e worker gerado em `scripts/offline.mjs`. Rodar `node --test tests/reminders.test.ts`. Verificar recusa sem perda da agenda e término de sessão sem disparos posteriores.
+
+- [ ] Homologar a entrega Web Push em aparelhos reais e nos provedores autorizados para o piloto.
 
 ## F09 · OCR
 
-- [ ] Criar casos de PDF misto, inclinado, ilegível e cancelado em `tests/ocr.mjs`. Conferir o valor decimal 12,5, a unidade e a página de origem.
-- [ ] Em `src/readPdf.ts`, separar páginas de texto das candidatas a OCR. Criar `src/ocr.worker.ts` com modelo local para português sob licença compatível, processar uma página por vez com limite de 4 milhões de pixels e abortar ao exceder os limites atuais. Validar consumo no aparelho de entrada antes do lançamento.
-- [ ] Integrar revisão obrigatória em `src/DraftTools.tsx` e `src/importPlan.ts`. Rodar `node tests/ocr.mjs`, verificar ausência de upload e nenhuma alteração na semana até confirmar.
+- [x] Criar casos de PDF misto, inclinado, ilegível e cancelado em `tests/ocr.mjs`. Conferir o valor decimal 12,5, a unidade e a página de origem.
+- [x] Em `src/readPdf.ts`, separar páginas de texto das candidatas a OCR. Criar `src/ocr.worker.ts` com modelo local para português sob licença compatível, processar uma página por vez com limite de 4 milhões de pixels e abortar ao exceder os limites atuais.
+- [x] Integrar revisão obrigatória em `src/DraftTools.tsx` e `src/importPlan.ts`. Rodar `node tests/ocr.mjs`, verificar ausência de upload e nenhuma alteração na semana até confirmar.
+
+- [ ] Homologar OCR com documentos autorizados em aparelho de entrada antes do piloto, com medição de tempo, memória e cancelamento.
 
 ## F10 · Assinaturas e conciliação
 

@@ -71,3 +71,9 @@ Para desativar o e-mail, deixe todas as variáveis SMTP vazias. Em produção, u
 - Faça um ensaio periódico de restauração em rede isolada com envio de e-mail desativado. Confira o banco com `PRAGMA integrity_check` e `PRAGMA foreign_key_check`, abra uma avaliação e valide a leitura de mídia, uma publicação e as permissões. Confira as exclusões e revogações posteriores à data do backup antes de reabrir o acesso.
 
 Monitore espaço disponível, memória durante exportações e inferência local, falhas de conversão e volume de sessões de demonstração. Proteja o disco e restrinja as conexões externas do processo ao necessário para operar. Planeje a retenção de logs, backups, sessões e mídias antigas sem referência. A [lista de cuidados de privacidade](PRIVACIDADE.md) complementa o roteiro.
+
+## Agenda, Web Push e OCR
+
+- A [agenda](AGENDA.md) usa os fusos IANA do ambiente. Mantenha o relógio do servidor sincronizado. Confira as reservas de duas contas ao restaurar o banco.
+- Os [lembretes](LEMBRETES.md) funcionam no portal com autorização do aluno. Para Web Push, configure as três variáveis VAPID do servidor, proteja a chave privada e teste primeiro com inscrições fictícias. Sem credenciais, o canal externo permanece desligado. Antes de habilitá-lo no piloto, confirme permissão, silêncio e retirada da inscrição em dispositivos compatíveis.
+- O [OCR](OCR.md) usa o worker e os arquivos de idioma da própria instalação. Preserve os cabeçalhos de segurança dos scripts e o suporte ao WebAssembly no worker. Avalie o limite de memória em aparelho de entrada antes de liberar para o piloto.

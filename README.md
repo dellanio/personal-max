@@ -1,4 +1,4 @@
-# PersonalMax 1.3
+# PersonalMax 1.4
 
 Aplicação web em português do Brasil para montar, entregar e acompanhar treinos. O fluxo principal é gratuito e sem anúncios. A instalação da página do aluno é opcional.
 
@@ -11,6 +11,14 @@ O ambiente interno reúne **1.014 exercícios**. O lote F05 chega a 600 cadastro
 Os dois lotes têm revisões independentes. O F05 inclui 330 novos cadastros e troca as fotos por vídeo em 60 exercícios anteriores. O filtro **Com vídeo** considera os vídeos gravados e as animações pré-renderizadas. O filtro **3D** seleciona os modelos que permitem girar a câmera.
 
 Consulte o [guia da biblioteca](docs/BIBLIOTECA.md), a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx) e as [instruções para revisar o piloto e os lotes](docs/biblioteca/REVISAO.md). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado continua com 270 exercícios e 124 vídeos.
+
+## Novidades da versão 1.4
+
+Em **Gestão → Agenda**, marque aulas avulsas ou semanais, confira o fuso local, altere uma ocorrência ou uma sequência e registre a presença. O portal mostra as próximas aulas. A reserva confere o professor e o aluno para evitar choques de horário. Consulte o [guia da agenda](docs/AGENDA.md).
+
+O aluno escolhe os [lembretes de aulas e vencimentos](docs/LEMBRETES.md) no portal. Os dois canais começam desligados. Os avisos internos funcionam com a sessão do portal. O Web Push exige configuração no servidor e autorização por aparelho.
+
+A [leitura de PDFs digitalizados](docs/OCR.md) reconhece páginas em português no próprio aparelho. Confira cada linha indicada antes de adicionar à semana. O arquivo e as imagens ficam no navegador. As restrições do aluno também valem para o resultado do OCR.
 
 ## Novidades da versão 1.3
 
