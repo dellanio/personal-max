@@ -91,14 +91,22 @@ function entry(row: Row & { instructor: string }): Appointment {
   }
 }
 export function upcoming(db: DatabaseSync, owner: string, student: string) {
-  return (
-    db
-      .prepare(
-        select +
-          ` WHERE c.owner=? AND c.student=? AND c.finish>? AND c.${active} ORDER BY c.start LIMIT 10`,
-      )
-      .all(owner, student, Date.now()) as unknown as (Row & { instructor: string })[]
-  ).map(display)
+  // Slots are at least a minute long and cannot overlap. Include at most
+  // one lesson in progress and sixty starts in the next hour. The dashboard
+  // only needs the start times of extra lessons to invalidate stale alerts.
+  const now = Date.now()
+  const rows = db
+    .prepare(
+      select + ` WHERE c.owner=? AND c.student=? AND c.finish>? AND c.${active} ORDER BY c.start LIMIT 61`,
+    )
+    .all(owner, student, now) as unknown as (Row & { instructor: string })[]
+  return {
+    appointments: rows.slice(0, 10).map(display),
+    additionalLessonStarts: rows
+      .slice(10)
+      .filter((row) => row.start <= now + 3600000)
+      .map((row) => row.start),
+  }
 }
 export function calendar(
   app: Express,

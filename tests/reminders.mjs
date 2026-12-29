@@ -349,6 +349,20 @@ try {
   assert.equal(events[1][1].tag, 'pm-reminder-' + 'a'.repeat(22))
   assert.equal(events.at(-1), '/portal')
   assert.doesNotMatch(JSON.stringify(events), /Privado|invalido.example.org/)
+  // O cartão da agenda mostra dez itens, mas a janela de aviso cobre uma hora inteira.
+  const start = Date.now() + 3 * 60000
+  for (let i = 0; i < 11; i++) {
+    const local = new Date(start + i * 5 * 60000).toISOString().slice(0, 16)
+    await owner('calendar/' + workspaceId, { student, member: null, zone: 'UTC', local, minutes: 5 })
+  }
+  assert.equal((await request(query)).notices.length, 11)
+  const updated = page.waitForResponse((r) => r.url().includes(query))
+  await button('Atualizar portal').click()
+  await updated
+  const notices = page.getByText(/Sua aula começa/)
+  await notices.nth(9).waitFor()
+  assert.equal(await page.locator('.portalAppointments li').count(), 10)
+  assert.equal(await notices.count(), 11)
   await button('Sair').press('Enter')
   await page.getByLabel('Seu e-mail').waitFor()
   assert.equal(await open.count(), 0)

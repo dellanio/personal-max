@@ -318,7 +318,7 @@ export function studentPortal(app: Express, db: DatabaseSync, services: Services
       student: pupil.name,
       trainer: data.trainer.name,
       goal: pupil.weeklyGoal,
-      appointments: upcoming(db, owner, student),
+      ...upcoming(db, owner, student),
       links,
       logs,
       days: new Set(logs.map((l) => l.date)).size,

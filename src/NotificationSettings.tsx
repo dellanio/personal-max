@@ -160,6 +160,7 @@ export function NotificationSettings({ page }: { page: PortalPage }) {
     data?.notices.filter(
       ({ kind, at }) =>
         kind !== 'lesson' ||
+        (Array.isArray(page.additionalLessonStarts) && page.additionalLessonStarts.includes(at)) ||
         page.appointments.some(
           (item) => item.start === at && (item.status === 'scheduled' || item.status === 'confirmed'),
         ),
