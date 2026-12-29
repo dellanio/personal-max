@@ -3,11 +3,12 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, resolve, sep } from 'node:path'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { dirname, isAbsolute, resolve, sep } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { pathToFileURL } from 'node:url'
 import { strFromU8, unzipSync } from 'fflate'
+import { makeSnapshot } from './snapshot.ts'
 import { prepareRecovery } from './recovery.mjs'
 import { mailbox } from './mailbox.mjs'
 
@@ -19,6 +20,12 @@ const history = {
   1.5: '082c513146f19a7d91c1b73a08af4647e92c7571',
 }
 assert.ok(existsSync('dist/.vite/library.json'), 'Execute npm run check:release antes do ensaio.')
+const destination = process.env.PM_TEST_BACKUP_DIR
+if (destination !== undefined)
+  assert.ok(
+    isAbsolute(destination) && statSync(destination, { throwIfNoEntry: false })?.isDirectory(),
+    'PM_TEST_BACKUP_DIR exige um diretório absoluto existente.',
+  )
 const temp = mkdtempSync(resolve('test-results/upgrade-'))
 const port = 4156
 
@@ -73,7 +80,7 @@ async function rehearse(sequence, smtp) {
   const { seed } = await import(pathToFileURL(resolve(temp, '1.1/server/seed.ts')).href)
   const { id, today } = await import(pathToFileURL(resolve(temp, '1.1/src/model.ts')).href)
   let folder = mkdtempSync(resolve(temp, 'trial-'))
-  let child
+  let child, snapshot
   const stop = async () => {
     if (!child || child.exitCode !== null || child.signalCode) return
     const closed = once(child, 'exit')
@@ -218,9 +225,7 @@ async function rehearse(sequence, smtp) {
         })
       : null
     await stop()
-    const restored = mkdtempSync(resolve(temp, 'restored-'))
-    for (const target of ['key', 'data'])
-      cpSync(resolve(folder, target), resolve(restored, target), { recursive: true })
+    snapshot = makeSnapshot(folder, destination ?? temp)
     if (events) {
       await start()
       await events.replay()
@@ -229,7 +234,9 @@ async function rehearse(sequence, smtp) {
       await events.check()
       await stop()
     }
-    folder = restored
+    const started = performance.now()
+    folder = snapshot.restore()
+    integrity(resolve(folder, 'data'))
     await start()
     await verify()
     if (events) {
@@ -249,10 +256,17 @@ async function rehearse(sequence, smtp) {
     console.log(
       'OK ·',
       ['1.1', ...sequence, 'atual'].join(' → '),
-      '· atualização, exportação e restauração',
+      '· atualização, exportação e restauração cifrada',
+      destination ? '· destino configurado' : '· destino temporário',
+      '· recuperação até a última conferência (ms)',
+      Math.ceil(performance.now() - started),
     )
   } finally {
-    await stop()
+    try {
+      await stop()
+    } finally {
+      snapshot?.dispose()
+    }
   }
 }
 

@@ -86,6 +86,14 @@ Encaminhe cada sinal ao monitoramento da instalação. Em teste isolado, eleve o
 
 Monitore espaço disponível, memória durante exportações e inferência local, falhas de conversão e volume de sessões de demonstração. Proteja o disco e restrinja as conexões externas do processo ao necessário para operar. Planeje a retenção de logs, backups, sessões e mídias antigas sem referência. A [lista de cuidados de privacidade](PRIVACIDADE.md) complementa o roteiro.
 
+### Ensaio de recuperação com dados fictícios
+
+Depois de `npm run check:release`, siga os [pré-requisitos da atualização](HOMOLOGACAO.md#atualização-e-restauração). Por padrão, `npm run check:upgrade` usa armazenamento temporário no clone isolado. Para ensaiar outro volume, defina `PM_TEST_BACKUP_DIR` com o caminho absoluto de uma pasta existente, privada e gravável, montada para esse teste. Confirme a montagem e o destino antes de rodar. Um caminho válido por si só não comprova que o volume é externo. Não indique pastas de produção, de chaves ou de dados reais.
+
+O ensaio usa apenas dados que ele mesmo cria. Com a instância parada, grava em uma subpasta exclusiva uma cópia cifrada com OpenSSL 3 (CMS, AES-256-GCM). A chave temporária da cópia e a chave das avaliações ficam separadas do arquivo no host de teste. O ensaio lê o arquivo de volta, decifra, compara o SHA-256 com o do conteúdo original e restaura em pasta nova. A conferência inclui a integridade e as chaves estrangeiras antes de reiniciar. Ao terminar, o ensaio remove seus arquivos. Se o processo for interrompido à força, confira a limpeza dos resíduos nos dois locais.
+
+O tempo em ms vai do início da leitura para recuperação até a última conferência, incluindo a reconciliação no percurso por etapas. É uma medida de laboratório com uma base pequena. Para o parecer operacional, cronometre também a detecção, a localização das chaves, a disponibilidade da cópia externa e o retorno seguro do serviço na instalação autorizada. Confira em separado o registro de exclusões, revogações e sessões posteriores. Uma divergência impede a reabertura.
+
 ## Agenda, Web Push e OCR
 
 - A [agenda](AGENDA.md) usa os fusos IANA do ambiente. Mantenha o relógio do servidor sincronizado. Confira as reservas de duas contas ao restaurar o banco.

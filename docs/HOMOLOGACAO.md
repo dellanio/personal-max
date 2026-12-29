@@ -57,7 +57,7 @@ O comando `npm run check:upgrade` exige o histórico local das versões desde a 
 
 - Criar uma base 1.1 com uma ficha publicada, um registro de séries e uma avaliação cifrada. Atualizar diretamente para a versão atual. Repetir o percurso em outra base, passando pelas versões intermediárias, com convite ao portal e reserva de aula.
 - Conferir em cada atualização o endereço e o conteúdo da ficha, a reentrega da mesma sessão, o registro cifrado, a exportação individual, a integridade e as chaves estrangeiras do SQLite.
-- Com o serviço parado, copiar a base fictícia, os uploads e a chave correspondente para outro diretório temporário. Manter o correio desligado na restauração.
+- Com o serviço parado, [cifrar a cópia de teste](OPERACAO.md#ensaio-de-recuperação-com-dados-fictícios) com o SQLite, os arquivos auxiliares e os uploads. Manter as chaves separadas e o correio desligado na restauração. Conferir o conteúdo antes de iniciar o serviço.
 - No percurso por etapas, excluir um aluno, revogar um link e o acesso ao portal e registrar uma nova sessão após a cópia. O ensaio identifica a cópia desatualizada, reaplica os eventos conhecidos e verifica o resultado após reiniciar. Devem permanecer a aula, a avaliação, o arquivo do aluno preservado e uma única ocorrência da sessão reenviada. O link revogado, o acesso anterior e a mídia removida precisam ficar indisponíveis.
 - Repetir em infraestrutura autorizada o [procedimento de restauração da instalação](OPERACAO.md), incluindo mídia, armazenamento externo e permissões. O ensaio conhece os eventos porque ele mesmo os gerou. A instalação precisa de um registro independente das mudanças posteriores à cópia para permitir a reconciliação antes de reabrir o acesso.
 
