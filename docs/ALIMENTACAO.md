@@ -12,6 +12,8 @@ A área vem **desligada**. Esta entrega permite testar com documentos fictícios
 
 O personal e a equipe não recebem acesso por serem responsáveis pelo treino. As exportações do editor não incluem os vínculos alimentares, o PDF ou a trilha. Se o titular da conta também for profissional habilitado, a exportação da própria conta inclui apenas a sua credencial em `credencial-alimentar.json` quanto a esta área.
 
+Se uma consulta automática falhar por perda de conexão, o formulário fica indisponível. O navegador mantém a seleção do arquivo e as datas apenas na memória da aba. O formulário só reaparece com esses dados após confirmar a mesma conta, autorização e revisão. Perder o acesso, mudar a autorização ou a revisão e fechar a área descartam o rascunho. Nenhum arquivo é enviado automaticamente.
+
 ## Configuração do operador
 
 Use uma instalação isolada, o portal com SMTP ativo, HTTPS, o cofre da instalação e o banco com acesso restrito. O profissional precisa de conta cadastrada e e-mail confirmado em **Minha conta → Privacidade e dados**. Confira fora do editor a identidade, o registro ativo no conselho competente e a correspondência com a conta verificada. Obtenha o UUID estável da conta pelo procedimento administrativo autorizado. O nome editável do perfil e a participação em um estúdio não concedem o papel.

@@ -27,7 +27,7 @@ const setSession = async (page, client, portal) => {
 const pageFor = async (client, portal = false) => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 920 }, locale: 'pt-BR' })
   const page = await context.newPage()
-  if (portal) await page.clock.install()
+  if (portal || client === f.author) await page.clock.install()
   page.setDefaultTimeout(6000)
   page.on('pageerror', (error) => errors.push(error.message))
   await setSession(page, client, portal)
@@ -60,6 +60,14 @@ const fits = async (page, title) => {
   }
 }
 const focused = (target) => target.evaluate((el) => el === document.activeElement)
+const refresh = (page) => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+async function interrupt(page, path, area) {
+  await page.route('**/api/' + path, (route) => route.abort(), { times: 1 })
+  await refresh(page)
+  await area.getByRole('alert').waitFor()
+  assert.equal(await area.locator('form, input').count(), 0, 'o rascunho deve sair do DOM')
+  assert.equal(await area.getByText(identity.name, { exact: true }).count(), 0)
+}
 async function waitForRoute(promise) {
   let timer
   const timeout = new Promise((_, reject) => {
@@ -116,6 +124,17 @@ try {
   await fits(pupil, 'consentimento')
   await click(pupil, 'Recusar vínculo')
   await input.waitFor()
+  const area = pupil.getByRole('region', { name: 'Plano alimentar' })
+  await input.fill('A0B1')
+  await interrupt(pupil, f.portal, area)
+  await refresh(pupil)
+  await input.waitFor()
+  assert.equal(await input.inputValue(), 'A0B1')
+  assert.equal(await area.getByRole('alert').count(), 0)
+  await click(pupil, 'Fichas')
+  await click(pupil, 'Alimentação')
+  await input.waitFor()
+  assert.equal(await input.inputValue(), '')
   await invite()
   await button(pupil, 'Autorizar profissional').press('Enter')
   await pupil.getByText(/Ainda não há plano/).waitFor()
@@ -147,7 +166,33 @@ try {
   await send(Buffer.from('Arquivo inválido'), 'Enviar plano')
   await panel.getByRole('alert').waitFor()
   const first = pdf('Plano inicial')
-  await send(first, 'Enviar plano')
+  const fillDraft = async () => {
+    await planFile.setInputFiles({ name: 'rascunho.pdf', mimeType: 'application/pdf', buffer: first })
+    await startDate.fill(date(1))
+    await endDate.fill(date(8))
+  }
+  const emptyDraft = async () => {
+    await planFile.waitFor()
+    assert.equal(await planFile.evaluate((el) => el.files.length), 0)
+    assert.equal(await startDate.inputValue(), date())
+    assert.equal(await endDate.inputValue(), '')
+    assert.equal(await panel.getByRole('alert').count(), 0)
+  }
+  await click(panel, 'Atualizar vínculos')
+  await panel.getByRole('alert').waitFor({ state: 'hidden' })
+  await author.clock.pauseAt(new Date(Date.now() + 1000))
+  await fillDraft()
+  await interrupt(author, f.desk, panel)
+  assert.equal(await panel.getByText('rascunho.pdf').count(), 0)
+  assert.equal(await button(panel, 'Enviar plano').count(), 0)
+  await refresh(author)
+  await planFile.waitFor()
+  assert.equal(await planFile.evaluate((el) => el.files[0]?.name), 'rascunho.pdf')
+  assert.equal(await startDate.inputValue(), date(1))
+  assert.equal(await endDate.inputValue(), date(8))
+  assert.equal(await panel.getByRole('alert').count(), 0)
+  await startDate.fill(date())
+  await click(panel, 'Enviar plano')
   await panel.getByText(/Versão 1/).waitFor()
   assert.equal(await panel.getByText('teste.pdf', { exact: true }).count(), 0)
   await fits(author, 'profissional')
@@ -178,8 +223,42 @@ try {
   const archive = unzipSync(await download('Exportar alimentação'))
   assert.deepEqual(Buffer.from(archive['plano.pdf']), first)
   const second = pdf('Plano substituto')
-  await send(second, 'Substituir plano')
+  await fillDraft()
+  await interrupt(author, f.desk, panel)
+  const alternate = await pageFor(f.author)
+  await click(alternate, 'Minha conta')
+  await click(alternate, 'Planos alimentares')
+  await alternate.getByLabel('PDF do plano').setInputFiles({
+    name: 'atualizado.pdf',
+    mimeType: 'application/pdf',
+    buffer: second,
+  })
+  await alternate.getByLabel('Válido até', { exact: true }).fill(date(8))
+  await click(alternate, 'Substituir plano')
+  await alternate.getByText(/Versão 2/).waitFor()
+  await alternate.close()
+  await refresh(author)
   await panel.getByText(/Versão 2/).waitFor()
+  await emptyDraft()
+  await fillDraft()
+  await interrupt(author, f.desk, panel)
+  await setSession(author, f.owner, false)
+  const refused = author.waitForResponse((r) => r.url().endsWith(f.desk) && r.status() === 403)
+  await refresh(author)
+  await refused
+  await panel.getByText(/Área alimentar indisponível/).waitFor()
+  assert.equal(await panel.locator('input').count(), 0)
+  await setSession(author, f.author, false)
+  await refresh(author)
+  await emptyDraft()
+  await fillDraft()
+  await interrupt(author, f.desk, panel)
+  await author.keyboard.press('Escape')
+  await panel.waitFor({ state: 'hidden' })
+  await profile.press('Enter')
+  await click(author, 'Planos alimentares')
+  await emptyDraft()
+  await author.clock.resume()
   await click(pupil, 'Atualizar alimentação')
   await pupil.getByText(/Versão 2/).waitFor()
   assert.deepEqual(await download('Baixar plano (PDF)'), second)
@@ -297,6 +376,16 @@ try {
   assert.equal((await f.pupil.request(f.portal)).grant, null)
   assert.equal(await button(sibling, 'Baixar plano (PDF)').count(), 0)
   assert.equal(downloads.length, 0, 'um arquivo suspenso não deve ser entregue após revogação')
+  // Even two authorizations for the same people at revision zero have independent drafts.
+  const grant = await f.grant()
+  await click(panel, 'Atualizar vínculos')
+  await panel.getByText(/Ainda não há plano/).waitFor()
+  await fillDraft()
+  await interrupt(author, f.desk, panel)
+  await f.pupil.request(f.portal + '/revoke', { grant })
+  assert.notEqual(await f.grant(), grant)
+  await refresh(author)
+  await emptyDraft()
   await author.keyboard.press('Escape')
   await panel.waitFor({ state: 'hidden' })
   assert.ok(await focused(profile))
@@ -318,7 +407,7 @@ try {
   assert.equal(cache.session, 0)
   assert.deepEqual(errors, [])
   console.log(
-    'OK · alimentação, autorização e recusa, PDF e ZIP, retirada e revogação em duas abas com consulta automática pendente, cache, teclado, foco e telas de 320 a 1440 px',
+    'OK · alimentação, rascunhos privados, PDF e ZIP, troca de autorização, revisão, revogação em duas abas, consulta automática, cache, teclado, foco e telas de 320 a 1440 px',
   )
 } finally {
   await browser.close()

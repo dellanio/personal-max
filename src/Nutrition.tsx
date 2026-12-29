@@ -60,10 +60,13 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
   const [data, setData] = useState<T>()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [readError, setReadError] = useState('')
   const [notice, setNotice] = useState('')
+  const authorized = useRef(false)
   const active = useRef<{ request: AbortController; silent: boolean } | null>(null)
   const run = useCallback(
     async (action?: Action<T>, silent = false) => {
+      if (action && !authorized.current) return
       // A background read must neither swallow a click nor overwrite its result.
       if (active.current) {
         if (silent || !active.current.silent) return
@@ -84,21 +87,31 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
         const next = await api<T>(path, undefined, 'GET', request.signal)
         request.signal.throwIfAborted()
         if (!validArea(next, id, path.startsWith('portal/'))) throw Error(incomplete)
+        authorized.current = true
+        setReadError('')
         setData(next)
         refreshed = true
         commit?.(next)
       } catch (e) {
         if (active.current?.request !== request) return
-        if (
-          !refreshed &&
-          !(action && e instanceof HttpError && [400, 410, 422, 429, 503].includes(e.status))
-        )
-          setData(undefined)
-        setError(
-          request.signal.aborted
-            ? 'A consulta demorou demais. Atualize para tentar novamente.'
-            : errorMessage(e),
-        )
+        const transient =
+          !action &&
+          (request.signal.aborted ||
+            (e instanceof HttpError && ([0, 408, 429].includes(e.status) || e.status >= 500)))
+        const rejected = action && e instanceof HttpError && [400, 410, 422, 429, 503].includes(e.status)
+        if (!refreshed && !rejected) {
+          authorized.current = false
+          if (!transient) setData(undefined)
+        }
+        const message = request.signal.aborted
+          ? 'A consulta demorou demais. Atualize para tentar novamente.'
+          : errorMessage(e)
+        if (action) setError(message)
+        else {
+          setError('')
+          setNotice('')
+          setReadError(message)
+        }
       } finally {
         clearTimeout(timer)
         if (active.current?.request === request) {
@@ -115,6 +128,7 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
       if (!document.hidden) run(undefined, true)
     }
     const hide = () => {
+      authorized.current = false
       active.current?.request.abort()
       active.current = null
       setData(undefined)
@@ -125,6 +139,7 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
     document.addEventListener('visibilitychange', refresh)
     return () => {
       clearInterval(timer)
+      authorized.current = false
       active.current?.request.abort()
       active.current = null
       window.removeEventListener('pagehide', hide)
@@ -135,11 +150,12 @@ function useArea<T extends NutritionArea | NutritionDesk>(path: string, id: stri
   const feedback = (
     <>
       {busy && <p role="status">Consultando a área privada…</p>}
-      {error && <p role="alert">{error}</p>}
+      {(readError || error) && <p role="alert">{readError || error}</p>}
       {notice && <p role="status">{notice}</p>}
     </>
   )
-  return { data, busy, feedback, run, setNotice }
+  // Retained data may only keep draft state alive. Private controls require a fresh, validated read.
+  return { data: readError ? undefined : data, retained: data, busy, feedback, run, setNotice }
 }
 
 function Identity({ author }: { author: NutritionAuthor }) {
@@ -230,10 +246,17 @@ async function download(path: string, area: NutritionArea, archive: boolean, sig
 
 export function Nutrition({ binding }: { binding: string }) {
   const path = 'portal/nutrition/' + binding
-  const { data, busy, feedback, run, setNotice } = useArea<NutritionArea>(path, binding)
+  const { data, retained, busy, feedback, run, setNotice } = useArea<NutritionArea>(path, binding)
+  const [code, setCode] = useState('')
   const [preview, setPreview] = useState<NutritionPreview>()
   const [confirm, setConfirm] = useState(false)
   const grant = data?.grant
+  useEffect(() => {
+    if (!retained?.enabled || retained.grant) {
+      setCode('')
+      setPreview(undefined)
+    }
+  }, [retained])
   useEffect(() => {
     setConfirm(false)
     setPreview(undefined)
@@ -341,7 +364,6 @@ export function Nutrition({ binding }: { binding: string }) {
               <form
                 onSubmit={(e) => {
                   e.preventDefault()
-                  const code = new FormData(e.currentTarget).get('code')
                   run(async (signal) => {
                     const view = await api<NutritionPreview>(path + '/inspect', { code }, 'POST', signal)
                     if (
@@ -352,6 +374,7 @@ export function Nutrition({ binding }: { binding: string }) {
                     )
                       throw Error(incomplete)
                     return (fresh) => {
+                      setCode('')
                       if (!fresh.grant) setPreview(view)
                     }
                   })
@@ -365,6 +388,8 @@ export function Nutrition({ binding }: { binding: string }) {
                   Código do profissional
                   <input
                     name="code"
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
                     required
                     maxLength={20}
                     pattern="[0-9a-fA-F]{20}"
@@ -405,17 +430,30 @@ export function Nutrition({ binding }: { binding: string }) {
 
 function Submission({
   grant,
+  visible,
   busy,
   send,
 }: {
   grant: NutritionGrant
+  visible: boolean
   busy: boolean
   send: (form?: FormData) => void
 }) {
   const [confirm, setConfirm] = useState(false)
-  const [filename, setFilename] = useState('')
+  const [files, setFiles] = useState<FileList | null>(null)
+  const filename = files?.[0]?.name
+  const restore = useCallback(
+    (el: HTMLInputElement | null) => {
+      if (el && files && !el.files?.length) el.files = files
+    },
+    [files],
+  )
   const [from, setFrom] = useState(utcDay)
   const [until, setUntil] = useState('')
+  useEffect(() => {
+    if (!visible) setConfirm(false)
+  }, [visible])
+  if (!visible) return null
   const replacing = grant.plan?.status === 'current' || grant.plan?.status === 'scheduled'
   return (
     <article>
@@ -436,11 +474,12 @@ function Submission({
             <small title={filename || undefined}>{filename || 'Escolher PDF'}</small>
           </span>
           <input
+            ref={restore}
             type="file"
             name="pdf"
             aria-label="PDF do plano"
             accept="application/pdf"
-            onChange={(e) => setFilename(e.target.files?.[0]?.name || '')}
+            onChange={(e) => setFiles(e.target.files)}
             required
           />
         </label>
@@ -511,7 +550,7 @@ function Submission({
 type Invitation = { workspace: string; code: string; reference: string; expires: number }
 export function NutritionPanel({ workspace, close }: { workspace: string; close: () => void }) {
   const path = 'nutrition/' + workspace
-  const { data, busy, feedback, run, setNotice } = useArea<NutritionDesk>(path, workspace)
+  const { data, retained, busy, feedback, run, setNotice } = useArea<NutritionDesk>(path, workspace)
   const [invite, setInvite] = useState<Invitation>()
   useEffect(() => {
     if (!invite) return
@@ -579,27 +618,28 @@ export function NutritionPanel({ workspace, close }: { workspace: string; close:
             {!data.grants.length && (
               <p>Nenhuma autorização ativa. Após a confirmação do aluno, atualize os vínculos.</p>
             )}
-            {data.grants.map((grant) => (
-              <Submission
-                key={grant.id + ':' + grant.revision}
-                grant={grant}
-                busy={busy}
-                send={(form) =>
-                  run(async (signal) => {
-                    const result = await api(
-                      path + '/document',
-                      form ?? reference(grant),
-                      form ? 'POST' : 'DELETE',
-                      signal,
-                    )
-                    if (!result?.ok || result.workspace !== workspace) throw Error(incomplete)
-                    return () => setNotice(form ? 'Plano recebido.' : 'Plano retirado.')
-                  })
-                }
-              />
-            ))}
           </>
         )}
+        {retained?.grants.map((grant) => (
+          <Submission
+            key={workspace + ':' + grant.id + ':' + grant.revision}
+            grant={grant}
+            visible={!!data}
+            busy={busy}
+            send={(form) =>
+              run(async (signal) => {
+                const result = await api(
+                  path + '/document',
+                  form ?? reference(grant),
+                  form ? 'POST' : 'DELETE',
+                  signal,
+                )
+                if (!result?.ok || result.workspace !== workspace) throw Error(incomplete)
+                return () => setNotice(form ? 'Plano recebido.' : 'Plano retirado.')
+              })
+            }
+          />
+        ))}
       </section>
     </Modal>
   )
