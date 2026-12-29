@@ -21,6 +21,7 @@ import type { Photos, Pose } from '../src/photos.ts'
 import { calendar } from './calendar.ts'
 import { studios } from './studios.ts'
 import { domains } from './domains.ts'
+import { operationalMetrics } from './operationalMetrics.ts'
 import { pilot } from './pilot.ts'
 import { billing } from './billing.ts'
 import { privacy } from './privacy.ts'
@@ -117,7 +118,10 @@ const commerce = billing(db, requireOwner, fail)
 app.disable('x-powered-by')
 const domainApi = express.Router({ caseSensitive: true })
 app.use(domains(domainApi, db, requireOwner, fail, rateLimit))
+const metrics = operationalMetrics(process.env.OPERATIONAL_METRICS)
+if (metrics.enabled) setInterval(metrics.report, 60 * 60 * 1000).unref()
 app.use((req, res, next) => {
+  if (metrics.enabled && req.path.startsWith('/api/') && req.path !== '/api/health') metrics.observe(res)
   res.set({
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',

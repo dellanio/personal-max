@@ -82,3 +82,9 @@ Monitore espaço disponível, memória durante exportações e inferência local
 
 - Para [pagamentos de teste](PAGAMENTOS.md), use uma instalação isolada com a API oficial da Stripe em modo de teste. As assinaturas da plataforma e os recebimentos conectados têm destinos de eventos e segredos distintos. Preserve o corpo bruto no proxy. Confirme no sandbox as transições de falha, cancelamento, renovação, disputa e estorno antes de aprovar a operação. Nenhuma chave de produção é aceita.
 - Para [domínio próprio](DOMINIOS.md), habilite apenas o destino operado pela equipe. Preserve o Host e valide o SNI. O domínio de entrega serve somente atalhos de ficha. A área do titular, o portal, os eventos de pagamento e os recursos offline ficam no endereço oficial. Revogue os atalhos e confira o acesso oficial antes de desativar a configuração e remover os registros DNS.
+
+## Contadores técnicos opcionais da API
+
+Com `OPERATIONAL_METRICS=1`, cada processo escreve um resumo JSON na saída padrão a cada hora completa de execução. Por padrão os contadores ficam desligados. O serviço registra apenas quantas respostas da API terminaram com sucesso ou redirecionamento (`completed`), com código 4xx (`clientError`), com código 5xx (`serverError`) ou foram interrompidas antes de terminar (`interrupted`). A verificação de saúde, as páginas e os arquivos estáticos ficam de fora.
+
+O resumo da instalação inteira não contém caminhos, horários individuais, identificadores, endereços de rede, dados de saúde, conteúdo de fichas ou credenciais. Janelas com menos de dez respostas são descartadas. Os totais ficam na memória até o fechamento da hora ou a reinicialização. Não representam pessoas únicas nem permitem separar a atividade de um aluno. A opção é independente da [pesquisa voluntária](PILOTO.md). Verifique a finalidade, quem pode ler os logs e o prazo de retenção dos registros da infraestrutura antes de habilitar.
