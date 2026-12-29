@@ -10,6 +10,7 @@ export type Access = {
   invite?: string
 }
 export type PortalPage = {
+  watchAvailable?: boolean
   id: string
   student: string
   trainer: string

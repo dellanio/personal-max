@@ -315,6 +315,9 @@ export function studentPortal(app: Express, db: DatabaseSync, services: Services
       })
     res.json({
       id,
+      watchAvailable:
+        process.env.WEARABLES_SIMULATOR === '1' ||
+        !!db.prepare('SELECT 1 FROM watch_consents WHERE binding=?').get(id),
       student: pupil.name,
       trainer: data.trainer.name,
       goal: pupil.weeklyGoal,

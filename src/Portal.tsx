@@ -10,10 +10,12 @@ import {
   Mail,
   RefreshCw,
   ShieldCheck,
+  Watch,
 } from 'lucide-react'
 import { api, Brand, errorMessage, HttpError } from './common'
 import { isBinding, type PortalPage } from './portalModel'
 import { appointmentTime, statuses } from './calendar'
+import { Wearables } from './Wearables'
 import { Evolution } from './Evolution'
 import { NotificationSettings } from './NotificationSettings'
 import './portal.css'
@@ -196,7 +198,7 @@ function Upcoming({ appointments }: { appointments: PortalPage['appointments'] }
   )
 }
 function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => void; leave: () => void }) {
-  const [view, setView] = useState<'sheets' | 'evolution'>('sheets')
+  const [view, setView] = useState<'sheets' | 'evolution' | 'watch'>('sheets')
   return (
     <div className="studentPortal">
       <header>
@@ -225,9 +227,17 @@ function Dashboard({ page, refresh, leave }: { page: PortalPage; refresh: () => 
             <ChartNoAxesCombined size={18} />
             Evolução
           </button>
+          {page.watchAvailable && (
+            <button aria-pressed={view === 'watch'} onClick={() => setView('watch')}>
+              <Watch size={18} />
+              Relógio
+            </button>
+          )}
         </nav>
         <NotificationSettings page={page} />
-        {view === 'sheets' ? (
+        {view === 'watch' && page.watchAvailable ? (
+          <Wearables page={page} expired={refresh} />
+        ) : view !== 'evolution' ? (
           <>
             <Upcoming appointments={page.appointments} />
             <section className="portalSheets">

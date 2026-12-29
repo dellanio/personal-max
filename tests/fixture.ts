@@ -17,6 +17,7 @@ export async function launch(port: number, environment: Record<string, string> =
         CUSTOM_DOMAIN_TARGET: '',
         BILLING_SANDBOX: '',
         STRIPE_FIXTURE_PORT: '',
+        WEARABLES_SIMULATOR: '',
         SMTP_HOST: '',
         SMTP_PORT: '',
         SMTP_FROM: '',
