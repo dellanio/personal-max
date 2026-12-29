@@ -56,17 +56,19 @@ Registrar separadamente as tentativas interrompidas. O painel considera apenas t
 Com as [dependências instaladas](../README.md#executar) e Chromium disponível, execute na raiz do projeto.
 
 ```sh
-npm run build
-npm run opening
+npm run check:release
+npm run opening -- --release
 ```
 
-O ensaio publica uma ficha fictícia de oito exercícios em banco temporário na porta 3931. Abre o link cinco vezes, cada vez em um contexto novo, com tela de 390 × 844, densidade 2, CPU com desaceleração de 2×, latência de 100 ms e limites de 4 Mb/s para download e 1 Mb/s para upload. Mede da navegação até dois quadros de animação após a detecção do botão visível e habilitado. Confere a ficha carregada e grava apenas a configuração, a identificação do navegador e processador e os tempos em `test-results/opening.json`. A meta é mediana de até 2.000 ms. O comando retorna erro acima da meta. Execute sem outros testes concorrentes.
+O ensaio publica a [ficha de referência](#ficha-de-refer%C3%AAncia) sem carga em banco temporário na porta 3931. Confere a destinatária, os oito exercícios e os parâmetros recebidos antes de medir. Abre o link cinco vezes, cada vez em um contexto novo, com tela de 390 × 844, densidade 2, CPU com desaceleração de 2×, latência de 100 ms e limites de 4 Mb/s para download e 1 Mb/s para upload. Mede da navegação até dois quadros de animação após a detecção do botão visível e habilitado. Confere a ficha carregada e grava apenas a configuração, a identificação do navegador e processador e os tempos em `test-results/opening.json`. A meta é mediana de até 2.000 ms. O comando retorna erro acima da meta. Execute sem outros testes concorrentes.
+
+A opção `--release` exige o manifesto de produção. O ensaio confere o modo da API e identifica o cenário e a ficha nos campos `mode` e `fixture` do JSON. Para desenvolvimento, `npm run build` seguido de `npm run opening` permite medir o pacote interno. Não use esse resultado como medição de produção.
 
 O script usa um servidor local e emulação no Chromium. A medição exclui a abertura do WhatsApp, o tempo de toque do usuário e a reprodução completa dos vídeos. O resultado em uma academia depende do aparelho, conexão, servidor e volume do histórico de treinos.
 
 ### Medição de referência
 
-Execuções locais do mesmo roteiro em Chromium 156.0.8078.79 em Linux, com processador AMD EPYC 9V45. Novos ensaios podem variar com a carga da máquina.
+As medições históricas usaram a ficha de demonstração anterior à padronização pela ficha de campo. Foram executadas em Chromium 156.0.8078.79 em Linux, com processador AMD EPYC 9V45. Novos ensaios podem variar com a carga da máquina.
 
 | Versão | Cinco aberturas em ms, na ordem do teste | Mediana |
 | --- | --- | --- |

@@ -1,19 +1,35 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
-import { writeFileSync } from 'node:fs'
+import { existsSync, writeFileSync } from 'node:fs'
 import { cpus } from 'node:os'
+import { checkTask, recipient, reference } from '../src/fieldTask.ts'
+import { newRow } from '../src/model.ts'
 import { client, launch } from './fixture.ts'
 
 // Dedicated synthetic check. Each observation starts with a new profile, empty cache and no installed PWA.
-const { url, stop } = await launch(3931)
+const release = existsSync('dist/.vite/library.json')
+if (process.argv.includes('--release')) assert.ok(release, 'Execute npm run check:release antes do ensaio.')
+const { url, stop } = await launch(
+  3931,
+  release ? { NODE_ENV: 'production', PUBLIC_ORIGIN: 'https://personalmax.example' } : {},
+)
 let browser
 try {
+  const health = await fetch(url + '/api/health')
+  assert.equal(health.status, 200)
+  assert.deepEqual(await health.json(), { ok: true })
+  assert.equal(
+    health.headers.has('strict-transport-security'),
+    release,
+    'O modo da API deve corresponder ao pacote',
+  )
   const trainer = client(url)
   await trainer('demo', {})
   const { workspaceId, revision, data } = await trainer('workspace')
   const student = data.students[0],
     block = student.weeks[0].blocks[0]
-  block.rows.push(...student.weeks[0].blocks[1].rows.slice(0, 2))
+  block.title = 'Ficha de referência'
+  block.rows = reference.map((r) => newRow(r.exercise, String(r.sets), String(r.reps), '', String(r.rest)))
   const saved = await trainer('workspace', { workspaceId, revision, data }, 200, 'PUT')
   const { token } = await trainer('publication/publish', {
     workspaceId,
@@ -22,6 +38,10 @@ try {
     block: block.id,
     previous: 0,
   })
+  const { sheet } = await trainer('t/' + token)
+  assert.equal(sheet.student.name, recipient)
+  assert.equal(checkTask(sheet.block).next, -1, 'A ficha publicada deve seguir a referência de campo')
+  console.log('Ficha de referência ·', release ? 'pacote e API de produção' : 'pacote e API internos')
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
   const network = { offline: false, latency: 100, downloadThroughput: 500000, uploadThroughput: 125000 }
   const cpuRate = 2
@@ -61,6 +81,8 @@ try {
   }
   const medianMs = samples.toSorted((a, b) => a - b)[2]
   const result = {
+    mode: release ? 'production' : 'internal',
+    fixture: 'field',
     chromium: browser.version(),
     processor: cpus()[0].model,
     cpuRate,
