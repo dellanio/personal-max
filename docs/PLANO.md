@@ -139,9 +139,17 @@ A [evolução](EVOLUCAO.md) reúne histórico por exercício, metas e alertas pa
 | [Portal do aluno](PORTAL.md) | Confirmar o e-mail, reunir links por vínculo, contar dias distintos, revogar sessões e preservar os links individuais |
 | Privacidade | Remover convites, limitar o acesso entre titulares e exportar por aluno sem credenciais |
 
-## Desenvolvimento após a versão 1.2
+## Etapa 13 · Versão 1.3
 
-A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. A versão 1.1 inclui F01 e F02. A 1.2 acrescenta F03 e F04. A visualização de próximas aulas no portal depende da agenda de F07. A homologação dos lotes F05 e dos 414 movimentos interativos continua pendente.
+| Entrega | Critério verificado |
+| --- | --- |
+| [Biblioteca](BIBLIOTECA.md) | Manter as 390 alterações da F05 e os 414 movimentos interativos em revisão, com separação no pacote de produção |
+| [Restrições](RESTRICOES.md) | Aplicar exclusões por aluno e data local, incluindo alternativas, importação, IA e publicação por membros autorizados |
+| Suspensão | Interromper ao reconectar, oferecer registro parcial e exigir nova publicação compatível para retomar o link |
+
+## Desenvolvimento após a versão 1.3
+
+A [especificação das 13 entregas](superpowers/specs/2026-12-27-personal-max-design.md) e o [plano por dependências](superpowers/plans/2026-12-27-personal-max.md) detalham o trabalho de 1.1 a 2.0. A versão 1.1 inclui F01 e F02. A 1.2 acrescenta F03 e F04. A 1.3 reúne a revisão interna de F05 e o controle de restrições de F06. A visualização de próximas aulas no portal depende da agenda de F07. A homologação dos lotes F05 e dos 414 movimentos interativos continua pendente.
 
 ## Próximas etapas
 

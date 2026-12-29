@@ -96,9 +96,9 @@ A integração F07 na versão 1.4 acrescenta as próximas atividades da agenda a
 
 ## F06 · Restrições
 
-- [ ] Testar em `tests/restrictions.test.ts` que uma exclusão vence texto, voz, importação e alternativa. Fixar o relógio para conferir a validade inclusive até o final da data local escolhida.
-- [ ] Criar `server/restrictions.ts` com acesso do titular, conteúdo cifrado em `server/vault.ts` e revisão. Criar `src/restrictions.ts` para filtrar IDs, equipamento e família. Conferir no servidor antes da sugestão em `server/assist.ts` e antes de publicar em `server/app.ts`, inclusive por professor convidado.
-- [ ] Mostrar pendências e alternativas em `src/DraftTools.tsx` e `src/Trainer.tsx`. O professor recebe apenas a incompatibilidade necessária. Suspender links incompatíveis em transação. Em `src/Student.tsx`, distinguir suspensão de revogação e permitir envio parcial validado, incluindo reconexão de uma sessão da versão anterior. Testar suspensão e liberação por republicação. Testar `node --test tests/restrictions.test.ts` e confirmar que motivo e anamnese não aparecem no link ou PDF.
+- [x] Testar em `tests/restrictions.test.ts` que uma exclusão vence texto, voz, importação e alternativa. Fixar o relógio para conferir a validade inclusive até o final da data local escolhida.
+- [x] Criar `server/restrictions.ts` com acesso do titular, conteúdo cifrado em `server/vault.ts` e revisão. Criar `src/restrictions.ts` para filtrar IDs, equipamento e família. Conferir no servidor antes da sugestão em `server/assist.ts` e antes de publicar em `server/app.ts`, inclusive por professor convidado.
+- [x] Mostrar pendências e alternativas em `src/DraftTools.tsx` e `src/Trainer.tsx`. O professor recebe apenas a incompatibilidade necessária. Suspender links incompatíveis em transação. Em `src/Student.tsx`, distinguir suspensão de revogação e permitir envio parcial validado, incluindo reconexão de uma sessão da versão anterior. Testar suspensão e liberação por republicação. Testar `node --test tests/restrictions.test.ts` e confirmar que motivo e anamnese não aparecem no link ou PDF.
 
 ## F07 · Agenda
 

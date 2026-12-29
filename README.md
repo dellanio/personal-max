@@ -1,4 +1,4 @@
-# PersonalMax 1.2
+# PersonalMax 1.3
 
 Aplicação web em português do Brasil para montar, entregar e acompanhar treinos. O fluxo principal é gratuito e sem anúncios. A instalação da página do aluno é opcional.
 
@@ -10,7 +10,13 @@ O ambiente interno reúne **1.014 exercícios**. O lote F05 chega a 600 cadastro
 
 Os dois lotes têm revisões independentes. O F05 inclui 330 novos cadastros e troca as fotos por vídeo em 60 exercícios anteriores. O filtro **Com vídeo** considera os vídeos gravados e as animações pré-renderizadas. O filtro **3D** seleciona os modelos que permitem girar a câmera.
 
-Consulte o [guia da biblioteca](docs/BIBLIOTECA.md), a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx) e as [instruções para revisar o piloto e os lotes](docs/biblioteca/REVISAO.md). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado da versão 1.1 continua com 270 exercícios e 124 vídeos.
+Consulte o [guia da biblioteca](docs/BIBLIOTECA.md), a [fila de revisão](docs/superpowers/plans/2026-12-27-biblioteca-600.xlsx) e as [instruções para revisar o piloto e os lotes](docs/biblioteca/REVISAO.md). O uso com alunos depende de revisão profissional e de direitos. O catálogo publicado continua com 270 exercícios e 124 vídeos.
+
+## Novidades da versão 1.3
+
+Em **Treinos → Restrições**, o titular pode excluir exercícios, equipamentos e famílias de movimento por aluno. As regras valem para buscas, alternativas, IA, importação e publicação. O motivo é privado. O editor mostra conflitos e permite revisar as trocas.
+
+Salvar uma exclusão suspende as fichas incompatíveis. Revise e publique uma nova versão para liberar o link. **Avise o aluno diretamente** se ele tiver uma cópia offline ou em PDF. O aplicativo interrompe a sessão ao receber a suspensão e permite enviar a parte executada, sem contar um treino completo. Consulte o [guia de restrições](docs/RESTRICOES.md).
 
 ## Novidades da versão 1.2
 
