@@ -256,7 +256,12 @@ export function Calendar({ workspace, students, initial, trainer, flush, create 
       }
     } catch (e) {
       if (own === query.current) {
-        set(undefined)
+        // Retain the form on network failures, but drop the schedule on access errors.
+        const transient = e instanceof HttpError && (e.status === 0 || e.status >= 500)
+        if (!transient) {
+          set(undefined)
+          open(undefined)
+        }
         fail(errorMessage(e))
       }
     }
