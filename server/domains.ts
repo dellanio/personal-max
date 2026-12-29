@@ -65,23 +65,24 @@ export function domainRegistry(
   )
   const failed = new Set<string>()
   const blocked = (id: string) => waiting.has(id) || failed.has(id)
-  function purge() {
+  function purge(account: string | null = null) {
     const time = now()
     db.prepare(
       `UPDATE delivery_domains SET status='suspended',reason='Verifique o DNS e o certificado novamente.',revision=revision+1
-  WHERE status='active' AND (target<>? OR validUntil<=? OR checked<=?)`,
-    ).run(target, time, time - grace)
+  WHERE status='active' AND (target<>? OR validUntil<=? OR checked<=?) AND (? IS NULL OR owner=?)`,
+    ).run(target, time, time - grace, account, account)
     db.prepare(
       `UPDATE delivery_domains SET status='revoked',challenge='',reason='',checked=?,revision=revision+1
-  WHERE ${registered} AND ((activated=0 AND expires<=?) OR (status='suspended' AND activated>0 AND checked<=?))`,
-    ).run(time, time, time - 7 * day)
-    db.prepare("DELETE FROM delivery_domains WHERE status='revoked' AND checked<?").run(time - 30 * day)
+  WHERE ${registered} AND ((activated=0 AND expires<=?) OR (status='suspended' AND activated>0 AND checked<=?)) AND (? IS NULL OR owner=?)`,
+    ).run(time, time, time - 7 * day, account, account)
+    if (account === null)
+      db.prepare("DELETE FROM delivery_domains WHERE status='revoked' AND checked<?").run(time - 30 * day)
   }
   const get = (owner: string) =>
     db.prepare('SELECT * FROM delivery_domains WHERE owner=? AND ' + registered).get(owner) as
       Row | undefined
   function current(owner: string) {
-    purge()
+    purge(owner)
     const d = get(owner)
     if (d && blocked(d.id))
       return {
@@ -132,7 +133,7 @@ export function domainRegistry(
     return view(row ?? fail(404, 'Domínio indisponível.'))
   }
   async function verify(owner: string, id: string, authorize?: () => void) {
-    purge()
+    purge(owner)
     const domain = get(owner)
     if (!domain || domain.id !== id) {
       if (
@@ -176,7 +177,7 @@ export function domainRegistry(
     }
     const instant = now()
     try {
-      purge()
+      purge(owner)
       check()
       if (failed.has(id)) db.prepare('DELETE FROM delivery_aliases WHERE domain=?').run(id)
       const row = db
@@ -212,17 +213,26 @@ export function domainRegistry(
     )
   }
   async function monitor() {
-    purge()
-    if (!target) return
+    if (!target) return purge()
+    let failure: unknown
+    try {
+      purge()
+    } catch (error) {
+      failure = error
+    }
     for (const row of db
       .prepare("SELECT id,owner FROM delivery_domains WHERE status='active' ORDER BY checked")
       .all()) {
       try {
         await verify(String(row.owner), String(row.id))
       } catch (error) {
-        if (unexpected(error)) throw error
+        if (unexpected(error)) {
+          failed.add(String(row.id))
+          failure ??= error
+        }
       }
     }
+    if (failure) throw failure
   }
   function alias(owner: string, key: string) {
     const d = current(owner)

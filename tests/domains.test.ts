@@ -13,7 +13,7 @@ const day = 86400000
 const fail = (status: number, message: string): never => {
   throw Object.assign(new Error(message), { status })
 }
-function lab() {
+function lab(allowed = [host]) {
   const db = new DatabaseSync(':memory:')
   db.exec(`PRAGMA foreign_keys=ON;
  CREATE TABLE owners(id TEXT PRIMARY KEY);
@@ -36,16 +36,16 @@ function lab() {
       now: () => now,
       provider: {
         txt: async (name) => {
-          assert.equal(name, '_personal-max.' + host)
+          assert.ok(allowed.some((h) => name === '_personal-max.' + h))
           await env.delay
           return env.txt
         },
         destination: async (name) => {
-          assert.equal(name, host)
+          assert.ok(allowed.includes(name))
           return env.destination
         },
         certificate: async (name, to) => {
-          assert.equal(name, host)
+          assert.ok(allowed.includes(name))
           assert.equal(to, target)
           env.tls++
           return env.expires
@@ -342,4 +342,26 @@ test('O monitor sinaliza falha na persistência e bloqueia uma entrega sem TXT',
   await r.verify('a', d.id)
   assert.equal(r.resolve(host, path), null)
   assert.notEqual(new URL(r.alias('a', key)).pathname, path)
+})
+
+test('Falha isolada na suspensão não impede verificar a próxima conta', async (t) => {
+  const second = 'treino.outro.example'
+  const { db, registry: r, env, advance } = lab([host, second])
+  t.after(() => db.close())
+  const a = r.register('a', host),
+    b = r.register('b', second)
+  env.txt = [a.challenge]
+  await r.verify('a', a.id)
+  advance(500)
+  env.txt = [b.challenge]
+  await r.verify('b', b.id)
+  const alias = new URL(r.alias('b', 'b'.repeat(32))).pathname
+  assert.ok(r.resolve(second, alias))
+  db.exec(`CREATE TRIGGER block_one BEFORE UPDATE ON delivery_domains
+ WHEN NEW.status='suspended' AND NEW.owner='a'
+ BEGIN SELECT RAISE(ABORT,'primeira conta'); END;`)
+  env.txt = []
+  await assert.rejects(r.monitor(), /primeira conta/)
+  assert.equal(r.resolve(second, alias), null)
+  assert.equal(r.current('b')?.status, 'suspended')
 })
