@@ -46,6 +46,7 @@ export function pilot(
   requireOwner: (req: Request) => User,
   authorize: (req: Request, password: string) => Promise<User>,
   fail: Fail,
+  membership: (owner: string) => { plan: 'pro' | 'studio'; ends: number | null } | null = () => null,
 ) {
   db.exec(`
  CREATE TABLE IF NOT EXISTS pilot(
@@ -75,13 +76,26 @@ export function pilot(
   const fetch = db.prepare(
     'SELECT plan,ends,version,hidden,consent,feedback,ticket,requested FROM pilot WHERE owner=?',
   )
-  const select = (id: string) => fetch.get(id) as State | undefined
+  function select(id: string) {
+    const row = fetch.get(id) as State | undefined
+    const paid = membership(id)
+    return paid && row ? { ...row, plan: paid.plan, ends: paid.ends, billing: true } : row
+  }
   function state(id: string) {
     return select(id) ?? fail(403, 'Crie uma conta para participar do piloto.')
   }
   function accountView(s: State, now: number): Subscription {
     const { plan, ends, version, consent, feedback, requested } = s
-    return { plan, active: effective(s, now), ends, version, consent, feedback, requested }
+    return {
+      plan,
+      active: effective(s, now),
+      ends,
+      version,
+      consent,
+      feedback,
+      requested,
+      ...('billing' in s ? { billing: true } : {}),
+    }
   }
   function record(owner: string, message: string) {
     db.prepare('INSERT INTO pilot_changes VALUES(?,?,?)').run(owner, Date.now(), message)
@@ -219,6 +233,8 @@ export function pilot(
       const s = state(uid),
         now = Date.now()
       if (input.version !== s.version) fail(409, conflict)
+      if (['plan', 'request'].includes(input.action) && membership(uid))
+        fail(409, 'Gerencie a assinatura no painel de pagamentos de teste.')
       switch (input.action) {
         case 'shareTest':
           field.update(uid, input.result, now)
@@ -307,9 +323,10 @@ export function pilot(
     for (const item of db
       .prepare('SELECT * FROM pilot ORDER BY requested')
       .iterate() as Iterable<unknown>) {
-      const s = item as State
+      const s = item as State & { owner: string }
       value.total++
-      value.distribution[effective(s, now)]++
+      const paid = membership(s.owner)
+      value.distribution[effective(paid ? { ...s, plan: paid.plan, ends: paid.ends } : s, now)]++
       if (s.consent) {
         value.participating++
         if (s.feedback) value.answers[s.feedback]++

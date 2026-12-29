@@ -21,6 +21,7 @@ import type { Photos, Pose } from '../src/photos.ts'
 import { calendar } from './calendar.ts'
 import { studios } from './studios.ts'
 import { pilot } from './pilot.ts'
+import { billing } from './billing.ts'
 import { privacy } from './privacy.ts'
 import { mediaStore } from './media.ts'
 import { studentPortal } from './portal.ts'
@@ -111,6 +112,7 @@ function startSession(res: Response, uid: string) {
     maxAge,
   })
 }
+const commerce = billing(db, requireOwner, fail)
 app.disable('x-powered-by')
 app.use((req, res, next) => {
   res.set({
@@ -133,10 +135,12 @@ app.use((req, res, next) => {
   }
   if (req.path.startsWith('/api/')) {
     res.set('Cache-Control', 'no-store')
+    if (req.method === 'POST' && commerce.eventPath.includes(req.path)) return next()
     if (req.method !== 'GET' && req.headers['x-personal-max'] !== '1') return res.sendStatus(403)
   }
   next()
 })
+commerce.webhook(app)
 app.use(express.json({ limit: '8mb' }))
 indexLegacySessions(db)
 app.get('/api/health', (_req, res) => {
@@ -152,7 +156,8 @@ app.post('/api/logout', (req, res) => {
   res.clearCookie('pm_session').json({})
 })
 const attempts = new Map<string, number[]>()
-const trial = pilot(app, db, requireOwner, authorize, fail)
+const trial = pilot(app, db, requireOwner, authorize, fail, commerce.membership)
+commerce.install(app)
 const limits = restrictions(app, db, vault, requireOwner, fail)
 const team = studios(app, db, requireOwner, token, fail, (uid) => trial.observe(uid, 'draft'), limits)
 function rateLimit(key: string) {

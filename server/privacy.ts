@@ -163,6 +163,14 @@ function exportZip(db: DatabaseSync, user: User, input: z.infer<typeof download>
   else {
     json('piloto', services.pilotData(uid))
     json(
+      'pagamentos-teste',
+      db
+        .prepare(
+          'SELECT plan,amount,status,created,until,student,invoice FROM billing_orders WHERE owner=? ORDER BY created',
+        )
+        .all(uid),
+    )
+    json(
       'agenda-professor',
       db
         .prepare(

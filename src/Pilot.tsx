@@ -13,6 +13,7 @@ import {
   Send,
   Activity,
 } from 'lucide-react'
+import { Billing } from './Billing'
 import { FieldTest, FieldCard, FieldStats } from './FieldTest'
 import Papa from 'papaparse'
 import { api, errorMessage, HttpError, Modal } from './common'
@@ -202,6 +203,7 @@ export function Pilot({ home, flush, open, back }: Props) {
           ) : tab === 'plans' ? (
             <Plans
               report={report}
+              reload={reload}
               uid={home.workspaceId}
               register={() => open('register')}
               confirm={confirm}
@@ -423,11 +425,13 @@ const benefits = {
 type Confirm = (action: PilotAction, title: string, text: string, save: string) => void
 function Plans({
   report: r,
+  reload,
   uid,
   register,
   confirm,
 }: {
   report: Report
+  reload: () => void
   uid: string
   register: () => void
   confirm: Confirm
@@ -444,6 +448,7 @@ function Plans({
       'Solicitar renovação',
     )
   function choose(plan: Plan) {
+    if (s?.billing && plan !== active) return null
     if (!s)
       return plan === 'free' ? null : (
         <button className="btn" onClick={register}>
@@ -482,7 +487,8 @@ function Plans({
   }
   return (
     <>
-      {s?.ends && (
+      {s && <Billing uid={uid} refresh={reload} subscription={s} />}
+      {s?.ends && !s.billing && (
         <div className="pilotStatus between">
           <div>
             <strong>
@@ -532,7 +538,13 @@ function Plans({
           <div key={plan} className={'card pilotCard ' + (plan === active && s ? 'currentChoice' : '')}>
             <div className="between">
               <h3>{planName[plan]}</h3>
-              <small>{plan === 'free' ? 'Gratuito' : 'Piloto gratuito'}</small>
+              <small>
+                {plan === 'free'
+                  ? 'Gratuito'
+                  : s?.billing && s.active === plan
+                    ? 'Assinatura de teste'
+                    : 'Piloto gratuito'}
+              </small>
             </div>
             <ul>
               {benefits[plan].map((text) => (

@@ -13,6 +13,8 @@ export async function launch(port: number, environment: Record<string, string> =
         ...process.env,
         NODE_ENV: 'test',
         PILOT_ADMIN_IDS: '',
+        BILLING_SANDBOX: '',
+        STRIPE_FIXTURE_PORT: '',
         SMTP_HOST: '',
         SMTP_PORT: '',
         SMTP_FROM: '',

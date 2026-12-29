@@ -15,6 +15,7 @@ export const answers = ['yes', 'maybe', 'no'] as const
 export const options = { yes: 'Sim', maybe: 'Depende do preço', no: 'Não' }
 export type Answer = (typeof answers)[number]
 export type Subscription = {
+  billing?: boolean
   plan: Plan
   active: Plan
   ends: number | null
