@@ -1,7 +1,7 @@
 import { test, type TestContext } from 'node:test'
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
-import { date, identity, nutritionFixture, session, pdf, password } from './nutritionFixture.ts'
+import { date, identity, nutritionFixture, session, pdf, password, upload } from './nutritionFixture.ts'
 import { unzipSync, strFromU8 } from 'fflate'
 
 async function scenario(t: TestContext, enabled = true) {
@@ -76,23 +76,6 @@ test('Código de uso único identifica o autor antes da decisão e fica preso ao
   assert.equal((await pupil.request(portal)).grant, null)
   assert.deepEqual((await author.request(desk)).grants, [])
 })
-
-function upload(
-  grant: string,
-  previous: number,
-  data = pdf(),
-  from = date(),
-  until = date(15),
-  type = 'application/pdf',
-) {
-  const form = new FormData()
-  form.set('grant', grant)
-  form.set('previous', String(previous))
-  form.set('from', from)
-  form.set('until', until)
-  form.set('pdf', new Blob([new Uint8Array(data)], { type }), 'documento.pdf')
-  return form
-}
 
 test('Somente o aluno certo lê o PDF vigente. Substituição e retirada invalidam a versão anterior', async (t) => {
   const f = await scenario(t)

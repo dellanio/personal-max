@@ -68,3 +68,11 @@ Restrinja os registros do proxy. Não registre caminhos com identificadores, cor
 ## Verificação local
 
 Com Node 24 e Chromium instalados, execute `node --test tests/nutrition.test.ts`, `npm run build` e `node tests/nutrition.mjs`. Os testes usam bancos temporários, SMTP local e um simulador local do protocolo do antivírus. Eles verificam o bloqueio por falha, o isolamento das contas e vínculos, a revogação durante o envio e o download, o cache, os arquivos exportados e a exclusão. O simulador testa o protocolo e não certifica o antivírus real.
+
+### Ensaio com ClamAV
+
+Execute também `NUTRITION_CLAMD_PORT=3310 npm run check:clamav` com uma instância atualizada de **teste** do `clamd` em `127.0.0.1`. Ajuste a porta conforme a instalação e reserve a porta 4164 para a API temporária. O comando precisa de Node 24, das dependências e do OpenSSL. Não instala o antivírus nem atualiza as bases.
+
+O teste identifica a versão e a base pelo comando `VERSION`. Confira a data das assinaturas com o operador. O ensaio usa apenas contas e documentos fictícios, exige que o PDF de 30 páginas passe pela varredura real e que o de 31 páginas seja recusado. Confere o arquivo entregue ao aluno, a recusa para outro perfil, a substituição, o ZIP, a pausa e a retirada da autorização. A indisponibilidade é simulada removendo a porta na API de teste. O processo do antivírus continua em funcionamento.
+
+Na instalação de homologação, repita a falha com o serviço de teste efetivamente indisponível. Confirme `503` no novo envio, acesso à versão anterior e recuperação após o retorno do scanner. Faça a pausa com o interruptor geral. Mantenha a lista de profissionais para retomar sem perda. Esse ensaio não valida identidade, registro, atribuições ou prazo jurídico.

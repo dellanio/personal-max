@@ -22,6 +22,23 @@ export function pdf(text = 'Documento privado 101', active = false) {
   return Buffer.from(doc.output('arraybuffer'))
 }
 
+export function upload(
+  grant: string,
+  previous: number,
+  data = pdf(),
+  from = date(),
+  until = date(15),
+  type = 'application/pdf',
+) {
+  const form = new FormData()
+  form.set('grant', grant)
+  form.set('previous', String(previous))
+  form.set('from', from)
+  form.set('until', until)
+  form.set('pdf', new Blob([new Uint8Array(data)], { type }), 'documento.pdf')
+  return form
+}
+
 // The only simulated service besides SMTP. Refuse wrong packet lengths and partial PDFs.
 async function scanner() {
   const state = {
