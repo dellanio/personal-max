@@ -1,12 +1,48 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { EventEmitter } from 'node:events'
-import { operationalMetrics } from '../server/operationalMetrics.ts'
+import { EventEmitter, once } from 'node:events'
+import express from 'express'
+import { apiMetrics, operationalMetrics } from '../server/operationalMetrics.ts'
 
 class Reply extends EventEmitter {
   statusCode = 200
   readonly privateData = 'identificador-reservado'
 }
+
+test('O middleware ignora sondas de saúde com e sem barra final e conta as outras rotas da API', async (t) => {
+  const output: string[] = []
+  const metrics = operationalMetrics('1', (entry) => output.push(entry))
+  const app = express()
+  app.enable('case sensitive routing')
+  app.use(apiMetrics(metrics.observe))
+  app.get('/api/health', (_req, res) => res.json({ ok: true }))
+  app.get('/api/health/history', (_req, res) => res.sendStatus(204))
+  app.get('/pagina', (_req, res) => res.sendStatus(204))
+  const server = app.listen(0, '127.0.0.1')
+  t.after(() => {
+    server.close()
+  })
+  await once(server, 'listening')
+  const address = server.address()
+  assert.ok(address && typeof address === 'object')
+  const get = (path: string) => fetch('http://127.0.0.1:' + address.port + path)
+  for (const path of ['/api/health', '/api/health/']) {
+    for (let i = 0; i < 10; i++) {
+      const response = await get(path + (i % 2 ? '?probe=1' : ''))
+      assert.equal(response.status, 200)
+      assert.deepEqual(await response.json(), { ok: true })
+    }
+    metrics.report()
+    assert.deepEqual(output, [], path)
+  }
+  for (let i = 0; i < 10; i++) assert.equal((await get('/api/health/history')).status, 204)
+  await get('/pagina')
+  metrics.report()
+  assert.deepEqual(
+    output.map((line) => JSON.parse(line)),
+    [{ api: { completed: 10, clientError: 0, serverError: 0, interrupted: 0 } }],
+  )
+})
 
 test('Os contadores técnicos ficam desligados por padrão e não acrescentam observadores às respostas', () => {
   const output: string[] = []
