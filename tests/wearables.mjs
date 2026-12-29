@@ -6,7 +6,12 @@ import { mailbox } from './mailbox.mjs'
 import { seed } from '../server/seed.ts'
 import { block, id, newRow } from '../src/model.ts'
 const mail = await mailbox()
-const { url, stop } = await launch(4041, { ...mail.env, WEARABLES_SIMULATOR: '1' })
+const { url, stop } = await launch(4041, {
+  ...mail.env,
+  WEARABLES_SIMULATOR: '1',
+  NUTRITION_ENABLED: '1',
+  NUTRITION_AUTHORS: '[]',
+})
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || '/usr/bin/chromium' })
 const p = await browser.newPage({ locale: 'pt-BR', timezoneId: 'America/Sao_Paulo' })
 const button = (name, root = p) => root.getByRole('button', { name, exact: true })
@@ -85,7 +90,22 @@ try {
   const ticket = { email, invite: invite.invite }
   await api('portal/code', ticket)
   await api('portal/confirm', { ...ticket, code: await mail.code(0, email) })
+  const local = new Date(Date.now() + 3600000).toISOString().slice(0, 16)
+  await owner('calendar/' + workspaceId, {
+    student: student.id,
+    member: null,
+    zone: 'UTC',
+    local,
+    minutes: 45,
+  })
   await p.goto(url + '/portal#vinculo=' + invite.id)
+  await p.locator('.portalAppointments li').waitFor()
+  await button('Lembretes').waitFor()
+  await enter('Alimentação')
+  await p.getByLabel('Código do profissional', { exact: true }).waitFor()
+  await enter('Evolução')
+  await enter('Fichas')
+  await p.locator('.portalAppointments li').waitFor()
   await enter('Relógio')
   const region = p.getByRole('region', { name: 'Atividades do relógio' })
   await region.waitFor()
@@ -113,6 +133,11 @@ try {
   assert.ok(await button('Confirmar associação', run).isDisabled())
   await select.selectOption({ index: 1 })
   await enter('Confirmar associação', run)
+  await run.getByText(/Associada a Força e controle/).waitFor()
+  await enter('Alimentação')
+  await p.getByLabel('Código do profissional', { exact: true }).waitFor()
+  assert.equal(await region.count(), 0)
+  await enter('Relógio')
   await run.getByText(/Associada a Força e controle/).waitFor()
   await enter('Sincronizar atividades')
   await region.getByText('Nenhuma atividade nova.').waitFor()
