@@ -19,7 +19,7 @@ Ao publicar ou abrir um compartilhamento, o endereço oficial é a escolha inici
 
 ## Monitoramento e revogação
 
-A aplicação revalida nomes ativos ao iniciar e a cada dez minutos. Durante a verificação inicial ou se a gravação da suspensão falhar, bloqueia a entrega até uma verificação bem-sucedida. Uma falha no monitor gera um aviso operacional sem dados de aluno. Se a verificação falhar, o nome é suspenso e os atalhos são eliminados. O encaminhamento também é bloqueado imediatamente após o vencimento do certificado ou uma hora sem confirmação recente. Corrija os registros ou o certificado, verifique novamente e gere novos atalhos. Após sete dias de suspensão sem nova verificação, o nome volta a ficar disponível.
+A aplicação revalida nomes ativos ao iniciar e a cada dez minutos. Durante a verificação inicial ou se a gravação da suspensão falhar, bloqueia a entrega até uma verificação bem-sucedida. Uma falha no monitor gera um aviso operacional sem dados de aluno. Se o TXT, o CNAME ou o TLS falhar, o nome ativo é suspenso e os atalhos são eliminados, mesmo que a sessão termine durante a consulta. Uma resposta atrasada não altera um registro revogado ou já verificado de novo. O encaminhamento também é bloqueado imediatamente após o vencimento do certificado ou uma hora sem confirmação recente. Corrija os registros ou o certificado, verifique novamente e gere novos atalhos. Após sete dias de suspensão sem nova verificação, o nome volta a ficar disponível.
 
 Se uma [restrição](RESTRICOES.md) suspender a ficha, o atalho deixa de encaminhar e o servidor impede a criação de outro. O endereço oficial explica a suspensão. Retirar a restrição não desbloqueia a versão. É preciso revisar e publicar uma nova ficha compatível para reativar a entrega.
 

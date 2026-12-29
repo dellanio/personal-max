@@ -148,11 +148,11 @@ export function domainRegistry(
     }
     const { host, challenge, revision, activated } = domain
     function check() {
-      authorize?.()
       if (!activated && domain!.expires <= now()) fail(410, 'Desafio expirado. Faça uma nova solicitação.')
       const snapshot = get(owner)
       if (snapshot?.id !== id || snapshot.revision !== revision) fail(409, stale)
     }
+    authorize?.()
     check()
     let status: DomainState = activated ? 'suspended' : 'pending'
     let reason = 'O TXT ainda não confere. Verifique o nome e o valor do registro.'
@@ -178,6 +178,10 @@ export function domainRegistry(
     const instant = now()
     try {
       purge(owner)
+      // Losing control of an active host is a safety transition. Recheck
+      // the same registration and revision, then suspend even after logout.
+      const suspend = domain.status === 'active' && status === 'suspended'
+      if (!suspend) authorize?.()
       check()
       if (failed.has(id)) db.prepare('DELETE FROM delivery_aliases WHERE domain=?').run(id)
       const row = db
@@ -199,6 +203,7 @@ export function domainRegistry(
       const saved = view(row ?? fail(409, stale))
       waiting.delete(id)
       failed.delete(id)
+      if (suspend) authorize?.()
       return saved
     } catch (error) {
       if (unexpected(error)) failed.add(id)

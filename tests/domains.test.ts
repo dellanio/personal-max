@@ -410,3 +410,58 @@ test('Falha isolada na suspensão não impede verificar a próxima conta', async
   assert.equal(r.resolve(second, alias), null)
   assert.equal(r.current('b')?.status, 'suspended')
 })
+
+for (const failure of ['TXT', 'CNAME', 'TLS']) {
+  test('Falha de ' + failure + ' suspende a entrega mesmo após perder a sessão', async (t) => {
+    const { db, registry: r, env } = lab()
+    t.after(() => db.close())
+    const d = r.register('a', host)
+    env.txt = [d.challenge]
+    await r.verify('a', d.id)
+    const path = new URL(r.alias('a', 'a'.repeat(32))).pathname
+    assert.ok(r.resolve(host, path))
+    if (failure === 'TXT') env.txt = []
+    if (failure === 'CNAME') env.destination = 'outro.personal.example'
+    if (failure === 'TLS') env.expires = 0
+    let authenticated = true
+    const attempt = r.verify('a', d.id, () => {
+      if (!authenticated) fail(401, 'Sessão encerrada')
+    })
+    authenticated = false
+    await assert.rejects(attempt, { status: 401 })
+    assert.equal(r.resolve(host, path), null)
+    assert.equal(r.current('a')?.status, 'suspended')
+    assert.equal(db.prepare('SELECT count(*) n FROM delivery_aliases').get()?.n, 0)
+  })
+}
+
+for (const revoke of [false, true]) {
+  test(
+    'Falha atrasada não afeta ' + (revoke ? 'novo cadastro após revogação' : 'verificação mais recente'),
+    async (t) => {
+      const { db, registry: r, env } = lab()
+      t.after(() => db.close())
+      const d = r.register('a', host)
+      env.txt = [d.challenge]
+      await r.verify('a', d.id)
+      let resume!: () => void
+      env.delay = new Promise<void>((resolve) => (resume = resolve))
+      let authenticated = true
+      const attempt = r.verify('a', d.id, () => {
+        if (!authenticated) fail(401, 'Sessão encerrada')
+      })
+      authenticated = false
+      if (revoke) r.revoke('a', d.id)
+      const current = revoke ? r.register('a', host) : d
+      env.delay = Promise.resolve()
+      env.txt = [current.challenge]
+      await r.verify('a', current.id)
+      const path = new URL(r.alias('a', 'a'.repeat(32))).pathname
+      env.txt = []
+      resume()
+      await assert.rejects(attempt, (error) => [401, 409].includes((error as { status: number }).status))
+      assert.equal(r.resolve(host, path), official + '/t/' + 'a'.repeat(32))
+      assert.equal(r.current('a')?.status, 'active')
+    },
+  )
+}
