@@ -38,12 +38,14 @@ O [plano de execução da rodada](superpowers/plans/2026-12-29-homologacao-pilot
 Em uma cópia isolada, com Node 24 e os pré-requisitos do [projeto](../README.md), execute os comandos na ordem abaixo. O primeiro conjunto usa o catálogo interno. A verificação de produção recompila o pacote com a seleção permitida.
 
 ```sh
-npm ci
+ONNXRUNTIME_NODE_INSTALL=skip npm ci
 npm run check
 npm run check:release
 npm run check:upgrade
-npm run opening
+npm run opening -- --release
 ```
+
+O teste de produção usa o OpenSSL 3, um proxy local com certificado efêmero e a API na porta 4158. Verifica HTTPS, saúde do banco, cookies, respostas privadas, entrega de código por STARTTLS e isolamento de contas com alunos homônimos. O teste usa uma caixa de e-mail local. Avalie a entregabilidade e os alertas do provedor na instalação autorizada.
 
 Confira o resultado da seleção e a mediana das cinco aberturas. O limite de referência é de 2 segundos no cenário emulado. Registre separadamente o comportamento observado em aparelhos reais. Não distribua o pacote interno de revisão.
 

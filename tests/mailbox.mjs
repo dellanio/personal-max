@@ -33,13 +33,13 @@ export async function mailbox() {
     ],
     { stdio: 'ignore' },
   )
+  const tls = { key: readFileSync(key), cert: readFileSync(cert) }
   const messages = []
   const server = new SMTPServer({
     disabledCommands: ['AUTH'],
     hideSTARTTLS: false,
     disableReverseLookup: true,
-    key: readFileSync(key),
-    cert: readFileSync(cert),
+    ...tls,
     onData(stream, session, done) {
       let data = ''
       stream.on('data', (chunk) => (data += chunk))
@@ -61,6 +61,7 @@ export async function mailbox() {
   server.listen(0, '127.0.0.1')
   await once(server.server, 'listening')
   return {
+    tls,
     messages,
     async code(number, recipient) {
       for (let attempt = 0; attempt < 100 && !messages[number]; attempt++) await delay(50)

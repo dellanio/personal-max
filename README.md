@@ -206,6 +206,6 @@ O comando audita a biblioteca 3D, compila o aplicativo, executa os testes do Nod
 
 Para incluir a transcrição na automação, defina `TEST_VOICE` com o caminho de um áudio de teste e `TEST_MIC` com o caminho absoluto de um WAV para o dispositivo de áudio simulado do Chromium. Os testes opcionais esperam a palavra “pernas” no pedido em português e no microfone gravam cinco segundos.
 
-Depois de `npm run check:release`, execute `npm run check:upgrade` em um clone com histórico local desde a 1.1. O [ensaio de atualização](docs/HOMOLOGACAO.md#atualização-e-restauração) usa banco temporário, contas fictícias e o servidor SMTP local. As [validações de campo](docs/HOMOLOGACAO.md) com profissionais, aparelhos e provedores continuam pendentes.
+`npm run check:release` também verifica a API de produção em HTTPS local com duas contas, alunos homônimos e um certificado temporário. Em seguida, execute `npm run check:upgrade` em um clone com histórico local desde a 1.1. O [ensaio de atualização](docs/HOMOLOGACAO.md#atualização-e-restauração) usa banco temporário, contas fictícias e o servidor SMTP local. As [validações de campo](docs/HOMOLOGACAO.md) com profissionais, aparelhos e provedores continuam pendentes.
 
-Para medir a abertura de uma ficha, execute `npm run opening` depois da compilação, sem outros testes concorrentes. O [ensaio reproduzível](docs/VALIDACAO.md#ensaio-reproduzível-de-abertura) verifica a meta de dois segundos em rede simulada.
+Para medir a abertura da ficha de referência, execute `npm run opening -- --release` depois de `npm run check:release`, sem outros testes concorrentes. O [ensaio reproduzível](docs/VALIDACAO.md#ensaio-reproduzível-de-abertura) verifica a meta de dois segundos em rede simulada.
