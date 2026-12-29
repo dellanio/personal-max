@@ -316,7 +316,7 @@ export function Privacy({ workspaceId, students, flush, close, open }: Props) {
                     ? 'Escolha quais dados incluir na cópia.'
                     : individual
                       ? 'Inclui apenas os dados deste aluno, com cadastro, fichas, restrições, avaliações, cobranças e sessões.'
-                      : 'Inclui o perfil, os alunos, as fichas, as restrições, as avaliações, o financeiro e os vínculos de equipe.'}
+                      : 'Inclui o perfil, os alunos, as fichas, as restrições, as avaliações, o financeiro, os pedidos de teste, o estado do recebimento, os domínios e os vínculos de equipe.'}
                 </p>
                 {subject && (
                   <p>
@@ -403,6 +403,19 @@ export function Privacy({ workspaceId, students, flush, close, open }: Props) {
                   <li>
                     {counts.members} professores ou convites e {counts.joined} vínculos externos
                   </li>
+                  {(counts.payments > 0 || counts.paymentProfiles > 0) && (
+                    <li>
+                      Pedidos de teste ({counts.payments}) e cadastros para recebimento (
+                      {counts.paymentProfiles}). Confira e encerre operações no provedor antes de excluir a
+                      conta.
+                    </li>
+                  )}
+                  {counts.domains > 0 && (
+                    <li>
+                      Registros de domínio ({counts.domains}) e atalhos ({counts.aliases}). Retire também os
+                      registros DNS no seu provedor.
+                    </li>
+                  )}
                 </ul>
                 <p>
                   Sua agenda e os lembretes dos seus alunos serão apagados, incluindo preferências e

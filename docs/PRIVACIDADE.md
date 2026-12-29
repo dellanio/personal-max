@@ -50,6 +50,11 @@ Confira o resumo antes de confirmar. A exclusão exige o e-mail da conta, a senh
 
 Os arquivos vinculados exclusivamente à conta deixam de ser servidos e são removidos após a transação. Uma falha de remoção física fica pendente para nova tentativa ao iniciar o servidor. Na atualização, mídias antigas são vinculadas pelos campos de mídia dos cadastros e das publicações. Arquivos antigos que perderam todas as referências não podem ser atribuídos automaticamente e exigem revisão operacional. Um backup antigo pode conter dados já excluídos. Mantenha uma política de retenção e reconcilie as exclusões antes de colocar uma restauração em serviço.
 
+## Dados de operação comercial
+
+- A conta inteira contém `dominios.json` com o nome, estado e datas, `recebimento-teste.json` com o estado da conta de recebimento e `pagamentos-teste.json` com os pedidos. A exportação por aluno inclui apenas os pedidos daquele aluno. O ZIP omite códigos de DNS, atalhos, credenciais e identificadores da Stripe.
+- Ao excluir a conta, confira os totais de pedidos, perfis de recebimento, registros de domínio e atalhos. Esses registros são apagados no PersonalMax. Encerre assinaturas e operações no ambiente de teste do provedor e remova os registros DNS antes de encerrar a instalação. A exclusão local não encerra contratos externos.
+
 ## Na página do aluno
 
 O link permite abrir a ficha, consultar o histórico de sessões concluídas e registrar treinos. O servidor não devolve interrupções nem relatos de esforço, dificuldade e desconforto pelo link. Esses relatos ficam no navegador durante o registro e até a sincronização. O servidor os cifra com a chave das avaliações. Consulte o [guia de evolução](EVOLUCAO.md). Em **Privacidade**, o aluno encontra as finalidades do armazenamento no navegador e o nome do profissional a quem solicitar acesso, correção ou exclusão. **Remover cópia deste aparelho** limpa o armazenamento local da ficha e o cache específico do link neste navegador. Feche as outras abas do treino primeiro. Sincronize as sessões pendentes antes de limpar o aparelho. Abrir o link novamente pode recriar a cópia. Downloads, histórico de navegação, outros dispositivos e registros do servidor permanecem separados.

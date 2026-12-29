@@ -182,7 +182,20 @@ test('Host de entrega só resolve o atalho do titular. Link canônico sobrevive 
   })
   const route = 'domains/' + workspaceId
   await b(route, undefined, 403)
+  const before = await a('privacy/' + workspaceId)
   const pending = await a(route, { host })
+  await a(
+    'privacy/' + workspaceId,
+    {
+      current: 'senha de teste longa',
+      email: 'trainer@example.org',
+      confirm: true,
+      confirmation: before.confirmation,
+    },
+    409,
+    'DELETE',
+  )
+  assert.equal((await a('privacy/' + workspaceId)).impact.domains, 1)
   await b(route + '/revoke', { id: pending.id }, 403)
   await a(route + '/alias', { token: link.token }, 409)
   db.prepare("UPDATE delivery_domains SET status='active',checked=?,validUntil=? WHERE owner=?").run(
@@ -190,7 +203,11 @@ test('Host de entrega só resolve o atalho do titular. Link canônico sobrevive 
     Date.now() + day,
     workspaceId,
   )
+  const initialImpact = await a('privacy/' + workspaceId)
   const { url: secondary } = await a(route + '/alias', { token: link.token })
+  const nextImpact = await a('privacy/' + workspaceId)
+  assert.equal(nextImpact.impact.aliases, 1)
+  assert.notEqual(nextImpact.confirmation, initialImpact.confirmation)
   const short = new URL(secondary).pathname
   const landing = await hit(url, host, short)
   assert.equal(landing.status, 302)

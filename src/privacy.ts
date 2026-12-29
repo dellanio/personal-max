@@ -10,6 +10,10 @@ export type Impact = {
   members: number
   joined: number
   uploads: number
+  payments: number
+  paymentProfiles: number
+  domains: number
+  aliases: number
 }
 export type PrivacyInfo = {
   email: string

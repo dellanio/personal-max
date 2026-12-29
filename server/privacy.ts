@@ -74,6 +74,10 @@ export function privacy(app: Express, db: DatabaseSync, services: Services) {
       members: count('members WHERE owner=?'),
       joined: count('members WHERE teacher=?'),
       uploads: count('media_owners WHERE owner=?'),
+      payments: count('billing_orders WHERE owner=?'),
+      paymentProfiles: count('billing_profiles WHERE owner=?'),
+      domains: count('delivery_domains WHERE owner=?'),
+      aliases: count('delivery_aliases a JOIN delivery_domains d ON d.id=a.domain WHERE d.owner=?'),
     }
     const confirmation = createHash('sha256')
       .update(JSON.stringify([id, revision, impact]))

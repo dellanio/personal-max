@@ -4,6 +4,8 @@ import { DatabaseSync } from 'node:sqlite'
 import { unzipSync, strFromU8 } from 'fflate'
 import { client, launch } from './fixture.ts'
 import { seed } from '../server/seed.ts'
+import { reminderQueue } from '../server/reminders.ts'
+import { openVault } from '../server/vault.ts'
 import { stripeFixture } from './stripeFixture.ts'
 const password = 'senha de testes de cobrança'
 async function setup(port: number, t: import('node:test').TestContext) {
@@ -33,6 +35,7 @@ async function setup(port: number, t: import('node:test').TestContext) {
   })
   return {
     db,
+    folder,
     a,
     b,
     stripe,
@@ -544,4 +547,59 @@ test('Pagamento durante o encerramento recusado continua conciliável e impede u
   assert.ok(state.data.students[0].invoices[0].paid)
   await a(route + '/receipt', { ...input, revision: state.revision }, 409)
   assert.equal(stripe.sessions.size, 1)
+})
+test('A confirmação de exclusão acompanha o cadastro de recebimentos e novos pedidos de teste', async (t) => {
+  const { a, route, workspaceId } = await setup(4024, t)
+  const privacy = 'privacy/' + workspaceId
+  const before = await a(privacy)
+  await a(route + '/connect', {})
+  const email = 'trainer@example.org'
+  const stale = (confirmation: string) =>
+    a(privacy, { current: password, email, confirmation, confirm: true }, 409, 'DELETE')
+  await stale(before.confirmation)
+  const next = await a(privacy)
+  assert.equal(next.impact.paymentProfiles, 1)
+  await a(route + '/subscription', { plan: 'pro' })
+  await stale(next.confirmation)
+  assert.equal((await a(privacy)).impact.payments, 1)
+})
+test('A baixa automática interrompe o aviso do aluno e um estorno integral reabre a pendência sem expor valores', async (t) => {
+  const { stripe, db, folder, workspaceId, student, session } = await directTest(t)
+  const now = Date.parse(student.invoices![0].due + 'T12:00:00Z')
+  const expires = now + 24 * 3600000
+  const binding = crypto.randomUUID(),
+    sid = crypto.randomUUID()
+  db.prepare(
+    'INSERT INTO portal_access(id,owner,student,email,created,verified,expires) VALUES(?,?,?,?,?,?,?)',
+  ).run(
+    binding,
+    workspaceId,
+    student.id,
+    'pupil@example.org',
+    new Date().toISOString(),
+    new Date().toISOString(),
+    expires,
+  )
+  db.prepare('INSERT INTO portal_sessions(digest,binding,expires) VALUES(?,?,?)').run(sid, binding, expires)
+  const queue = reminderQueue(db, openVault(db, folder), undefined, () => now)
+  queue.save(sid, {
+    binding,
+    revision: 0,
+    internal: true,
+    lessons: false,
+    invoices: true,
+    zone: 'America/Sao_Paulo',
+    quietStart: '22:00',
+    quietEnd: '07:00',
+    subscription: null,
+  })
+  const notices = () => queue.read(sid, binding).notices
+  const due = [{ kind: 'invoice', at: now }]
+  assert.deepEqual(notices(), due)
+  session.state = 'paid'
+  assert.equal((await stripe.send(stripe.event(session), true)).status, 200)
+  assert.deepEqual(notices(), [])
+  session.state = 'refunded'
+  assert.equal((await stripe.send(stripe.event(session, 'charge.refunded'), true)).status, 200)
+  assert.deepEqual(notices(), due)
 })
