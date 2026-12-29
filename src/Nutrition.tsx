@@ -413,6 +413,9 @@ function Submission({
   send: (form?: FormData) => void
 }) {
   const [confirm, setConfirm] = useState(false)
+  const [filename, setFilename] = useState('')
+  const [from, setFrom] = useState(utcDay)
+  const [until, setUntil] = useState('')
   const replacing = grant.plan?.status === 'current' || grant.plan?.status === 'scheduled'
   return (
     <article>
@@ -426,9 +429,20 @@ function Submission({
           send(form)
         }}
       >
-        <label>
-          PDF do plano
-          <input type="file" name="pdf" accept="application/pdf" required />
+        <label className="upload">
+          <Upload aria-hidden="true" size={20} />
+          <span className="twoLines">
+            <strong>PDF do plano</strong>
+            <small title={filename || undefined}>{filename || 'Escolher PDF'}</small>
+          </span>
+          <input
+            type="file"
+            name="pdf"
+            aria-label="PDF do plano"
+            accept="application/pdf"
+            onChange={(e) => setFilename(e.target.files?.[0]?.name || '')}
+            required
+          />
         </label>
         <div className="nutritionRow">
           <label>
@@ -438,18 +452,33 @@ function Submission({
               type="date"
               min={utcDay()}
               max={grant.validUntil}
-              defaultValue={utcDay()}
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
               required
             />
           </label>
           <label>
             Válido até
-            <input name="until" type="date" min={utcDay()} max={grant.validUntil} required />
+            <input
+              name="until"
+              type="date"
+              min={from > utcDay() ? from : utcDay()}
+              max={grant.validUntil}
+              value={until}
+              onChange={(e) => setUntil(e.target.value)}
+              required
+            />
           </label>
         </div>
+        <small aria-live="polite" className={from && until && until < from ? 'danger' : ''}>
+          {from && until
+            ? until < from
+              ? 'O fim da vigência não pode ser anterior ao início.'
+              : `Vigência de ${formatDate(from)} a ${formatDate(until)} (UTC)`
+            : 'Confira as datas de início e fim em UTC.'}
+        </small>
         <small>
-          Datas em UTC. Até 5 MiB e 30 páginas, sem links, scripts, formulários ou anexos. O envio passa por
-          varredura.
+          Até 5 MiB e 30 páginas, sem links, scripts, formulários ou anexos. O envio passa por varredura.
         </small>
         {replacing && (
           <p>Substituir apaga o PDF anterior imediatamente, mesmo se o novo começar a valer depois.</p>

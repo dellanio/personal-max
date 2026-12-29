@@ -28,9 +28,17 @@
   font-weight: 450;
   overflow: hidden;
 }
-.nutrition input[type='file'] {
-  font-size: 13px;
-  padding: 12px 8px;
+.nutrition label.upload {
+  display: flex;
+  min-height: 54px;
+  gap: 12px;
+}
+.nutrition label.upload:focus-within {
+  outline: 2px solid #c93b09;
+  outline-offset: 2px;
+}
+.nutrition .upload input {
+  height: 100%;
 }
 .nutrition input[readonly] {
   font-size: clamp(13px, 3vw, 16px);
