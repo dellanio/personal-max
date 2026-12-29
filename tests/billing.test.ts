@@ -4,6 +4,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { unzipSync, strFromU8 } from 'fflate'
 import { client, launch } from './fixture.ts'
 import { seed } from '../server/seed.ts'
+import { invoiceUpdate } from '../src/workspaceInvoices.ts'
 import { reminderQueue } from '../server/reminders.ts'
 import { openVault } from '../server/vault.ts'
 import { stripeFixture } from './stripeFixture.ts'
@@ -698,4 +699,27 @@ test('Alterar o vínculo durante a consulta exige conferir o pedido antes de exp
   assert.equal(session.state, 'open')
   await a(route + '/cancel', { id: checkout.id })
   assert.equal(session.state, 'expired')
+})
+
+test('Só uma mudança remota restrita às faturas aceita os rascunhos e históricos intactos', () => {
+  const original = seed(true)
+  const [a, b] = original.students
+  a.invoices = [{ id: crypto.randomUUID(), plan: 'Grupo', due: '2030-05-01', amount: 9900, paid: '' }]
+  b.invoices = [{ ...a.invoices[0], id: crypto.randomUUID() }]
+  const remote = structuredClone(original)
+  remote.students[0].invoices![0].paid = '2030-04-22'
+  const apply = invoiceUpdate(original, remote)!
+  const draft = structuredClone(original)
+  draft.students[1].weeks[0].blocks[0].note = 'Em edição'
+  draft.students.reverse()
+  const merged = apply(draft)!
+  assert.equal(merged.students.find((s) => s.id === a.id)?.invoices?.[0].paid, '2030-04-22')
+  assert.equal(merged.students.find((s) => s.id === b.id)?.weeks[0].blocks[0].note, 'Em edição')
+  assert.equal(a.invoices[0].paid, '')
+  assert.equal(apply({ ...draft, students: draft.students.filter((s) => s.id !== a.id) }), undefined)
+  draft.students.find((s) => s.id === b.id)!.invoices![0].amount = 8500
+  assert.equal(apply(draft), undefined, 'Uma alteração local até em outra fatura impede a conciliação')
+  assert.equal(invoiceUpdate(original, original), undefined)
+  remote.students[1].weeks[0].blocks[0].note = 'Equipe'
+  assert.equal(invoiceUpdate(original, remote), undefined)
 })

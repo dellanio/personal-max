@@ -1,3 +1,4 @@
+import { billingEditor } from './billingEditor.mjs'
 import { createHash, randomBytes } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { chromium } from 'playwright'
@@ -244,6 +245,8 @@ try {
   const pix = page.getByRole('dialog').getByLabel('Chave Pix', { exact: true })
   await pix.fill('pix@example.org')
   assert.equal(await pix.inputValue(), 'pix@example.org')
+  await page.keyboard.press('Escape')
+  await billingEditor({ page, url, stripe, call, button, workspaceId, name: names[0] })
   assert.deepEqual(errors, [])
   console.log('OK · assinatura, cancelamento, recebimento direto, estorno e Pix de 320 a 1440 px')
 } finally {

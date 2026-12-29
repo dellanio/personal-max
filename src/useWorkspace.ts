@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import type { Home, Workspace } from './model'
-import { api, errorMessage } from './common'
+import { api, errorMessage, HttpError } from './common'
+import { invoiceUpdate } from './workspaceInvoices'
 
 export class WorkspaceChanged extends Error {}
 type Selection = { student: string; before: [number, number]; after: [number, number] }
@@ -38,21 +39,65 @@ export function useWorkspace(initial: Home) {
     setStatus('Salvando…')
     return entry.selection
   }
+  async function readWorkspace() {
+    const request = ++reads.current.started
+    const updated = await api<Home | null>('workspace')
+    if (request < reads.current.applied) return
+    reads.current.applied = request
+    return updated
+  }
+  function reconcileInvoices(updated: Home, sent?: Workspace) {
+    if (updated.workspaceId !== initial.workspaceId || updated.revision <= revision.current) return false
+    const apply = invoiceUpdate(persisted.current, updated.data)
+    if (!apply || (sent && sent !== latest.current && !apply(sent))) return false
+    const draft = latest.current === persisted.current ? updated.data : apply(latest.current)
+    if (!draft) return false
+    // Keep the contiguous safe part of each stack, including selection metadata.
+    for (const stack of [back.current, forward.current]) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        const next = apply(stack[i].data)
+        if (!next) {
+          stack.splice(0, i + 1)
+          break
+        }
+        stack[i] = { ...stack[i], data: next }
+      }
+    }
+    revision.current = updated.revision
+    persisted.current = updated.data
+    latest.current = draft
+    setData(draft)
+    setError('')
+    return true
+  }
+  async function write(sent: Workspace) {
+    const result = await api(
+      'workspace',
+      { data: sent, revision: revision.current, workspaceId: initial.workspaceId },
+      'PUT',
+    )
+    revision.current = result.revision
+    if (result.incompatible) setHome((h) => ({ ...h, incompatible: result.incompatible }))
+    persisted.current = sent
+    setError('')
+  }
+  async function saveDraft() {
+    const sent = latest.current
+    try {
+      await write(sent)
+    } catch (e) {
+      if (!(e instanceof HttpError) || e.status !== 409) throw e
+      const remote = await readWorkspace()
+      if (!remote || !reconcileInvoices(remote, sent)) throw e
+      setHome(remote)
+      // One retry, using edits typed while the first save or read was pending.
+      await write(latest.current)
+    }
+  }
   async function flush(): Promise<number> {
     while (persisted.current !== latest.current) {
       if (!running.current) {
-        const sent = latest.current
-        running.current = api(
-          'workspace',
-          { data: sent, revision: revision.current, workspaceId: initial.workspaceId },
-          'PUT',
-        )
-          .then((r) => {
-            revision.current = r.revision
-            if (r.incompatible) setHome((h) => ({ ...h, incompatible: r.incompatible }))
-            persisted.current = sent
-            setError('')
-          })
+        running.current = saveDraft()
           .catch((e) => {
             setStatus('Falha ao salvar')
             setError(errorMessage(e))
@@ -96,21 +141,24 @@ export function useWorkspace(initial: Home) {
       setError(message)
       if (requireCurrent) throw new WorkspaceChanged(message)
     }
-    const request = ++reads.current.started
-    const updated = await api<Home | null>('workspace')
+    const updated = await readWorkspace()
     // Links and exclusions change independently of the editor revision. Never roll back a
     // newer read. A dialog requiring confirmation must still check for workspace conflicts.
-    if (request < reads.current.applied) {
+    if (updated === undefined) {
       if (requireCurrent) await loadWorkspace(true)
       return
     }
-    reads.current.applied = request
     if (updated?.workspaceId === initial.workspaceId) {
       if (updated.revision > revision.current) {
+        const available = !running.current && !document.querySelector('dialog[open]')
+        if (available && reconcileInvoices(updated)) {
+          setHome(updated)
+          return
+        }
         if (
+          available &&
           latest.current === persisted.current &&
-          !running.current &&
-          !document.querySelector('dialog[open], .workout input:focus, .workout textarea:focus')
+          !document.querySelector('.workout input:focus, .workout textarea:focus')
         ) {
           revision.current = updated.revision
           latest.current = persisted.current = updated.data
@@ -137,20 +185,18 @@ export function useWorkspace(initial: Home) {
   }, [])
   // Keep payment and branding operations outside the keyboard undo stack.
   async function commit(next: Workspace) {
-    const version = await flush()
-    const result = await api(
-      'workspace',
-      { data: next, revision: version, workspaceId: initial.workspaceId },
-      'PUT',
-    )
+    const before = latest.current
+    await flush()
+    if (before !== latest.current) {
+      const merged = invoiceUpdate(before, latest.current)?.(next)
+      if (!merged) throw new HttpError(409, 'Os dados mudaram. Confira a operação antes de salvar.')
+      next = merged
+    }
+    await write(next)
     back.current = []
     forward.current = []
-    revision.current = result.revision
-    if (result.incompatible) setHome((h) => ({ ...h, incompatible: result.incompatible }))
     latest.current = next
-    persisted.current = next
     setData(next)
-    setError('')
   }
   return {
     commit,

@@ -37,6 +37,8 @@ A segunda integração é optativa e exige Stripe Connect no ambiente de teste. 
 5. Se um pagamento assíncrono for recusado, use **Encerrar tentativa recusada**. O servidor confere de novo a página encerrada, a recusa e a ausência de valor recebido. Um pagamento que tiver sido confirmado nesse intervalo será conciliado. A liberação de um novo link depende da confirmação de cancelamento sem crédito pelo provedor. Alguns fluxos do Checkout não aceitam o cancelamento do pagamento pela API. Nessa situação, mantenha a tentativa em conferência e consulte o provedor antes de prosseguir. Homologue esse comportamento no sandbox escolhido.
 6. **Pausar recebimentos** impede novos links. Links já emitidos ainda exigem conferência ou cancelamento. A pausa preserva o perfil para retomada. Para encerrar a conta de teste ou revogar o acesso na Stripe, confira primeiro as operações pendentes no provedor. A exclusão local apaga as referências locais, sem apagar a conta de terceiros.
 
+Quando uma baixa ou um estorno chega durante a edição de um treino, o editor pode salvar novamente com a revisão atual. Ele incorpora as faturas às ações de desfazer e refazer somente se os outros dados do servidor permaneceram iguais e o profissional não alterou faturas. Se houver conflito, o rascunho continua na aba. Copie as mudanças antes de recarregar.
+
 O arquivo da conta contém o estado do vínculo e um resumo das cobranças. A exportação por aluno inclui apenas as respectivas operações. A exclusão de um aluno elimina seus pedidos e registros de evento. Guarde os comprovantes fiscais e o registro de homologação no sistema autorizado antes de qualquer uso com pessoas reais.
 
 ## Antes de qualquer lançamento
