@@ -167,6 +167,18 @@ try {
   assert.equal(newBlock.rows[1].load, '13')
   assert.ok(!JSON.stringify(newBlock).includes('ocr'))
   assert.deepEqual(current.links, original.links)
+  // An OCR confirmation is never permission to bypass a student's restriction.
+  const removed = newBlock.rows[1].exercise
+  const scope = current.workspaceId + '/' + current.data.students[0].id
+  const restrict = await p.request.put(url + '/api/restrictions/' + scope, {
+    headers: { 'X-Personal-Max': '1' },
+    data: {
+      revision: 0,
+      rules: [{ kind: 'exercise', target: removed, until: '', timeZone: 'UTC', reason: '' }],
+    },
+  })
+  assert.equal(restrict.status(), 200)
+  await p.reload()
   await btn('Importar planilha ou PDF').click()
   const blank = new jsPDF({ compress: true })
   await scan(blank, '')
@@ -187,6 +199,17 @@ try {
   await btn('Revisar treinos').click()
   assert.equal(await modal.getByLabel('Carga (kg)', { exact: true }).inputValue(), '8,5')
   assert.equal(await modal.getByLabel('Descanso (s)', { exact: true }).inputValue(), '60')
+  const confirmation = lines.first().getByRole('checkbox')
+  await confirmation.check()
+  assert.ok(await apply.isDisabled(), 'As exclusões continuam válidas depois de confirmar a leitura')
+  const catalogue = lines.first().getByLabel('Exercício do catálogo')
+  assert.equal(await catalogue.locator('option:enabled[value="' + removed + '"]').count(), 0)
+  await catalogue.selectOption('73')
+  assert.equal(await confirmation.isChecked(), false)
+  assert.ok(await apply.isDisabled())
+  await confirmation.check()
+  assert.ok(await apply.isEnabled())
+  assert.deepEqual((await state()).data, current.data)
   assert.deepEqual(external, [])
   assert.deepEqual(errors, [])
   assert.doesNotMatch(readFileSync('dist/offline.json', 'utf8'), /tesseract|traineddata|ocr\.worker/i)
